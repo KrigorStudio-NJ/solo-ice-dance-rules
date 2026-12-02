@@ -148,8 +148,14 @@ def render_kv(b, sid, pg, sec_title):
     tid = sid + "-t"
     return '<div class="ks-rules-table-block" id="%s"%s><div class="ks-rules-table-wrap"><table class="ks-rules-table ks-rules-kv">%s</table></div></div>' % (tid, " data-new" if anynew else "", "".join(rows)), anynew
 
+def hlevel(s):
+    """Heading level from the ISU numbering depth: "3" -> 2, "3.1" -> 3, "3.1.2" -> 4.
+    Unnumbered headings keep the level given in content.py."""
+    m = re.match(r"^\s*(\d+(?:\.\d+)*)\b", plain(s["title"]))
+    return min(4, 1 + len(m.group(1).split("."))) if m else s["level"]
+
 def render_section(s, pg):
-    sid = s["id"]; tag = "h2" if s["level"] == 2 else "h3"
+    sid = s["id"]; tag = "h%d" % hlevel(s)
     parts = ['<%s class="ks-rules-h">%s<a class="ks-rules-anchor" href="#%s" aria-label="Link to this section">#</a></%s>' % (tag, inline(s["title"]), sid, tag)]
     snew = is_new(s["title"]); np = nl = nt = 0; sec_text = []
     for b in s["blocks"]:
@@ -211,7 +217,7 @@ def build_page(pg):
     secs = []; anynew = False
     for s in pg["sections"]:
         o, n = render_section(s, pg); secs.append(o); anynew |= n
-    toc = "".join('<li class="ks-rules-toc-l%d"><a href="#%s">%s</a></li>' % (s["level"], s["id"], esc(plain(s["title"]))) for s in pg["sections"] if s["level"] == 2 or len(pg["sections"]) < 26)
+    toc = "".join('<li class="ks-rules-toc-l%d"><a href="#%s">%s</a></li>' % (hlevel(s), s["id"], esc(plain(s["title"]))) for s in pg["sections"] if hlevel(s) <= 3 or len(pg["sections"]) < 26)
     p0, p1 = pg["pages"]
     pre = ""
     if pg["slug"] == "competition-requirements":
@@ -236,7 +242,7 @@ def build_page(pg):
     body = (
       '<style>%s</style>\n' % EXTRA_CSS +
       '<div class="ks-rules-hub" data-rules-hub data-page="%s">' % pg["slug"] +
-      '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Resources</li><li><a href="%s">Solo Ice Dance Rules</a></li><li aria-current="page">%s</li></ol></nav>' % (BASE, esc(pg["short"])) +
+      '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="%s">Solo Ice Dance Rules</a></li><li aria-current="page">%s</li></ol></nav>' % (BASE, esc(pg["short"])) +
       '<header class="ks-rules-head"><span class="ks-rules-season">Season 2026/27 · Requirements v4.1</span><h1>%s</h1><p class="ks-rules-lead">%s</p>' % (esc(pg["title"]), esc(pg["lead"])) +
       '<p class="ks-rules-head-meta">Official PDF: <a href="%s#page=%d" target="_blank" rel="noopener">pp. %d–%d</a> · General Rules and Requirements, Version 4.1, as of August 5, 2026</p>%s</header>' % (DOC["url"], p0, p0, p1, filt) +
       '<div class="ks-rules-layout"><nav class="ks-rules-toc" aria-label="On this page"><button type="button" class="ks-rules-toc-toggle" aria-expanded="false" hidden>On this page</button><p class="ks-rules-toc-title">On this page</p><ol>%s</ol></nav>' % toc +

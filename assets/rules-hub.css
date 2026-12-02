@@ -31,7 +31,7 @@
 .ks-rules-hub *, .ks-rules-hub *::before, .ks-rules-hub *::after { box-sizing: border-box; }
 .ks-rules-hub table, .ks-rules-hub th, .ks-rules-hub td, .ks-rules-hub input, .ks-rules-hub select, .ks-rules-hub button { font-family: inherit; letter-spacing: normal; }
 .ks-rules-hub p, .ks-rules-hub li, .ks-rules-hub td, .ks-rules-hub th { font-size: inherit; line-height: inherit; letter-spacing: normal; font-weight: inherit; }
-.ks-rules-hub h1, .ks-rules-hub h2, .ks-rules-hub h3 { font-family: inherit; text-transform: none; font-weight: 700; letter-spacing: normal; }
+.ks-rules-hub h1, .ks-rules-hub h2, .ks-rules-hub h3, .ks-rules-hub h4 { font-family: inherit; text-transform: none; font-weight: 700; letter-spacing: normal; }
 .ks-rules-hub a { color: var(--ks-rules-link); text-underline-offset: 2px; }
 .ks-rules-hub a:hover { color: var(--ks-rules-navy); }
 .ks-rules-hub :focus-visible { outline: 3px solid var(--ks-rules-gold); outline-offset: 2px; border-radius: 3px; }
@@ -76,6 +76,7 @@
 .ks-rules-hub .ks-rules-toc ol { list-style: none; margin: 0; padding: 0; }
 .ks-rules-hub .ks-rules-toc li { margin: 0 0 6px; }
 .ks-rules-hub .ks-rules-toc .ks-rules-toc-l3 { padding-left: 12px; }
+.ks-rules-hub .ks-rules-toc .ks-rules-toc-l4 { padding-left: 24px; font-size: .95em; }
 .ks-rules-hub .ks-rules-toc a { text-decoration: none; color: var(--ks-rules-muted); display: block; }
 .ks-rules-hub .ks-rules-toc a:hover, .ks-rules-hub .ks-rules-toc a[aria-current="true"] { color: var(--ks-rules-navy); font-weight: 600; }
 .ks-rules-hub .ks-rules-toc-toggle { font: inherit; font-weight: 600; min-height: 44px; width: 100%; text-align: left; padding: 0 14px; border: 1px solid var(--ks-rules-border); border-radius: 8px; background: #fff; color: var(--ks-rules-navy); cursor: pointer; }
@@ -95,7 +96,8 @@
 .ks-rules-hub .ks-rules-section { margin: 0 0 8px; }
 .ks-rules-hub .ks-rules-h { color: var(--ks-rules-navy); line-height: 1.25; margin: 32px 0 12px; position: relative; }
 .ks-rules-hub h2.ks-rules-h { font-size: 24px; padding-top: 16px; border-top: 1px solid var(--ks-rules-border); }
-.ks-rules-hub h3.ks-rules-h { font-size: 19px; }
+.ks-rules-hub h3.ks-rules-h { font-size: 20px; }
+.ks-rules-hub h4.ks-rules-h { font-size: 17px; margin-top: 24px; }
 .ks-rules-hub .ks-rules-section:first-child .ks-rules-h { margin-top: 0; border-top: 0; padding-top: 0; }
 .ks-rules-hub .ks-rules-anchor { margin-left: .4em; font-size: .8em; color: var(--ks-rules-border); text-decoration: none; opacity: 0; }
 .ks-rules-hub .ks-rules-h:hover .ks-rules-anchor, .ks-rules-hub .ks-rules-anchor:focus { opacity: 1; }
@@ -236,7 +238,7 @@
   .ks-rules-hub .ks-rules-page { border: 0; color: #000; }
   .ks-rules-hub .ks-rules-foot::after { content: "Printed from krigorstudio.com — always check the official ISU document."; display: block; font-size: 9pt; margin-top: 8pt; }
   .ks-rules-hub a { color: #000; text-decoration: none; }
-  .ks-rules-hub h1, .ks-rules-hub h2, .ks-rules-hub h3 { break-after: avoid; }
+  .ks-rules-hub h1, .ks-rules-hub h2, .ks-rules-hub h3, .ks-rules-hub h4 { break-after: avoid; }
   .ks-rules-hub table { width: 100% !important; min-width: 0 !important; }
   .ks-rules-hub thead { display: table-header-group; } /* repeat table headers on every page */
 }
