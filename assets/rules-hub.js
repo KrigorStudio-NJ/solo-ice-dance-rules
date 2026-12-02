@@ -1,6 +1,11 @@
 /* Krigor Studio — Solo Ice Dance Rules Hub. Progressive enhancement only: every rule is in the HTML already. */
 (function () {
   "use strict";
+  /* base URL of this release (…/solo-ice-dance-rules@<commit>/), used to load translations of the same version */
+  var SELF = (document.currentScript && document.currentScript.src) || "";
+  var BASE = SELF.replace(/assets\/rules-hub(\.min)?\.js(\?.*)?$/, "");
+  /* pages that have a Russian translation in data/i18n/<page>.ru.json */
+  var I18N_PAGES = { "twizzles": 1 };
 
   function init() {
     var roots = document.querySelectorAll("[data-rules-hub]:not([data-ks-init])");
@@ -13,6 +18,7 @@
       try { filters(root); } catch (e) { warn(e); }
       try { scrollHints(root); } catch (e) { warn(e); }
       try { search(root); } catch (e) { warn(e); }
+      try { i18n(root); } catch (e) { warn(e); }
     }
   }
   function warn(e) { if (window.console) console.warn("[ks-rules]", e); }
@@ -45,6 +51,112 @@
     }
     r.textContent = "";
     setTimeout(function () { r.textContent = text; }, 50);
+  }
+
+  /* ---------- EN / RU / plain-language switch (translation loaded on demand, English stays canonical) */
+  var LANG_KEY = "ks-rules-lang";
+  function i18n(root) {
+    var page = root.getAttribute("data-page");
+    if (!I18N_PAGES[page] || !BASE) return;
+    var head = root.querySelector(".ks-rules-head"); var h1 = head && head.querySelector("h1");
+    if (!h1) return;
+    var ui = document.createElement("div"); ui.className = "ks-i18n-ui";
+    ui.innerHTML = '<div class="ks-i18n-switch" role="group" aria-label="Text version">' +
+      '<button type="button" data-ks-lang="en" aria-pressed="true">Official (EN)</button>' +
+      '<button type="button" data-ks-lang="ru" aria-pressed="false" lang="ru">Русский</button>' +
+      '<button type="button" data-ks-lang="plain" aria-pressed="false" lang="ru">Простыми словами</button></div>' +
+      '<p class="ks-i18n-note ks-i18n-note--ru" lang="ru">Неофициальный перевод Krigor Studio. При расхождении действует английский текст ISU — кнопка «EN» у каждого пункта.</p>' +
+      '<p class="ks-i18n-note ks-i18n-note--plain" lang="ru">Короткие пояснения Krigor Studio для фигуристов и родителей — смысл правил, а не их текст. Для судейства и споров — официальный текст.</p>' +
+      '<p class="ks-i18n-status" aria-live="polite"></p>';
+    h1.parentNode.insertBefore(ui, h1.nextSibling);
+    var status = ui.querySelector(".ks-i18n-status");
+    var data = null, loading = null, applied = false;
+
+    function load() {
+      if (data) return Promise.resolve(data);
+      if (!loading) {
+        status.textContent = "Загрузка перевода…";
+        loading = fetch(BASE + "data/i18n/" + page + ".ru.json", { credentials: "omit" })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (d) { data = d; status.textContent = ""; return d; })
+          .catch(function (e) { loading = null; status.textContent = "Перевод сейчас недоступен — показан официальный текст."; throw e; });
+      }
+      return loading;
+    }
+    function norm(t) { return String(t).replace(/\s+/g, " ").trim(); }
+    /* move the element's own text (everything before .ks-rules-meta / anchor) into an "original" span and add a translated twin */
+    function wrap(el, html, stop) {
+      if (!el || el.querySelector(":scope > .ks-i18n-o")) return null;
+      var o = document.createElement("span"); o.className = "ks-i18n-o";
+      var t = document.createElement("span"); t.className = "ks-i18n-t"; t.setAttribute("lang", "ru"); t.innerHTML = html;
+      var n = el.firstChild;
+      while (n && !(n.nodeType === 1 && n.matches(stop))) { var nx = n.nextSibling; o.appendChild(n); n = nx; }
+      el.insertBefore(o, n); el.insertBefore(t, n);
+      if (o.querySelector("div, p, ul, ol, table")) { o.classList.add("ks-i18n-block"); t.classList.add("ks-i18n-block"); }
+      return t;
+    }
+    var STOP = ".ks-rules-meta, .ks-rules-anchor";
+    function cellText(c) {
+      var x = c.cloneNode(true); x.querySelectorAll(".ks-rules-meta").forEach(function (m) { m.remove(); });
+      return norm(x.textContent);
+    }
+    function apply(d) {
+      if (applied) return; applied = true;
+      if (d.h1) wrap(h1, d.h1, STOP);
+      Object.keys(d.headings || {}).forEach(function (id) {
+        var s = document.getElementById(id); var h = s && s.querySelector(":scope > .ks-rules-h"); if (h) wrap(h, d.headings[id], STOP);
+      });
+      Object.keys(d.items || {}).forEach(function (id) {
+        var el = document.getElementById(id); if (!el || !root.contains(el)) return;
+        var body = el.querySelector(":scope > .ks-rules-body") || el;
+        if (wrap(body, d.items[id], STOP)) {
+          el.classList.add("ks-i18n-has");
+          var meta = body.querySelector(":scope > .ks-rules-meta");
+          if (meta) {
+            var b = document.createElement("button"); b.type = "button"; b.className = "ks-i18n-orig"; b.textContent = "EN";
+            b.setAttribute("aria-label", "Show the official English text"); b.setAttribute("aria-pressed", "false");
+            b.addEventListener("click", function () { var on = el.classList.toggle("ks-i18n-show-o"); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+            meta.insertBefore(b, meta.firstChild);
+          }
+        }
+      });
+      var cells = d.cells || {};
+      root.querySelectorAll("table th, table td").forEach(function (c) { var k = cellText(c); if (cells[k]) wrap(c, cells[k], STOP); });
+      Object.keys(d.plain || {}).forEach(function (id) {
+        var el = document.getElementById(id); if (!el) return;
+        var body = el.querySelector(":scope > .ks-rules-body") || el;
+        var p = document.createElement("div"); p.className = "ks-i18n-plain"; p.setAttribute("lang", "ru");
+        p.innerHTML = '<div class="ks-i18n-plain-txt">' + d.plain[id] + '</div><div class="ks-i18n-plain-meta">Пояснение Krigor Studio, не текст ISU · <button type="button" class="ks-i18n-full">полный перевод</button></div>';
+        p.querySelector(".ks-i18n-full").addEventListener("click", function () { set("ru"); el.scrollIntoView({ block: "center" }); });
+        var meta = body.querySelector(":scope > .ks-rules-meta"); body.insertBefore(p, meta || null);
+        el.classList.add("ks-i18n-has-plain");
+        /* the plain note covers the rule's nested sub-items */
+        if (el.tagName === "LI" && el.getAttribute("data-level") === "0") {
+          var n = el.nextElementSibling;
+          while (n && n.getAttribute("data-level") && n.getAttribute("data-level") !== "0") { n.classList.add("ks-i18n-covered"); n = n.nextElementSibling; }
+        }
+      });
+      Object.keys(d.plainSections || {}).forEach(function (id) {
+        var s = document.getElementById(id); var h = s && s.querySelector(":scope > .ks-rules-h"); if (!h) return;
+        var p = document.createElement("div"); p.className = "ks-i18n-plain ks-i18n-plain--sec"; p.setAttribute("lang", "ru");
+        p.innerHTML = '<div class="ks-i18n-plain-txt">' + d.plainSections[id] + '</div><div class="ks-i18n-plain-meta">Пояснение Krigor Studio, не текст ISU</div>';
+        h.parentNode.insertBefore(p, h.nextSibling);
+      });
+    }
+    function set(mode, quiet) {
+      if (mode !== "ru" && mode !== "plain") mode = "en";
+      try { localStorage.setItem(LANG_KEY, mode); } catch (e) { /* ignore */ }
+      ui.querySelectorAll("[data-ks-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ks-lang") === mode ? "true" : "false"); });
+      if (mode === "en") { root.setAttribute("data-ks-lang", "en"); return; }
+      load().then(function (d) {
+        apply(d); root.setAttribute("data-ks-lang", mode);
+        if (!quiet) track("rules_language", { language_mode: mode, search_page: page });
+      }, function () { root.setAttribute("data-ks-lang", "en"); });
+    }
+    ui.querySelectorAll("[data-ks-lang]").forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-ks-lang")); }); });
+    var saved = "en"; try { saved = localStorage.getItem(LANG_KEY) || "en"; } catch (e) { /* ignore */ }
+    root.setAttribute("data-ks-lang", "en");
+    if (saved !== "en") set(saved, true);
   }
 
   /* ---------- copy link */

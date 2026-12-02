@@ -243,6 +243,37 @@
   .ks-rules-hub thead { display: table-header-group; } /* repeat table headers on every page */
 }
 
+/* ---------- EN / RU / plain-language switch ---------- */
+.ks-rules-hub .ks-i18n-ui { margin: 10px 0 4px; }
+.ks-rules-hub .ks-i18n-switch { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--ks-rules-border); border-radius: 999px; background: #fff; }
+.ks-rules-hub .ks-i18n-switch button { font: inherit; font-size: 14px; font-weight: 600; line-height: 1; padding: 9px 14px; border: 0; border-radius: 999px; background: none; color: var(--ks-rules-muted); cursor: pointer; }
+.ks-rules-hub .ks-i18n-switch button[aria-pressed="true"] { background: var(--ks-rules-navy); color: #fff; }
+.ks-rules-hub .ks-i18n-note { display: none; font-size: 14px; line-height: 1.45; margin: 10px 0 0; padding: 10px 12px; background: var(--ks-rules-ice); border-left: 3px solid var(--ks-rules-gold); border-radius: 0 8px 8px 0; max-width: 800px; }
+.ks-rules-hub[data-ks-lang="ru"] .ks-i18n-note--ru, .ks-rules-hub[data-ks-lang="plain"] .ks-i18n-note--plain { display: block; }
+.ks-rules-hub .ks-i18n-status:empty { display: none; }
+.ks-rules-hub .ks-i18n-status { font-size: 14px; color: var(--ks-rules-muted); margin: 6px 0 0; }
+.ks-rules-hub .ks-i18n-t, .ks-rules-hub .ks-i18n-plain, .ks-rules-hub .ks-i18n-orig { display: none; }
+.ks-rules-hub[data-ks-lang="ru"] .ks-i18n-o, .ks-rules-hub[data-ks-lang="plain"] .ks-i18n-o { display: none; }
+.ks-rules-hub[data-ks-lang="ru"] .ks-i18n-t, .ks-rules-hub[data-ks-lang="plain"] .ks-i18n-t { display: inline; }
+.ks-rules-hub[data-ks-lang="ru"] .ks-i18n-t.ks-i18n-block, .ks-rules-hub[data-ks-lang="plain"] .ks-i18n-t.ks-i18n-block,
+.ks-rules-hub .ks-i18n-o.ks-i18n-block { display: block; }
+.ks-rules-hub[data-ks-lang="ru"] .ks-i18n-o.ks-i18n-block, .ks-rules-hub[data-ks-lang="plain"] .ks-i18n-o.ks-i18n-block { display: none; }
+.ks-rules-hub[data-ks-lang="ru"] .ks-i18n-orig { display: inline-block; }
+/* "EN" on one item: show the official text under the translation */
+.ks-rules-hub[data-ks-lang="ru"] .ks-i18n-show-o .ks-i18n-o { display: block; margin-top: 6px; padding: 6px 10px; font-size: .92em; color: var(--ks-rules-muted); background: var(--ks-rules-ice-2); border-radius: 6px; }
+.ks-rules-hub .ks-i18n-orig { font: inherit; font-size: 12px; font-weight: 700; line-height: 1.4; padding: 0 6px; margin-right: 4px; border: 1px solid var(--ks-rules-border); border-radius: 4px; background: #fff; color: var(--ks-rules-link); cursor: pointer; -webkit-user-select: none; user-select: none; }
+.ks-rules-hub .ks-i18n-orig[aria-pressed="true"] { background: var(--ks-rules-ice); }
+/* plain-language mode */
+.ks-rules-hub[data-ks-lang="plain"] .ks-i18n-plain { display: block; }
+.ks-rules-hub[data-ks-lang="plain"] .ks-i18n-has-plain > .ks-rules-body > .ks-i18n-t,
+.ks-rules-hub[data-ks-lang="plain"] .ks-i18n-has-plain.ks-rules-p > .ks-i18n-t,
+.ks-rules-hub[data-ks-lang="plain"] .ks-i18n-covered { display: none !important; }
+.ks-rules-hub .ks-i18n-plain-txt { font-size: 1.05em; }
+.ks-rules-hub .ks-i18n-plain-meta { font-size: 13px; color: var(--ks-rules-muted); margin-top: 2px; }
+.ks-rules-hub .ks-i18n-plain--sec { max-width: 800px; margin: 0 0 12px; padding: 10px 12px; background: var(--ks-rules-ice-2); border-radius: 8px; }
+.ks-rules-hub .ks-i18n-full { font: inherit; padding: 0; border: 0; background: none; color: var(--ks-rules-link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+@media print { .ks-rules-hub .ks-i18n-ui, .ks-rules-hub .ks-i18n-orig { display: none !important; } }
+
 /* ---------- outside the hub: only on pages that contain it ---------- */
 /* skip link (inserted by rules-hub.js as the first element of <body>) */
 .ks-skip { position: absolute; left: 8px; top: -60px; z-index: 10000; padding: 10px 16px; background: #121212; color: #fff !important; font: 600 15px/1.2 inherit; border-radius: 6px; text-decoration: none; }

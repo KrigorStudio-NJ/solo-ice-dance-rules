@@ -1,0 +1,333 @@
+{
+ "slug": "twizzles",
+ "h1": "5. Twizzles",
+ "headings": {
+  "tw-additional-principles-calling": "Additional Principles of Calling",
+  "tw-additional-definitions-specifications-notes": "ADDITIONAL DEFINITIONS, SPECIFICATIONS, AND NOTES",
+  "tw-twizzle-features-groups-examples": "Twizzle Features (groups of examples)",
+  "tw-group-a-hands-including-wrists": "Group A – (Hands, including wrists)",
+  "tw-group-b-skating-leg-free": "Group B – (Skating Leg and Free Leg)",
+  "tw-group-c-upper-body-entry": "Group C – (Upper Body, Entry and Exit)",
+  "tw-notes-additional-features": "NOTES ON ADDITIONAL FEATURES",
+  "tw-characteristics-levels-twizzle-element-junior": "Characteristics of Levels for Twizzle Element for Junior Rhythm Dance and Junior Free Dance",
+  "tw-characteristics-levels-twizzle-element-senior": "Characteristics of Levels for Twizzle Element for Senior Rhythm Dance",
+  "tw-characteristics-levels-twizzle-element-senior-2": "Characteristics of Levels for Twizzle Element for Senior Free Dance"
+ },
+ "items": [
+  {
+   "id": "tw-additional-principles-calling-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "The first Set of Twizzles shall be identified as the required Set of Twizzles and a Level given according to what is performed."
+  },
+  {
+   "id": "tw-additional-principles-calling-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "A second Set of Twizzles performed after the required Set of Twizzles shall be identified as a Choreographic Twizzling Movement. Subsequent Sets of Twizzles shall not be identified."
+  },
+  {
+   "id": "tw-additional-principles-calling-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "If a loss of control with additional support (e.g. stumble/touchdown by free leg/foot and/or hand(s)) the following will apply:"
+  },
+  {
+   "id": "tw-additional-principles-calling-li1",
+   "lvl": "1",
+   "label": "•",
+   "en": "Any loss of control resulting in an error of up to one uncontrolled step is a stumble/touchdown – reduce by one Level."
+  },
+  {
+   "id": "tw-additional-principles-calling-li2",
+   "lvl": "1",
+   "label": "•",
+   "en": "More than one uncontrolled step is an Interruption and any features/rotations from this point are not considered for the Level."
+  },
+  {
+   "id": "tw-additional-principles-calling-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "If a Fall or Interruption occurs during any part of the Set of Twizzles and fulfill the requirement for Basic Level, the Set of Twizzles shall be identified and given a level according to the requirements met before the Fall or Interruption."
+  },
+  {
+   "id": "tw-additional-principles-calling-5",
+   "lvl": "0",
+   "label": "5.",
+   "en": "If a Fall or Interruption occurs at the entry edge, <span class=\"ks-rules-u\">or during</span> the first Twizzle, <span class=\"ks-rules-u\">or during second Twizzle when 3 Twizzles are required,</span> and before the requirements for Basic Level have been fulfilled and the Twizzle Element is resumed, the Twizzle Element shall be identified and given a Level according to what is executed after resumption."
+  },
+  {
+   "id": "tw-additional-principles-calling-6",
+   "lvl": "0",
+   "label": "6.",
+   "en": "Entry edge to either Twizzle cannot be from a stand-still, otherwise the Level will be reduced by one Level per stop."
+  },
+  {
+   "id": "tw-additional-principles-calling-7",
+   "lvl": "0",
+   "label": "7.",
+   "en": "If there is a full stop during the connecting steps between the Twizzles the Level will be reduced by one."
+  },
+  {
+   "id": "tw-additional-principles-calling-8",
+   "lvl": "0",
+   "label": "8.",
+   "en": "If any part of the required Twizzles becomes a Pirouette or checked Three Turns, its Level shall be reduced:"
+  },
+  {
+   "id": "tw-additional-principles-calling-li3",
+   "lvl": "1",
+   "label": "•",
+   "en": "by one Level for an error in any of the required Twizzles"
+  },
+  {
+   "id": "tw-additional-principles-calling-li4",
+   "lvl": "1",
+   "label": "•",
+   "en": "by two Levels for errors in two Twizzles"
+  },
+  {
+   "id": "tw-additional-principles-calling-li5",
+   "lvl": "1",
+   "label": "•",
+   "en": "<span class=\"ks-rules-u\">by three Levels for errors in three Twizzles  </span>"
+  },
+  {
+   "id": "tw-additional-principles-calling-9",
+   "lvl": "0",
+   "label": "9.",
+   "en": "If there is more than the maximum or less than the minimum permitted number of steps between required Set of Twizzles, the Level shall be reduced by 1 Level."
+  },
+  {
+   "id": "tw-additional-principles-calling-10",
+   "lvl": "0",
+   "label": "10.",
+   "en": "<span class=\"ks-rules-u\">Hops/jumps landing on the same foot during the connecting turns and movements are permitted (provided they are not listed as Illegal).</span>"
+  },
+  {
+   "id": "tw-additional-principles-calling-11",
+   "lvl": "0",
+   "label": "11.",
+   "en": "<span class=\"ks-rules-u\">During the set of Senior Solo Twizzles to be considered or Levels 3 and 4, a different skating foot is required on any of the three twizzles.  </span>"
+  },
+  {
+   "id": "tw-additional-principles-calling-12",
+   "lvl": "0",
+   "label": "12.",
+   "en": "<span class=\"ks-rules-u\">There are four (4) Entry Edges for Twizzles; (Forward Inside, Forward Outside, Backward Inside, and Backward Outside)</span>"
+  },
+  {
+   "id": "tw-group-a-hands-including-wrists-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "Elbow(s) at least at level with or higher than the level of the shoulders. Elbows(s) could be above the head, at the same level as the head, or lower than the head. Hand(s) not touching any part of the arms."
+  },
+  {
+   "id": "tw-group-a-hands-including-wrists-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "Significant continuous motion of arm(s)."
+  },
+  {
+   "id": "tw-group-a-hands-including-wrists-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "Hands touching behind back and extended away from the body."
+  },
+  {
+   "id": "tw-group-a-hands-including-wrists-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "Hands touching in front, extended away from the body, with arms straight."
+  },
+  {
+   "id": "tw-group-b-skating-leg-free-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "Coupé in front, side or behind with free foot in contact with the skating leg in at least 45 degrees open hip position."
+  },
+  {
+   "id": "tw-group-b-skating-leg-free-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "Holding the blade or boot of the free foot."
+  },
+  {
+   "id": "tw-group-b-skating-leg-free-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "Free foot crossed behind the skating foot and close to the ice."
+  },
+  {
+   "id": "tw-group-b-skating-leg-free-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "Free leg extended and/or bent with more than 45 degrees from the inner thigh to the vertical axis, <span class=\"ks-rules-u\">with no less than 90 degrees between the shin and thigh.</span>"
+  },
+  {
+   "id": "tw-group-b-skating-leg-free-5",
+   "lvl": "0",
+   "label": "5.",
+   "en": "Sit position (at least 120 degrees between the thigh and shin of the skating leg)."
+  },
+  {
+   "id": "tw-group-b-skating-leg-free-6",
+   "lvl": "0",
+   "label": "6.",
+   "en": "Changing the level of the skating leg (knee) with a continuous wave (up/down) motion."
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "Additional Twizzle: At least 3 rotations, performed correctly, started with a different entry edge from <span class=\"ks-rules-u\">any of the required Twizzles (whether two or three</span>) and preceded by a maximum of one step for Set of Sequential Twizzles and for a Set of Solo Twizzles."
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "Dance Jump: the entry edge for the Twizzle will be determined by the landing edge of the Dance Jump."
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Entry to the first or second Twizzle (applicable for Junior/Senior RD and Junior/Senior FD)"
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Entry to the third Twizzle (applicable for Senior FD)"
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "One Foot with a Change of Direction: Two Twizzles performed on one foot without a change of foot, with no limit on turns or movements performed on one foot between the required Twizzles;"
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Junior/Senior Rhythm Dance - between the first and second twizzle and between the second and third twizzle"
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-li4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Junior Free Dance - between the second and third twizzle"
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-li5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Senior Free Dance - between the second and third twizzle and between the third and fourth Twizzle"
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "Set of Twizzles immediately performed directly after entry movements/steps which are at least one of the following: creative, difficult, complex, unexpected."
+  },
+  {
+   "id": "tw-group-c-upper-body-entry-5",
+   "lvl": "0",
+   "label": "5.",
+   "en": "Core of body: shifted off the vertical axis."
+  },
+  {
+   "id": "tw-notes-additional-features-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "A Feature may be performed in any Required Twizzle but will only count when done correctly the first time."
+  },
+  {
+   "id": "tw-notes-additional-features-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "A chosen Additional Feature from Groups A and B, including the Group C “Core of body off axis” shall be considered for a Level if it is fully achieved and established: within the first half rotation of the Twizzle and held until the number of rotations needed for that Level is fully completed (2 rotations for Level 2, 3 rotations for Level 3, 4 rotations for Level 4)."
+  },
+  {
+   "id": "tw-notes-additional-features-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "There is no limit on turns or movements performed on one foot on the change of foot or the steps between required Twizzles. Any number of connecting turns after the Twizzle rotations considered for level, including additional single Twizzle(s), performed in the same spinning direction <span class=\"ks-rules-u\">(i.e a single Twizzle repeated multiple times).</span>"
+  },
+  {
+   "id": "tw-notes-additional-features-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "Group C Additional Twizzle - If more than one step is performed prior to the “Additional Twizzle” feature, it is no longer considered for Level."
+  },
+  {
+   "id": "tw-notes-additional-features-5",
+   "lvl": "0",
+   "label": "5.",
+   "en": "Any change of weight when on two feet between Twizzles will be considered a step."
+  },
+  {
+   "id": "tw-notes-additional-features-6",
+   "lvl": "0",
+   "label": "6.",
+   "en": "In a Set of Twizzles to achieve the “C” Feature of ‘Two twizzles performed on one foot without change of foot, with no limits on turns or movements, performed on one foot between Twizzles."
+  },
+  {
+   "id": "tw-notes-additional-features-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "When this C feature is permitted, the requirement to be considered is that there are at least three completed rotations during the Twizzle immediately following the execution of this feature."
+  },
+  {
+   "id": "tw-notes-additional-features-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "If, in addition, the “Additional Twizzle” feature is also performed with at least three rotations AND is executed correctly, then the Technical Panel should also consider this as an additional “C” feature for Level."
+  },
+  {
+   "id": "tw-notes-additional-features-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>The “C” feature(s) attempted in the RD cannot be repeated in the FD for Level and will be ignored by the Technical Panel. This applies even if the features were not given credit for Level in the RD.</strong></p>"
+  },
+  {
+   "id": "tw-characteristics-levels-twizzle-element-junior-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>C* = Body off Axis feature</p>"
+  },
+  {
+   "id": "tw-characteristics-levels-twizzle-element-senior-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>C* = Body off Axis feature</p>"
+  },
+  {
+   "id": "tw-characteristics-levels-twizzle-element-senior-2-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>C* = Body off Axis feature</p>"
+  }
+ ],
+ "cells": [
+  "<div class=\"ks-rules-p\"><p><strong>Basic Level</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 1</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 2</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 3</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 4</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>At least <strong>1 rotation</strong> in each of the two Twizzles</p></div>",
+  "<div class=\"ks-rules-p\"><p>At least <strong>2 rotations</strong> in each of the two Twizzles.</p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>at least 1 Feature.</p></div><div class=\"ks-rules-p\"><p>(Features must be held for one full revolution for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Different entry edge and different direction of rotation for the two Twizzles. </p></div><div class=\"ks-rules-p\"><p>At least <strong>2 rotations</strong> in each Twizzle </p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>2 different Features from two different groups. </p></div><div class=\"ks-rules-p\"><p>(Features must be held for two full revolutions for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Different entry edge and different direction of rotation for the two Twizzles. </p></div><div class=\"ks-rules-p\"><p>At least <strong>3 rotations</strong> in each Twizzle </p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>3 different Features from three different groups. </p></div><div class=\"ks-rules-p\"><p>(Features must be held for three revolutions for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Different entry edge and different direction of rotation for the two Twizzles. </p></div><div class=\"ks-rules-p\"><p>At least <strong>4 rotations</strong> in each Twizzle </p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>4 different Features from three different groups. </p></div><div class=\"ks-rules-p\"><p>(Features must be held for four revolutions for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Different entry edge and different direction of rotation for the two Twizzles. </p></div><div class=\"ks-rules-p\"><p>At least <span class=\"ks-rules-u\"><strong>3 rotations</strong></span> in each Twizzle </p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>2 different Features from 2 different groups. </p></div><div class=\"ks-rules-p\"><p>(Features must be held for two full revolutions for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Different entry edge and different direction of rotation for the two Twizzles. </p></div><div class=\"ks-rules-p\"><p>At least <span class=\"ks-rules-u\"><strong>4 rotations</strong></span> in each Twizzle </p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>3 different Features from 3 different groups. </p></div><div class=\"ks-rules-p\"><p>(Features must be held for three revolutions for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Different entry edge and different direction of rotation for the two Twizzles. </p></div><div class=\"ks-rules-p\"><p>At least <span class=\"ks-rules-u\"><strong>5 rotations</strong></span> in each Twizzle </p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>4 different Features from 3 different groups. </p></div><div class=\"ks-rules-p\"><p>(Features must be held for four revolutions for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>At least <strong>1 rotation</strong> in each of the <span class=\"ks-rules-u\">three (3)</span> Twizzles.</p></div>",
+  "<div class=\"ks-rules-p\"><p>At least <strong>2 rotations</strong> in each of the <span class=\"ks-rules-u\">three (3) </span>Twizzles.</p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>at least 1 Feature.</p></div><div class=\"ks-rules-p\"><p>(Features must be held for one full revolution for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Different <strong>entry edge</strong> for the <span class=\"ks-rules-u\">three</span> <span class=\"ks-rules-u\">(3)</span> Twizzles and different <strong>direction of rotation</strong> for two of the Twizzles.</p></div><div class=\"ks-rules-p\"><p>At least <strong>2 rotations</strong> in each of the <span class=\"ks-rules-u\">three (3)</span> Twizzles.</p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>2 different Features from two different groups. </p></div><div class=\"ks-rules-p\"><p>(Features must be held for two full revolutions for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Different <strong>entry edge</strong> for the <span class=\"ks-rules-u\">three (3)</span> Twizzles and different <strong>direction of rotation</strong> for two of the Twizzles.</p></div><div class=\"ks-rules-p\"><p>At least <strong>3 rotations</strong> in each of the <span class=\"ks-rules-u\">three (3)</span> Twizzles.</p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>3 different Features from three different groups. </p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">Different Skating foot on any of the three (3) Twizzles.</span></p></div><div class=\"ks-rules-p\"><p>(Features must be held for three revolutions for Groups A, B &amp; C*)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Different <strong>entry edge</strong> for the <span class=\"ks-rules-u\">three (3)</span> Twizzles and different <strong>direction of rotation</strong> for two of the Twizzles.</p></div><div class=\"ks-rules-p\"><p>At least <strong>4 rotations</strong> in each of the <span class=\"ks-rules-u\">three (3) </span>Twizzles.</p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p>4 different Features from three different groups. </p></div><div class=\"ks-rules-p\"><p><strong>AND</strong></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">Different Skating foot on any of the three (3) Twizzles.</span></p></div><div class=\"ks-rules-p\"><p>(Features must be held for four revolutions for Groups A, B &amp; C*)</p></div>"
+ ],
+ "other": []
+}
