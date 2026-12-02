@@ -17,6 +17,7 @@
       try { toc(root); } catch (e) { warn(e); }
       try { filters(root); } catch (e) { warn(e); }
       try { scrollHints(root); } catch (e) { warn(e); }
+      try { pageSearch(root); } catch (e) { warn(e); }
       try { search(root); } catch (e) { warn(e); }
       try { i18n(root); } catch (e) { warn(e); }
     }
@@ -278,6 +279,53 @@
     window.addEventListener("resize", check);
   }
 
+  /* ---------- compact "Search all rules" on chapter pages (the hub has its own full search box) */
+  function pageSearch(root) {
+    if (root.querySelector(".ks-rules-search") || !BASE) return;
+    var head = root.querySelector(".ks-rules-head"); var h1 = head && head.querySelector("h1");
+    if (!h1) return;
+    var w = document.createElement("div"); w.className = "ks-psearch"; w.setAttribute("data-open", "false");
+    w.innerHTML =
+      '<button type="button" class="ks-psearch-open" aria-expanded="false" aria-controls="ks-psearch-panel">' +
+        '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+        '<span>Search all rules</span><kbd aria-hidden="true">/</kbd></button>' +
+      '<div class="ks-psearch-panel" id="ks-psearch-panel" hidden>' +
+        '<div class="ks-rules-search ks-rules-search--page" role="search" data-ks-compact data-ks-index="' + BASE + 'data/search-index.json">' +
+          '<div class="ks-psearch-bar"><label for="ks-rules-q" class="ks-rules-sr">Search all rules</label>' +
+          '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search all rules: elements, codes, levels…" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
+          '<button type="button" class="ks-psearch-close" aria-label="Close search">×</button></div>' +
+          '<p class="ks-psearch-hint" lang="ru">Поиск — по английскому тексту ISU: вводите термины, например twizzle, ChSt, Level 4.</p>' +
+          '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p>' +
+          '<ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul>' +
+        '</div></div>';
+    h1.parentNode.insertBefore(w, h1.nextSibling);
+    var btn = w.querySelector(".ks-psearch-open"), panel = w.querySelector(".ks-psearch-panel");
+    var input = w.querySelector("input"), list = w.querySelector(".ks-rules-results");
+    function open() {
+      if (w.getAttribute("data-open") === "true") { input.focus(); return; }
+      panel.hidden = false; w.setAttribute("data-open", "true"); btn.setAttribute("aria-expanded", "true");
+      root.classList.add("ks-psearch-active"); document.documentElement.classList.add("ks-psearch-lock");
+      input.focus(); input.select();
+    }
+    function close(restore) {
+      if (w.getAttribute("data-open") !== "true") return;
+      panel.hidden = true; w.setAttribute("data-open", "false"); btn.setAttribute("aria-expanded", "false");
+      root.classList.remove("ks-psearch-active"); document.documentElement.classList.remove("ks-psearch-lock");
+      if (restore) btn.focus();
+    }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); open(); });
+    w.querySelector(".ks-psearch-close").addEventListener("click", function () { close(true); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Escape") { setTimeout(function () { close(true); }, 0); } });
+    list.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) setTimeout(function () { close(false); }, 0); });
+    document.addEventListener("click", function (e) { if (w.getAttribute("data-open") === "true" && !w.contains(e.target)) close(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target, tag = t && t.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      e.preventDefault(); open();
+    });
+  }
+
   /* ---------- search (client-side, index loaded on first use) */
   function search(root) {
     var box = root.querySelector(".ks-rules-search");
@@ -417,7 +465,7 @@
       clearTimeout(timer);
       timer = setTimeout(function () {
         var q = input.value.trim(); shown = 20;
-        try {
+        if (!box.hasAttribute("data-ks-compact")) try {
           var u = new URL(location.href);
           if (q) u.searchParams.set("q", q); else u.searchParams.delete("q");
           history.replaceState(null, "", u.toString());
@@ -460,7 +508,7 @@
     });
     var q0 = "";
     try { q0 = new URL(location.href).searchParams.get("q") || ""; } catch (e) { /* ignore */ }
-    if (q0) { input.value = q0; onInput(); }
+    if (q0 && !box.hasAttribute("data-ks-compact")) { input.value = q0; onInput(); }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
