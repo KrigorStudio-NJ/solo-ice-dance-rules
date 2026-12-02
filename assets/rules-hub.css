@@ -12,7 +12,7 @@
   --ks-rules-border: #D5DCDC;
   --ks-rules-new-bg: #FFF4CC;
   --ks-rules-new-fg: #7A5A00;
-  --ks-rules-header-offset: 16px; /* Stage 0: template header is static (82px), not sticky */
+  --ks-rules-header-offset: 16px; /* desktop: template header is static (not sticky) */
   color: var(--ks-rules-text);
   font-family: inherit;
   font-size: 17px;
@@ -36,6 +36,8 @@
 .ks-rules-hub a:hover { color: var(--ks-rules-navy); }
 .ks-rules-hub :focus-visible { outline: 3px solid var(--ks-rules-gold); outline-offset: 2px; border-radius: 3px; }
 .ks-rules-hub [id] { scroll-margin-top: var(--ks-rules-header-offset); }
+/* phones: the template's fixed Mobile-bar is 58px tall — keep anchored headings below it */
+@media (max-width: 640px) { .ks-rules-hub { --ks-rules-header-offset: 74px; } }
 .ks-rules-hub [hidden] { display: none !important; }
 .ks-rules-hub p { margin: 0 0 .6em; }
 .ks-rules-hub code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
@@ -121,6 +123,9 @@
 .ks-rules-hub .ks-rules-li:hover .ks-rules-copy, .ks-rules-hub .ks-rules-p:hover .ks-rules-copy, .ks-rules-hub .ks-rules-table-block:hover .ks-rules-copy, .ks-rules-hub .ks-rules-copy:focus { opacity: 1; border-color: var(--ks-rules-border); }
 @media (hover: none) { .ks-rules-hub .ks-rules-copy { opacity: 1; } }
 .ks-rules-hub .ks-rules-copy.ks-rules-copied { color: #1B6B3A; border-color: #1B6B3A; }
+/* UI chips must not pollute copied rule text */
+.ks-rules-hub .ks-rules-copy, .ks-rules-hub .ks-rules-anchor, .ks-rules-hub .ks-rules-badge-new, .ks-rules-hub .ks-rules-card-num { -webkit-user-select: none; user-select: none; }
+.ks-rules-hub .ks-rules-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* tables */
 .ks-rules-hub .ks-rules-table-block { margin: 8px -8px 18px; padding: 0 8px; border-radius: 6px; }
@@ -159,7 +164,7 @@
 .ks-rules-hub .ks-rules-search { position: relative; margin: 0 0 32px; }
 .ks-rules-hub .ks-rules-search-label { display: block; font-weight: 700; color: var(--ks-rules-navy); margin-bottom: 6px; }
 .ks-rules-hub .ks-rules-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; min-height: 52px; padding: 0 16px; border: 2px solid var(--ks-rules-border); border-radius: 10px; background: #fff; color: var(--ks-rules-text); }
-.ks-rules-hub .ks-rules-search input:focus { border-color: var(--ks-rules-blue); outline: none; box-shadow: 0 0 0 3px rgba(200,169,107,.45); }
+.ks-rules-hub .ks-rules-search input:focus { border-color: var(--ks-rules-blue); outline: none; box-shadow: 0 0 0 3px rgba(35,179,172,.35); }
 .ks-rules-hub .ks-rules-status { font-size: 14px; color: var(--ks-rules-muted); margin: 6px 0 0; min-height: 1.2em; }
 .ks-rules-hub .ks-rules-results { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--ks-rules-border); border-radius: 10px; overflow: hidden; }
 .ks-rules-hub .ks-rules-results:empty { display: none; }
@@ -181,7 +186,7 @@
 @media (max-width: 640px) { .ks-rules-hub .ks-rules-cards, .ks-rules-hub .ks-rules-cards--two { grid-template-columns: minmax(0, 1fr); } }
 .ks-rules-hub .ks-rules-card a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border: 1px solid var(--ks-rules-border); border-radius: 10px; text-decoration: none; color: var(--ks-rules-text); background: #fff; }
 .ks-rules-hub .ks-rules-card a:hover { border-color: var(--ks-rules-blue); background: var(--ks-rules-ice-2); }
-.ks-rules-hub .ks-rules-card-num { font-size: 13px; font-weight: 700; color: var(--ks-rules-gold); }
+.ks-rules-hub .ks-rules-card-num { font-size: 13px; font-weight: 700; color: var(--ks-rules-link); } /* teal text at 4.5:1 */
 .ks-rules-hub .ks-rules-card-title { font-size: 18px; font-weight: 600; color: var(--ks-rules-navy); line-height: 1.3; }
 .ks-rules-hub .ks-rules-card-facts { font-size: 14px; color: var(--ks-rules-muted); }
 .ks-rules-hub .ks-rules-card .ks-rules-badge-new { align-self: flex-start; margin: 4px 0 0; }
@@ -230,4 +235,21 @@
   .ks-rules-hub .ks-rules-transcript { display: none; }
   .ks-rules-hub .ks-rules-page { border: 0; color: #000; }
   .ks-rules-hub .ks-rules-foot::after { content: "Printed from krigorstudio.com — always check the official ISU document."; display: block; font-size: 9pt; margin-top: 8pt; }
+  .ks-rules-hub a { color: #000; text-decoration: none; }
+  .ks-rules-hub h1, .ks-rules-hub h2, .ks-rules-hub h3 { break-after: avoid; }
+  .ks-rules-hub table { width: 100% !important; min-width: 0 !important; }
+  .ks-rules-hub thead { display: table-header-group; } /* repeat table headers on every page */
+}
+
+/* ---------- outside the hub: only on pages that contain it ---------- */
+/* skip link (inserted by rules-hub.js as the first element of <body>) */
+.ks-skip { position: absolute; left: 8px; top: -60px; z-index: 10000; padding: 10px 16px; background: #121212; color: #fff !important; font: 600 15px/1.2 inherit; border-radius: 6px; text-decoration: none; }
+.ks-skip:focus { top: 8px; outline: 3px solid #23B3AC; outline-offset: 2px; }
+@media print {
+  /* hide the site chrome so a printed rules page is just the rules */
+  body:has(.ks-rules-hub) .Header, body:has(.ks-rules-hub) .Mobile-bar, body:has(.ks-rules-hub) .Mobile,
+  body:has(.ks-rules-hub) .Footer, body:has(.ks-rules-hub) .sqs-announcement-bar-dropzone,
+  body:has(.ks-rules-hub) .cookie-banner-mount-point, body:has(.ks-rules-hub) .sqs-cookie-banner-v2, body:has(.ks-rules-hub) .Loader, body:has(.ks-rules-hub) .Parallax-host-outer .Index-page--has-image .Index-page-image,
+  body:has(.ks-rules-hub) .ks-skip { display: none !important; }
+  body:has(.ks-rules-hub) .Site, body:has(.ks-rules-hub) .Content-outer, body:has(.ks-rules-hub) .Main { padding: 0 !important; margin: 0 !important; }
 }

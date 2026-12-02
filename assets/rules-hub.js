@@ -4,6 +4,7 @@
 
   function init() {
     var roots = document.querySelectorAll("[data-rules-hub]:not([data-ks-init])");
+    if (roots.length) { try { skipLink(roots[0]); } catch (e) { warn(e); } }
     for (var i = 0; i < roots.length; i++) {
       var root = roots[i];
       root.setAttribute("data-ks-init", "1");
@@ -24,6 +25,28 @@
     } catch (e) { /* analytics must never break the page */ }
   }
 
+  /* ---------- skip link: first focusable element of the page, jumps past the site header */
+  function skipLink(root) {
+    if (document.querySelector(".ks-skip")) return;
+    if (!root.id) root.id = "ks-rules-main";
+    if (!root.hasAttribute("tabindex")) root.setAttribute("tabindex", "-1");
+    var a = document.createElement("a");
+    a.className = "ks-skip"; a.href = "#" + root.id; a.textContent = "Skip to rules";
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+
+  /* ---------- screen-reader announcements (one polite live region per hub) */
+  function announce(root, text) {
+    var r = root.querySelector(".ks-rules-live");
+    if (!r) {
+      r = document.createElement("span");
+      r.className = "ks-rules-live ks-rules-sr"; r.setAttribute("aria-live", "polite"); r.setAttribute("role", "status");
+      root.appendChild(r);
+    }
+    r.textContent = "";
+    setTimeout(function () { r.textContent = text; }, 50);
+  }
+
   /* ---------- copy link */
   function copyLinks(root) {
     var btns = root.querySelectorAll("[data-ks-copy]");
@@ -34,6 +57,7 @@
         var url = location.origin + location.pathname + "#" + b.getAttribute("data-ks-copy");
         var done = function () {
           b.textContent = "Copied"; b.classList.add("ks-rules-copied");
+          announce(root, "Link copied to clipboard");
           setTimeout(function () { b.textContent = "Copy link"; b.classList.remove("ks-rules-copied"); }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -144,6 +168,7 @@
     var list = box.querySelector(".ks-rules-results");
     var status = box.querySelector(".ks-rules-status");
     var url = box.getAttribute("data-ks-index");
+    if (status && !status.hasAttribute("aria-live")) status.setAttribute("aria-live", "polite");
     var index = null, loading = null, shown = 20, active = -1, last = [];
     var page = root.getAttribute("data-page") || "hub";
     var sentQ = null, sendTimer = null;
