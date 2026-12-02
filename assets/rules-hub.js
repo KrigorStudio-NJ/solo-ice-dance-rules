@@ -5,7 +5,7 @@
   var SELF = (document.currentScript && document.currentScript.src) || "";
   var BASE = SELF.replace(/assets\/rules-hub(\.min)?\.js(\?.*)?$/, "");
   /* pages that have a Russian translation in data/i18n/<page>.ru.json */
-  var I18N_PAGES = { "twizzles": 1, "basic-principles": 1, "pattern-dance-elements": 1, "dance-spins": 1, "dance-edge-elements": 1, "step-sequences": 1, "one-foot-turns": 1, "choreographic-elements": 1, "creative-dance-element": 1, "falls-illegal-elements": 1, "appendix-a": 1, "appendix-b": 1 };
+  var I18N_PAGES = { "twizzles": 1, "basic-principles": 1, "pattern-dance-elements": 1, "dance-spins": 1, "dance-edge-elements": 1, "step-sequences": 1, "one-foot-turns": 1, "choreographic-elements": 1, "creative-dance-element": 1, "falls-illegal-elements": 1, "appendix-a": 1, "appendix-b": 1, "competition-requirements": 1, "novice-requirements": 1, "junior-requirements": 1, "senior-requirements": 1, "goe-program-components": 1, "deductions-symbols": 1, "pattern-dance-diagrams": 1 };
 
   function init() {
     var roots = document.querySelectorAll("[data-rules-hub]:not([data-ks-init])");
@@ -103,6 +103,12 @@
     function apply(d) {
       if (applied) return; applied = true;
       if (d.h1) wrap(h1, d.h1, STOP);
+      if (d.lead) wrap(head.querySelector(".ks-rules-lead"), d.lead, STOP);
+      /* table of contents: same headings, plain text */
+      root.querySelectorAll(".ks-rules-toc a[href^='#']").forEach(function (a) {
+        var h = (d.headings || {})[a.getAttribute("href").slice(1)]; if (!h) return;
+        var tmp = document.createElement("div"); tmp.innerHTML = h; wrap(a, tmp.textContent.replace(/</g, "&lt;"), STOP);
+      });
       Object.keys(d.headings || {}).forEach(function (id) {
         var s = document.getElementById(id); var h = s && s.querySelector(":scope > .ks-rules-h"); if (h) wrap(h, d.headings[id], STOP);
       });

@@ -15,7 +15,7 @@ def build(slug):
     for en,ru in zip(src['cells'],t.CELLS): cells[key(en)]=ru
     for k in list(getattr(t,'PLAIN',{}))+[]: assert k in ids, ('plain id',k)
     for k in getattr(t,'PLAIN_SECTIONS',{}): assert k in src['headings'], ('plain sec',k)
-    d={'v':1,'page':slug,'source':'Krigor Studio unofficial translation','h1':t.H1,'headings':t.HEADINGS,'items':t.ITEMS,'cells':cells,'plain':getattr(t,'PLAIN',{}),'plainSections':getattr(t,'PLAIN_SECTIONS',{})}
+    d={'v':1,'page':slug,'source':'Krigor Studio unofficial translation','h1':t.H1,'lead':getattr(t,'LEAD',None),'headings':t.HEADINGS,'items':t.ITEMS,'cells':cells,'plain':getattr(t,'PLAIN',{}),'plainSections':getattr(t,'PLAIN_SECTIONS',{})}
     import os; os.makedirs(OUT,exist_ok=True)
     json.dump(d,open(f'{OUT}/{slug}.ru.json','w'),ensure_ascii=False,separators=(',',':'))
     print(slug,'items',len(t.ITEMS),'/',len(ids),'missing',miss,'headings missing',hmiss,'cells',len(cells),'plain',len(d['plain']),'+',len(d['plainSections']))
