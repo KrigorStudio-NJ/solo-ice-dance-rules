@@ -18,23 +18,29 @@ This repository holds what every page shares, served through jsDelivr:
 
 ## CDN URLs
 
-Always load a **tagged version**, never `@main` (jsDelivr caches branches for up to 12 h; a tag is immutable):
+The site loads files pinned to a **commit hash** (immutable on jsDelivr; `@main` is cached for up to 12 h):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@v1.0.0/assets/rules-hub.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@v1.0.0/assets/rules-hub.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@<COMMIT>/assets/rules-hub.min.css">
+<script defer src="https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@<COMMIT>/assets/rules-hub.js"></script>
 ```
 
-Search index (used by the search box via `data-ks-index`):
-`https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@v1.0.0/data/search-index.json`
+These two lines live once in Squarespace → Website Tools → Code Injection → Header
+(block "SOLO ICE DANCE RULES HUB"). The search box on the hub page loads
+`https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@<COMMIT>/data/search-index.json`
+through its `data-ks-index` attribute. The page Code Blocks contain only page HTML (and, on the
+Requirements pages, a small page-specific `<style>` plus JSON-LD).
+
+Current release: **v1.0.0 = `64a946eb46ac16ab3ace96a2eb61e563c5b96dbe`** (2026-12-02).
 
 ## Releasing a change
 
 1. Edit `assets/rules-hub.css` / `assets/rules-hub.js` / `data/search-index.json`.
 2. `python3 tools/minify_css.py`
-3. Commit, then tag: `git tag v1.0.1 && git push origin main --tags`.
-4. In Squarespace → Website Tools → Code Injection (Header), bump the version in the two URLs above,
-   and in the hub page's search box bump `data-ks-index`.
+3. Commit and push to `main`; note the new commit hash.
+4. Replace the old hash with the new one in the Code Injection header (2 URLs) and, if the index
+   changed, in the hub page's `data-ks-index`.
+5. Check a rules page and the hub search in a private window.
 
 ## Analytics (GA4, property G-Y7MKTHYNMV)
 
