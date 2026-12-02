@@ -244,6 +244,8 @@
 }
 
 /* ---------- EN / RU / plain-language switch ---------- */
+/* the site font (Typekit futura-pt) has no Cyrillic: give Russian text a sans-serif fallback instead of the browser serif */
+.ks-rules-hub [lang="ru"] { font-family: futura-pt, "Futura PT", "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 .ks-rules-hub .ks-i18n-ui { margin: 10px 0 4px; }
 .ks-rules-hub .ks-i18n-switch { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--ks-rules-border); border-radius: 999px; background: #fff; }
 .ks-rules-hub .ks-i18n-switch button { font: inherit; font-size: 14px; font-weight: 600; line-height: 1; padding: 9px 14px; border: 0; border-radius: 999px; background: none; color: var(--ks-rules-muted); cursor: pointer; }
