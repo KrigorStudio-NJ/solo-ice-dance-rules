@@ -1,0 +1,303 @@
+{
+ "slug": "competition-requirements",
+ "h1": "General Competition Requirements",
+ "headings": {
+  "req-1": "1 General Competition Requirements",
+  "req-1-1": "1.1 Category and Age Requirements for Solo Ice Dance",
+  "req-1-1-1": "1.1.1 Category Requirements",
+  "req-1-1-2": "1.1.2 Age Requirements",
+  "req-1-2": "1.2 Segments of International Solo Ice Dance Competitions",
+  "req-1-3": "1.3 Draws",
+  "req-1-4": "1.4 Officials",
+  "req-1-5": "1.5 Deductions",
+  "req-1-6": "1.6 Costume Requirements",
+  "req-1-7": "1.7 Result Calculation",
+  "req-1-8": "1.8 Meetings",
+  "req-1-9": "1.9 Scale of Values and Components Factors"
+ },
+ "items": [
+  {
+   "id": "req-1-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The requirements handbook for International Solo Ice Dance Competitions will follow the requirements announced annually in ISU Communications for International Competitions for ISU disciplines, as per Rule 711. These shall be valid for one season only:</p>"
+  },
+  {
+   "id": "req-1-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Pattern Dances for International Competitions (including Key Points and Key Point Features)"
+  },
+  {
+   "id": "req-1-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Music requirements for Pattern Dances for International Competitions"
+  },
+  {
+   "id": "req-1-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Required Elements for Rhythm Dance"
+  },
+  {
+   "id": "req-1-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Required Elements for Free Dance"
+  },
+  {
+   "id": "req-1-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Technical requirements for Solo Ice Dance"
+  },
+  {
+   "id": "req-1-1-1-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>In International Solo Ice Dance Competitions male and female skaters compete together in the same category.</p>"
+  },
+  {
+   "id": "req-1-1-2-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Novice</strong></p>"
+  },
+  {
+   "id": "req-1-1-2-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>In International Solo Ice Dance Competitions, a Novice is a Skater who has met the following requirements before July 1 preceding the competition:</p>"
+  },
+  {
+   "id": "req-1-1-2-i1",
+   "lvl": "0",
+   "label": "a)",
+   "en": "Basic Novice - has not reached the age of fourteen (14)"
+  },
+  {
+   "id": "req-1-1-2-i2",
+   "lvl": "0",
+   "label": "b)",
+   "en": "Intermediate Novice - has not reached the age of sixteen (16)"
+  },
+  {
+   "id": "req-1-1-2-i3",
+   "lvl": "0",
+   "label": "c)",
+   "en": "Advanced Novice - has reached the age of ten (10) and has not reached the age of eighteen (18)"
+  },
+  {
+   "id": "req-1-1-2-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Junior</strong></p>"
+  },
+  {
+   "id": "req-1-1-2-p4",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>In International Solo Ice Dance Competitions, a Junior is a Skater who has met the following requirements before July 1 preceding the competition:</p>"
+  },
+  {
+   "id": "req-1-1-2-i4",
+   "lvl": "0",
+   "label": "a)",
+   "en": "has reached at least the age of thirteen (13);"
+  },
+  {
+   "id": "req-1-1-2-i5",
+   "lvl": "0",
+   "label": "b)",
+   "en": "has not reached the age of twenty-one (21)."
+  },
+  {
+   "id": "req-1-1-2-p5",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Senior</strong></p>"
+  },
+  {
+   "id": "req-1-1-2-p6",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>In International Solo Ice Dance Competitions Senior only Skaters may compete who have reached at least the age of seventeen before July 1 preceding the competition.</p>"
+  },
+  {
+   "id": "req-1-1-2-p7",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Note: ISU Member Representation</strong></p><p>All skaters must follow the same rules and procedures for citizenship and clearance as for other disciplines.</p>"
+  },
+  {
+   "id": "req-1-2-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>International Solo Ice Dance Competitions shall consist of:</p>"
+  },
+  {
+   "id": "req-1-2-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The Rhythm Dance or Pattern Dances must be skated before the Free Dance</p>"
+  },
+  {
+   "id": "req-1-3-i1",
+   "lvl": "0",
+   "label": "a)",
+   "en": "A random, manual or electronic, draw will be held by the OC or Referee prior to the start of the event for all Pattern Dance and Rhythm Dance segments."
+  },
+  {
+   "id": "req-1-3-i2",
+   "lvl": "0",
+   "label": "b)",
+   "en": "The Free Dance will be skated in reverse order of the Rhythm Dance or Pattern Dance Results for all categories."
+  },
+  {
+   "id": "req-1-4-i1",
+   "lvl": "0",
+   "label": "a)",
+   "en": "In each event there must be at least one (1) Judge and one (1) member of the Technical Panel with an international qualification in Ice Dance. National officials may be aged from 21 years to 75 years. For a National Referee or National Technical Panel official, participation at an online/in-person pre-event mini seminar is required each season."
+  },
+  {
+   "id": "req-1-4-i2",
+   "lvl": "0",
+   "label": "b)",
+   "en": "For Solo Ice Dance International Competitions, the same ISU Rules regarding judging, refereeing and the work of the Technical Panel apply as in Ice Dance Junior and Senior International Competitions."
+  },
+  {
+   "id": "req-1-4-i3",
+   "lvl": "0",
+   "label": "c)",
+   "en": "Invited officials from other countries may be responsible for their transportation/flights only."
+  },
+  {
+   "id": "req-1-4-i4",
+   "lvl": "0",
+   "label": "d)",
+   "en": "Judging panels must have a minimum of 5 judges."
+  },
+  {
+   "id": "req-1-5-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>For International Solo Ice Dance Competitions Senior and Junior, the same deductions apply as for International Ice Dance Competitions. For all Novice categories in International Solo Ice Dance Competitions all deductions are half the normal deductions for Junior and Senior. The Referee must give specific instructions to the calculation system operator and must check the correct input of deduction values in each instance.</p>"
+  },
+  {
+   "id": "req-1-6-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Must be modest, dignified, not give the effect of excessive nudity and appropriate for athletic competition – not garish or theatrical in design. Clothing, however, may reflect the character of the chosen music."
+  },
+  {
+   "id": "req-1-6-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Skaters may wear trousers of any length."
+  },
+  {
+   "id": "req-1-6-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Accessories and props are not permitted."
+  },
+  {
+   "id": "req-1-7-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The official ISU Calculation Software FSM and ISU Scoring Software FSScore is supporting the result calculation for International Solo Ice Dance Competitions and shall be used for the result calculation. The organizing ISU Member of International Solo Ice Dance Competitions however, is responsible for the correct competition relevant settings of the software and competition calculation database to ensure accuracy of the results and shall provide experienced, competent operators who shall be responsible for the entry of data into the computer and the generating of official results. Input errors may be changed prior to the medals ceremony and mathematical errors may be corrected within 24 hours after the awards ceremony.</p>"
+  },
+  {
+   "id": "req-1-8-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Prior to an International Solo Ice Dance competition, the following meetings for acting officials must be conducted:</p>"
+  },
+  {
+   "id": "req-1-8-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Initial Judges Meeting conducted by the Referee and/or a member of the International Solo Ice Dance Working Group."
+  },
+  {
+   "id": "req-1-8-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Initial Technical Panel Meeting conducted by the Technical Controller and/or a member of the International Solo Ice Dance Working Group."
+  },
+  {
+   "id": "req-1-9-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A specific Scale of Values (SOV) for Solo Ice Dance will be published for each season.</p>"
+  },
+  {
+   "id": "req-1-9-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Note: For Events with two Pattern Dances the total score for each PD will be multiplied by a factor of 0.5 in Basic Novice, 0.75 in Intermediate Novice and 1.0 in Advanced Novice.</p>"
+  }
+ ],
+ "cells": [
+  "Category",
+  "Age before July 1 preceding the competition",
+  "Segments",
+  "Pattern Dances / Rhythm Dance",
+  "Free Dance",
+  "Component factors",
+  "Full rules",
+  "Basic Novice",
+  "has not reached 14",
+  "2 Pattern Dances + Free Dance",
+  "Willow Waltz, Tango Fiesta (2 sequences each) — up to Level 2",
+  "1:30 ± 10 s · up to Level 1",
+  "PD 0.70 · FD 1.00 · PD score ×0.5",
+  "Intermediate Novice",
+  "has not reached 16",
+  "Foxtrot, American Waltz (2 sequences each) — 2 Key Points, up to Level 3",
+  "1:50 ± 10 s · up to Level 2",
+  "PD 0.70 · FD 1.00 · PD score ×0.75",
+  "Advanced Novice",
+  "has reached 10, has not reached 18",
+  "Paso Doble + Choreographic Exit, Blues (2 sequences each) — 3 Key Points, up to Level 4",
+  "2:20 ± 10 s · up to Level 3",
+  "PD 0.93 · FD 1.33 · PD score ×1.0",
+  "Junior",
+  "has reached 13, has not reached 21",
+  "Rhythm Dance + Free Dance",
+  "RD 2:50 ± 10 s, “Rhythm and Waltz”, PDE Westminster Waltz (1WW + 2WW)",
+  "3:00 ± 10 s",
+  "RD 1.33 · FD 2.00",
+  "Senior",
+  "has reached 17",
+  "RD 2:50 ± 10 s, “Rhythm and Waltz”, CDE, PDE Golden Waltz A-Steps 33–20",
+  "3:30 ± 10 s",
+  "<p>Basic Novice</p>",
+  "<p>2 Pattern Dances and 1 Free Dance</p>",
+  "<p>Intermediate Novice</p>",
+  "<p>Advanced Novice</p>",
+  "<p>Junior</p>",
+  "<p>1 Rhythm Dance and 1 Free Dance</p>",
+  "<p>Senior</p>",
+  "Level",
+  "Segment",
+  "Components",
+  "Factor",
+  "<p>Solo Ice Dance Basic Novice</p>",
+  "<p>Pattern Dances</p>",
+  "<p>Timing</p><p>Presentation</p><p>Skating Skills</p>",
+  "<p>Free Dance</p>",
+  "<p>Composition</p><p>Presentation</p><p>Skating Skills</p>",
+  "<p>Solo Ice Dance Intermediate Novice</p>",
+  "<p>Solo Ice Dance Advanced Novice</p>",
+  "<p>Solo Ice Dance Junior</p>",
+  "<p>Rhythm Dance</p>",
+  "<p>Solo Ice Dance Senior</p>"
+ ],
+ "other": [
+  "Krigor Studio summary compiled from sections 1.1.2, 1.2, 1.9, 2.1–2.4, 3.1–3.2 and 4.1–4.2 of the official document. The full wording below and the ISU PDF always prevail.",
+  "Editorial corrections (2)"
+ ],
+ "lead": "Ages and categories, competition segments, draws, officials, deductions, costumes, result calculation and component factors."
+}

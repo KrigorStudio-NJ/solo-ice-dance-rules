@@ -1,0 +1,132 @@
+{
+ "slug": "appendix-b",
+ "h1": "Appendix B – How to time Edge Elements and Pattern Dance Tempo (for Referees)",
+ "headings": {
+  "appb-use-following-steps-time-bpm": "Use the following steps to time the BPM for Novice Pattern Dances:",
+  "appb-use-following-steps-time-bpm-2": "Use the following steps to time the BPM for the RD Pattern Dance Elements:"
+ },
+ "items": [
+  {
+   "id": "appb-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>The Edge Elements are timed</strong> for however long the skater is “in position”, based on the definition of each Type of Edge Element on page 9.  In other words, how long is the skater meeting the definition of the type of Edge Element? </p>"
+  },
+  {
+   "id": "appb-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>For example: </p>"
+  },
+  {
+   "id": "appb-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Timing a Spread Eagle would start the moment the second foot hits the ice on the outside edge, creating a Spread Eagle, and then it would stop the moment either foot leaves that position. The same method would be used for an Ina Bauer as well, whether an inside or outside Ina Bauer, start timing the moment the position is attained, and stop timing when the skater is no longer in position.  </p>"
+  },
+  {
+   "id": "appb-p4",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The Crouch and Spiral are the same, however it is important to remember the definitions of the “Type” of these Edge Elements. For a Crouch, the skater only needs to have their thighs parallel to the ice to start timing and once they are no longer parallel, the element is over and you would stop timing. The skater may also be trying to attain the Hydroblade difficult variation which may take longer to attain, but that is not what the referee is timing, only the technical panel needs to know how long they are in the difficult variation. The referee is looking at only the thighs and if they are parallel (or closer) to the ice or not. </p>"
+  },
+  {
+   "id": "appb-p5",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The same goes for the Spiral Edge Element. The Referee is only looking at when the skater meets the definition of the Spiral Type which is “with one blade on the ice and the free leg <strong>(including knee and foot)</strong> are higher than the hip level.” (see page 10 for definitions).  The stopwatch should start when the skater meets this definition, regardless if they are going for a difficult variation or not. It could take longer to attain the difficult variation, for example a Split, the skater’s knee and foot are higher than the hip level before ever reaching the full split. The referee again only times how long the skater is in a Spiral Type, not how long they are in the difficult position. In this case of the Split, you would start timing when <strong>both</strong> the knee and foot are higher than the hip and then stop timing when the knee <strong>and/or</strong> foot drops below the hip level. The technical panel will time the difficult variations separately. </p>"
+  },
+  {
+   "id": "appb-p6",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>In the case of a Combination Edge Element, it should be timed from the start of the first Short Edge Element to the end of the second Short Edge Element that make up the combination. The steps between, if any are executed, are part of the overall time.  </p>"
+  },
+  {
+   "id": "appb-p7",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>If a referee times an Edge Element where the skater does not meet the definition of the type of Edge Element they are attempting for at least 3 seconds, and the element is still on the screen at the end of the review process, please ask them to review the element again for total time. If it is under 3 seconds, in position, it should be ignored and thus deleted from the screen.  </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>1) On the dance diagrams, find the pattern dance and look for the number of measures per sequence. This is the easiest way to count. </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>2) You’ll see the allowable timing range for one sequence of the dance. </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>3) Using a stopwatch, start the watch on beat one of the first measure and count until you’ve reached the end of the number of measures required per sequence. Stop the watch on beat one of the next measure. </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-p4",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>• For example, if there are 4 measures of 4 beats per sequence you will count (<strong>1</strong>, 2, 3, 4), (<strong>2,</strong> 2, 3, 4), (<strong>3</strong>, 2, 3, 4), (<strong>4</strong>, 2, 3, 4) &amp; “<strong>5</strong>”. <strong>You must stop the watch on “5”</strong> which is beat 1 of the 5th measure. If you stop on beat 4 of the last measure, the time will be off as you are not including that full beat in your timing. (Remember, you only include a beat in your count if you reach the next beat) </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-p5",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>4) Look at the time and compare it to the allowable range on the diagram. For the Willow Waltz, as an example, the watch would need to read between 0:23.4 and 0:24.6 seconds. Human error is about 0.03 seconds. I would recommend timing the dance on the first sequence and if it is off a bit, you have more time to try it again to double check. You can time the BPM at any point, it doesn’t have to coincide with the sequence being skated. <strong>Note:</strong> Be careful not to use the skater’s timing as it could be off, count beats as you hear them, not see them.  </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-2-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>When counting the tempo for the Pattern Dance Elements The Westminster and Golden Waltzes, we are looking for a minimum beats per minute only. The best way to do this is to use a stopwatch to time the dance for 15 seconds and you will find ¼ of how many beats there are in one minute. When you multiply this number by 4 you have your beats per minute for the dance. </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-2-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Counting every beat can be a lot of counting and confusing even for just 15 seconds. It is often easier to use the same method as for Novice and count measures, i.e. (1,2,3,4,5,6), (2,2,3,4,5,6), (3,2,3,4,5,6), and so on. Then you can use the charts we have created in the Requirements Handbook (which are detailed below) as a reference of at least how many measures need to be skated in 15 seconds. </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-2-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>We have done the math ahead of time to find the minimum number of beats and measures in 15 seconds for each dance below.  </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-2-p4",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Math for the Westminster:</strong>  162 beats per minute equals 40.5 beats per 15 seconds (162 divided by 4). 40.5 beats divided by 6 beats in a measure equals 6.75 measures.  </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-2-p5",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>For the Westminster Waltz, a<strong> minimum of 162</strong> beats per measure, when counted in measures of 6 beats would equal to 6.75 measures in 15 seconds as see in the match above. That means you need to count: (1,2,3,4,5,6), (2,2,3,4,5,6), (3,2,3,4,5,6), (4,2,3,4,5,6) (5,2,3,4,5,6), (6,2,3,4,5,6,), (7,2,3,4,5,<strong>Stop the watch</strong>) The 6th beat of that 7<sup>th</sup> measure would be more than you need to get to 162 beats so click stop on your stopwatch on beat 6 of the 7<sup>th</sup> measure. (We stop on beat 6 because we do not want to include it in the count. Just like when timing Novice Pattern Dances, you are not including a beat in your timing until you reach the following beat)  If the stopwatch reads 15 seconds or less, the tempo is correct.  </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-2-p6",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Math for the Golden Waltz</strong>: 186 beats per minute equals 46.5 beats in 15 seconds (186 divided by 4). 46.5 divided by 6 beats in a measure equals 7.75 measures. </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-2-p7",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>For the Golden Waltz, a<strong> minimum of 186</strong> beats per measure, when counted in measures of 6 beats would equal to  7.75 measures in 15 seconds as see in the match above. That means you need to count: (1,2,3,4,5,6), (2,2,3,4,5,6), (3,2,3,4,5,6), (4,2,3,4,5,6) (5,2,3,4,5,6), (6,2,3,4,5,6,), (7,2,3,4,5,6), (8,2,3,4,5,<strong> Stop the watch</strong>) Just like with the Westminster, the 6th beat of that last measure would be more than you need to get to 186 beats so click stop on beat 6 of the 8<sup>th</sup> measure. (We stop on beat 6 because we do not want to include it in the count. Just like when timing Novice Pattern Dances, you are not including a beat in your timing until you reach the following beat) If your stopwatch says 15 seconds or less, the tempo is correct.  </p>"
+  },
+  {
+   "id": "appb-use-following-steps-time-bpm-2-p8",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Remember is human error is at least up to 0.03 seconds every time you use a stop watch so go in favor of the skater if it is very close 15 seconds.  </p>"
+  }
+ ],
+ "cells": [],
+ "other": []
+}

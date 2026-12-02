@@ -1,0 +1,68 @@
+{
+ "slug": "step-sequences",
+ "h1": "6. Step Sequences",
+ "headings": {
+  "st-additional-principles-calling": "ADDITIONAL PRINCIPLES OF CALLING",
+  "st-step-sequences": "Applicable to Step Sequences:",
+  "st-characteristics-levels-style-b-step": "Characteristics of Levels for Style B Step Sequence Element:"
+ },
+ "items": [
+  {
+   "id": "st-step-sequences-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "The first performed Step Sequence of a required group shall be identified as the required Step Sequence of that group and given a Level, or ignored if the requirements for Basic Level are not met. Subsequent Step Sequences of that group and Step Sequences of a group not according to the Required Elements for Rhythm Dance or Free Dance shall not be identified. In case there is an incorrect element performed as “not according to the requirements” (e.g. Circular Step Sequence instead of e.g. a required MiSt/DiSt) the element will be called, it will fill a box and will receive NO value but will NOT receive a deduction. E.g. CiSt*"
+  },
+  {
+   "id": "st-step-sequences-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "If a Spin(s) (FD) and/or Edge Element(s) (RD and FD) that meets the requirement for Basic Level occurs within a Step Sequence (including ChSt) when not permitted, such Spin(s) or Edge Element(s) will be identified as an Extra Element(s) ExEl and receive a deduction, e.g. ChSt1+ExEl."
+  },
+  {
+   "id": "st-step-sequences-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "If a Fall or Interruption occurs at the entrance to or during a Step Sequence and the Element is immediately resumed, the Element shall be identified and given a Level according to the requirements met before and after the Fall or interruption, or ignored if the requirements for Basic Level are not met."
+  },
+  {
+   "id": "st-step-sequences-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "The percentage of steps for a Step Sequence is evaluated on the overall pattern completed per the prescribed shape, i.e. straight-line, circle, serpentine, diagonal etc.."
+  },
+  {
+   "id": "st-step-sequences-5",
+   "lvl": "0",
+   "label": "5.",
+   "en": "Difficult turns inside of a retrogression will only be considered for level if the retrogression is permitted."
+  },
+  {
+   "id": "st-characteristics-levels-style-b-step-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Notes: </p>"
+  },
+  {
+   "id": "st-characteristics-levels-style-b-step-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Only the first attempt of each difficult turn will be considered for level. List of difficult turns for consideration: Rocker, Counter, Bracket, Single Twizzle for Level 1 and 2, Double Twizzle for Levels 1-4, Forward Outside Mohawk or Choctaw. </p>"
+  }
+ ],
+ "cells": [
+  "<div class=\"ks-rules-p\"><p><strong>Requirements</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Basic Level</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 1</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 2</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 3</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 4</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Interruptions </strong></p></div><div class=\"ks-rules-p\"><p><strong>Difficult Turn(s) Correctly Executed </strong></p></div><div class=\"ks-rules-p\"><p><strong>Multidirectional </strong></p></div><div class=\"ks-rules-p\"><p><strong>Steps/Turns </strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>No more than 50% of the pattern in total </p></div>",
+  "<div class=\"ks-rules-p\"><p>No more than 50% of the pattern in total </p></div><div class=\"ks-rules-p\"><p>at least <strong>1 </strong>Type of Difficult </p></div><div class=\"ks-rules-p\"><p>Turn<strong> </strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>No more than 25% of the pattern in total </p></div><div class=\"ks-rules-p\"><p>at least <strong>3 </strong>Types of Difficult Turns<strong> </strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>No more than 10% of the pattern in total </p></div><div class=\"ks-rules-p\"><p>at least <strong>4 </strong>Types of Difficult Turns<strong> </strong></p></div><div class=\"ks-rules-p\"><p><strong>Turns Multidirectional </strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>No interruptions<br/></p></div><div class=\"ks-rules-p\"><p>at least <strong>5 </strong>Types of Difficult Turns </p></div><div class=\"ks-rules-p\"><p><strong>Turns </strong></p></div><div class=\"ks-rules-p\"><p><strong>Multidirectional<br/></strong></p></div><div class=\"ks-rules-p\"><p><strong>All Steps/Turns are 100% clean</strong></p></div>"
+ ],
+ "other": []
+}

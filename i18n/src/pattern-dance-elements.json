@@ -1,0 +1,147 @@
+{
+ "slug": "pattern-dance-elements",
+ "h1": "2. Pattern Dance Elements",
+ "headings": {
+  "pde-additional-principles-calling": "ADDITIONAL PRINCIPLES OF CALLING",
+  "pde-characteristics-levels-pattern-dance-elements": "Characteristics of Levels for Pattern Dance Elements",
+  "pde-basic-novice-will-be-evaluated": "Basic Novice will be evaluated up to Level 2:",
+  "pde-intermediate-novice-will-be-evaluated": "Intermediate Novice will be evaluated up to Level 3:",
+  "pde-advance-novice-junior-rhythm-will": "Advanced Novice and Junior Rhythm will be evaluated up to Level 4:",
+  "pde-senior-rhythm-dance-will-be": "Senior Rhythm Dance will be evaluated up to Level 4:",
+  "pde-additional-definitions-specifications-notes": "ADDITIONAL DEFINITIONS, SPECIFICATIONS AND NOTES",
+  "pde-key-points": "Key Points:"
+ },
+ "items": [
+  {
+   "id": "pde-additional-principles-calling-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Applicable to Pattern Dance Elements:</p>"
+  },
+  {
+   "id": "pde-additional-principles-calling-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "If a Fall or Interruption occurs at the entrance to or during a Pattern Dance Element and the Element is immediately resumed, the Element shall be identified and given a Level according to the requirements met before and after the Fall or Interruption, or ignored if the requirements for Basic Level are not met."
+  },
+  {
+   "id": "pde-additional-principles-calling-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "If a Skater starts on the wrong side of the rink, the Referee must blow the whistle immediately and have them restart on the correct side. The TC may alert the Referee by headset if the Referee doesn’t notice it. If the whistle is not blown, the Technical Panel will call each pattern with no penalty to the Skater. (This does not apply to the Pattern Dance Element in the RD in which case the element would be ignored if started on the wrong side)"
+  },
+  {
+   "id": "pde-additional-principles-calling-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "The process used by the Technical Panel to identify Key Points and their correct execution is the same process as for identification of Required Elements and Levels (i.e. by majority). Correct or incorrect execution of Key Points is reported on the Judges Details per Skater chart as:"
+  },
+  {
+   "id": "pde-additional-principles-calling-li4",
+   "lvl": "0",
+   "label": "•",
+   "en": "“Yes”: meaning, “all Key Point Features are met and all Edges/Steps are held for the required number of beats”, or"
+  },
+  {
+   "id": "pde-additional-principles-calling-li5",
+   "lvl": "0",
+   "label": "•",
+   "en": "“Timing”: meaning, “all Key Points Features are met but one or several Edges/Steps are not held for the required number of beats”, or"
+  },
+  {
+   "id": "pde-additional-principles-calling-li6",
+   "lvl": "0",
+   "label": "•",
+   "en": "“No”: meaning, “one or several Key Point Features are not met, whether or not Edges/Steps are held for the correct number of beats” or the Key Point is not identified due to a fall or interruption, or"
+  },
+  {
+   "id": "pde-additional-principles-calling-li7",
+   "lvl": "0",
+   "label": "•",
+   "en": "“X”: meaning a Key Point was not attempted."
+  },
+  {
+   "id": "pde-additional-principles-calling-li8",
+   "lvl": "0",
+   "label": "•",
+   "en": "If the Pattern Dance Element is interrupted one (1) measure or less (4 or 6 beats based on the PDE) – the key points are called as identified and the level will be reduced by 1. It is reported on the Judges Details chart as: “<” to indicate an interruption of one (1) measure or less. <span class=\"ks-rules-u\">(Only applies to Pattern Dances with Key Points)</span>"
+  },
+  {
+   "id": "pde-additional-principles-calling-li9",
+   "lvl": "0",
+   "label": "•",
+   "en": "If the Pattern Dance Element is interrupted more than one (1) measure (4 or 6 beats based on the PDE) but 75% of the steps are completed, the key points are called as identified and the level will be reduced by 2. It is reported on the Judges Details chart as: “<<” to indicate an interruption of more than one measure. <span class=\"ks-rules-u\">(Only applies to Pattern Dances with Key Points)</span>"
+  },
+  {
+   "id": "pde-additional-principles-calling-li10",
+   "lvl": "0",
+   "label": "•",
+   "en": "For Pattern Dance Elements, an interruption occurs when the continuity of the element is disrupted and one or more prescribed steps are missed, for example due to a fall, stumble, loss of balance, or touchdown. An interruption is the result of an obvious error that causes the sequence of prescribed steps to be broken. A wrong step, a step held for the wrong number of beats, a poorly executed step, or an incorrect free leg action do not, by themselves, constitute an interruption, provided the sequence continues without missing any prescribed steps. Such errors should be reflected in the GOE and, if they occur within a Key Point, considered by the Technical Panel when evaluating that Key Point."
+  },
+  {
+   "id": "pde-additional-principles-calling-li11",
+   "lvl": "0",
+   "label": "•",
+   "en": "Evaluating the percentage of steps for Pattern Dances is based on the total number of steps completed."
+  },
+  {
+   "id": "pde-additional-principles-calling-li12",
+   "lvl": "0",
+   "label": "•",
+   "en": "A Pattern Dance sequence that does not have 50% of the steps completed to meet the requirement for a basic level will be ignored and will not take up a box."
+  },
+  {
+   "id": "pde-key-points-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "A Key Point is correctly executed when all of the related Key Points are met and all of its Edges/Steps are held for the required number of beats."
+  },
+  {
+   "id": "pde-key-points-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Key Points and Key Point Features are technical requirements valid for one season and are published at the start of each season."
+  },
+  {
+   "id": "pde-key-points-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "A Key Point may be reviewed on video by the Technical Panel but not in slow motion."
+  },
+  {
+   "id": "pde-key-points-li4",
+   "lvl": "0",
+   "label": "•",
+   "en": "A change of edge within the last ½ beat of the step is permitted to prepare the push/transition to the next step (unless otherwise prescribed)."
+  }
+ ],
+ "cells": [
+  "<div class=\"ks-rules-p\"><p>All dances are without Key Points and evaluated up to <span class=\"ks-rules-u\">level 2</span></p></div><div class=\"ks-rules-p\"><p>The Judges evaluate the Pattern Dance with GOE</p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Basic Level</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 1</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 2</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>50% of Pattern Dance</strong> is completed.</p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>75% of Pattern Dance</strong> is completed.</p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>90% of Pattern Dance</strong></span><span class=\"ks-rules-u\"> is completed.  </span></p></div>",
+  "<div class=\"ks-rules-p\"><p>There will be <span class=\"ks-rules-u\">2</span> Key Points described and up to <span class=\"ks-rules-u\">Level 3</span> will be evaluated</p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 3</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>50% of Pattern Dance </strong>is completed. </p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>75% of Pattern Dance </strong>is completed AND </p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>1 Key Point </strong></span><span class=\"ks-rules-u\">is correctly executed.</span></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>75% of Pattern Dance </strong>is completed AND</p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>2 Key Points </strong></span><span class=\"ks-rules-u\">are correctly executed.</span></p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>90% of Pattern Dance </strong></span><span class=\"ks-rules-u\">is completed AND</span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>2 Key Points </strong></span><span class=\"ks-rules-u\">are correctly executed.</span></p></div>",
+  "<div class=\"ks-rules-p\"><p>There will be <span class=\"ks-rules-u\">3</span> Key Points described and up to <span class=\"ks-rules-u\">Level 4</span> will be evaluated</p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 4</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>50% of the Pattern Dance Element is completed</p></div>",
+  "<div class=\"ks-rules-p\"><p>75% of the Pattern Dance Element is completed</p></div><div class=\"ks-rules-p\"><p>AND</p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>1 Key Point is correctly executed</strong></span></p></div>",
+  "<div class=\"ks-rules-p\"><p>75% of the Pattern Dance Element is completed</p></div><div class=\"ks-rules-p\"><p>AND</p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>2 Key Points are correctly executed</strong></span></p></div>",
+  "<div class=\"ks-rules-p\"><p>90% of the Pattern Dance Element is completed</p></div><div class=\"ks-rules-p\"><p>AND </p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>3 Key Points are correctly executed</strong></span></p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">100% of the Pattern Dance Element is completed </span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">without interruption</span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">AND </span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>3 Key Points are correctly executed</strong></span></p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">There will be 4 Key Points described and up to Level 4 will be evaluated</span></p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">50% of the Pattern Dance Element is completed</span></p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">75% of the Pattern Dance Element is completed</span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>1 Key Point is correctly executed</strong></span></p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">75% of the Pattern Dance Element is completed</span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">AND</span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>2 Key Points are correctly executed</strong></span></p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">90% of the Pattern Dance Element is completed</span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">AND </span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>3 Key Points are correctly executed</strong></span></p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">100% of the Pattern Dance Element is completed </span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">without interruption</span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">AND </span></p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\"><strong>4 Key Points are correctly executed</strong></span></p></div>"
+ ],
+ "other": []
+}

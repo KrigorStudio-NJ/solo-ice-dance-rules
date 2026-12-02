@@ -1,0 +1,417 @@
+{
+ "slug": "dance-edge-elements",
+ "h1": "4. Dance Edge Elements",
+ "headings": {
+  "edge-definitions": "Definitions",
+  "edge-short-edge-element": "Short Edge Element",
+  "edge-combination-edge-element": "Combination Edge Element",
+  "edge-additional-principles-calling": "ADDITIONAL PRINCIPLES OF CALLING",
+  "edge-edge-elements": "Applicable to all Edge Elements:",
+  "edge-combination-edge-elements": "Applicable to Combination Edge Elements:",
+  "edge-additional-definitions-specifications-notes": "ADDITIONAL DEFINITIONS, SPECIFICATIONS, AND NOTES",
+  "edge-difficult-positions-features": "Difficult Positions/Features",
+  "edge-spiral-type-difficult-positions-must": "Spiral Type Difficult Positions – must be held for 3 seconds to be considered for level:",
+  "edge-crouch-type-difficult-position-must": "Crouch Type Difficult Position - must be held for 3 seconds to be considered for level:",
+  "edge-spread-eagle-type-difficult-position": "Spread Eagle Type Difficult Position - must be held for 3 seconds to be considered for level:",
+  "edge-ina-bauer-type-difficult-position": "Ina Bauer Type Difficult Position - must be held for 3 seconds to be considered for level:",
+  "edge-entry-features": "Entry Features",
+  "edge-exit-features": "Exit Features",
+  "edge-arm-upper-body-features": "Arm/Upper Body Features",
+  "edge-combination-dance-edge-element-additional": "Combination Dance Edge Element Additional Features:",
+  "edge-characteristics-levels-dance-edge-element": "Characteristics of Levels for Dance Edge Element",
+  "edge-adjustments-level": "Adjustments to Level"
+ },
+ "items": [
+  {
+   "id": "edge-short-edge-element-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A Short Edge Element is a movement where the skater must maintain a continuous sustained edge (one curve) in any selected position from one of the four (4) Types. A Short Edge Element must be sustained in position for at least three (3) seconds to be considered for level, but not more than eight (8) seconds. The primary focus is on the quality of edge, and the secondary focus is on the position attained. </p>"
+  },
+  {
+   "id": "edge-short-edge-element-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Short Dance Edge Elements include the following <strong>4 Types</strong>:<br/><strong>A.</strong> Spirals in varied positions or an Attitude<br/><strong>B.</strong> Crouch in varied positions, i.e. one leg extended to the side, back or front, on or off the ice </p>"
+  },
+  {
+   "id": "edge-short-edge-element-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>C.</strong> Spread Eagle<br/><strong>D.</strong> Ina Bauer </p>"
+  },
+  {
+   "id": "edge-combination-edge-element-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A Combination Edge Element consists of two Short Edge Elements performed consecutively that progress on two separate curves to form a serpentine-like (S-shaped) pattern. The short edge element on each lobe must be sustained, in position, for at least three (3) seconds to be considered for level, but a Combination Edge Element may not exceed thirteen (13) seconds in total. A change of position is not required for each part of the Combination Edge Element. A change of foot is permitted between each Short Edge Element with no more than 2 steps* between each part. A turn on the entry or exit is permitted. The primary focus is on the quality of edge for each part, and the secondary focus is on the positions attained. </p>"
+  },
+  {
+   "id": "edge-combination-edge-element-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>*If there are more than 2 steps between each part of the Combination Edge Element, it will be called as two Short Edge Elements and occupy two boxes. </p>"
+  },
+  {
+   "id": "edge-combination-edge-element-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Spiral Type Edge Element - (SpEe)"
+  },
+  {
+   "id": "edge-combination-edge-element-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A Spiral is a position with one blade on the ice and the free leg <strong>(including knee and foot)</strong> are higher than the hip level. Spiral positions may be classified according to the position of the free leg (extended to back, sideways, in front, split, etc.) An Attitude, a pose on one leg with the other lifted in back, the knee bent at an angle of 90 degrees and well turned out so that the knee is higher than the foot, is also considered a Spiral Type Edge Element.</p>"
+  },
+  {
+   "id": "edge-combination-edge-element-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Crouch Type Edge Element – (CrEe)"
+  },
+  {
+   "id": "edge-combination-edge-element-p4",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A two-footed movement in which a skater travels along the ice with two knees bent (thighs at least parallel to the ice) or with one knee bent (thigh at least parallel to the ice) and one leg extended to the side, back or front.<strong> </strong>(A simple Lunge is not considered as an Edge Element but choreography) </p>"
+  },
+  {
+   "id": "edge-combination-edge-element-p5",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A Shoot the Duck on one foot with the skating leg in a bent position and the skating thigh at least parallel to </p>"
+  },
+  {
+   "id": "edge-combination-edge-element-p6",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>the ice with the free leg directed forward parallel to, and off the ice.</p>"
+  },
+  {
+   "id": "edge-combination-edge-element-p7",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Note: Inside Spread Eagles in a full crouch will be considered a Crouch Type Edge Element and an Outside Spread Eagle in a crouch position will be considered as a Spread Eagle Type Edge Element. </p>"
+  },
+  {
+   "id": "edge-combination-edge-element-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Spread Eagle Type Edge Element - (SeEe)"
+  },
+  {
+   "id": "edge-combination-edge-element-p8",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A two-footed movement in which a skater travels along the ice with one foot on a forward edge/ tracing and the other on a matching backward edge/tracing on the same curve. Only a Spread Eagle skated on an outside edge will be considered as an Edge Element when performed as a Short Edge Element. A Spread Eagle skated on an inside edge will only be considered as an Edge Element when performed as a crouch Type or the <strong>second </strong>part of a Combination Edge Element following an Outside Spread Eagle and changing edge to the Inside Spread Eagle. An inside Spread Eagle will not be considered for difficult exit for an Edge Element.<span class=\"ks-rules-u\"> </span></p>"
+  },
+  {
+   "id": "edge-combination-edge-element-li4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Ina Bauer Type Edge Element – (IBEe)"
+  },
+  {
+   "id": "edge-combination-edge-element-p9",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A two-footed movement in which a skater travels along the ice, on a curve, with one foot on a forward edge/tracing and the other on a matching backward edge/tracing on a different but parallel tracing. </p>"
+  },
+  {
+   "id": "edge-edge-elements-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "If an edge element is sustained for less than 3 seconds, this shall not be identified."
+  },
+  {
+   "id": "edge-edge-elements-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "The Edge Element type receives a level according to the requirements met, or ignored if the requirements for Basic Level are not met."
+  },
+  {
+   "id": "edge-edge-elements-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "The first performed Edge Element(s) shall be identified as the required Edge Element(s) and given a Level, or ignored if the requirements for Basic Level are not met. Subsequent Edge Element(s) which fulfill the minimum requirements for “Basic” level shall be identified as an Edge Element classified as an “extra element”, will receive the abbreviation e.g. SpEe+ExEl. It indicates that the element receives No Value, it occupies a box and will receive a -1 point deduction for Junior and Senior or -0.5 points for all Novice levels."
+  },
+  {
+   "id": "edge-edge-elements-li4",
+   "lvl": "0",
+   "label": "•",
+   "en": "If a Fall or Interruption occurs at the attempt of an Edge Element and it did not fulfill the requirements for Basic Level, the 2<sup>nd</sup> attempt will be considered for level."
+  },
+  {
+   "id": "edge-edge-elements-li5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Any Edge Element(s) or part of a Combination Edge Element of a repeated Type shall be classified as “not according to requirements” and will receive the abbreviation * (e.g., CrEe*). It indicates that the element receives No Value, it occupies a box, and it will count as an Edge Element. This does not apply to:"
+  },
+  {
+   "id": "edge-edge-elements-li6",
+   "lvl": "1",
+   "label": "•",
+   "en": "The second part of a Combination Edge Element (composed of two Short Edge Elements on two curves forming a serpentine pattern) may repeat the type. If the position within the Combination Edge Element is repeated, it will be considered for level in both parts of the element when using the Change of Edge feature to connect both parts of the Edge Element and the position must be maintained throughout the Change of Edge."
+  },
+  {
+   "id": "edge-edge-elements-li7",
+   "lvl": "1",
+   "label": "•",
+   "en": "A maximum of two Spiral type Edge Elements can be used whether within a combination edge element, or as two short edge elements, or as one part of a combination element and as a short edge element. When two Spiral Type Edge Elements are performed separately, they must use different spiral positions. The only exception is when both are part of the same Combination Edge Element connected by the Change of Edge Feature."
+  },
+  {
+   "id": "edge-edge-elements-li8",
+   "lvl": "0",
+   "label": "•",
+   "en": "Any Edge Element of a Type, not according to the Required Elements for Rhythm Dance or the Well-Balanced Free Dance Program which fulfill the minimum requirements for Basic Level shall be classified as an element not according to the requirements, will receive the abbreviation* (e.g. CrEe* (if the Type of Edge Element can be identified) or Ee* (if the Type of Edge Element cannot be identified)). It indicates that the element receives No Value, it occupies a box and it will count as a Dance Edge Element(s)"
+  },
+  {
+   "id": "edge-edge-elements-li9",
+   "lvl": "0",
+   "label": "•",
+   "en": "A chosen example of a Difficult Position shall be considered for Level only the first time it occurs. (Except for repeating a position when using the Change of Edge feature in a Combination Edge Element while maintaining the position through the Change of Edge)"
+  },
+  {
+   "id": "edge-edge-elements-li10",
+   "lvl": "0",
+   "label": "•",
+   "en": "If a Fall or Interruption occurs during an Edge Element, the element shall be identified and given a Level according to the requirements met before the Fall or interruption, or ignored if the requirements for Basic Level are not met. If the skater continues the Edge Element after the Fall for the purposes of filling time, this will not be considered for level or as “not according to the requirements”."
+  },
+  {
+   "id": "edge-edge-elements-li11",
+   "lvl": "0",
+   "label": "•",
+   "en": "If a loss of control with additional support (touch down by hand(s)) occurs after an edge element has commenced and continues after the touchdown (without interruption), its level shall be reduced by 1 per touch down (in a combination edge element only the level of the short edge element where the touchdown occurred shall be reduced by 1 level)."
+  },
+  {
+   "id": "edge-edge-elements-li12",
+   "lvl": "0",
+   "label": "•",
+   "en": "Inside Spread Eagles will not be considered as an Edge Element and only considered basic choreography unless it is the second part of a Combination Edge Element following an Outside Spread Eagle and changing edge to the Inside Spread Eagle. Inside Spread Eagles in a full crouch however will be identified as a Crouch Type Edge Element if the crouch is clearly established with the thighs at least parallel to the ice."
+  },
+  {
+   "id": "edge-edge-elements-li13",
+   "lvl": "0",
+   "label": "•",
+   "en": "Inside Spread Eagles will not be considered as a difficult exit for an Edge Element, or be considered a difficult position when part of a Combination Edge Element."
+  },
+  {
+   "id": "edge-combination-edge-elements-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "A Combination Edge Element shall be identified with the first two fully established Types of Short Edge Elements on different curves. (Two Short Edge Elements on the same curve will not be considered a Combination but will be called as two Short Edge Elements.)  The Level of each of the two Types of Short Edge Element shall be given separately."
+  },
+  {
+   "id": "edge-combination-edge-elements-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "If for any reason one of the parts of a Combination Edge Element cannot be identified, only the other part shall be identified as a Short Edge Element, and given a Level according to the requirements met, or ignored if the requirements for Basic Level are not met."
+  },
+  {
+   "id": "edge-combination-edge-elements-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "If one of the Short Edge Element forming the Combination Edge Element includes an Illegal Element, the deduction for Illegal Element will apply once and the Part of the Combination Edge Element including the Illegal Element will still receive the level achieved according to requirements met."
+  },
+  {
+   "id": "edge-combination-edge-elements-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "If both Short Edge Elements forming the Combination Edge Element include an Illegal Element (same or different), the deduction for Illegal Element will apply twice and both parts of the Combination Edge Element will receive the Level achieved according to requirements met."
+  },
+  {
+   "id": "edge-combination-edge-elements-5",
+   "lvl": "0",
+   "label": "5.",
+   "en": "In a Combination Edge Element, if a Skater performs an Illegal Element as an Entry and/or Exit Feature (such as a Jump of more than half a revolution): the deduction for Illegal Element will apply and the first and/or second part of the Combination Edge Element will receive the Level achieved according to requirements met. The other part of the Edge Element will receive a Level according to the requirements met or ignored if the minimum requirements for Basic Level are not fulfilled. The illegal Entry or Exit may not be considered for level for the other portion of the element."
+  },
+  {
+   "id": "edge-combination-edge-elements-6",
+   "lvl": "0",
+   "label": "6.",
+   "en": "Any Difficult entry feature(s) connected with the 1<sup>st</sup> Edge Element considered and accepted for Level for the chosen Type of Edge Element will also upgrade the 2nd Edge Element in a Combination Edge Element."
+  },
+  {
+   "id": "edge-combination-edge-elements-7",
+   "lvl": "0",
+   "label": "7.",
+   "en": "Any Difficult exit feature(s) connected with the 2nd Edge Element considered and accepted for Level for the chosen Type of Edge Element will also upgrade the 1st Edge Element in a Combination Edge Element."
+  },
+  {
+   "id": "edge-combination-edge-elements-8",
+   "lvl": "0",
+   "label": "8.",
+   "en": "If there are more than two connecting steps between the two Short Edge Elements in a Combination Edge Element the Edge elements will be called separately as two Short Edge Elements."
+  },
+  {
+   "id": "edge-spiral-type-difficult-positions-must-a",
+   "lvl": "0",
+   "label": "a)",
+   "en": "A Spiral with a full split (in front, back or to the side): when the legs of the skater are extended in one line with the angle between thighs about 180 degrees."
+  },
+  {
+   "id": "edge-spiral-type-difficult-positions-must-b",
+   "lvl": "0",
+   "label": "b)",
+   "en": "A Spiral comprising a full doughnut/ring: upper body arched back, with one foot almost touching the head in a full circle (maximum of half a blade length between head and blade);"
+  },
+  {
+   "id": "edge-spiral-type-difficult-positions-must-c",
+   "lvl": "0",
+   "label": "c)",
+   "en": "A “Biellmann”: body in any orientation (e.g., upright, horizontal etc.) in relation to the vertical line of the body, with the heel of the boot pulled by the hand behind and above the level of the head."
+  },
+  {
+   "id": "edge-spiral-type-difficult-positions-must-d",
+   "lvl": "0",
+   "label": "d)",
+   "en": "A “Kerrigan”: a spiral where the leg is extended behind with the entire boot higher than the head and the free leg held by the hand around the knee."
+  },
+  {
+   "id": "edge-spiral-type-difficult-positions-must-e",
+   "lvl": "0",
+   "label": "e)",
+   "en": "A “135” (Fan): the leg is extended in front or slightly to the side and not held by the hands, and positioned at least 135 degrees between the thighs."
+  },
+  {
+   "id": "edge-spiral-type-difficult-positions-must-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Note: </p>"
+  },
+  {
+   "id": "edge-spiral-type-difficult-positions-must-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Examples a) (Split, held and extended behind the upper body), and d) (Kerrigan) shall be considered as the same Difficult Position."
+  },
+  {
+   "id": "edge-crouch-type-difficult-position-must-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Hydroblade: A movement done almost level with, and parallel to the ice. The core of the body must be clearly positioned away from the vertical axis. No other part of the body other than the boot of the free leg is allowed to touch the ice. If any other part of the body, (other than the allowable boot/foot drag of the free leg) touches the ice it will be considered a Choreographic Sliding Movement when the Choreographic Sliding Movement is an option as one of the elements to be skated or penalized if the movement violates any other rules. </p>"
+  },
+  {
+   "id": "edge-spread-eagle-type-difficult-position-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Any Outside Spread Eagle. (Inside Spread Eagle only considered an Edge Element when used as 2nd part of a combination Edge Element following an Outside Spread Eagle and changing edge to the Inside Spread Eagle) </p>"
+  },
+  {
+   "id": "edge-ina-bauer-type-difficult-position-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Any Outside Ina Bauer. (An inside Ina Bauer is not considered difficult) </p>"
+  },
+  {
+   "id": "edge-entry-features-a",
+   "lvl": "0",
+   "label": "a)",
+   "en": "Continuous combination of complex and creative steps and/or movements performed immediately before the Edge Element. Complex is defined as consisting of many different and connected parts. <strong>Considered for Level only the first time performed.</strong>"
+  },
+  {
+   "id": "edge-entry-features-b",
+   "lvl": "0",
+   "label": "b)",
+   "en": "Difficult entry immediately into Edge Element. (Example; from a twizzle or jump) Considered for Level only the first two times performed as long as each difficult entry is different."
+  },
+  {
+   "id": "edge-entry-features-c",
+   "lvl": "0",
+   "label": "c)",
+   "en": "Unexpected entry without any evident preparation."
+  },
+  {
+   "id": "edge-exit-features-a",
+   "lvl": "0",
+   "label": "a)",
+   "en": "Continuous combination of complex and creative steps and/or movements performed immediately following the Edge Element. Complex is defined as consisting of many different and connected parts. <strong>Considered for Level only the first time performed.</strong>"
+  },
+  {
+   "id": "edge-exit-features-b",
+   "lvl": "0",
+   "label": "b)",
+   "en": "Difficult exit (Example; directly from the position into a twizzle/difficult turn. No additional steps are allowed prior to the exit unless on two feet and then only a push from the skating foot is allowed. <span class=\"ks-rules-u\"><strong>Considered for Level only the first two times performed as long as each difficult turn is different.</strong></span>"
+  },
+  {
+   "id": "edge-exit-features-c",
+   "lvl": "0",
+   "label": "c)",
+   "en": "Transitional exit; Considered for Level only the first two times performed as long as each exit is from a different bullet point below."
+  },
+  {
+   "id": "edge-exit-features-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Directly from the position into different/difficult position <span class=\"ks-rules-u\">within the same Edge Element</span>."
+  },
+  {
+   "id": "edge-exit-features-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Directly from the position into a brief different Edge Element Type (not held for 3 seconds). No additional steps are allowed prior to the exit unless on two feet and then only a push from the skating foot is allowed. Inside Spread Eagle does not count for this feature."
+  },
+  {
+   "id": "edge-arm-upper-body-features-a",
+   "lvl": "0",
+   "label": "a)",
+   "en": "Significant and continuous movement of the arm(s).<strong> </strong><span class=\"ks-rules-u\"><strong>Only considered for level the first time it is attempted.</strong></span><strong> </strong> Where one arm is being used to support the free leg in position the free arm should be used in a significant and continuous motion. When not being used to support the free leg, both arms must be used although not simultaneously as long as one or the other is moving for the required 3 seconds. Simple use of the hands/forearms only is not sufficient. The movement must be performed for at least three seconds during the execution of the Element to be considered as a feature."
+  },
+  {
+   "id": "edge-arm-upper-body-features-b",
+   "lvl": "0",
+   "label": "b)",
+   "en": "Additional feature for spirals, upper body (shoulder and head) turned upwards-facing up so that the line of the shoulders is at least 45 degrees past the vertical point and no additional support of the free leg. Must be held for 3 seconds. <span class=\"ks-rules-u\"><strong>Only considered for level the first time it is attempted.</strong></span>"
+  },
+  {
+   "id": "edge-arm-upper-body-features-c",
+   "lvl": "0",
+   "label": "c)",
+   "en": "Additional feature for Ina Bauer or the 135 degree Spiral position, back arched back with head bent back, tilted towards the ice. Must be held for 3 seconds. <span class=\"ks-rules-u\"><strong>Only considered for level the first time it is attempted.</strong></span>"
+  },
+  {
+   "id": "edge-combination-dance-edge-element-additional-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Difficult Turn as a connecting step </strong>A difficult turn as a connecting step between two Short Edge Elements to form a Combination Edge Element is defined as either, a Rocker, a Counter, Twizzle (any number of rotations allowed) or a Bracket. The turn must be identifiable to be considered as a Feature. Only one extra step, push or touch down is allowed prior to the start of the second side of the Combination Edge Element. The step may be prior to or after the difficult turn. </p>"
+  },
+  {
+   "id": "edge-combination-dance-edge-element-additional-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Change of edge between two </strong>Short Edge Elements: The change of edge connecting two Short Edge Elements should be a clean change of edge from one definite edge to a different definite edge with the second edge being clearly established and will be the entry edge of the second Edge Element. If the second edge is established after 2 seconds, the feature will not be considered.</p>"
+  },
+  {
+   "id": "edge-characteristics-levels-dance-edge-element-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Note: Difficult Positions count as two (2) features but can be considered for a level 1 if it is the only feature attained and counted towards the level.  </strong></p>"
+  },
+  {
+   "id": "edge-adjustments-level-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "During an Edge Element, any deviation from the established edge will reduce the level by “1\" by the Technical Panel. The element will still receive a Basic Level only if the requirements for a Basic Level are met."
+  },
+  {
+   "id": "edge-adjustments-level-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "If an Edge Element is done entirely on a flat (straight line), the element will receive a Basic Level, regardless of any features attained."
+  }
+ ],
+ "cells": [
+  "<div class=\"ks-rules-p\"><p><strong>Basic Level</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 1</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 2</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 3</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 4</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>An Edge Element of any Type established in position for at least 3 seconds.</p></div><div class=\"ks-rules-p\"><p><strong>For Combination Edge Elements: </strong></p></div><div class=\"ks-rules-p\"><p><strong>(One side may be upgraded to a level 4 without a difficult position when using an entry, exit or additional feature)</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>An Edge Element of any Type established in position for at least 3 seconds.</p></div><div class=\"ks-rules-p\"><p>With one from the following:</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">a)</span><div class=\"ks-rules-body\">Entry feature</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">b)</span><div class=\"ks-rules-body\">Exit Feature</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">c)</span><div class=\"ks-rules-body\">Arm Feature</div></li></ul><div class=\"ks-rules-p\"><p><strong>OR </strong>1 Difficult Position</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Each part of a Combination Edge Element may be upgraded with an Entry or Exit Feature.</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">A Combination Edge Element Additional Feature may upgrade either one of the two parts.</div></li></ul>",
+  "<div class=\"ks-rules-p\"><p>An Edge Element of any Type established in position for at least 3 seconds.</p></div><div class=\"ks-rules-p\"><p>With two from the following:</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">a)</span><div class=\"ks-rules-body\">Entry feature</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">b)</span><div class=\"ks-rules-body\">Exit Feature</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">c)</span><div class=\"ks-rules-body\">Arm Feature</div></li></ul><div class=\"ks-rules-p\"><p><strong>OR </strong>1 Difficult Position</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Each part of a Combination Edge Element may be upgraded with an Entry or Exit Feature.</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">A Combination Edge Element Additional Feature may upgrade either one of the two parts.</div></li></ul>",
+  "<div class=\"ks-rules-p\"><p>An Edge Element of any Type established in position for at least 3 seconds.</p></div><div class=\"ks-rules-p\"><p>With three of the following:</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">a)</span><div class=\"ks-rules-body\">Entry feature</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">b)</span><div class=\"ks-rules-body\">Exit Feature</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">c)</span><div class=\"ks-rules-body\">Arm Feature</div></li></ul><div class=\"ks-rules-p\"><p><strong>OR </strong>1 Difficult Position AND 1 additional feature</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Each part of a Combination Edge Element may be upgraded with an Entry or Exit Feature.</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">A Combination Edge Element Additional Feature may upgrade either one of the two parts.</div></li></ul>",
+  "<div class=\"ks-rules-p\"><p>An Edge Element of any Type established in position for at least 3 seconds.</p></div><div class=\"ks-rules-p\"><p>With a Difficult Position AND 2 additional features from the following:</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">a)</span><div class=\"ks-rules-body\">Entry feature</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">b)</span><div class=\"ks-rules-body\">Exit Feature</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">c)</span><div class=\"ks-rules-body\">Arm Feature</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Each part of a Combination Edge Element may be upgraded with an Entry or Exit Feature.</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">A Combination Edge Element Additional Feature may upgrade either one of the two parts.</div></li></ul>"
+ ],
+ "other": []
+}

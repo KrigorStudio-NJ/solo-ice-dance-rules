@@ -1,0 +1,111 @@
+{
+ "slug": "basic-principles",
+ "h1": "1. Basic Principles of Calling applicable to all Required Elements",
+ "headings": {},
+ "items": [
+  {
+   "id": "bp-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "The Technical Panel shall identify what is performed regardless of what is listed on the Planned Program Content Sheet."
+  },
+  {
+   "id": "bp-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "The Levels shall be determined according to the Basic and Additional Principles of Calling and Characteristics of Levels fulfilled. They shall not result in giving No Level to a Required Element as long as the requirements for Basic Level are met."
+  },
+  {
+   "id": "bp-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "To be given any Level, a Required Element must meet all the requirements for Basic Level. Movements, transitions, and/or choreography that do not fulfill the requirements for elements shall not be identified."
+  },
+  {
+   "id": "bp-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "If a Fall or Interruption occurs at the attempt of any Required Element, refer to the Additional Principles of Calling for each Required Element."
+  },
+  {
+   "id": "bp-5",
+   "lvl": "0",
+   "label": "5.",
+   "en": "If a Loss of Control with additional support (touchdown by free leg/foot and/or hand(s)) occurs after a Required Element has commenced and the Element continues without interruption its Level shall be reduced by 1 Level per error. Refer to the Additional Principles of Calling for these Elements: Dance Spin, Dance Edge Elements, Set of Twizzles, One Foot Turns Sequence and <span class=\"ks-rules-u\">CDE</span>. This Basic Principle does not apply to Pattern Dances, Pattern Dance Element and Step Sequences (except One Foot Turns Sequence) - refer to the Additional Principles of Calling for these elements. This does not apply to falls which have their own rules based on the element."
+  },
+  {
+   "id": "bp-6",
+   "lvl": "0",
+   "label": "6.",
+   "en": "If a program concludes with the skater starting an element within the required duration of the program (including the additional 10 seconds allowed), the element and its Level shall be identified until the Element stops completely. Elements started after the required duration of the program (plus the 10 seconds allowed) shall not be identified."
+  },
+  {
+   "id": "bp-7",
+   "lvl": "0",
+   "label": "7.",
+   "en": "If a Dance Spin (FD) or an Edge Element (RD and FD) is performed in a Step Sequence when not permitted, (including <span class=\"ks-rules-u\">CDE</span>, Choreographic Character Step Sequence) the Step Sequence will be identified with the respective level and the Extra Element will be added and a deduction of -1.0 applied (-0.5 for all Novice categories) e.g., MiSt4+ExEl, ChSt1+ExEl. It will NOT count as a Required Element."
+  },
+  {
+   "id": "bp-8",
+   "lvl": "0",
+   "label": "8.",
+   "en": "If a Dance Spin is performed in the Rhythm Dance, the Dance Spin is not identified (Dance Spin is not a required element and there is no provision to identify it as an extra element)."
+  },
+  {
+   "id": "bp-9",
+   "lvl": "0",
+   "label": "9.",
+   "en": "The Technical Panel shall decide whether any feature to fulfill the Characteristics of Levels is given credit unless this feature is expressly designated as not eligible for Level in the present Communication."
+  },
+  {
+   "id": "bp-10",
+   "lvl": "0",
+   "label": "10.",
+   "en": "If there is an illegal element(s)/movement(s)/pose(s) anywhere in the program, it is identified and receives the appropriate deduction. If there is an illegal element(s)/movement(s)/pose(s) during the execution of any element, the element will receive a Level per the requirements performed or ignored if the minimum requirement for Basic Level is not fulfilled. Feature(s)/difficult pose(s) which are or contain an illegal movement(s)/pose(s) are not considered for level. The same principle and deduction will apply to Choreographic Elements (Confirmed or Ignored + the deduction). The deduction for an Illegal Element/Movement (2.0) will apply for Junior and Senior, 1.0 for Novice categories."
+  },
+  {
+   "id": "bp-11",
+   "lvl": "0",
+   "label": "11.",
+   "en": "An error, such as a touchdown, which does not constitute an interruption should result in a reduction of the Level by 1 grade per occurrence."
+  },
+  {
+   "id": "bp-12",
+   "lvl": "0",
+   "label": "12.",
+   "en": "For an Entry, Exit Feature to be considered for Level for an Element, the movement must be continuously performed without pause/hesitation immediately preceding, during and/or after the Element. The Feature and Element must be one unit."
+  },
+  {
+   "id": "bp-13",
+   "lvl": "0",
+   "label": "13.",
+   "en": "Complex is defined as consisting of many different and connected parts."
+  },
+  {
+   "id": "bp-14",
+   "lvl": "0",
+   "label": "14.",
+   "en": "Loss of control with additional support includes stumble/touchdown by free leg/foot and/or hand."
+  },
+  {
+   "id": "bp-15",
+   "lvl": "0",
+   "label": "15.",
+   "en": "<span class=\"ks-rules-u\">More than one touchdown/uncontrolled step</span> with an obvious shift of weight from the skating foot to the other foot will be considered as an interruption."
+  },
+  {
+   "id": "bp-16",
+   "lvl": "0",
+   "label": "16.",
+   "en": "When the skating foot leaves the ice, a step is complete. <span class=\"ks-rules-u\">In addition, each push and/or transfer of weight while on two feet (including scooter push) is considered as a step.</span>"
+  },
+  {
+   "id": "bp-17",
+   "lvl": "0",
+   "label": "17.",
+   "en": "The entry or exit edge of a Difficult Turn resulting in a temporary deviation in the direction of travel for the Step Sequence pattern should not be considered as a retrogression. <span class=\"ks-rules-u\">If a Difficult Turn is executed during a retrogression with both entry and exit edge, it will not be considered for Level by the Technical Panel.</span>"
+  }
+ ],
+ "cells": [],
+ "other": []
+}

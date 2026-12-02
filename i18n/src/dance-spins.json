@@ -1,0 +1,153 @@
+{
+ "slug": "dance-spins",
+ "h1": "3. Dance Spins",
+ "headings": {
+  "spin-definition": "Definition",
+  "spin-additional-principles-calling-spins": "ADDITIONAL PRINCIPLES OF CALLING FOR SPINS",
+  "spin-additional-definitions-specifications-notes": "ADDITIONAL DEFINITIONS, SPECIFICATIONS, AND NOTES",
+  "spin-basic-positions-solo-dance-spins": "BASIC POSITIONS IN SOLO DANCE SPINS",
+  "spin-difficult-features": "DIFFICULT FEATURES",
+  "spin-difficult-feature-notes": "Difficult Feature – Notes:",
+  "spin-notes": "Notes:",
+  "spin-characteristics-levels-dance-spins": "Characteristics of Levels for Dance Spins"
+ },
+ "items": [
+  {
+   "id": "spin-definition-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A Dance Spin is a Spin performed on the spot around a central axis on one foot, with or without a change(s) of foot.  </p>"
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "The first performed Dance Spin shall be identified as the Required Dance Spin, classified as Dance Spin, and given a Level, or ignored if the requirement for Basic Level are not met. Subsequent Dance Spins of three or more rotations shall be identified as an “Extra Element”, will receive the abbreviation DSp+ExEl. It indicates that the element receives No Value, it occupies a box and will receive a -1 Point deduction for Junior and Senior or -0.5 for all Novice levels."
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "A Change of direction or one foot turns on the spot before resuming the rotations shall not be considered as an interruption."
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "If a Fall or Interruption occurs at the attempt of a Dance Spin before the requirements for Basic Level have been fulfilled and the Dance Spin is resumed, the Dance Spin shall be identified and given a Level according to what is executed after resumption."
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "If a Fall or Interruption occurs during a Dance Spin, the Dance Spin shall be identified and given a Level according to the requirements met before the Fall or Interruption. If the spin is resumed to fill up time it shall be ignored and not considered for level or as “not according to the requirements”."
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-5",
+   "lvl": "0",
+   "label": "5.",
+   "en": "A Dance Spin must be performed on the spot and not significantly traveling across the ice for the entire movement, or it will be considered as a Twizzle and part of the choreography."
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-6",
+   "lvl": "0",
+   "label": "6.",
+   "en": "A flying entry is an illegal element. A Dance Spin with a flying entry will be called and receive a Level per the requirements performed or ignored if the minimum requirement for Basic Level is not fulfilled."
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-7",
+   "lvl": "0",
+   "label": "7.",
+   "en": "If a Skater has a touch down during the Dance Spin due to a Loss of control, or the Skater performs a push without changing feet, the Level will be reduced by one Level. A push without a change of foot will be considered as a touch down. A touch down of more than ½ rotation will be considered an interruption."
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-8",
+   "lvl": "0",
+   "label": "8.",
+   "en": "A Dance Spin performed in the Rhythm Dance will be ignored by the Technical Panel."
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-9",
+   "lvl": "0",
+   "label": "9.",
+   "en": "A Difficult Variation shall be considered for Level when held for at least 3 continuous rotations."
+  },
+  {
+   "id": "spin-additional-principles-calling-spins-10",
+   "lvl": "0",
+   "label": "10.",
+   "en": "A Jump within a Dance Spin is not permitted unless not more than a half rotation as part of an exit."
+  },
+  {
+   "id": "spin-difficult-feature-notes-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Examples d) for Upright Position (doughnut/ring) and b) for Camel Position (doughnut/ring) shall be considered as the same Difficult Variation."
+  },
+  {
+   "id": "spin-difficult-feature-notes-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Examples a) for Upright Position (Biellmann) and c) for Camel Position (heel of the boot pulled by the hand above the level of the head) shall be considered as the same Difficult Variation."
+  },
+  {
+   "id": "spin-difficult-feature-notes-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Rotations shall be considered for the total number of rotations when performed fully, continuously, on one foot."
+  },
+  {
+   "id": "spin-difficult-feature-notes-li4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Rotations in Difficult Variations shall be considered for Level when performed continuously in a fully established position."
+  },
+  {
+   "id": "spin-difficult-feature-notes-li5",
+   "lvl": "0",
+   "label": "•",
+   "en": "A skater will not be awarded two different Camel Variations or two different Sit Variations without establishing another basic position between each Camel or Sit position."
+  },
+  {
+   "id": "spin-notes-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "A Dance Spin with less than three revolutions will be ignored."
+  },
+  {
+   "id": "spin-notes-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "A skater may change feet more than once however no extra steps are permitted when changing feet, only from one to the other. Multiple steps during the change of foot would create a separate spin."
+  }
+ ],
+ "cells": [
+  "<div class=\"ks-rules-p\"><p>Basic Upright Position</p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">Performed on one foot with skating leg straight or slightly bent and upper body upright (on a nearly vertical axis), arched back or bent to the side.</span></p></div>",
+  "<div class=\"ks-rules-p\"><p>Basic Sit Position</p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">Performed on one foot with skating leg bent in a one-legged crouch position and free leg forward, to the side or back.</span></p></div>",
+  "<div class=\"ks-rules-p\"><p>Basic Camel Position</p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">Performed on one foot with skating leg straight or slightly bent and body bent forward and free leg extended or bent upward on a horizontal line or higher.</span></p></div>",
+  "<div class=\"ks-rules-p\"><p>Difficult Variations of Basic Upright Positions (examples)</p></div>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">a)</span><div class=\"ks-rules-body\">“Biellmann” type–body upright with the heel of the boot pulled by the hand behind and above the level of the head.</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">b)</span><div class=\"ks-rules-body\">Full layback with upper body arched back from the waist towards the ice or sideways with upper body bent to the side from the waist towards the ice.</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">c)</span><div class=\"ks-rules-body\">Split with free leg straight and the boot/skate of the free leg held up higher than the head.</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">d)</span><div class=\"ks-rules-body\">Upper body arched back or sideways with free foot almost touching the head in a full circle (doughnut/ring: maximum of half a blade length between head and blade)</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">e)</span><div class=\"ks-rules-body\">Charlotte: Upper body bent forward with head close to touching the skating leg, <span class=\"ks-rules-u\">(45 degrees or less between torso and skating leg), </span>which should be mostly straight. Free leg position is optional. </div></li></ul>",
+  "<div class=\"ks-rules-p\"><p>Difficult Variations of Basic Sit Positions (examples)</p></div>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">a)</span><div class=\"ks-rules-body\">Free leg bent or straight directed forward with thigh of skating leg at least parallel to the ice.</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">b)</span><div class=\"ks-rules-body\">Free leg bent or straight directed backward with thigh of skating leg at least parallel to the ice.</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">c)</span><div class=\"ks-rules-body\">Free leg bent or straight directed to the side with not more than 90 degrees between thigh and shin of skating leg.</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">d)</span><div class=\"ks-rules-body\">Free leg crossed extended behind, and directed to the side, with no more than 90 degrees between thigh and shin of skating leg.</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">e)</span><div class=\"ks-rules-body\">Free leg crossed behind and touching or not touching the skating leg, with thigh of skating leg at least parallel to the ice.</div></li></ul>",
+  "<div class=\"ks-rules-p\"><p>Difficult Variations of Basic Camel Positions (examples – <span class=\"ks-rules-u\">must be in one position for 3 rotations</span>)</p></div>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">a)</span><div class=\"ks-rules-body\">Upper body (shoulder and head) turned upwards – facing up so that the line of the shoulders is at least 45 degrees past the vertical point.</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">b)</span><div class=\"ks-rules-body\">Body nearly horizontal or bent sideways horizontally with head and free foot almost touching (doughnut/ring: maximum of half a blade length-between head and blade).</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">c)</span><div class=\"ks-rules-body\">Body nearly horizontal with the heel of the boot pulled by the hand above the level of the head.</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">d)</span><div class=\"ks-rules-body\">Body bent forward to the spinning leg and free leg extended backward and upward up to almost a full split (with the angle between thighs about 180 degrees).</div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">e)</span><div class=\"ks-rules-body\"><span class=\"ks-rules-u\">Camel Position or variation with the free leg higher than the horizontal line.</span></div></li></ul>",
+  "<div class=\"ks-rules-p\"><p>Difficult Variations of Entries and Exits</p></div>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">a)</span><div class=\"ks-rules-body\">Unexpected entry without any evident preparation. An Illusion is not considered unexpected. </div></li><li class=\"ks-rules-li\" data-level=\"0\"><span aria-hidden=\"false\" class=\"ks-rules-label\">b)</span><div class=\"ks-rules-body\">Continuous combination of complex and creative steps and/or movements performed immediately before or after the Dance Spin. (Small jumps of up to ½ rotation may be part of the combination of steps and/or movements in the exit.) </div></li></ul>",
+  "<div class=\"ks-rules-p\"><p>Different Direction of Spinning Rotation</p></div>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Change of spinning direction.</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">At least three rotations in each direction.</div></li></ul>",
+  "<div class=\"ks-rules-p\"><p><strong>Basic Level</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 1</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 2</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 3</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 4</strong></p></div>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">At least three rotations continuously on one foot</div></li></ul>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">At least three rotations continuously on one foot</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">One (1) Difficult Variation from any Basic Position</div></li></ul><div class=\"ks-rules-p\"><p>OR</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Different direction of spinning rotation</div></li></ul>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">At least three rotations continuously on one foot</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Two (2) Different Difficult Variations from any Two (2) Different Basic Positions</div></li></ul><div class=\"ks-rules-p\"><p>OR</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">One (1) Difficult Variation from any Basic Position and Different direction of spinning rotation</div></li></ul>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">At least three rotations continuously on one foot</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Three (3) different Difficult Variations from three (3) Different Basic Positions</div></li></ul><div class=\"ks-rules-p\"><p>OR</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Two (2) different Difficult Variations from two (2) different Basic Positions and Different direction of spinning rotation</div></li></ul>",
+  "<ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">At least three rotations continuously on one foot</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Four (4) different Difficult Variations from three (3) Different Basic Positions</div></li></ul><div class=\"ks-rules-p\"><p>OR</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Three (3) different Difficult Variations from three (3) different Basic Positions and Different direction of spinning rotation which must<strong> </strong>include a difficult variation</div></li></ul><div class=\"ks-rules-p\"><p>Or</p></div><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Three (3) different Difficult Variations from Three (3) different basic positions AND entry or exit. </div></li></ul>"
+ ],
+ "other": []
+}

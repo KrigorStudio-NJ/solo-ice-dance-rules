@@ -1,0 +1,104 @@
+{
+ "slug": "falls-illegal-elements",
+ "h1": "10. Falls and Illegal Elements / Movements",
+ "headings": {
+  "fall-fall": "Fall",
+  "fall-note": "Note:",
+  "fall-illegal-elements-movements-poses": "Illegal Elements / Movements / Poses",
+  "fall-notes": "Notes:"
+ },
+ "items": [
+  {
+   "id": "fall-fall-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A fall is defined as loss of control by a skater with the result that the majority of his/her own body weight is on the ice supported by any other part of the body other than the blades e.g. hand(s), knee(s), back, buttock(s) or any part of the arm.</p>"
+  },
+  {
+   "id": "fall-note-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Kneeling on both knees will be considered a fall (unless it is identified as a sliding movement when allowed or when allowed in the Choreographic Character Step Sequence <span class=\"ks-rules-u\">or CDE</span>).</p>"
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The following elements and movements are illegal in all Solo Ice Dance competitions: </p>"
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Jumps of more than half (1/2) revolution (including Back Flips)"
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "2 or more consecutive ½ rotation jumps (jumps are not consecutive if there are two or more steps in-between. Steps to be counted as they are for Twizzles)"
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Lying or sitting on the ice (except where permitted)"
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-li4",
+   "lvl": "0",
+   "label": "•",
+   "en": "<span class=\"ks-rules-u\">Half rotation Jumps of any kind with more than 90 degree separation at the thighs</span>."
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-li5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Flying entries for Dance Spins"
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-li6",
+   "lvl": "0",
+   "label": "•",
+   "en": "Illusions* of more than one rotation (one rotation equals one “down and up” motion of the upper body)"
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-li7",
+   "lvl": "0",
+   "label": "•",
+   "en": "Touching the Ice on purpose with the hand(s) any time. (except where permitted for each season, i.e. ChSl, ChSt, <span class=\"ks-rules-u\">CDE </span>for 2026/27)"
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>**Definition Illusion:</p>"
+  },
+  {
+   "id": "fall-illegal-elements-movements-poses-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Illusion - An Illusion is a spin that has a basic position similar to the camel, but instead of remaining \"flat\" throughout the duration of the spin, the skater's body tilts up and then down so the head is close to the ice with the boot of the free leg extended upwards, creating almost a full split, while the skater is spinning.</p>"
+  },
+  {
+   "id": "fall-notes-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "If there is an illegal element(s)/movement(s)/pose(s) anywhere in the program, it is identified and receives the appropriate deduction. If there is an illegal element(s)/movement(s)/pose(s) during the execution of any element, the element will receive a Level per the requirements performed or ignored if the minimum requirement for Basic Level is not fulfilled."
+  },
+  {
+   "id": "fall-notes-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "The same principle and deduction will apply to Choreographic Elements (Confirmed or Ignored + the deduction) The deduction for an Illegal Element/Movement (2.0) will apply for Junior and Senior, 1.0 for Novice categories."
+  },
+  {
+   "id": "fall-notes-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Any feature that contains, or is considered an illegal element, that feature will not be considered for level."
+  }
+ ],
+ "cells": [],
+ "other": []
+}

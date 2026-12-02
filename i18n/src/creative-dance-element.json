@@ -1,0 +1,85 @@
+{
+ "slug": "creative-dance-element",
+ "h1": "9. Creative Dance Element",
+ "headings": {
+  "cde-additional-principles-calling": "ADDITIONAL PRINCIPLES OF CALLING:",
+  "cde-required-features-season-2026-27": "Required Features for season 2026-27",
+  "cde-levels-difficulty": "LEVELS OF DIFFICULTY",
+  "cde-characteristics-levels-creative-dance-element": "Characteristics of Levels for Creative Dance Element"
+ },
+ "items": [
+  {
+   "id": "cde-additional-principles-calling-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>1. The first performed CDE shall be identified as the required CDE and given a Level, or ignored if the requirements for Basic Level are not met. Subsequent CDEs not according to the Required Elements for Rhythm Dance shall not be identified. </p>"
+  },
+  {
+   "id": "cde-additional-principles-calling-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>2. If an Edge Element occurs within the CDE, such Edge Element will be identified as Extra Element(s) ExEl and receive a deduction, e.g. CDE+ExEl. </p>"
+  },
+  {
+   "id": "cde-additional-principles-calling-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>3. If a Fall or Interruption occurs at the attempt to or during the CDE and the element is immediately resumed, the element shall be identified and given a Level according to the requirements met before and after the Fall or Interruption, or ignored if the requirements for Basic Level are not met. </p>"
+  },
+  {
+   "id": "cde-required-features-season-2026-27-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Required Pattern:</strong> The element must begin with a brief stop or skidding movement in order for the element to be identified by the Technical Panel. Skater performs steps/movements from the first barrier to the opposite barrier. <strong>The requirement for barrier to barrier is fulfilled when the skater is not more than 2 meters from each barrier. </strong>A brief stop to signify the start of the element will not be considered as the required stop for the CDE. Either short or long axis is permitted.</p>"
+  },
+  {
+   "id": "cde-required-features-season-2026-27-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Required Stop:</strong> Dance Stop for no more than 5 seconds must be performed anywhere within the CDE after the brief stop or skidding movement to signify the start. Note: Any stop performed during (after a brief stop or skidding movement) or at the end of the CDE, will be considered as the dance stop. <strong>A brief stop to signify the beginning will not be counted as the required stop.</strong> Any stationary spinning movement is also not considered as a stop. If the stop is longer than 5 seconds the Technical Panel will not consider it as a feature for the level and the judges will consider this in their GOE mark.</p>"
+  },
+  {
+   "id": "cde-required-features-season-2026-27-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Required Movement:</strong> One (1) Choreographic Sliding Movement (must be moving) of at least two seconds. Touching the ice with any part of the body is permitted only during the required Choreographic Sliding Movement. Any additional touching of the ice is subject to the appropriate fall or illegal element deduction taken by the technical panel.</p>"
+  },
+  {
+   "id": "cde-required-features-season-2026-27-p4",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Required Presentation:</strong> It is required that the element must demonstrate presentation to all four sides of the rink. Execution directed exclusively toward the judges does not fulfill this requirement. </p>"
+  },
+  {
+   "id": "cde-levels-difficulty-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "<strong>LEVEL BASE:</strong> Skater <strong>must start the element with a brief stop or skidding movement</strong> in order for the Technical Panel to identify the element and then perform steps/movements around the chosen axis (Short or Long only) and must proceed from barrier to barrier and reach at least half way across the chosen axis or the element will be ignored."
+  },
+  {
+   "id": "cde-levels-difficulty-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "<strong>LEVEL 1:</strong> Skater must achieve a Level Base as outlined above <strong>and</strong> meet the <strong>Required Pattern Feature above.</strong>"
+  },
+  {
+   "id": "cde-levels-difficulty-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "<strong>LEVEL 2/3/4:</strong> LEVEL 1 + one or more of the other required features outlined listed above."
+  }
+ ],
+ "cells": [
+  "<div class=\"ks-rules-p\"><p><strong>Basic Level</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 1</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 2</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 3</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 4</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">Skater performs a brief stop or skidding movement and then</span> performs steps and movements around the chosen axis. They must proceed from barrier to barrier and reach half way across the chosen axis.</p></div>",
+  "<div class=\"ks-rules-p\"><p>Requirement 1: barrier to barrier is fulfilled when the skater is not more than 2 meters from each barrier</p></div>",
+  "<div class=\"ks-rules-p\"><p>Level 1 + 1 additional Requirement is executed</p></div>",
+  "<div class=\"ks-rules-p\"><p>Level 1 + 2 additional Requirements are executed</p></div>",
+  "<div class=\"ks-rules-p\"><p>Level 1 + 3 additional Requirements are executed</p></div>"
+ ],
+ "other": []
+}

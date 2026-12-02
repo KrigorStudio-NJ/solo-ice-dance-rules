@@ -1,0 +1,223 @@
+{
+ "slug": "choreographic-elements",
+ "h1": "8. Choreographic Elements",
+ "headings": {
+  "ch-definitions": "Definitions:",
+  "ch-choreographic-spinning-movement": "Choreographic Spinning Movement:",
+  "ch-choreographic-twizzling-movement": "Choreographic Twizzling Movement:",
+  "ch-choreographic-character-step-sequence": "Choreographic Character Step Sequence",
+  "ch-additional-principals-calling-choreographic-character": "Additional Principles of Calling the Choreographic Character Step Sequence:",
+  "ch-choreographic-sliding-movement": "Choreographic Sliding Movement:",
+  "ch-additional-principles-calling-choreographic-elements": "ADDITIONAL PRINCIPLES OF CALLING – ALL CHOREOGRAPHIC ELEMENTS",
+  "ch-how-identify-confirm-choreographic-elements": "HOW TO IDENTIFY AND CONFIRM CHOREOGRAPHIC ELEMENTS:"
+ },
+ "items": [
+  {
+   "id": "ch-choreographic-spinning-movement-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Can be performed anywhere in the program, A continuous spinning (rotating) movement with at least 3 full rotations which may be stationary or travelling.<br/>The following requirements apply: </p>"
+  },
+  {
+   "id": "ch-choreographic-spinning-movement-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "On two feet, or alternate feet, or one foot and one knee/boot (but not two knees)."
+  },
+  {
+   "id": "ch-choreographic-spinning-movement-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "If a skater performs a pause within the first three (3) rotations of the spinning movement, the movement is considered broken and will be ignored by the Technical Panel."
+  },
+  {
+   "id": "ch-choreographic-spinning-movement-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Must not meet the requirements for a Dance Spin (i.e. 3 revolutions on the spot on one foot)."
+  },
+  {
+   "id": "ch-choreographic-twizzling-movement-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A Choreographic Twizzling Movement must be<strong> </strong>performed after the required Set of Twizzles. It is composed of 2 parts and the following requirements apply: </p>"
+  },
+  {
+   "id": "ch-choreographic-twizzling-movement-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "for both parts: on one foot or two feet or a combination of both and must travel."
+  },
+  {
+   "id": "ch-choreographic-twizzling-movement-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "for the first part: at least 2 continuous rotations must be performed."
+  },
+  {
+   "id": "ch-choreographic-twizzling-movement-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "for the second part: at least 2 continuous rotations with up to 3 steps between the first and second twizzling movement."
+  },
+  {
+   "id": "ch-choreographic-character-step-sequence-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The following requirements apply: </p>"
+  },
+  {
+   "id": "ch-choreographic-character-step-sequence-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Performed anywhere in the program."
+  },
+  {
+   "id": "ch-choreographic-character-step-sequence-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "To be identified, must begin with a stop or skidding movement within two meters of the first barrier and travel to the other side of the rink."
+  },
+  {
+   "id": "ch-choreographic-character-step-sequence-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Must be primarily placed around either the Short Axis or Long Axis, the pattern must be different than the chosen Style B Step sequence, and must proceed from barrier to barrier. The requirement from barrier to barrier is fulfilled when the skater is not more than 2 meters from the barrier on each side."
+  },
+  {
+   "id": "ch-choreographic-character-step-sequence-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p><strong>Note:</strong> Basic Novice are required to use the Short Axis and Intermediate Novice are required to use the Long Axis. </p>"
+  },
+  {
+   "id": "ch-choreographic-character-step-sequence-li4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Touching the ice with any part(s) of the body with controlled movements is allowed in the Character Step Sequence for Advanced Novice, Junior and Senior only. (example on two knees. Using both hands, etc). If done in Basic Novice or Intermediate Novice Free Dance, the appropriate penalty will apply (Fall, Illegal, Not Permitted)."
+  },
+  {
+   "id": "ch-choreographic-character-step-sequence-li5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Touching the barrier at the start or finish is permitted."
+  },
+  {
+   "id": "ch-choreographic-character-step-sequence-li6",
+   "lvl": "0",
+   "label": "•",
+   "en": "Permitted stops must not be longer than 5 seconds each."
+  },
+  {
+   "id": "ch-choreographic-character-step-sequence-li7",
+   "lvl": "0",
+   "label": "•",
+   "en": "1 Retrogression is permitted for the 2026-2027 season."
+  },
+  {
+   "id": "ch-additional-principals-calling-choreographic-character-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Dance Spins and/or Edge Elements that fulfill the requirements of a basic level are not permitted in a Choreographic Step Sequence. If a Dance Spin or Edge Element is performed and meets the criteria for a Basic Level, the Step Sequence will be identified, confirmed if the requirements are met, and the Extra Element will be added and a deduction of -1.0 applied (-0.5 for all Novice categories) e.g., ChSt1+ExEl. The Dance Spin or Dance Edge Element will NOT count as a Required Element."
+  },
+  {
+   "id": "ch-choreographic-sliding-movement-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Performed anywhere in the program, during which the skater performs a controlled sliding movement on the ice for a minimum of 2 seconds.<br/>The following requirements apply: </p>"
+  },
+  {
+   "id": "ch-choreographic-sliding-movement-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Continuous controlled sliding movement on any part of the body."
+  },
+  {
+   "id": "ch-choreographic-sliding-movement-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "May rotate and no maximum time restriction."
+  },
+  {
+   "id": "ch-choreographic-sliding-movement-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Controlled sliding on 2 knees or any part of the body will not be considered as a Fall/Illegal Element by the Technical Panel during this element."
+  },
+  {
+   "id": "ch-choreographic-sliding-movement-li4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Sliding Movement which finishes as a stop on 2 knees or sitting/lying on the ice is identified as a Choreographic Sliding Movement and a deduction for Fall/Illegal Element is applied."
+  },
+  {
+   "id": "ch-choreographic-sliding-movement-li5",
+   "lvl": "0",
+   "label": "•",
+   "en": "A loss of control while executing a Choreographic Sliding Movement will not be considered as a Fall as long as no additional support is required."
+  },
+  {
+   "id": "ch-choreographic-sliding-movement-li6",
+   "lvl": "0",
+   "label": "•",
+   "en": "Performing a simple lunge movement will not be considered a Sliding Movement."
+  },
+  {
+   "id": "ch-choreographic-sliding-movement-li7",
+   "lvl": "0",
+   "label": "•",
+   "en": "Additional Sliding Movements will be ignored. Appropriate penalties should be taken if the additional movement meets the requirements for a fall or violates other choreographic restrictions which would then be penalized by the judging panel, i.e. on two knees, or the weight of the body is on any another body part, it would be considered a Fall while lightly touching the ice with a hand would be a choreographic restriction violation."
+  },
+  {
+   "id": "ch-additional-principles-calling-choreographic-elements-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Any Choreographic Element/Movement combined with another Required Element as an ‘Entry’ or ‘Exit’ feature will not be considered by the Technical Panel as a required Choreographic Element/Movement. It will only be considered by the Technical Panel as an ‘entry’ and/or ‘exit’ feature."
+  },
+  {
+   "id": "ch-additional-principles-calling-choreographic-elements-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Only the first performed required number of different Choreographic Elements shall be identified as the required Choreographic Elements. Subsequent Choreographic elements will not be identified and considered as choreography by the Judges panel."
+  },
+  {
+   "id": "ch-how-identify-confirm-choreographic-elements-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>A Choreographic element is confirmed when the minimum requirement(s) for the element are reached (see chart below) </p>"
+  },
+  {
+   "id": "ch-how-identify-confirm-choreographic-elements-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "<span class=\"ks-rules-u\">Should the minimum requirement not be reached, the element will be ignored and will not block a box; </span>"
+  },
+  {
+   "id": "ch-how-identify-confirm-choreographic-elements-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "<span class=\"ks-rules-u\">Should the element be confirmed and has an error as listed below, the Choreographic Element will receive “e” and this symbol will be shown on the Judges screen. The Choreographic Element will have a reduction on the GOE by 1 Grade.</span>"
+  }
+ ],
+ "cells": [
+  "<div class=\"ks-rules-p\"><p><strong>Choreographic Element</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Minimum Requirement </strong></p></div><div class=\"ks-rules-p\"><p><strong>to be Confirmed</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>“e” applied when any of the following errors occur:</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Additional Principles of Calling</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>Choreographic Spinning Movement </p></div>",
+  "<div class=\"ks-rules-p\"><p>A continuous spinning (rotating) movement with at least 3 full rotations which may be stationary or travelling without interruption. </p></div>",
+  "<div class=\"ks-rules-p\"><p>- May be performed anywhere in the program.<br/>- Subsequent Spinning Movements shall not be identified.<br/>- Must not meet the requirements for a Dance Spin (i.e. 3 revolutions on the spot on one foot) </p></div>",
+  "<div class=\"ks-rules-p\"><p>Choreographic Character Step Sequence </p></div>",
+  "<div class=\"ks-rules-p\"><p>Must start with a stop or skidding movement and perform steps around the short or long axis and must proceed from barrier to barrier. </p></div>",
+  "<div class=\"ks-rules-p\"><p>- Performed but more than 2 meters from either barrier. </p></div><div class=\"ks-rules-p\"><p>-A retrogression is performed (when not permitted). </p></div><div class=\"ks-rules-p\"><p>-A stop performed (when permitted) last for longer than permitted.</p></div>",
+  "<div class=\"ks-rules-p\"><p>- May be performed anywhere in the program.<br/>- Subsequent Character Step Sequence(s) and Choreographic Rhythm Sequence(s) shall not be identified. </p></div><div class=\"ks-rules-p\"><p>- Technical panel will ignore the element if it doesn’t start with a stop or skidding movement.  </p></div><div class=\"ks-rules-p\"><p>- If there is a repeated pattern for both the ChSt and the required Step Sequence, the ChSt (skated before or after the required Step Sequence) receives the * symbol</p></div>",
+  "<div class=\"ks-rules-p\"><p>Choreographic Sliding Movement</p></div>",
+  "<div class=\"ks-rules-p\"><p>Execute sliding movement on the ice for at least 2 seconds.</p></div>",
+  "<div class=\"ks-rules-p\"><p>-May be performed anywhere in the program. <br/>- If the Choreographic Sliding Movement does not fulfill the requirements (and therefore not identified) and the skater has performed “touching the ice with any part of the body” (as an example, on two knees), the Tech Panel will call a Fall if it meets the “fall” definition.</p></div><div class=\"ks-rules-p\"><p>- Basic lunges do not fulfill the minimum requirement and will be ignored.</p></div><div class=\"ks-rules-p\"><p>- Subsequent sliding movements, which are identified as an Illegal Element/Movement and/or a Fall shall be called as such but not as an Extra Element (ChSl)</p></div>",
+  "<div class=\"ks-rules-p\"><p>Choreographic Twizzling Movements </p></div>",
+  "<div class=\"ks-rules-p\"><p>Perform at least 2 continuous travelling rotations in both the first part and second parts.</p></div>",
+  "<div class=\"ks-rules-p\"><p>Performed with 4 or 5 steps in between twizzling movements. </p></div>",
+  "<div class=\"ks-rules-p\"><p>- twizzling movement must be performed after the required Set of Twizzles </p></div><div class=\"ks-rules-p\"><p>- Subsequent Twizzling Movements shall not be identified, </p></div><div class=\"ks-rules-p\"><p>- Performing more than 5 steps between any Twizzling Movement for whatever reason will be considered as an interruption and the ChTw is ignored.</p></div>"
+ ],
+ "other": []
+}

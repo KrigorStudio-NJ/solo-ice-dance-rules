@@ -1,0 +1,97 @@
+{
+ "slug": "one-foot-turns",
+ "h1": "7. One Foot Turns Sequence",
+ "headings": {
+  "oft-additional-principles-calling": "ADDITIONAL PRINCIPLES OF CALLING",
+  "oft-additional-definitions-specifications-definitions-notes": "Additional Definitions, Specifications to Definitions and Notes",
+  "oft-notes": "Notes:",
+  "oft-characteristics-levels-one-foot-turns": "Characteristics of Levels for One Foot Turns Sequence Element"
+ },
+ "items": [
+  {
+   "id": "oft-additional-principles-calling-1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "One Foot Turns Sequence consists of Difficult Turns performed on one foot."
+  },
+  {
+   "id": "oft-additional-principles-calling-2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "The One Foot Turn element shall be identified when all four turns have been attempted or the skater has missed one (1) or two (2) turns due to an error."
+  },
+  {
+   "id": "oft-additional-principles-calling-3",
+   "lvl": "0",
+   "label": "3.",
+   "en": "Two difficult turns used as part of choreography or as an entry into or exit out of another element shall not be identified as a One Foot Turn."
+  },
+  {
+   "id": "oft-additional-principles-calling-4",
+   "lvl": "0",
+   "label": "4.",
+   "en": "Additional One Foot turns and power-pulls may be included."
+  },
+  {
+   "id": "oft-additional-principles-calling-5",
+   "lvl": "0",
+   "label": "5.",
+   "en": "If a loss of control with additional support occurs during the One Foot Turns Sequence and continues without interruption, its Level shall be reduced by one Level per error."
+  },
+  {
+   "id": "oft-additional-principles-calling-6",
+   "lvl": "0",
+   "label": "6.",
+   "en": "If a Fall or Interruption occurs during a One Foot Turn Sequence and the Element is immediately resumed, the element shall be identified and given a Level according to the requirements met before the Fall or Interruption, or ignored if the requirements for Basic Level are not met."
+  },
+  {
+   "id": "oft-additional-principles-calling-7",
+   "lvl": "0",
+   "label": "7.",
+   "en": "Hops/jumps landing on the same foot during the One Foot Turns Sequence are permitted."
+  },
+  {
+   "id": "oft-additional-definitions-specifications-definitions-notes-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Types of One Foot Turns Sequence Difficult turns: Bracket, Rocker, Counter, Twizzle (Twizzle with one rotation- “Single Twizzle” only counts for Level 1 and 2. “Double Twizzle” counts for Levels 1–4), skated on distinct and recognizable edges according to the definitions of the turns. </p>"
+  },
+  {
+   "id": "oft-notes-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>An error in any part of a turn will result in the turn not being considered for Level. This also applies to an error in any part of a Single Twizzle or “Double Twizzle”, the entire Twizzle is not considered towards the Level. As an example-If the skater includes a “Double Twizzle” as a Difficult Turn and there is a mistake in the execution within any part of the Turn, it is not considered even as a “Single Twizzle”. </p>"
+  },
+  {
+   "id": "oft-characteristics-levels-one-foot-turns-li1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Only the first attempt of a Difficult Turn is considered for Level."
+  },
+  {
+   "id": "oft-characteristics-levels-one-foot-turns-li2",
+   "lvl": "0",
+   "label": "•",
+   "en": "For Level 3 and 4, Twizzle must be done with at least two rotations – “Double Twizzle”"
+  },
+  {
+   "id": "oft-characteristics-levels-one-foot-turns-li3",
+   "lvl": "0",
+   "label": "•",
+   "en": "For the Senior level, any Twizzle performed as the last of the four (4) turns will not be considered for level."
+  }
+ ],
+ "cells": [
+  "<div class=\"ks-rules-p\"><p><strong>Basic Level</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 1</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 2</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 3</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>Level 4</strong></p></div>",
+  "<div class=\"ks-rules-p\"><p>At least<strong> 2 Types </strong>of One Foot Turn is executed</p></div><div class=\"ks-rules-p\"><p><span class=\"ks-rules-u\">(</span>All 4 turns should be attempted unless 1 or 2 are missed due to an error)</p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>1 Type </strong>of One Foot Turns correctly executed<strong> </strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>2 different Types </strong>of One Foot Turns correctly executed<strong> </strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>3 different Types </strong>of One Foot Turns correctly executed<strong> </strong></p></div>",
+  "<div class=\"ks-rules-p\"><p><strong>ALL 4 different </strong>Types of One Foot Turns correctly executed<strong> </strong></p></div><div class=\"ks-rules-p\"><p>AND</p></div><div class=\"ks-rules-p\"><p><br/>All Turns are 100% clean</p></div>"
+ ],
+ "other": []
+}

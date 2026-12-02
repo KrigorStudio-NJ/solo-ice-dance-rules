@@ -5,7 +5,7 @@
   var SELF = (document.currentScript && document.currentScript.src) || "";
   var BASE = SELF.replace(/assets\/rules-hub(\.min)?\.js(\?.*)?$/, "");
   /* pages that have a Russian translation in data/i18n/<page>.ru.json */
-  var I18N_PAGES = { "twizzles": 1 };
+  var I18N_PAGES = { "twizzles": 1, "basic-principles": 1, "pattern-dance-elements": 1, "dance-spins": 1, "dance-edge-elements": 1, "step-sequences": 1, "one-foot-turns": 1, "choreographic-elements": 1, "creative-dance-element": 1, "falls-illegal-elements": 1, "appendix-a": 1, "appendix-b": 1 };
 
   function init() {
     var roots = document.querySelectorAll("[data-rules-hub]:not([data-ks-init])");

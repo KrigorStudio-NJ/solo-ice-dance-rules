@@ -1,0 +1,254 @@
+{
+ "slug": "novice-requirements",
+ "h1": "Solo Ice Dance Novice — Basic, Intermediate, Advanced",
+ "headings": {
+  "req-2": "2 Solo Ice Dance Novice",
+  "req-2-1": "2.1 Pattern Dances",
+  "req-2-1-1": "2.1.1 Basic Novice",
+  "req-2-1-2": "2.1.2 Intermediate Novice",
+  "req-2-1-3": "2.1.3 Advanced Novice",
+  "req-2-1-4": "2.1.4 Music Requirements for Pattern Dances",
+  "req-2-1-5": "2.1.5 Pattern Dances Diagrams",
+  "req-2-1-6": "2.1.6 Pattern Dance Warm-Up Time",
+  "req-2-1-7": "2.1.7 Rhythm Dance and Free Dance Warm-Up Time",
+  "req-2-1-8": "2.1.8 Warm-Up Group Sizes",
+  "req-2-1-9": "2.1.9 Practice Ice",
+  "req-bn": "2.2 Solo Ice Dance Basic Novice Requirements",
+  "req-bn-pd": "2.2.1 Characteristics of Levels for Basic Novice Pattern Dances",
+  "req-bn-fd": "2.2.2 Free Dance Requirements for Solo Ice Dance Basic Novice",
+  "req-in": "2.3 Solo Ice Dance Intermediate Novice Requirements",
+  "req-in-pd": "2.3.1 Characteristics of Levels for Intermediate Novice Pattern Dances",
+  "req-in-fd": "2.3.2 Free Dance Requirements for Solo Ice Dance Intermediate Novice",
+  "req-an": "2.4 Solo Ice Dance Advanced Novice Requirements",
+  "req-an-pd": "2.4.1 Characteristics of Levels for Advanced Novice Pattern Dances",
+  "req-an-fd": "2.4.2 Free Dance Requirements for Solo Ice Dance Advanced Novice"
+ },
+ "items": [
+  {
+   "id": "req-2-1-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Pattern Dances will be announced annually by the Ice Dance Technical Committee.</p>"
+  },
+  {
+   "id": "req-2-1-1-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Two (2) Pattern Dances are to be skated from the following:</p><p>Season 2026/27</p>"
+  },
+  {
+   "id": "req-2-1-1-i1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "Willow Waltz – 2 Sequences (Tune #6 of the European Waltz ISU Music will be used for warm up)"
+  },
+  {
+   "id": "req-2-1-1-i2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "Tango Fiesta – 2 Sequences (Tune #6 of the Tango ISU Music will be used for warm up)"
+  },
+  {
+   "id": "req-2-1-2-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Two (2) Pattern Dances are to be skated from the following:</p><p>Season 2026/27</p>"
+  },
+  {
+   "id": "req-2-1-2-i1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "Foxtrot – 2 Sequences (Tune #6 of the Foxtrot ISU Music will be used for warm up)"
+  },
+  {
+   "id": "req-2-1-2-i2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "American Waltz – 2 Sequences (Tune #6 of the American Waltz ISU Music will be used for warm up)"
+  },
+  {
+   "id": "req-2-1-3-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The following Two (2) Pattern Dances are to be skated:</p><p>Season 2026/27</p>"
+  },
+  {
+   "id": "req-2-1-3-i1",
+   "lvl": "0",
+   "label": "1.",
+   "en": "<p>Paso Doble – 2 Sequences and one Choreographic Exit Element from the following:</p><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Sliding Movement</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Twizzling Movement</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Spinning Movement</div></li></ul><p>Note: The chosen Choreographic Exit Element is to be performed after the last step of the Paso Doble and may not be repeated in the Free Dance.</p><p>(Tune #6 of the Paso Doble ISU Music will be used for warm up)</p>"
+  },
+  {
+   "id": "req-2-1-3-i2",
+   "lvl": "0",
+   "label": "2.",
+   "en": "Blues – 2 Sequences (Tune #6 of the Blues ISU Music will be used for warm up)"
+  },
+  {
+   "id": "req-2-1-3-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>*All Pattern Dances must be performed with the first sequence executed in front of the judges’ stand. If not, the Referee will stop the skater and instruct the skater to restart on the correct side without deduction. The first step of the dance must be on beat 1 of a measure.</p>"
+  },
+  {
+   "id": "req-2-1-4-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>For season 2026/27, skaters shall provide their own music for all Pattern Dances. The music may be ISU Ice Dance music (tunes 1-5). After the completion of the last step of the Pattern Dance, the skater must reach the final pose within 20 seconds. If this time limit is exceeded, a “Pattern Dances Program time” deduction of 0.5 up to every 5 seconds in excess of permitted time after the last prescribed step in the Pattern Dance to the ending movement/pose shall apply. The music must be chosen in accordance with the Rhythm of the Pattern Dance and may be vocal. The Tempo throughout the required Sequences must be constant and in accordance with the required Tempo of the Pattern Dance plus or minus 2 beats per minute (for dances with 4/4 timing) and plus or minus 3 beats per minute for waltz rhythms.</p>"
+  },
+  {
+   "id": "req-2-1-5-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>For Solo Ice Dance Pattern Dance Diagrams, Steps, Key Points and other Pattern Dance requirements, please refer to Appendix A.</p>"
+  },
+  {
+   "id": "req-2-1-6-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Solo Ice Dance warm-up time for Pattern Dances will be 30 seconds without music and 2 minutes 30 seconds using ISU tune #6 (using Tango for Tango Fiesta).</p>"
+  },
+  {
+   "id": "req-2-1-7-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Solo Ice Dance warm up time for Junior and Senior Rhythm Dance will be 4 minutes. Solo Ice Dance warm up times for Basic Novice and Intermediate Novice will be 3 minutes. Advanced Novice Free Dance will be 4 minutes. Junior and Senior Free Dance will be 5 minutes.</p>"
+  },
+  {
+   "id": "req-2-1-8-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Solo Ice Dance will have a limit of:</p>"
+  },
+  {
+   "id": "req-2-1-8-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Basic Novice Pattern Dance; 8 skaters per warm up - Free Dance; 8 Skaters per warm up.</p><p>Intermediate Novice Pattern Dance; 8 skaters per warm up - Free Dance; 6 Skaters per warm up.</p><p>Advanced Novice Pattern Dance; 6 skaters per warm up - Free Dance; 6 Skaters per warm up.</p><p>Junior and Senior Rhythm and Free Dance – 6 skaters per warm up.</p>"
+  },
+  {
+   "id": "req-2-1-8-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>*Note: 1 skater may be added to one group only when there are time constraints with the schedule only at the referee’s discretion.</p>"
+  },
+  {
+   "id": "req-2-1-8-p4",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>* Solo Ice Dance warm-up time for Pattern Dances will be 30 seconds without music and 2 minutes 30 seconds using ISU tune #6.</p>"
+  },
+  {
+   "id": "req-2-1-9-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>If official practice is not offered, skaters may practice at any time, except once a segment has started.</p>"
+  },
+  {
+   "id": "req-bn-pd-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>2026/27 Season: Willow Waltz and Tango Fiesta</p><p>All dances are without Key Points and evaluated up to level 2</p><p>The Judges evaluate the Pattern Dance with GOE</p>"
+  },
+  {
+   "id": "req-bn-fd-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>*See page 22 for list of Choreographic Restrictions. Touching the ice with hand(s) on purpose when not permitted will be considered an illegal element.</p>"
+  },
+  {
+   "id": "req-in-pd-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>2026/27 Season: Foxtrot and American Waltz</p><p>There will be 2 Key Points described and up to Level 3 will be evaluated</p>"
+  },
+  {
+   "id": "req-in-fd-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>*See page 22 for list of Choreographic Restrictions. Touching the ice with hand(s) on purpose when not permitted will be considered an illegal element.</p>"
+  },
+  {
+   "id": "req-an-pd-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>2026/27 Season: Blues and Paso Doble + Choreographic Exit Element of choice (must be performed after the last step of the Paso Doble and not to be repeated in Free Dance)</p><p>There will be 3 Key Points described and up to Level 4 will be evaluated</p>"
+  },
+  {
+   "id": "req-an-pd-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>*See Appendix A, page 30</p>"
+  },
+  {
+   "id": "req-an-fd-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>*See page 22 for list of Choreographic Restrictions. Touching the ice with hand(s) on purpose when not permitted will be considered an illegal element.</p>"
+  }
+ ],
+ "cells": [
+  "Pattern Dance: # skaters per warm-up",
+  "Pattern Dance: Warm-up Time*",
+  "Rhythm Dance: # skaters per warm-up",
+  "Rhythm Dance: Warm-up Time",
+  "Free Dance: # skaters per warm-up",
+  "Free Dance: Warm-up Time",
+  "<p>Basic Novice</p>",
+  "<p>Intermediate Novice</p>",
+  "<p>Advanced Novice</p>",
+  "<p>Junior</p>",
+  "<p>Senior</p>",
+  "Basic Level",
+  "Level 1",
+  "Level 2",
+  "<p>50% of Pattern Dance is completed.</p>",
+  "<p>75% of Pattern Dance is completed.</p>",
+  "<p>90% of Pattern Dance is completed.</p>",
+  "Duration",
+  "<p>1:30 +/- 10 seconds</p>",
+  "Music",
+  "<p>The music must have a rhythmic beat. The music may be without a rhythmic beat for up to 10 seconds at the beginning or end of the program and another 10 seconds during the program. May be vocal and must be suitable for ice dance as a sport discipline.</p>",
+  "Edge Element",
+  "<p><strong>One (1) Short Edge Element</strong>, but no more. The edge element must be held in position for a minimum of three (3) seconds but cannot exceed eight (8) seconds.</p>",
+  "Spin",
+  "<p><strong>One (1) Dance Spin</strong>, but no more. – Specifications for Season 2026/27</p><p><strong>Dance Spin</strong> - A spin to be performed on the spot on one foot with or without change(s) of foot by the skater.</p><p>*Flying Spins or Flying Entries are illegal elements.</p>",
+  "Choreographic Character Step Sequence",
+  "<p><strong>One (1) Choreographic Character Step Sequence</strong> performed on the short axis and started with a stop or skidding movement.</p><p>Not permitted: Touching the ice with any other part of the body than the blades (or one (1) knee). Dance spins and Edge Elements will be considered an extra element if the requirements for Basic Level are met.</p><p>*For season 2026/27, one (1) retrogression or loop is permitted.</p>",
+  "Sequential Twizzle Series",
+  "<p><strong>One (1) Set of Sequential Twizzles.</strong> Two twizzles skated one right after the other with up to two (2) steps in between twizzles. (When the skating foot leaves the ice, a step is complete. Each push, including a scooter push, and/or transfer of weight while on two feet between twizzles is considered as a step)</p>",
+  "Maximum Level",
+  "<p>Up to Level 1 will be considered for Level.</p>",
+  "Level 3",
+  "<p>75% of Pattern Dance is completed AND</p><p>1 Key Point is correctly executed.</p>",
+  "<p>75% of Pattern Dance is completed AND</p><p>2 Key Points are correctly executed.</p>",
+  "<p>90% of Pattern Dance is completed AND</p><p>2 Key Points are correctly executed.</p>",
+  "<p>1:50 +/- 10 seconds</p>",
+  "<p><strong>One (1) Dance Spin</strong>, but no more. Specifications for Season 2026/27</p><p><strong>Dance Spin</strong> - A spin to be performed on the spot on one foot with or without change(s) of foot by the skater.</p><p>*Flying Spins or Flying Entries are illegal elements.</p>",
+  "<p><strong>One (1) Choreographic Character Step Sequence</strong> performed on the long axis and started with a stop or skidding movement.</p><p>Not permitted: Touching the ice with any other part of the body than the blades (or one (1) knee). Dance spins and Edge Elements will be considered an extra element if the requirements for Basic Level are met.</p><p>*For season 2026/27, one (1) retrogression or loop is permitted.</p>",
+  "<p><strong>One (1) Set of Sequential Twizzles.</strong> Two twizzles skated one after the other with up to two (2) steps in between twizzles. (When the skating foot leaves the ice, a step is complete. Each push, including a scooter push, and/or transfer of weight while on two feet between twizzles is considered as a step)</p>",
+  "Choreographic Element",
+  "<p><strong>One (1) additional chosen from the following</strong></p><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Sliding Movement</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Spinning Movement</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Twizzling Movement</div></li></ul>",
+  "<p>Up to Level 2 will be considered for Level.</p>",
+  "Additional Information",
+  "<p>For Intermediate Novice (FD) if a Choreographic Character Step Sequence is not performed within the first two Choreographic Elements, the second performed Choreographic Element is identified as not according to the well-balanced program requirements and receives the (*) symbol. The Choreographic Character Step Sequence performed as a subsequent Choreographic Element shall not be identified.</p>",
+  "Level 4",
+  "<p>50% of the Pattern Dance Element is completed</p>",
+  "<p>75% of the Pattern Dance Element is completed</p><p>AND</p><p>1 Key Point is correctly executed</p>",
+  "<p>75% of the Pattern Dance Element is completed</p><p>AND</p><p>2 Key Points are correctly executed</p>",
+  "<p>90% of the Pattern Dance Element is completed</p><p>AND</p><p>3 Key Points are correctly executed</p>",
+  "<p>100% of the Pattern Dance Element is completed without interruption</p><p>AND</p><p>3 Key Points are correctly executed</p>",
+  "<p>2:20 +/- 10 seconds</p>",
+  "<p>The music must have a rhythmic beat. The music may be without a rhythmic beat for up to 10 seconds at the beginning or end of the program and another 10 seconds during the program. May be vocal and must be suitable for ice dance as a sport discipline. Must have at least one obvious change of tempo/rhythm and expression; this change may be gradual or immediate.</p>",
+  "<p><strong>One (1) Dance Spin</strong>, but no more. - Specifications for Season 2026/27</p><p><strong>Dance Spin</strong> - A spin to be performed on the spot on one foot with or without change(s) of foot by the skater.</p><p>*Flying Spins or Flying Entries are illegal elements.</p>",
+  "Step Sequence",
+  "<p><strong>One (1) Style B</strong></p><p>Midline, Diagonal, Circular</p><p>Note: The pattern of the Step Sequence (Style B) must maintain the integrity or basic shape of the chosen pattern and must be a different pattern type than the Choreographic Character Step Sequence if chosen.</p><p>Not permitted: stops, loops, and retrogressions.</p>",
+  "Choreographic Elements",
+  "<p><strong>Two (2) chosen from the following:</strong></p><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Character Step Sequence (started with a stop or skidding movement) *For season 2026/27, one (1) retrogression or loop is permitted.</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Sliding Movement</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Spinning Movement</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Choreographic Twizzling Movement</div></li></ul><p>Note: May not repeat Choreographic Element Chosen as exit to Paso Doble. (A repeated Choreographic Element will receive the * symbol and receive no value but no additional deduction will be given.)</p>",
+  "<p>Up to Level 3 will be considered for Level.</p>"
+ ],
+ "other": [
+  "Editorial corrections (6)"
+ ],
+ "lead": "Pattern Dances for 2026/27, music and warm-up rules, level characteristics and Free Dance requirements for all three Novice categories."
+}
