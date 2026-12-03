@@ -126,7 +126,7 @@
 @media (hover: none) { .ks-rules-hub .ks-rules-copy { opacity: 1; } }
 .ks-rules-hub .ks-rules-copy.ks-rules-copied { color: #1B6B3A; border-color: #1B6B3A; }
 /* UI chips must not pollute copied rule text */
-.ks-rules-hub .ks-rules-copy, .ks-rules-hub .ks-rules-anchor, .ks-rules-hub .ks-rules-badge-new, .ks-rules-hub .ks-rules-card-num { -webkit-user-select: none; user-select: none; }
+.ks-rules-hub .ks-rules-copy, .ks-rules-hub .ks-rules-anchor, .ks-rules-hub .ks-rules-badge-new, .ks-rules-hub .ks-rules-badge-upd, .ks-rules-hub .ks-rules-card-num, .ks-rules-hub .ks-rules-meta, .ks-rules-hub .ks-rules-page, .ks-rules-hub .ks-xl, .ks-rules-hub .ks-ded-v { -webkit-user-select: none; user-select: none; }
 .ks-rules-hub .ks-rules-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* tables */
@@ -238,7 +238,7 @@
 
 /* Krigor Studio links (marked as studio material) */
 .ks-rules-hub .ks-studio--dance { margin: -6px 0 16px; font-size: 14px; }
-.ks-rules-hub .ks-studio-tag { display: inline-block; padding: 0 7px; border-radius: 10px; background: #23B3AC; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; line-height: 1.7; vertical-align: 1px; }
+.ks-rules-hub .ks-studio-tag { display: inline-block; padding: 0 7px; border-radius: 10px; background: #0F7A75; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; line-height: 1.7; vertical-align: 1px; }
 .ks-rules-hub .ks-studio a { color: #1A5FB4; }
 .ks-rules-hub .ks-studio--cta { margin: 28px 0 8px; padding: 16px 18px; border-radius: 10px; background: #F2FBFA; border: 1px solid #BFE7E4; }
 .ks-rules-hub .ks-studio--cta p { margin: 0 0 8px; }
@@ -426,4 +426,25 @@ html.ks-zoom-lock, html.ks-zoom-lock body { overflow: hidden; }
   body:has(.ks-rules-hub) .cookie-banner-mount-point, body:has(.ks-rules-hub) .sqs-cookie-banner-v2, body:has(.ks-rules-hub) .Loader, body:has(.ks-rules-hub) .Parallax-host-outer .Index-page--has-image .Index-page-image,
   body:has(.ks-rules-hub) .ks-skip { display: none !important; }
   body:has(.ks-rules-hub) .Site, body:has(.ks-rules-hub) .Content-outer, body:has(.ks-rules-hub) .Main { padding: 0 !important; margin: 0 !important; }
+}
+
+/* --- v2.2: audit #2 fixes --- */
+/* cookie banner must not cover the diagram viewer */
+html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, html.ks-zoom-lock [class*="cookie-banner"], html.ks-zoom-lock #sqs-cookie-banner { display: none !important; }
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ks-rules-hub *, .ks-rules-hub *::before, .ks-rules-hub *::after, .ks-zoom, .ks-zoom * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  html:has(.ks-rules-hub) { scroll-behavior: auto !important; }
+}
+/* print: wide card tables (At a glance by category) as one block per row, no interactive controls */
+@media print {
+  .ks-rules-hub .ks-cat-switch, .ks-rules-hub .ks-rules-jump, .ks-rules-hub .ks-xl, .ks-rules-hub .ks-i18n-plain-meta button { display: none !important; }
+  .ks-rules-hub .ks-rules-table-wrap { overflow: visible !important; }
+  .ks-rules-hub .ks-rules-table--cards, .ks-rules-hub .ks-rules-table--cards tbody, .ks-rules-hub .ks-rules-table--cards tr, .ks-rules-hub .ks-rules-table--cards td, .ks-rules-hub .ks-rules-table--cards th { display: block !important; width: 100% !important; }
+  .ks-rules-hub .ks-rules-table--cards .ks-rules-thead-row { display: none !important; }
+  .ks-rules-hub .ks-rules-table--cards tr { break-inside: avoid; border: 1px solid #999; margin: 0 0 8pt; }
+  .ks-rules-hub .ks-rules-table--cards th[scope="row"] { font-size: 11pt; background: #eee !important; }
+  .ks-rules-hub .ks-rules-table--cards td { border: 0 !important; border-top: 1px solid #ddd !important; padding: 3pt 6pt !important; }
+  .ks-rules-hub .ks-rules-table--cards td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; }
+  .ks-rules-hub .ks-rules-table { font-size: 9.5pt; }
 }

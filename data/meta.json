@@ -27,6 +27,11 @@
  "changelog": [
   {
    "date": "2026-12-03",
+   "en": "Category pages in search; print layout of the at-a-glance table; better contrast; page references no longer copied with rule text.",
+   "ru": "Страницы категорий в поиске; печать сводной таблицы по категориям; улучшен контраст; ссылки на страницы PDF больше не копируются вместе с текстом правила."
+  },
+  {
+   "date": "2026-12-03",
    "en": "Category pages: Basic Novice, Intermediate Novice, Advanced Novice, Junior and Senior — everything for one category on one page. All Pattern Dance diagrams redrawn 1:1 as sharp vector graphics.",
    "ru": "Страницы категорий: Basic Novice, Intermediate Novice, Advanced Novice, Junior и Senior — всё для одной категории на одной странице. Все схемы Pattern Dances перерисованы 1:1 в чёткую векторную графику."
   },
@@ -42,8 +47,8 @@
   },
   {
    "date": "2026-12-01",
-   "en": "General Rules and Requirements v4.1 published (7 pages, 32 editorial corrections listed on the pages).",
-   "ru": "Опубликованы General Rules and Requirements v4.1 (7 страниц, 32 редакторские правки указаны на страницах)."
+   "en": "General Rules and Requirements v4.1 published (7 pages). 32 typo corrections in the ISU text, each listed under “Editorial corrections” on its page — not to be confused with the 42 season changes marked New in Levels v5.0.",
+   "ru": "Опубликованы General Rules and Requirements v4.1 (7 страниц). 32 исправления опечаток в тексте ISU, каждое указано в блоке «Editorial corrections» на своей странице — это не то же самое, что 42 изменения сезона, отмеченные New в Levels v5.0."
   }
  ],
  "studio": {

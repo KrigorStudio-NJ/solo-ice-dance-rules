@@ -60,3 +60,7 @@ dimensions/metrics in GA4 → Admin → Custom definitions.
 Official documents: ISU Communication — *Requirements for International Solo Ice Dance 2026/27* (v4.1)
 and *Levels of Difficulty and Guidelines for Marking GOE, Solo Ice Dance 2026/27* (v5.0), published on isu.org.
 Obvious typos are corrected on the site; each page lists its corrections in an "Editorial corrections" block.
+
+## Notice
+
+Unofficial reference; the official ISU wording always prevails. See [NOTICE.md](NOTICE.md).

@@ -727,6 +727,8 @@
         else if (r._x.indexOf(phrase) >= 0) s += 12;
       }
       if (r.type === "section") s += 2;
+      /* category pages answer "senior", "basic novice"…: put them first when the query names the category */
+      if (r.type === "category") { s += 15; if (phrase && r._t.indexOf(phrase) === 0) s += 60; }
       return s;
     }
     function snippet(text, terms) {
@@ -750,7 +752,7 @@
         i = best + len;
       }
     }
-    var TYPE = { section: "Section", rule: "Rule", "level-table": "Level table", table: "Table", text: "Text", illustration: "Illustration" };
+    var TYPE = { category: "Category page", section: "Section", rule: "Rule", "level-table": "Level table", table: "Table", text: "Text", illustration: "Illustration" };
     function render(q) {
       list.innerHTML = ""; active = -1;
       var terms = parse(q);
