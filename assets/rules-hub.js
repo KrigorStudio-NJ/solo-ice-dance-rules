@@ -18,6 +18,7 @@
       try { filters(root); } catch (e) { warn(e); }
       try { tableViews(root); } catch (e) { warn(e); }
       try { scrollHints(root); } catch (e) { warn(e); }
+      try { zoomFigures(root); } catch (e) { warn(e); }
       try { pageSearch(root); } catch (e) { warn(e); }
       try { search(root); } catch (e) { warn(e); }
       try { i18n(root); } catch (e) { warn(e); }
@@ -31,6 +32,52 @@
       if (typeof window.gtag === "function") window.gtag("event", name, params);
       else if (window.dataLayer && window.dataLayer.push) window.dataLayer.push({ event: name, params: params });
     } catch (e) { /* analytics must never break the page */ }
+  }
+
+  /* ---------- diagrams: tap to open full screen; tap again for 1:1 size (pan by scrolling / pinch) */
+  var zoomBox = null, zoomBack = null;
+  function zoomFigures(root) {
+    var imgs = root.querySelectorAll(".ks-rules-figure img");
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        img.setAttribute("tabindex", "0"); img.setAttribute("role", "button");
+        img.setAttribute("aria-label", (img.getAttribute("alt") || "Diagram") + " — open full screen");
+        img.classList.add("ks-zoomable");
+        img.addEventListener("click", function () { openZoom(img); });
+        img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(img); } });
+      })(imgs[i]);
+    }
+  }
+  function openZoom(img) {
+    if (!zoomBox) {
+      zoomBox = document.createElement("div");
+      zoomBox.className = "ks-zoom"; zoomBox.setAttribute("role", "dialog"); zoomBox.setAttribute("aria-modal", "true");
+      zoomBox.innerHTML = '<div class="ks-zoom-bar"><span class="ks-zoom-hint">Tap the diagram to zoom</span><button type="button" class="ks-zoom-close" aria-label="Close">×</button></div><div class="ks-zoom-stage"><img alt=""></div>';
+      document.body.appendChild(zoomBox);
+      var big = zoomBox.querySelector("img"), stage = zoomBox.querySelector(".ks-zoom-stage");
+      big.addEventListener("click", function (e) {
+        var on = !zoomBox.classList.contains("is-full");
+        var rx = e.offsetX / big.clientWidth, ry = e.offsetY / big.clientHeight;
+        zoomBox.classList.toggle("is-full", on);
+        if (on) { stage.scrollLeft = rx * big.clientWidth - stage.clientWidth / 2; stage.scrollTop = ry * big.clientHeight - stage.clientHeight / 2; }
+      });
+      zoomBox.querySelector(".ks-zoom-close").addEventListener("click", closeZoom);
+      stage.addEventListener("click", function (e) { if (e.target === stage) closeZoom(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && zoomBox.classList.contains("is-open")) closeZoom(); });
+    }
+    var big2 = zoomBox.querySelector("img");
+    big2.src = img.currentSrc || img.src; big2.alt = img.alt || "";
+    zoomBox.setAttribute("aria-label", img.alt || "Diagram");
+    zoomBox.classList.remove("is-full"); zoomBox.classList.add("is-open");
+    document.documentElement.classList.add("ks-zoom-lock");
+    zoomBack = img; zoomBox.querySelector(".ks-zoom-close").focus();
+    var fig = img.closest ? img.closest("figure") : null;
+    track("select_content", { content_type: "diagram", item_id: fig && fig.id ? fig.id : "" });
+  }
+  function closeZoom() {
+    zoomBox.classList.remove("is-open", "is-full");
+    document.documentElement.classList.remove("ks-zoom-lock");
+    if (zoomBack) { try { zoomBack.focus(); } catch (e) {} }
   }
 
   /* ---------- skip link: first focusable element of the page, jumps past the site header */

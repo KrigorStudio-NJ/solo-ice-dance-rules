@@ -199,6 +199,18 @@
 /* figures, footer, pager */
 .ks-rules-hub .ks-rules-figure { margin: 12px 0 18px; }
 .ks-rules-hub .ks-rules-figure img { max-width: 100%; height: auto; border: 1px solid var(--ks-rules-border); border-radius: 8px; }
+.ks-rules-hub .ks-rules-figure img.ks-zoomable { cursor: zoom-in; }
+.ks-rules-hub .ks-rules-figure img.ks-zoomable:focus-visible { outline: 3px solid #1A5FB4; outline-offset: 2px; }
+.ks-zoom { display: none; position: fixed; inset: 0; z-index: 100000; background: rgba(20,20,20,.94); flex-direction: column; }
+.ks-zoom.is-open { display: flex; }
+.ks-zoom-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: #ddd; font: 14px/1.3 system-ui, sans-serif; }
+.ks-zoom-close { background: none; border: 0; color: #fff; font-size: 32px; line-height: 1; width: 44px; height: 44px; cursor: pointer; }
+.ks-zoom-close:focus-visible { outline: 2px solid #fff; }
+.ks-zoom-stage { flex: 1; overflow: auto; display: flex; -webkit-overflow-scrolling: touch; }
+.ks-zoom-stage img { margin: auto; max-width: 100%; max-height: 100%; background: #fff; cursor: zoom-in; }
+.ks-zoom.is-full .ks-zoom-stage img { max-width: none; max-height: none; cursor: zoom-out; }
+html.ks-zoom-lock, html.ks-zoom-lock body { overflow: hidden; }
+@media print { .ks-zoom { display: none !important; } }
 .ks-rules-hub .ks-rules-figure figcaption { font-size: 13px; color: var(--ks-rules-muted); margin-top: 4px; }
 .ks-rules-hub .ks-rules-figure figcaption a { color: inherit; }
 .ks-rules-hub .ks-rules-transcript { margin-top: 8px; font-size: 15px; border: 1px solid var(--ks-rules-border); border-radius: 8px; padding: 8px 12px; background: var(--ks-rules-ice-2); max-width: 800px; }
@@ -281,8 +293,8 @@
 .ks-rules-hub .ks-feat[data-sign="neg"] .ks-feat-v { color: #A33A2E; background: #FDF1F0; }
 .ks-rules-hub .ks-feat[data-sign="pos"] .ks-feat-v { color: var(--ks-rules-link); background: var(--ks-rules-ice); }
 /* row headers stay visible while a wide table scrolls sideways */
-.ks-rules-hub table.ks-rules-rowheads tr > :first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--ks-rules-border); }
-.ks-rules-hub table.ks-rules-rowheads .ks-rules-thead-row > :first-child { background: #2B2B2B; }
+.ks-rules-hub table.ks-rules-rowheads tr > th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--ks-rules-border); }
+.ks-rules-hub table.ks-rules-rowheads .ks-rules-thead-row > th:first-child { background: #2B2B2B; }
 @media print { .ks-rules-hub .ks-tview-switch, .ks-rules-hub .ks-goe-grades, .ks-rules-hub .ks-goe-notes, .ks-rules-hub .ks-feat-lists { display: none !important; } .ks-rules-hub .ks-tview .ks-rules-table-wrap { display: block !important; } }
 
 /* ---------- compact search on chapter pages ---------- */
