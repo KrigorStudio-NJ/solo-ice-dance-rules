@@ -1,0 +1,27 @@
+name: ISU document monitor
+on:
+  schedule:
+    - cron: "17 11 * * *"   # daily, 11:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check ISU pages
+        run: python3 tools/isu_monitor.py --state data/monitor/isu-docs.json --report report.md
+      - name: Open an issue if documents changed
+        if: hashFiles('report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "ISU Solo Ice Dance documents changed — $(date -u +%F)" --body-file report.md --label isu-update || gh issue create --title "ISU Solo Ice Dance documents changed — $(date -u +%F)" --body-file report.md
+      - name: Save state
+        run: |
+          git config user.name "rules-monitor"
+          git config user.email "rules-monitor@users.noreply.github.com"
+          git add data/monitor/isu-docs.json
+          git diff --cached --quiet || git commit -m "monitor: ISU document list $(date -u +%F)"
+          git push
