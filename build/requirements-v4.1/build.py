@@ -2,7 +2,7 @@
 Output: dist/body/<slug>.html (hub <div> + small extra <style> + JSON-LD), dist/index-records.json, dist/hub-section.html"""
 import html, json, os, re, base64, sys
 DIAG_DIR = os.environ.get("KS_DIAG_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "diagrams"))
-DIAG_URL = os.environ.get("KS_DIAG_URL", "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@fa1a22d38308e097f458c294cfa400f32092b5b2/assets/diagrams/")
+DIAG_URL = os.environ.get("KS_DIAG_URL", "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@e6939658c01c592ea8c3f8de62de3fae687368bb/assets/diagrams/")
 sys.path.insert(0, os.path.dirname(__file__))
 from content import PAGES, DOC
 from corrections import CORR
@@ -184,11 +184,13 @@ def render_section(s, pg):
             o, new = render_kv(b, sid, pg, plain(s["title"])); parts.append(o); snew |= new
         elif k == "fig":
             # diagrams live in the repo (assets/diagrams/<img>.webp), rendered from the official PDF; served by jsDelivr at a pinned commit
-            from PIL import Image
-            im = Image.open(os.path.join(DIAG_DIR, b["img"] + ".webp"))
-            data = DIAG_URL + b["img"] + ".webp"
+            # 1:1 SVG redraw of the ISU diagram (build/diagrams-svg); intrinsic size from the SVG's width/height
+            svg = open(os.path.join(DIAG_DIR, b["img"] + ".svg"), encoding="utf-8").read(2000)
+            class _D: pass
+            im = _D(); im.width, im.height = [int(v) for v in re.search(r'width="(\d+)" height="(\d+)"', svg).groups()]
+            data = DIAG_URL + b["img"] + ".svg"
             fid = sid + "-fig"
-            parts.append('<figure class="ks-rules-figure" id="%s"><img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"><figcaption>%s. Diagram reproduced from the official ISU document, page %d — <a href="%s#page=%d" target="_blank" rel="noopener">view in PDF</a>.</figcaption></figure>' % (
+            parts.append('<figure class="ks-rules-figure" id="%s"><img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"><figcaption>%s. Diagram redrawn 1:1 by Krigor Studio from the official ISU document, page %d — <a href="%s#page=%d" target="_blank" rel="noopener">view in PDF</a>.</figcaption></figure>' % (
                 fid, data, im.width, im.height, esc(b["alt"]), esc(b["caption"]), b["page"], DOC["url"], b["page"]))
             rec(pg, fid, "illustration", plain(s["title"]) + " — diagram", b["caption"], b["page"])
     rec(pg, sid, "section", s["title"], " ".join(sec_text) or s["title"], s["page"], snew, codes_in(s["title"]))
