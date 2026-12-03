@@ -12,6 +12,11 @@
    "version": "4.1",
    "issued": "2026-08-05",
    "checked": "2026-12-03"
+  },
+  "sov": {
+   "title": "International Solo Ice Dance Scale of Values 2026/27",
+   "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Fansite/Figure-Skating/2026-2027/Events/Solo-Ice-Dance/Documents/2026-27-International-Solo-Dance-SOV-Final-1783687929-4605.pdf",
+   "issued": "2026-07-07"
   }
  },
  "requirementsPages": [
@@ -25,6 +30,11 @@
  ],
  "monitor": "https://raw.githubusercontent.com/KrigorStudio-NJ/solo-ice-dance-rules/main/data/monitor/isu-docs.json",
  "changelog": [
+  {
+   "date": "2026-12-03",
+   "en": "Link to the official Scale of Values 2026/27 (base values of elements). Glossary: step sequence, twizzle, One Foot Turn and Pattern Dance Element codes added.",
+   "ru": "Ссылка на официальную Scale of Values 2026/27 (базовые стоимости элементов). В глоссарий добавлены коды дорожек, твизлов, One Foot Turns и Pattern Dance Element."
+  },
   {
    "date": "2026-12-03",
    "en": "Category pages in search; print layout of the at-a-glance table; better contrast; page references no longer copied with rule text.",

@@ -448,3 +448,8 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
   .ks-rules-hub .ks-rules-table--cards td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; }
   .ks-rules-hub .ks-rules-table { font-size: 9.5pt; }
 }
+.ks-rules-hub .ks-sov { margin: 8px 0 12px; padding: 8px 12px; border-left: 4px solid #0F7A75; background: #F2FBFA; border-radius: 6px; font-size: 14px; }
+.ks-rules-hub .ks-sov a { color: #1A5FB4; font-weight: 600; }
+.ks-rules-hub .ks-sov .ks-i18n-t { display: none; }
+.ks-rules-hub[data-ks-lang="ru"] .ks-sov .ks-i18n-o, .ks-rules-hub[data-ks-lang="plain"] .ks-sov .ks-i18n-o { display: none; }
+.ks-rules-hub[data-ks-lang="ru"] .ks-sov .ks-i18n-t, .ks-rules-hub[data-ks-lang="plain"] .ks-sov .ks-i18n-t { display: inline; }

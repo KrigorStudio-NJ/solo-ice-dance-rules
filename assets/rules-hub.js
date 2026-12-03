@@ -571,6 +571,17 @@
         if (location.hash === "#ks-changelog") cl.scrollIntoView();
       }
       studioLinks(root, page, m.studio);
+      /* the ISU text of 1.9 says the SOV "will be published": it is — link it where 1.9 appears */
+      var sov = m.documents.sov, s19 = sov && document.getElementById("req-1-9");
+      if (s19 && root.contains(s19) && !s19.querySelector(".ks-sov")) {
+        var n = document.createElement("p"); n.className = "ks-sov";
+        n.innerHTML = '<span class="ks-studio-tag">Krigor Studio</span> ' + bi("The ISU has published the " + sov.title + " (" + fmtDate(sov.issued) + ") — base values of all elements:",
+          "ISU опубликовал " + sov.title + " (" + fmtDate(sov.issued, true) + ") — базовые стоимости всех элементов:") +
+          ' <a href="' + sov.url + '" target="_blank" rel="noopener">' + bi("Open SOV PDF", "Открыть SOV (PDF)") + "</a>";
+        n.querySelector("a").addEventListener("click", function () { track("select_content", { content_type: "sov_pdf", item_id: page }); });
+        var after = s19.querySelector(".ks-rules-table-block, .ks-rules-table-wrap") || s19.lastElementChild;
+        after.parentNode.insertBefore(n, after);
+      }
       /* daily ISU monitor (GitHub Action) — live state from the main branch, best effort */
       if (m.monitor) fetch(m.monitor, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
         if (!s || !s.checked_at) return;
