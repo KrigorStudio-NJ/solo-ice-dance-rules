@@ -1,0 +1,83 @@
+{
+ "contact": "krigorstudio@yahoo.com",
+ "documents": {
+  "levels": {
+   "title": "Technical Rules and Level Requirements",
+   "version": "5.0",
+   "issued": "2026-08-06",
+   "checked": "2026-12-03"
+  },
+  "requirements": {
+   "title": "General Rules and Requirements",
+   "version": "4.1",
+   "issued": "2026-08-05",
+   "checked": "2026-12-03"
+  }
+ },
+ "requirementsPages": [
+  "competition-requirements",
+  "novice-requirements",
+  "junior-requirements",
+  "senior-requirements",
+  "goe-program-components",
+  "deductions-symbols",
+  "pattern-dance-diagrams"
+ ],
+ "monitor": "https://raw.githubusercontent.com/KrigorStudio-NJ/solo-ice-dance-rules/main/data/monitor/isu-docs.json",
+ "changelog": [
+  {
+   "date": "2026-12-03",
+   "en": "Pattern Dance diagrams re-rendered from the official PDF in higher resolution, tap to zoom. Deduction chart: the value is shown next to each case. Links between Requirements and Levels. Daily automatic check of the ISU document list.",
+   "ru": "Схемы Pattern Dances заново взяты из официального PDF в высоком разрешении, увеличиваются по тапу. В таблице вычетов значение показано рядом с каждым случаем. Ссылки между Requirements и Levels. Ежедневная автоматическая проверка списка документов ISU."
+  },
+  {
+   "date": "2026-12-02",
+   "en": "Russian translation and plain-language explanations on all 19 pages. Search on every page. GOE tables as grade cards on phones.",
+   "ru": "Русский перевод и пояснения простыми словами на всех 19 страницах. Поиск на каждой странице. Таблицы GOE на телефоне — карточками по оценкам."
+  },
+  {
+   "date": "2026-12-01",
+   "en": "General Rules and Requirements v4.1 published (7 pages, 32 editorial corrections listed on the pages).",
+   "ru": "Опубликованы General Rules and Requirements v4.1 (7 страниц, 32 редакторские правки указаны на страницах)."
+  }
+ ],
+ "studio": {
+  "lessons": "/solo-ice-dance",
+  "lessonsAlt": "/ice-dance-lessons",
+  "charts": "/pattern-dance-descriptions-charts",
+  "dances": {
+   "req-pd-ww": [
+    "Willow Waltz",
+    "/willow-waltz"
+   ],
+   "req-pd-fox": [
+    "Foxtrot",
+    "/foxtrot"
+   ],
+   "req-pd-aw": [
+    "American Waltz",
+    "/american-waltz"
+   ],
+   "req-pd-paso": [
+    "Paso Doble",
+    "/paso-doble"
+   ],
+   "req-pd-blues": [
+    "Blues",
+    "/blues"
+   ],
+   "req-pd-jr": [
+    "Westminster Waltz",
+    "/westminster-waltz"
+   ],
+   "req-pd-sr": [
+    "Golden Waltz",
+    "/golden-waltz"
+   ]
+  },
+  "pages": [
+   "pattern-dance-diagrams",
+   "pattern-dance-elements"
+  ]
+ }
+}

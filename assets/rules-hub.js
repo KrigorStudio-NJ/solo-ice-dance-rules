@@ -21,6 +21,8 @@
       try { scrollHints(root); } catch (e) { warn(e); }
       try { zoomFigures(root); } catch (e) { warn(e); }
       try { pageSearch(root); } catch (e) { warn(e); }
+      try { crossLinks(root); } catch (e) { warn(e); }
+      try { provenance(root); } catch (e) { warn(e); }
       try { search(root); } catch (e) { warn(e); }
       try { i18n(root); } catch (e) { warn(e); }
     }
@@ -145,9 +147,9 @@
       if (o.querySelector("div, p, ul, ol, table")) { o.classList.add("ks-i18n-block"); t.classList.add("ks-i18n-block"); }
       return t;
     }
-    var STOP = ".ks-rules-meta, .ks-rules-anchor";
+    var STOP = ".ks-rules-meta, .ks-rules-anchor, .ks-xl";
     function cellText(c) {
-      var x = c.cloneNode(true); x.querySelectorAll(".ks-rules-meta, .ks-ded-v").forEach(function (m) { m.remove(); });
+      var x = c.cloneNode(true); x.querySelectorAll(".ks-rules-meta, .ks-ded-v, .ks-xl").forEach(function (m) { m.remove(); });
       return norm(x.textContent);
     }
     function apply(d) {
@@ -476,6 +478,130 @@
     }
     check();
     window.addEventListener("resize", check);
+  }
+
+  /* ---------- cross-links between the two ISU documents (data/xlinks.json of the same release)
+     Requirements: element row (Spin, Step Sequence…) -> "Levels" link to the Levels chapter.
+     Levels chapter: "Required in" list of every category / segment that asks for this element. */
+  var XL = null;
+  function xlinks() {
+    if (!XL) XL = fetch(BASE + "data/xlinks.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return XL;
+  }
+  function bi(en, ru) { return '<span class="ks-i18n-o">' + en + '</span><span class="ks-i18n-t" lang="ru">' + ru + '</span>'; }
+  function crossLinks(root) {
+    if (!BASE) return;
+    var page = root.getAttribute("data-page") || "";
+    var isReq = /-requirements$/.test(page);
+    var CH = { "dance-edge-elements": 1, "dance-spins": 1, "step-sequences": 1, "one-foot-turns": 1, "twizzles": 1, "choreographic-elements": 1, "creative-dance-element": 1, "pattern-dance-elements": 1 };
+    if (!isReq && !CH[page]) return;
+    xlinks().then(function (d) {
+      var dir = "/solo-ice-dance-rules/";
+      if (isReq) {
+        Object.keys(d.req).forEach(function (id) {
+          var tr = document.getElementById(id); if (!tr || !root.contains(tr)) return;
+          var th = tr.querySelector("th"); if (!th || th.querySelector(".ks-xl")) return;
+          var ch = d.req[id], a = document.createElement("a");
+          a.className = "ks-xl"; a.href = dir + ch;
+          a.setAttribute("aria-label", "Levels for this element: " + d.chapters[ch] + " (Technical Rules and Level Requirements)");
+          a.innerHTML = bi("Levels", "Уровни") + '<span aria-hidden="true"> →</span>';
+          a.addEventListener("click", function () { track("select_content", { content_type: "xlink_levels", item_id: ch, search_page: page }); });
+          th.appendChild(a);
+        });
+      } else {
+        var rows = d.back[page]; if (!rows || root.querySelector(".ks-xreq")) return;
+        var head = root.querySelector(".ks-rules-head"); if (!head) return;
+        var box = document.createElement("aside"); box.className = "ks-xreq";
+        box.setAttribute("aria-label", "Where this element is required");
+        var html = '<p class="ks-xreq-h">' + bi("Required in competition", "Где требуется на соревнованиях") +
+          ' <span class="ks-xreq-src">· General Rules and Requirements v4.1</span></p><ul>';
+        var seen = {};
+        rows.forEach(function (x) {
+          var dup = seen[x.cat + x.seg]; seen[x.cat + x.seg] = 1;
+          html += '<li><a href="' + x.url + '">' + x.cat + ' <b>' + x.seg + '</b>' + (dup ? ' <span class="ks-xreq-l">· ' + x.label.replace(/</g, "&lt;") + '</span>' : "") + '</a></li>';
+        });
+        box.innerHTML = html + "</ul>";
+        box.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) track("select_content", { content_type: "xlink_requirements", item_id: page }); });
+        var after = root.querySelector(".ks-psearch") || head.querySelector(".ks-rules-lead") || head.lastChild;
+        after.parentNode.insertBefore(box, after.nextSibling);
+      }
+    }).catch(function (e) { warn(e); });
+  }
+
+  /* ---------- "verified" stamp, changelog (hub) and "report an inaccuracy" (data/meta.json of the same release) */
+  function fmtDate(iso, ru) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); if (!m) return iso || "";
+    var en = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var r = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+    return ru ? (+m[3]) + " " + r[m[2] - 1] + " " + m[1] : en[m[2] - 1] + " " + (+m[3]) + ", " + m[1];
+  }
+  function provenance(root) {
+    if (!BASE || root.querySelector(".ks-prov")) return;
+    var page = root.getAttribute("data-page") || "hub";
+    var foot = root.querySelector(".ks-rules-foot"); if (!foot) return;
+    fetch(BASE + "data/meta.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (m) {
+      var isReq = (m.requirementsPages || []).indexOf(page) > -1;
+      var docs = page === "hub" ? [m.documents.levels, m.documents.requirements] : [isReq ? m.documents.requirements : m.documents.levels];
+      var box = document.createElement("div"); box.className = "ks-prov";
+      var stamp = docs.map(function (d) {
+        return bi("Checked against the official ISU PDF <b>" + d.title + " v" + d.version + "</b> (" + fmtDate(d.issued) + ") on " + fmtDate(d.checked) + ".",
+                  "Сверено с официальным PDF ISU <b>" + d.title + " v" + d.version + "</b> (" + fmtDate(d.issued, true) + ") " + fmtDate(d.checked, true) + ".");
+      }).join("<br>");
+      box.innerHTML = '<p class="ks-prov-stamp"><span class="ks-prov-ico" aria-hidden="true">✓</span><span>' + stamp +
+        ' <span class="ks-prov-mon"></span></span></p>' +
+        '<p class="ks-prov-act"><a class="ks-prov-report" href="#">' + bi("Report an inaccuracy", "Сообщить о неточности") + '</a>' +
+        (page === "hub" ? "" : ' · <a href="/solo-ice-dance-rules#ks-changelog">' + bi("What’s new", "Что нового") + "</a>") + "</p>";
+      var rep = box.querySelector(".ks-prov-report");
+      rep.addEventListener("click", function (e) {
+        var where = location.origin + location.pathname;
+        var subj = "Rules Hub: inaccuracy on " + (page === "hub" ? "the hub" : page);
+        var body = "Page: " + where + "\nRule / section (if any): " + (location.hash || "—") + "\n\nWhat is wrong (please quote the ISU PDF page if you can):\n\n";
+        rep.href = "mailto:" + m.contact + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+        track("select_content", { content_type: "report_inaccuracy", item_id: location.hash || page, search_page: page });
+      });
+      var src = foot.querySelector(".ks-rules-source");
+      foot.insertBefore(box, src ? src.nextSibling : foot.firstChild);
+      if (page === "hub" && m.changelog && m.changelog.length) {
+        var cl = document.createElement("section"); cl.className = "ks-changelog"; cl.id = "ks-changelog";
+        cl.innerHTML = '<h2 class="ks-changelog-h">' + bi("What’s new", "Что нового") + "</h2><ol>" + m.changelog.map(function (c) {
+          return '<li><time datetime="' + c.date + '">' + bi(fmtDate(c.date), fmtDate(c.date, true)) + "</time> " + bi(c.en, c.ru) + "</li>";
+        }).join("") + "</ol>";
+        foot.parentNode.insertBefore(cl, foot);
+        if (location.hash === "#ks-changelog") cl.scrollIntoView();
+      }
+      studioLinks(root, page, m.studio);
+      /* daily ISU monitor (GitHub Action) — live state from the main branch, best effort */
+      if (m.monitor) fetch(m.monitor, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+        if (!s || !s.checked_at) return;
+        box.querySelector(".ks-prov-mon").innerHTML = bi("ISU document list auto-checked daily, last check " + fmtDate(s.checked_at) + ".",
+                                                         "Список документов ISU проверяется автоматически каждый день, последняя проверка " + fmtDate(s.checked_at, true) + ".");
+      }).catch(function () {});
+    }).catch(function (e) { warn(e); });
+  }
+
+  /* ---------- Krigor Studio links on pattern-dance pages (clearly marked as the studio's own material, not ISU) */
+  function studioLinks(root, page, st) {
+    if (!st || (st.pages || []).indexOf(page) < 0 || root.querySelector(".ks-studio")) return;
+    Object.keys(st.dances || {}).forEach(function (id) {
+      var sec = document.getElementById(id); if (!sec || !root.contains(sec)) return;
+      var d = st.dances[id], fig = sec.querySelector(".ks-rules-figure");
+      var p = document.createElement("p"); p.className = "ks-studio ks-studio--dance";
+      p.innerHTML = '<span class="ks-studio-tag">Krigor Studio</span> <a href="' + d[1] + '">' +
+        bi(d[0] + ": steps, chart and description", d[0] + ": шаги, схема и описание") + ' →</a>';
+      p.querySelector("a").addEventListener("click", function () { track("select_content", { content_type: "studio_dance", item_id: d[1], search_page: page }); });
+      (fig || sec.lastElementChild).insertAdjacentElement("afterend", p);
+    });
+    var foot = root.querySelector(".ks-rules-foot"); if (!foot) return;
+    var box = document.createElement("aside"); box.className = "ks-studio ks-studio--cta";
+    box.setAttribute("aria-label", "Krigor Studio");
+    box.innerHTML = '<p class="ks-studio-h">' + bi("Learning the Pattern Dances?", "Учите Pattern Dances?") + '</p><p>' +
+      bi("Krigor Studio coaches solo ice dance — from the first Pattern Dances to Junior and Senior.",
+         "Krigor Studio тренирует solo ice dance — от первых Pattern Dances до Junior и Senior.") +
+      '</p><p class="ks-studio-links"><a class="ks-studio-btn" href="' + st.lessons + '">' + bi("Solo ice dance lessons", "Занятия solo ice dance") + '</a> ' +
+      '<a href="' + st.charts + '">' + bi("All pattern dance charts", "Все схемы pattern dances") + ' →</a></p>' +
+      '<p class="ks-studio-note">' + bi("Studio material, not part of the ISU rules.", "Материалы студии, не часть правил ISU.") + "</p>";
+    box.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (a) track("select_content", { content_type: "studio_cta", item_id: a.getAttribute("href"), search_page: page }); });
+    foot.parentNode.insertBefore(box, foot);
   }
 
   /* ---------- compact "Search all rules" on chapter pages (the hub has its own full search box) */
