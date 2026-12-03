@@ -34,13 +34,21 @@ for L in spec["labels"]:
     cs = comps_in(box)
     for i in cs:
         mask[lab == i] = 1
+    if L.get("manual"):
+        # glyphs fused with other ink (e.g. underlined): explicit runs [[text, x0, x1], ...]
+        for run in L["manual"]:
+            t_, a_, b_ = run[:3]
+            fs_ = (run[3] if len(run) > 3 else L["cap"]) / 0.70
+            texts.append((dict(L, text=t_), "manual", (a_, b_, fs_)))
+        x, y, w, h = L["box"]; mask[y:y + h, x:x + w] = 1
+        continue
     if not cs:
         print("WARN no glyphs for", L["text"]); continue
     xs = sorted(cs, key=lambda i: st[i][0])
     if L.get("rotate"):
         texts.append((L, None, xs)); continue
     t = L["text"]
-    parts = t.split(" ", 1) if (" " in t and re.match(r"^\d+[ab]? ", t)) else [t]
+    parts = t.split(" ", 1) if (" " in t and re.match(r"^\d+[ab]? ", t) and not L.get("plain")) else [t]
     # split glyphs at the widest horizontal gap when there are two parts (number + code)
     groups = [xs]
     if len(parts) == 2:
@@ -55,13 +63,36 @@ for L in spec["labels"]:
 
 beat_caps = []
 for L, runs, xs in texts:
-    if runs and re.fullmatch(r"[0-9+]+", L["text"]) and len(L["text"]) <= 3:
+    if runs and runs != "manual" and re.fullmatch(r"[0-9+]+", L["text"]) and len(L["text"]) <= 3:
         beat_caps.append(max(st[i][3] for i in runs[0][1]))
 BEAT = float(np.median(beat_caps)) if beat_caps else None
 out = []
 for L, runs, xs in texts:
+    if runs == "manual" and L.get("rotate"):
+        a_, b_, fs_ = xs  # a_ = bottom y, b_ = top y (text reads upwards), baseline at L["base"] (x)
+        out.append('<g transform="translate(%.1f %.1f) rotate(-90)"><text x="0" y="0" font-size="%.1f" textLength="%.1f" lengthAdjust="spacingAndGlyphs">%s</text></g>'
+                   % (L["base"], a_, fs_, a_ - b_, html.escape(L["text"])))
+        continue
+    if runs == "manual":
+        a_, b_, fs_ = xs
+        wt_ = ' font-weight="700"' if spec.get("numbold") and re.fullmatch(r"\d+[ab]?", L["text"]) else ""
+        out.append('<text x="%.1f" y="%.1f" font-size="%.1f" textLength="%.1f" lengthAdjust="spacingAndGlyphs"%s%s>%s</text>'
+                   % (a_, L["base"], fs_, b_ - a_, wt_, ' text-decoration="underline"' if L.get("underline") else "", html.escape(L["text"])))
+        continue
     if runs is None:  # vertical text (JUDGES STAND), rotated -90, reads bottom -> top; one <text> per word
         words = L["text"].split()
+        if L.get("rotate") == 90:
+            ys = sorted(xs, key=lambda i: st[i][1])
+            gaps = sorted(((st[ys[k + 1]][1] - (st[ys[k]][1] + st[ys[k]][3]), k) for k in range(len(ys) - 1)), reverse=True)[:len(words) - 1]
+            cuts = sorted(k for _, k in gaps); chunks, a = [], 0
+            for c in cuts: chunks.append(ys[a:c + 1]); a = c + 1
+            chunks.append(ys[a:])
+            x0r = min(st[i][0] for i in xs); cap = max(st[i][0] + st[i][2] for i in xs) - x0r; fs = cap / 0.70
+            for word, ch in zip(words, chunks):
+                yt = min(st[i][1] for i in ch); yb = max(st[i][1] + st[i][3] for i in ch)
+                out.append('<g transform="translate(%.1f %.1f) rotate(90)"><text x="0" y="0" font-size="%.1f" textLength="%.1f" lengthAdjust="spacingAndGlyphs">%s</text></g>'
+                           % (x0r, yt, fs, yb - yt, html.escape(word)))
+            continue
         ys = sorted(xs, key=lambda i: -(st[i][1] + st[i][3]))
         gaps = sorted(((st[ys[k]][1] - (st[ys[k + 1]][1] + st[ys[k + 1]][3]), k) for k in range(len(ys) - 1)), reverse=True)[:len(words) - 1]
         cuts = sorted(k for _, k in gaps)
@@ -80,27 +111,36 @@ for L, runs, xs in texts:
         if ri == len(runs) - 1 and L.get("x1"): x1 = L["x1"]
         tops = [st[i][1] for i in g]; bots = [st[i][1] + st[i][3] for i in g]
         base = float(np.median(bots)) if len(g) > 2 else max(bots)
-        cap = max(st[i][3] for i in g)
+        hs = [st[i][3] for i in g]
+        if re.fullmatch(r"[0-9]+[ab]?", part):
+            cap = max(hs)
+        else:  # letters: ignore brackets/descenders (taller) and dots/hyphens (shorter)
+            big = sorted(h_ for h_ in hs if h_ >= 0.6 * max(hs)); cap = big[len(big) // 2]
         if BEAT and re.fullmatch(r"[0-9+]+", L["text"]) and len(L["text"]) <= 3:
             cap = BEAT
         if L.get("lower"): cap = cap / 0.72 * 0.70  # x-height-heavy words like "start"
         fs = cap / 0.70 * L.get("scale", 1)
-        out.append('<text x="%.1f" y="%.1f" font-size="%.1f" textLength="%.1f" lengthAdjust="spacingAndGlyphs">%s</text>'
-                   % (x0, base, fs, x1 - x0, html.escape(part)))
+        if L.get("base"): base = L["base"]
+        if L.get("cap"): fs = L["cap"] / 0.70
+        wt = ' font-weight="700"' if (spec.get("numbold") and ri == 0 and len(runs) == 2) or L.get("bold") else ""
+        out.append('<text x="%.1f" y="%.1f" font-size="%.1f" textLength="%.1f" lengthAdjust="spacingAndGlyphs"%s%s>%s</text>'
+                   % (x0, base, fs, x1 - x0, wt, ' text-decoration="underline"' if L.get("underline") else "", html.escape(part)))
 
 # geometry: remove every small component (glyphs, glyph fragments) that touches a label box
 gn, glab, gst, _ = cv2.connectedComponentsWithStats(geo_bw, 8)
 def touches(i, pad=6):
+    """small component that lies mostly (>50% of its bbox) inside a padded label box = glyph or glyph fragment"""
     x, y, w, h, _ = gst[i]
     for L in spec["labels"]:
         bx, by, bw_, bh = L["box"]
-        if x < bx + bw_ + pad and x + w > bx - pad and y < by + bh + pad and y + h > by - pad:
+        ix = min(x + w, bx + bw_ + pad) - max(x, bx - pad); iy = min(y + h, by + bh + pad) - max(y, by - pad)
+        if ix > 0 and iy > 0 and ix * iy > 0.5 * w * h:
             return True
     return False
 def inside(i, pad=8):
     x, y, w, h, _ = gst[i]
     return any(x >= L["box"][0] - pad and y >= L["box"][1] - pad and x + w <= L["box"][0] + L["box"][2] + pad and y + h <= L["box"][1] + L["box"][3] + pad for L in spec["labels"])
-small = [i for i in range(1, gn) if (gst[i][3] <= 75 and gst[i][2] <= 90 and touches(i)) or inside(i)]
+small = [i for i in range(1, gn) if (gst[i][3] <= 50 and gst[i][2] <= 64 and touches(i)) or inside(i)]
 drop = np.isin(glab, small).astype(np.uint8) | mask
 for L in spec["labels"]:
     if L.get("erase"):
@@ -126,7 +166,7 @@ svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" h
        '<rect width="100%%" height="100%%" fill="#fff"/>'
        '%s<g color="#231F20">%s</g>'
        '<g fill="#231F20" font-family="\'Myriad Pro\', \'Segoe UI\', \'Helvetica Neue\', Arial, sans-serif">%s</g></svg>'
-       % (W, H, W // 4, H // 4, html.escape(spec["title"]), html.escape(spec["desc"]), greybody, body.replace('pt"', '"'), "".join(out)))
+       % (W, H, W // 2, H // 2, html.escape(spec["title"]), html.escape(spec["desc"]), greybody, body.replace('pt"', '"'), "".join(out)))
 svg = re.sub(r"(\d+\.\d)\d+", r"\1", svg)
 open(name + ".svg", "w").write(svg)
 print(name + ".svg", len(svg), "bytes,", len(out), "text runs")

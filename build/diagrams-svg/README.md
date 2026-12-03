@@ -11,4 +11,10 @@ Source: official ISU PDF (Requirements v4.1), image bbox rendered at 8x (`<name>
 3. Check in a browser engine (librsvg ignores textLength):
    `python3 shot.py $PWD/<name>.svg out.png <w/4> <h/4> 4` and overlay with the source.
 
-Status: p32 (Westminster Waltz, A-Steps) — pilot.
+Status (3 Dec 2026): all 8 diagrams of Requirements v4.1 Appendix A redrawn and checked
+(p26 Willow Waltz, p27 Tango Fiesta, p28 Foxtrot, p29 American Waltz, p30 Paso Doble A+B,
+p31 Blues, p32 Westminster Waltz, p33 Golden Waltz). Output: assets/diagrams/pNN.svg.
+Per diagram: `python3 prep.py NN` (render + groups + sheets), `python3 ocr_groups.py pNN`,
+write spec_pNN.py (verified text; KEEP/MERGE/EXTRA), `python3 mk.py pNN`, `python3 build_svg.py pNN`,
+`python3 check.py pNN` (Chromium overlay). Thin beat marks that cannot be told from line
+ticks stay in the traced geometry (identical look).

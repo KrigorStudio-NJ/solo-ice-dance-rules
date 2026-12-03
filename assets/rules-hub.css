@@ -265,6 +265,7 @@
 .ks-zoom-stage { flex: 1; overflow: auto; display: flex; -webkit-overflow-scrolling: touch; }
 .ks-zoom-stage img { margin: auto; max-width: 100%; max-height: 100%; background: #fff; cursor: zoom-in; }
 .ks-zoom.is-full .ks-zoom-stage img { max-width: none; max-height: none; cursor: zoom-out; }
+.ks-zoom.is-full .ks-zoom-stage img[src$=".svg"] { width: max(1600px, 220%); height: auto; }
 html.ks-zoom-lock, html.ks-zoom-lock body { overflow: hidden; }
 @media print { .ks-zoom { display: none !important; } }
 .ks-rules-hub .ks-rules-figure figcaption { font-size: 13px; color: var(--ks-rules-muted); margin-top: 4px; }
