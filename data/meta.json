@@ -27,6 +27,11 @@
  "changelog": [
   {
    "date": "2026-12-03",
+   "en": "Category pages: Basic Novice, Intermediate Novice, Advanced Novice, Junior and Senior — everything for one category on one page. All Pattern Dance diagrams redrawn 1:1 as sharp vector graphics.",
+   "ru": "Страницы категорий: Basic Novice, Intermediate Novice, Advanced Novice, Junior и Senior — всё для одной категории на одной странице. Все схемы Pattern Dances перерисованы 1:1 в чёткую векторную графику."
+  },
+  {
+   "date": "2026-12-03",
    "en": "Pattern Dance diagrams re-rendered from the official PDF in higher resolution, tap to zoom. Deduction chart: the value is shown next to each case. Links between Requirements and Levels. Daily automatic check of the ISU document list.",
    "ru": "Схемы Pattern Dances заново взяты из официального PDF в высоком разрешении, увеличиваются по тапу. В таблице вычетов значение показано рядом с каждым случаем. Ссылки между Requirements и Levels. Ежедневная автоматическая проверка списка документов ISU."
   },
@@ -47,7 +52,19 @@
   "dances": {},
   "pages": [
    "pattern-dance-diagrams",
-   "pattern-dance-elements"
+   "pattern-dance-elements",
+   "basic-novice",
+   "intermediate-novice",
+   "advanced-novice",
+   "junior",
+   "senior"
   ]
- }
+ },
+ "categoryPages": [
+  "basic-novice",
+  "intermediate-novice",
+  "advanced-novice",
+  "junior",
+  "senior"
+ ]
 }

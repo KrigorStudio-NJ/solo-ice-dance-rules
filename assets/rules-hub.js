@@ -5,7 +5,7 @@
   var SELF = (document.currentScript && document.currentScript.src) || "";
   var BASE = SELF.replace(/assets\/rules-hub(\.min)?\.js(\?.*)?$/, "");
   /* pages that have a Russian translation in data/i18n/<page>.ru.json */
-  var I18N_PAGES = { "twizzles": 1, "basic-principles": 1, "pattern-dance-elements": 1, "dance-spins": 1, "dance-edge-elements": 1, "step-sequences": 1, "one-foot-turns": 1, "choreographic-elements": 1, "creative-dance-element": 1, "falls-illegal-elements": 1, "appendix-a": 1, "appendix-b": 1, "competition-requirements": 1, "novice-requirements": 1, "junior-requirements": 1, "senior-requirements": 1, "goe-program-components": 1, "deductions-symbols": 1, "pattern-dance-diagrams": 1 };
+  var I18N_PAGES = { "twizzles": 1, "basic-principles": 1, "pattern-dance-elements": 1, "dance-spins": 1, "dance-edge-elements": 1, "step-sequences": 1, "one-foot-turns": 1, "choreographic-elements": 1, "creative-dance-element": 1, "falls-illegal-elements": 1, "appendix-a": 1, "appendix-b": 1, "competition-requirements": 1, "novice-requirements": 1, "junior-requirements": 1, "senior-requirements": 1, "goe-program-components": 1, "deductions-symbols": 1, "pattern-dance-diagrams": 1, "basic-novice": 1, "intermediate-novice": 1, "advanced-novice": 1, "junior": 1, "senior": 1 };
 
   function init() {
     var roots = document.querySelectorAll("[data-rules-hub]:not([data-ks-init])");
@@ -492,7 +492,7 @@
   function crossLinks(root) {
     if (!BASE) return;
     var page = root.getAttribute("data-page") || "";
-    var isReq = /-requirements$/.test(page);
+    var isReq = /-requirements$/.test(page) || root.hasAttribute("data-ks-category");
     var CH = { "dance-edge-elements": 1, "dance-spins": 1, "step-sequences": 1, "one-foot-turns": 1, "twizzles": 1, "choreographic-elements": 1, "creative-dance-element": 1, "pattern-dance-elements": 1 };
     if (!isReq && !CH[page]) return;
     xlinks().then(function (d) {
@@ -541,7 +541,8 @@
     var foot = root.querySelector(".ks-rules-foot"); if (!foot) return;
     fetch(BASE + "data/meta.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (m) {
       var isReq = (m.requirementsPages || []).indexOf(page) > -1;
-      var docs = page === "hub" ? [m.documents.levels, m.documents.requirements] : [isReq ? m.documents.requirements : m.documents.levels];
+      var both = page === "hub" || root.hasAttribute("data-ks-category");
+      var docs = both ? [m.documents.levels, m.documents.requirements] : [isReq ? m.documents.requirements : m.documents.levels];
       var box = document.createElement("div"); box.className = "ks-prov";
       var stamp = docs.map(function (d) {
         return bi("Checked against the official ISU PDF <b>" + d.title + " v" + d.version + "</b> (" + fmtDate(d.issued) + ") on " + fmtDate(d.checked) + ".",
