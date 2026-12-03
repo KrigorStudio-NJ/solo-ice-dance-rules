@@ -13,10 +13,8 @@ import argparse, hashlib, html, json, logging, os, re, sys, time, urllib.parse, 
 from datetime import datetime, timezone
 
 SOURCES = [
-    # page with the "Related Documents" list for Solo Ice Dance
-    {"id": "isu-solo-ice-dance", "url": "https://www.isu.org/figure-skating/events/solo-ice-dance", "filter": None},
-    # ISU Communications: keep only Ice Dance / Solo entries
-    {"id": "isu-communications", "url": "https://www.isu.org/isu-communications/", "filter": r"solo|ice dance|pattern dance"},
+    # ISU fan site, Solo Ice Dance page: "Documents" block (server-rendered Next.js, links are in the HTML)
+    {"id": "isu-skating-solo-ice-dance", "url": "https://isu-skating.com/en/figure-skating/events/solo-ice-dance/", "filter": r"solo"},
 ]
 UA = "Mozilla/5.0 (compatible; KrigorStudio-RulesMonitor/1.0; +https://www.krigorstudio.com/solo-ice-dance-rules)"
 TIMEOUT, RETRIES = 30, 3
@@ -37,24 +35,19 @@ def fetch(url):
     raise RuntimeError("could not fetch %s: %s" % (url, last))
 
 
-A_RE = re.compile(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.I | re.S)
-TAG_RE = re.compile(r"<[^>]+>")
+PDF_RE = re.compile(r'https://[a-z0-9.-]+/isudamcontainer/[^"\'<>\\\s]+?\.pdf', re.I)
 
 
 def pdf_links(page_html, base, flt):
+    """Every ISU document URL on the page (anchors and embedded page data), optionally filtered by file name."""
     out = {}
-    for href, inner in A_RE.findall(page_html):
-        href = html.unescape(href).strip()
-        if ".pdf" not in href.lower():
-            continue
-        url = urllib.parse.urljoin(base, href)
-        if not url.startswith("https://"):
-            continue
-        text = re.sub(r"\s+", " ", html.unescape(TAG_RE.sub(" ", inner))).strip()
+    for url in PDF_RE.findall(html.unescape(page_html)):
         name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
-        if flt and not re.search(flt, text + " " + name, re.I):
+        if flt and not re.search(flt, name, re.I):
             continue
-        out[url] = {"text": text[:200], "file": name[:200]}
+        # human title: ISU file names are "Title-Words-<upload id>-<n>.pdf"
+        title = re.sub(r"-\d{6,}-\d+\.pdf$|\.pdf$", "", name, flags=re.I).replace("-", " ")
+        out[url] = {"text": title[:200], "file": name[:200]}
     return out
 
 
