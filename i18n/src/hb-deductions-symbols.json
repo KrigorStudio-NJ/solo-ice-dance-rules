@@ -1,0 +1,214 @@
+{
+ "slug": "hb-deductions-symbols",
+ "h1": "Deductions, Responsibilities and Protocol Symbols",
+ "headings": {
+  "ded": "Chapter 4 — Deductions & Responsibilities",
+  "ded-1": "1. Referee Responsibilities",
+  "ded-2": "2. Majority Deductions (Referee + Judges)",
+  "ded-3": "3. Technical Panel Responsibilities",
+  "ded-4": "4. Responsibility Matrix",
+  "ded-5": "5. Practical Competition Guidance",
+  "ded-q": "Quick Reference",
+  "sym": "Chapter 5 — Symbols & Protocol",
+  "sym-1": "Official Symbols",
+  "sym-2": "Practical Interpretation",
+  "sym-3": "Officials' Reminder"
+ },
+ "items": [
+  {
+   "id": "ded-1-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Program time violations."
+  },
+  {
+   "id": "ded-1-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Tempo violations in Rhythm Dance."
+  },
+  {
+   "id": "ded-1-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Late starts and interruptions."
+  },
+  {
+   "id": "ded-1-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Lift duration deductions."
+  },
+  {
+   "id": "ded-1-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Verification and application of referee deductions."
+  },
+  {
+   "id": "ded-2-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Music requirement violations."
+  },
+  {
+   "id": "ded-2-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Costume / Prop violations."
+  },
+  {
+   "id": "ded-2-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Violations of choreographic restrictions."
+  },
+  {
+   "id": "ded-3-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Identify Elements and their level"
+  },
+  {
+   "id": "ded-3-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Identify Falls."
+  },
+  {
+   "id": "ded-3-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Call Illegal Elements / Movements / Poses."
+  },
+  {
+   "id": "ded-3-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Identify Extra Elements (ExEl)."
+  },
+  {
+   "id": "ded-3-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Authorize symbols and technical calls."
+  },
+  {
+   "id": "ded-5-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Know which official is responsible before applying a deduction."
+  },
+  {
+   "id": "ded-5-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Do not duplicate deductions."
+  },
+  {
+   "id": "ded-5-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Separate GOE decisions from mandatory deductions."
+  },
+  {
+   "id": "ded-5-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Apply identical standards to every team."
+  },
+  {
+   "id": "ded-q-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>When in doubt, first determine WHO is responsible (Referee, Judges, Technical Panel), then apply the deduction or evaluation according to the responsibility matrix.</p>"
+  },
+  {
+   "id": "sym-2-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "<strong>e:</strong> Do NOT change the quality assessment. Establish the GOE, then reduce it by one grade."
+  },
+  {
+   "id": "sym-2-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "<strong>ExEl:</strong> Extra elements receive the prescribed deduction in addition to technical identification."
+  },
+  {
+   "id": "sym-2-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "<strong>F / Fx:</strong> Falls influence both deductions and GOE evaluation."
+  },
+  {
+   "id": "sym-2-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "<strong>Asterisk (*):</strong> The element receives no value but no deduction."
+  },
+  {
+   "id": "sym-2-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "<strong>S:</strong> Always verify if hold/contact requirements were fulfilled."
+  },
+  {
+   "id": "sym-3-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The protocol symbols are not only technical annotations; they directly influence GOE evaluation. Judges should immediately recognize every symbol appearing on their screen and understand its effect on the final score.</p>"
+  }
+ ],
+ "cells": [
+  "Situation",
+  "Referee",
+  "Judges",
+  "Technical Panel",
+  "<p>Program time</p>",
+  "<p>✔</p>",
+  "<p>Tempo Specification</p>",
+  "<p>Interruption</p>",
+  "<p>Up to three (3) minutes interruption</p>",
+  "<p>Late Start</p>",
+  "<p>Part of the costume / decoration fall on the ice</p>",
+  "<p>GOE</p>",
+  "<p>Components</p>",
+  "<p>Illegal Element</p>",
+  "<p>Fall deduction</p>",
+  "<p>Music violation</p>",
+  "<p>Costume / prop</p>",
+  "<p>Choreo restriction</p>",
+  "<p>Lift duration</p>",
+  "Symbol",
+  "Meaning",
+  "Judge / Official Action",
+  "<p>Level reduced by 1</p>",
+  "<p>Recognize interrupted Pattern Dance Element</p>",
+  "<p>Level reduced by 2</p>",
+  "<p>Long interruption in Pattern Dance Element</p>",
+  "<p>Extended Lift</p>",
+  "<p>Referee applies deduction</p>",
+  "<p>ExEl</p>",
+  "<p>Extra Element</p>",
+  "<p>Technical Panel identifies; deduction applied</p>",
+  "<p>*</p>",
+  "<p>No value</p>",
+  "<p>Technical Panel applies</p><p>Element not according to the requirements</p>",
+  "<p>F</p>",
+  "<p>Fall</p>",
+  "<p>Fx</p>",
+  "<p>Multiple Falls</p>",
+  "<p>Each fall deducted</p>",
+  "<p>S</p>",
+  "<p>Level reduction for hold/contact error</p>",
+  "<p>Technical Panel applies</p>",
+  "<p>e</p>",
+  "<p>Error in Choreographic Element</p>",
+  "<p>Judge reduces established GOE by one grade (max +4)</p>"
+ ],
+ "other": [
+  "Editorial corrections (1)"
+ ],
+ "lead": "Chapters 4–5: who applies which deduction (Referee, Judges, Technical Panel), the responsibility matrix, and what each protocol symbol means for the GOE."
+}

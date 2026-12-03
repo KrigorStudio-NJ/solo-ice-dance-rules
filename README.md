@@ -64,3 +64,19 @@ Obvious typos are corrected on the site; each page lists its corrections in an "
 ## Notice
 
 Unofficial reference; the official ISU wording always prevails. See [NOTICE.md](NOTICE.md).
+
+## ISU Ice Dance Handbooks 2026/27 (`/ice-dance-handbooks`)
+
+A second section built with the same CSS/JS: the ISU *Handbook for Judges and Referees — Ice Dance 2026/27*
+and the *Handbook for Ice Dance Technical Panel 2026/27* (isu.org → Figure Skating Rules → Handbooks Ice Dance).
+
+| Path | What it is |
+|---|---|
+| `build/handbooks-2026-27/content.py` | Transcription of both handbooks (11 chapter pages) + editorial corrections |
+| `build/handbooks-2026-27/build.py` | `KS_COMMIT=<commit> python3 build.py` → `dist/body/<slug>.html` (one Code Block each), `dist/hub.html`, `data/handbooks-index.json` |
+| `assets/handbooks/*.webp` | Pattern diagrams extracted from the ISU PDFs (© ISU, credited on the page) |
+| `i18n/tr/_hb_ru.py`, `i18n/build_hb.py` | Russian translation + plain-language notes → `data/i18n/hb-<slug>.ru.json` |
+
+Pages carry `data-ks-section="handbooks"`, `data-ks-doc="jr|tp|both"` and `data-page="hb-<slug>"`; the JS then uses
+`data/handbooks-index.json` for search, `documents.handbook-jr/-tp` and `handbooksChangelog` from `data/meta.json`.
+The ISU monitor also watches the Handbooks Ice Dance page.

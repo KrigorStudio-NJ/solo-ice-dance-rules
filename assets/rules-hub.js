@@ -5,7 +5,9 @@
   var SELF = (document.currentScript && document.currentScript.src) || "";
   var BASE = SELF.replace(/assets\/rules-hub(\.min)?\.js(\?.*)?$/, "");
   /* pages that have a Russian translation in data/i18n/<page>.ru.json */
-  var I18N_PAGES = { "twizzles": 1, "basic-principles": 1, "pattern-dance-elements": 1, "dance-spins": 1, "dance-edge-elements": 1, "step-sequences": 1, "one-foot-turns": 1, "choreographic-elements": 1, "creative-dance-element": 1, "falls-illegal-elements": 1, "appendix-a": 1, "appendix-b": 1, "competition-requirements": 1, "novice-requirements": 1, "junior-requirements": 1, "senior-requirements": 1, "goe-program-components": 1, "deductions-symbols": 1, "pattern-dance-diagrams": 1, "basic-novice": 1, "intermediate-novice": 1, "advanced-novice": 1, "junior": 1, "senior": 1 };
+  var I18N_PAGES = { "twizzles": 1, "basic-principles": 1, "pattern-dance-elements": 1, "dance-spins": 1, "dance-edge-elements": 1, "step-sequences": 1, "one-foot-turns": 1, "choreographic-elements": 1, "creative-dance-element": 1, "falls-illegal-elements": 1, "appendix-a": 1, "appendix-b": 1, "competition-requirements": 1, "novice-requirements": 1, "junior-requirements": 1, "senior-requirements": 1, "goe-program-components": 1, "deductions-symbols": 1, "pattern-dance-diagrams": 1, "basic-novice": 1, "intermediate-novice": 1, "advanced-novice": 1, "junior": 1, "senior": 1,
+    /* ISU Ice Dance Handbooks 2026/27 (/ice-dance-handbooks) */
+    "hb-calling-procedures": 1, "hb-code-of-ethics": 1, "hb-competition-quick-reference": 1, "hb-deductions-symbols": 1, "hb-event-referee": 1, "hb-goe-evaluation": 1, "hb-junior-senior-overview": 1, "hb-novice-overview": 1, "hb-novice-pattern-dances": 1, "hb-program-components": 1, "hb-technical-panel-code-of-ethics": 1 };
 
   function init() {
     var roots = document.querySelectorAll("[data-rules-hub]:not([data-ks-init])");
@@ -539,38 +541,44 @@
     if (!BASE || root.querySelector(".ks-prov")) return;
     var page = root.getAttribute("data-page") || "hub";
     var foot = root.querySelector(".ks-rules-foot"); if (!foot) return;
+    var hb = root.getAttribute("data-ks-section") === "handbooks";
     fetch(BASE + "data/meta.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (m) {
       var isReq = (m.requirementsPages || []).indexOf(page) > -1;
       var both = page === "hub" || root.hasAttribute("data-ks-category");
       var docs = both ? [m.documents.levels, m.documents.requirements] : [isReq ? m.documents.requirements : m.documents.levels];
+      var hbDoc = root.getAttribute("data-ks-doc");
+      if (hb) docs = hbDoc === "both" ? [m.documents["handbook-jr"], m.documents["handbook-tp"]] : [m.documents["handbook-" + hbDoc]];
+      var isHub = page === "hub" || page === "hb-hub", hubUrl = hb ? "/ice-dance-handbooks" : "/solo-ice-dance-rules";
+      var changelog = hb ? m.handbooksChangelog : m.changelog;
       var box = document.createElement("div"); box.className = "ks-prov";
       var stamp = docs.map(function (d) {
-        return bi("Checked against the official ISU PDF <b>" + d.title + " v" + d.version + "</b> (" + fmtDate(d.issued) + ") on " + fmtDate(d.checked) + ".",
-                  "Сверено с официальным PDF ISU <b>" + d.title + " v" + d.version + "</b> (" + fmtDate(d.issued, true) + ") " + fmtDate(d.checked, true) + ".");
+        var v = d.version ? " v" + d.version : "";
+        return bi("Checked against the official ISU PDF <b>" + d.title + v + "</b> (" + fmtDate(d.issued) + ") on " + fmtDate(d.checked) + ".",
+                  "Сверено с официальным PDF ISU <b>" + d.title + v + "</b> (" + fmtDate(d.issued, true) + ") " + fmtDate(d.checked, true) + ".");
       }).join("<br>");
       box.innerHTML = '<p class="ks-prov-stamp"><span class="ks-prov-ico" aria-hidden="true">✓</span><span>' + stamp +
         ' <span class="ks-prov-mon"></span></span></p>' +
         '<p class="ks-prov-act"><a class="ks-prov-report" href="#">' + bi("Report an inaccuracy", "Сообщить о неточности") + '</a>' +
-        (page === "hub" ? "" : ' · <a href="/solo-ice-dance-rules#ks-changelog">' + bi("What’s new", "Что нового") + "</a>") + "</p>";
+        (isHub ? "" : ' · <a href="' + hubUrl + '#ks-changelog">' + bi("What’s new", "Что нового") + "</a>") + "</p>";
       var rep = box.querySelector(".ks-prov-report");
       rep.addEventListener("click", function (e) {
         var where = location.origin + location.pathname;
-        var subj = "Rules Hub: inaccuracy on " + (page === "hub" ? "the hub" : page);
+        var subj = (hb ? "ISU Ice Dance Handbooks" : "Rules Hub") + ": inaccuracy on " + (isHub ? "the hub" : page);
         var body = "Page: " + where + "\nRule / section (if any): " + (location.hash || "—") + "\n\nWhat is wrong (please quote the ISU PDF page if you can):\n\n";
         rep.href = "mailto:" + m.contact + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
         track("select_content", { content_type: "report_inaccuracy", item_id: location.hash || page, search_page: page });
       });
       var src = foot.querySelector(".ks-rules-source");
       foot.insertBefore(box, src ? src.nextSibling : foot.firstChild);
-      if (page === "hub" && m.changelog && m.changelog.length) {
+      if (isHub && changelog && changelog.length) {
         var cl = document.createElement("section"); cl.className = "ks-changelog"; cl.id = "ks-changelog";
-        cl.innerHTML = '<h2 class="ks-changelog-h">' + bi("What’s new", "Что нового") + "</h2><ol>" + m.changelog.map(function (c) {
+        cl.innerHTML = '<h2 class="ks-changelog-h">' + bi("What’s new", "Что нового") + "</h2><ol>" + changelog.map(function (c) {
           return '<li><time datetime="' + c.date + '">' + bi(fmtDate(c.date), fmtDate(c.date, true)) + "</time> " + bi(c.en, c.ru) + "</li>";
         }).join("") + "</ol>";
         foot.parentNode.insertBefore(cl, foot);
         if (location.hash === "#ks-changelog") cl.scrollIntoView();
       }
-      studioLinks(root, page, m.studio);
+      if (!hb) studioLinks(root, page, m.studio);
       /* the ISU text of 1.9 says the SOV "will be published": it is — link it where 1.9 appears */
       var sov = m.documents.sov, s19 = sov && document.getElementById("req-1-9");
       if (s19 && root.contains(s19) && !s19.querySelector(".ks-sov")) {
@@ -621,14 +629,16 @@
     var head = root.querySelector(".ks-rules-head"); var h1 = head && head.querySelector("h1");
     if (!h1) return;
     var w = document.createElement("div"); w.className = "ks-psearch"; w.setAttribute("data-open", "false");
+    var hbs = root.getAttribute("data-ks-section") === "handbooks";
+    var IDX = hbs ? "data/handbooks-index.json" : "data/search-index.json", LBL = hbs ? "Search the handbooks" : "Search all rules";
     w.innerHTML =
       '<button type="button" class="ks-psearch-open" aria-expanded="false" aria-controls="ks-psearch-panel">' +
         '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-        '<span>Search all rules</span><kbd aria-hidden="true">/</kbd></button>' +
+        '<span>' + LBL + '</span><kbd aria-hidden="true">/</kbd></button>' +
       '<div class="ks-psearch-panel" id="ks-psearch-panel" hidden>' +
-        '<div class="ks-rules-search ks-rules-search--page" role="search" data-ks-compact data-ks-index="' + BASE + 'data/search-index.json">' +
-          '<div class="ks-psearch-bar"><label for="ks-rules-q" class="ks-rules-sr">Search all rules</label>' +
-          '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search all rules: elements, codes, levels…" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
+        '<div class="ks-rules-search ks-rules-search--page" role="search" data-ks-compact data-ks-index="' + BASE + IDX + '">' +
+          '<div class="ks-psearch-bar"><label for="ks-rules-q" class="ks-rules-sr">' + LBL + '</label>' +
+          '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="' + (hbs ? "Search the handbooks: GOE, Key Point, review…" : "Search all rules: elements, codes, levels…") + '" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
           '<button type="button" class="ks-psearch-close" aria-label="Close search">×</button></div>' +
           '<p class="ks-psearch-hint" lang="ru">Поиск — по английскому тексту ISU: вводите термины, например twizzle, ChSt, Level 4.</p>' +
           '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p>' +

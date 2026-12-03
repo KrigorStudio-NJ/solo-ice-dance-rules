@@ -1,0 +1,375 @@
+{
+ "slug": "hb-program-components",
+ "h1": "Program Components — Practical Evaluation Guide",
+ "headings": {
+  "pc": "Practical Guidelines for Evaluating Program Components",
+  "pc-key": "Key Principles",
+  "pc-prev": "Using Previous Marks on the same competition segment",
+  "pc-adv": "Practical Advice for Judges",
+  "pc-msg": "Key Message",
+  "pc-co": "Composition — Practical Evaluation Guide",
+  "pc-co-strong": "Characteristics of Stronger Couples",
+  "pc-co-weak": "Characteristics of Weaker Couples",
+  "pc-co-focus": "Judge's Focus",
+  "pc-co-keys": "Key Takeaways",
+  "pc-pr": "Presentation — Practical Evaluation Guide",
+  "pc-pr-purpose": "Purpose",
+  "pc-pr-strong": "Characteristics of Stronger Couples",
+  "pc-pr-weak": "Characteristics of Weaker Couples",
+  "pc-pr-focus": "Judge's Focus",
+  "pc-pr-keys": "Key Takeaways",
+  "pc-ss": "Skating Skills — Practical Evaluation Guide",
+  "pc-ss-purpose": "Purpose",
+  "pc-ss-strong": "Characteristics of Stronger Couples",
+  "pc-ss-weak": "Characteristics of Weaker Couples",
+  "pc-ss-focus": "Judge's Focus",
+  "pc-ss-keys": "Key Takeaways"
+ },
+ "items": [
+  {
+   "id": "pc-key-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Build each Program Component mark from the quality actually demonstrated during the performance."
+  },
+  {
+   "id": "pc-key-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Evaluate the complete program and consider both strengths and weaker sections."
+  },
+  {
+   "id": "pc-key-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Account for gaps where quality criteria are only demonstrated occasionally."
+  },
+  {
+   "id": "pc-key-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Differentiate couples according to what they actually performed rather than reputation or expectations."
+  },
+  {
+   "id": "pc-key-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Base every mark on the published criteria and observable evidence."
+  },
+  {
+   "id": "pc-prev-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Previous couple marks may be checked only as a consistency reference. They help establish appropriate differences between performances, but must never be used to predetermine ranking or placement.</p>"
+  },
+  {
+   "id": "pc-adv-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Recognize each criteria while the program is performed."
+  },
+  {
+   "id": "pc-adv-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Understand every criteria before judging, unknown criteria cannot be evaluated consistently."
+  },
+  {
+   "id": "pc-adv-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Be fair to every athlete – an unjustified gift to one competitor disadvantages another."
+  },
+  {
+   "id": "pc-adv-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Do not hesitate to reward outstanding performances regardless of reputation."
+  },
+  {
+   "id": "pc-adv-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Likewise, do not hesitate to use lower scores when justified."
+  },
+  {
+   "id": "pc-adv-i6",
+   "lvl": "0",
+   "label": "•",
+   "en": "Use the complete scoring range from 0.25 to 10.00 whenever appropriate."
+  },
+  {
+   "id": "pc-msg-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Consistent, objective and criteria-based judging provides clear feedback to athletes and ensures fair competition. Judges should compare performances only to identify the correct differences in quality, never to establish rankings.</p>"
+  },
+  {
+   "id": "pc-co-strong-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Easily demonstrate correct phrasing by starting and ending elements to match the phrasing of the music."
+  },
+  {
+   "id": "pc-co-strong-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Use a variety of holds with more closed positions and create interesting movement patterns on the ice."
+  },
+  {
+   "id": "pc-co-strong-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Demonstrate complex designs and equally share responsibility for creating a program that feels organic and complete from start to finish."
+  },
+  {
+   "id": "pc-co-strong-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Maximize reach and extensions while confidently using different levels and the full ice surface."
+  },
+  {
+   "id": "pc-co-weak-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Execute elements and movements without a true relationship to the musical structure."
+  },
+  {
+   "id": "pc-co-weak-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Skate predominantly side by side with mostly open holds and simple transitions."
+  },
+  {
+   "id": "pc-co-weak-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Place elements repeatedly in the same areas of the ice surface."
+  },
+  {
+   "id": "pc-co-weak-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Skate one-dimensionally without maximizing extensions or use of space."
+  },
+  {
+   "id": "pc-co-weak-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Leave noticeable gaps that reduce the clarity and continuity of the composition."
+  },
+  {
+   "id": "pc-co-focus-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Assess how choreography is structured in relation to the music."
+  },
+  {
+   "id": "pc-co-focus-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Evaluate use of space, movement patterns and variety of holds."
+  },
+  {
+   "id": "pc-co-focus-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Consider whether the program appears complete, balanced and organically connected."
+  },
+  {
+   "id": "pc-co-keys-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Composition should support and enhance the musical structure."
+  },
+  {
+   "id": "pc-co-keys-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Programs should demonstrate variety, balance and effective use of the ice surface."
+  },
+  {
+   "id": "pc-pr-purpose-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Presentation evaluates how effectively the couple communicates the character, style and emotional content of the music through their performance. Judges should evaluate the overall impression created throughout the entire program.</p>"
+  },
+  {
+   "id": "pc-pr-strong-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Equally embody the piece of music and radiate its character and style."
+  },
+  {
+   "id": "pc-pr-strong-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Portray an organic feeling of surrendering to the music, as if the music itself is guiding their movement."
+  },
+  {
+   "id": "pc-pr-strong-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Demonstrate a strong connection and intimacy between the partners."
+  },
+  {
+   "id": "pc-pr-strong-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Establish meaningful eye contact with each other and, when appropriate, with the audience."
+  },
+  {
+   "id": "pc-pr-weak-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Show an unequal understanding of the music, character and style."
+  },
+  {
+   "id": "pc-pr-weak-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Skate through the music rather than to the music."
+  },
+  {
+   "id": "pc-pr-weak-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Execute choreography mechanically without fully understanding its purpose."
+  },
+  {
+   "id": "pc-pr-weak-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Avoid direct eye contact and demonstrate limited connection with each other or with the audience."
+  },
+  {
+   "id": "pc-pr-focus-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>When evaluating Presentation, judges should concentrate on the quality of communication, the authenticity of the performance, the connection between the partners, and the ability of the couple to project the intended character consistently throughout the program.</p>"
+  },
+  {
+   "id": "pc-pr-keys-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Evaluate the overall quality of communication rather than isolated moments."
+  },
+  {
+   "id": "pc-pr-keys-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Strong presentation combines musical understanding, emotional commitment and partnership."
+  },
+  {
+   "id": "pc-pr-keys-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Connection between the skaters is a key indicator of quality."
+  },
+  {
+   "id": "pc-pr-keys-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Presentation should remain consistent from the beginning to the end of the performance."
+  },
+  {
+   "id": "pc-ss-purpose-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>This chapter summarizes the practical evaluation principles for the Skating Skills Program Component, focusing on the characteristics that distinguish stronger and weaker performances.</p>"
+  },
+  {
+   "id": "pc-ss-strong-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Both partners demonstrate equal skating ability and quality."
+  },
+  {
+   "id": "pc-ss-strong-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Easy balance, secure one-foot skating and confident multi-directional skating."
+  },
+  {
+   "id": "pc-ss-strong-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Clear and precise skating with deep edges and effective knee action."
+  },
+  {
+   "id": "pc-ss-strong-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Quiet, effortless flow and glide across the ice."
+  },
+  {
+   "id": "pc-ss-weak-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Unequal skating abilities between the partners."
+  },
+  {
+   "id": "pc-ss-weak-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Predominantly two-foot skating and limited skating directions."
+  },
+  {
+   "id": "pc-ss-weak-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Shallow or flat edges with reliance on simple crossovers."
+  },
+  {
+   "id": "pc-ss-weak-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Skating appears laboured, loud and scratchy, lacking effortless glide."
+  },
+  {
+   "id": "pc-ss-focus-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Assess the overall quality and equality of skating skills throughout the program."
+  },
+  {
+   "id": "pc-ss-focus-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Observe edge quality, balance, control, flow and glide."
+  },
+  {
+   "id": "pc-ss-focus-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Evaluate efficiency of movement rather than difficulty alone."
+  },
+  {
+   "id": "pc-ss-focus-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Consider whether both partners contribute equally to the skating quality."
+  },
+  {
+   "id": "pc-ss-keys-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Strong skating skills provide the technical foundation for all other program components."
+  },
+  {
+   "id": "pc-ss-keys-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Effortless skating, deep edges and equal partner quality are indicators of higher marks."
+  },
+  {
+   "id": "pc-ss-keys-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Visible effort, shallow edges and imbalance between partners should reduce the mark."
+  }
+ ],
+ "cells": [],
+ "other": [],
+ "lead": "Chapter 3: key principles, using previous marks, and what separates stronger and weaker couples in Composition, Presentation and Skating Skills."
+}

@@ -1,0 +1,140 @@
+{
+ "slug": "hb-competition-quick-reference",
+ "h1": "Competition Quick Reference for Judges",
+ "headings": {
+  "cqr-1": "Silent Stand Protocol",
+  "cqr-2": "Dos and Don’ts – the Judges’ objective filter",
+  "cqr-3": "Mandatory Meetings",
+  "cqr-4": "Judging",
+  "cqr-5": "Common Mistakes to Avoid",
+  "cqr-6": "Quick Reference re GOE evaluation"
+ },
+ "items": [
+  {
+   "id": "cqr-1-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Digital isolation – all electronic devices must be switched off"
+  },
+  {
+   "id": "cqr-1-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Mark independently"
+  },
+  {
+   "id": "cqr-1-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Do not discuss with another judge"
+  },
+  {
+   "id": "cqr-1-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Do not indicate errors by action or sound"
+  },
+  {
+   "id": "cqr-1-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Do not look at marks inputted by neighboring Judges"
+  },
+  {
+   "id": "cqr-1-i6",
+   "lvl": "0",
+   "label": "•",
+   "en": "Do not use previously prepared marks or notes from past scores"
+  },
+  {
+   "id": "cqr-2-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Judges must disregard public applause"
+  },
+  {
+   "id": "cqr-2-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Do not show bias on any grounds"
+  },
+  {
+   "id": "cqr-2-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Always be completely impartial"
+  },
+  {
+   "id": "cqr-2-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "<p>Protect the integrity of the Event</p><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Through knowledge of current ISU Rules, Handbooks, Communications and Q&amp;As</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Adherence to the ISU Code of Ethics</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Maintaining satisfactory eyesight, hearing and general physical condition</div></li></ul>"
+  },
+  {
+   "id": "cqr-2-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "<p>Strict prohibitions</p><ul class=\"ks-rules-list\"><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Serving as a TV commentator or communicating with Media</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Acting as a Team Leader</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Discussing marks with anyone except the authorized personnel</div></li><li class=\"ks-rules-li ks-rules-bullet\" data-level=\"0\"><span aria-hidden=\"true\" class=\"ks-rules-label\">•</span><div class=\"ks-rules-body\">Making negative public comments regarding the Event</div></li></ul>"
+  },
+  {
+   "id": "cqr-3-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Initial Judges Meeting (IJM)"
+  },
+  {
+   "id": "cqr-3-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Pre Segment Meeting (Pre Event Meeting – PEM)"
+  },
+  {
+   "id": "cqr-3-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Round Table Discussion (RTD)"
+  },
+  {
+   "id": "cqr-4-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Possessing thorough up-to-date knowledge of all ISU technical rules and regulations"
+  },
+  {
+   "id": "cqr-4-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Apply the evaluation tools – GOE and Program Components – comprehensively"
+  },
+  {
+   "id": "cqr-4-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Demonstrate flawless ethical conduct, total neutrality and absolute independent evaluations"
+  },
+  {
+   "id": "cqr-6-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Remember: Start from the Set Criteria → Evaluate quality → Balance positive and negative features → Apply mandatory deductions/symbol adjustments → Award the final GOE.</p>"
+  }
+ ],
+ "cells": [
+  "Mistake",
+  "Best Practice",
+  "<p>Judging one highlight only</p>",
+  "<p>Assess the complete element.</p>",
+  "<p>Mixing GOE with Components</p>",
+  "<p>Evaluate independently.</p>",
+  "<p>Ignoring protocol symbols</p>",
+  "<p>React immediately to symbols.</p>",
+  "<p>Overusing middle GOEs</p>",
+  "<p>Use the full GOE scale.</p>",
+  "<p>Different standards</p>",
+  "<p>Maintain consistency.</p>"
+ ],
+ "other": [
+  "Editorial corrections (2)"
+ ],
+ "lead": "Chapter 6: the silent stand protocol, dos and don’ts, mandatory meetings, common mistakes to avoid and the GOE quick reference."
+}

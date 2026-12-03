@@ -1,0 +1,227 @@
+{
+ "slug": "hb-code-of-ethics",
+ "h1": "ISU Code of Ethics — Summary for ISU Officials",
+ "headings": {
+  "eth-gen": "General Principles",
+  "eth-resp": "Responsibilities of ISU Officials",
+  "eth-coi": "Conflict of Interest",
+  "eth-ind": "Independence and Neutrality",
+  "eth-sm": "Social Media",
+  "eth-key": "Key Message"
+ },
+ "items": [
+  {
+   "id": "eth-gen-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The ISU Code of Ethics establishes the ethical framework for everyone participating in ISU activities. Its primary objectives are to protect the integrity and credibility of skating, promote fair play, safeguard athletes, and ensure that all participants are treated with dignity and respect.</p>"
+  },
+  {
+   "id": "eth-gen-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>All persons acting within the ISU are expected to:</p>"
+  },
+  {
+   "id": "eth-gen-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "demonstrate honesty, integrity, fairness and professionalism;"
+  },
+  {
+   "id": "eth-gen-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "promote confidence in the impartiality of ISU competitions;"
+  },
+  {
+   "id": "eth-gen-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "respect all participants and contribute to a safe sporting environment;"
+  },
+  {
+   "id": "eth-gen-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "avoid any behaviour that could damage the reputation of the ISU or the sport."
+  },
+  {
+   "id": "eth-gen-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The Code applies equally to all forms of communication, including social media. Officials must not publish comments about fellow Officials, Skaters, Coaches, ISU Members, assignments, judging decisions or competition results.</p>"
+  },
+  {
+   "id": "eth-gen-p4",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Discrimination of any kind is strictly prohibited. Harassment and abuse—including physical, psychological, sexual and online abuse—are not tolerated. Every participant has a responsibility to help maintain a safe environment and to report suspected misconduct through the appropriate ISU reporting channels.</p>"
+  },
+  {
+   "id": "eth-gen-p5",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>The Code also prohibits fraud, corruption, bribery, misuse of ISU resources, inappropriate gifts or personal benefits, betting on skating events, competition manipulation, doping-related misconduct and retaliation against individuals who report ethical violations.</p>"
+  },
+  {
+   "id": "eth-resp-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Because Officials play a critical role in ensuring fair competition, they are expected to maintain the highest level of independence, impartiality and professionalism.</p>"
+  },
+  {
+   "id": "eth-resp-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Officials shall:</p>"
+  },
+  {
+   "id": "eth-resp-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "perform all duties objectively, fairly and without national or personal bias;"
+  },
+  {
+   "id": "eth-resp-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "avoid both actual and perceived conflicts of interest;"
+  },
+  {
+   "id": "eth-resp-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "disclose any potential conflict immediately to the ISU;"
+  },
+  {
+   "id": "eth-resp-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "refrain from influencing or attempting to influence competition outcomes;"
+  },
+  {
+   "id": "eth-resp-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "report any suspected unethical conduct, manipulation or irregular behaviour without delay;"
+  },
+  {
+   "id": "eth-resp-i6",
+   "lvl": "0",
+   "label": "•",
+   "en": "maintain confidentiality regarding disciplinary matters and sensitive information obtained through their ISU duties."
+  },
+  {
+   "id": "eth-coi-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Officials must carefully assess whether any relationship or activity could reasonably create the appearance of bias.</p>"
+  },
+  {
+   "id": "eth-coi-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Examples include:</p>"
+  },
+  {
+   "id": "eth-coi-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "family or close personal relationships with competing Skaters or Coaches;"
+  },
+  {
+   "id": "eth-coi-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "coaching activities that conflict with officiating assignments;"
+  },
+  {
+   "id": "eth-coi-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "participation in national team functions when incompatible with ISU duties;"
+  },
+  {
+   "id": "eth-coi-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "attending team dinners or activities that may compromise impartiality;"
+  },
+  {
+   "id": "eth-coi-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "providing monitoring or technical feedback to competitors shortly before events where the Official is assigned."
+  },
+  {
+   "id": "eth-coi-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Officials are responsible not only for avoiding actual conflicts but also situations that may reasonably be perceived as conflicts by others.</p>"
+  },
+  {
+   "id": "eth-ind-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>ISU Officials must remain completely independent throughout the competition period.</p>"
+  },
+  {
+   "id": "eth-ind-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>They must:</p>"
+  },
+  {
+   "id": "eth-ind-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "make decisions solely according to the ISU Rules and Regulations;"
+  },
+  {
+   "id": "eth-ind-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "never favour or disadvantage any Member, Coach or Skater;"
+  },
+  {
+   "id": "eth-ind-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "avoid external influence, pressure or personal interests;"
+  },
+  {
+   "id": "eth-ind-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "preserve the confidence of athletes, coaches and the public in the judging system."
+  },
+  {
+   "id": "eth-sm-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Officials are expected to exercise caution when using social media.</p>"
+  },
+  {
+   "id": "eth-sm-p2",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>They must not publicly comment on fellow Officials, Skaters or Coaches, ISU assignments, judging decisions, competition results or evaluations.</p>"
+  },
+  {
+   "id": "eth-sm-p3",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Professional conduct online is subject to the same ethical standards as conduct during competitions.</p>"
+  },
+  {
+   "id": "eth-key-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Integrity is the foundation of the ISU officiating system. Every Judge, Referee, Technical Controller, Technical Specialist and other Official shares responsibility for protecting the credibility of skating by acting with honesty, impartiality, transparency and respect at all times. Ethical behaviour is not limited to decision-making during competitions—it also extends to communication, professional relationships, conflict management and personal conduct both on and off the ice.</p>"
+  }
+ ],
+ "cells": [],
+ "other": [],
+ "lead": "Summary based on ISU Communication 2702: general principles, responsibilities of officials, conflict of interest, independence, social media."
+}

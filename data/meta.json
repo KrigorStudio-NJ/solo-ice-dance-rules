@@ -17,6 +17,18 @@
    "title": "International Solo Ice Dance Scale of Values 2026/27",
    "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Fansite/Figure-Skating/2026-2027/Events/Solo-Ice-Dance/Documents/2026-27-International-Solo-Dance-SOV-Final-1783687929-4605.pdf",
    "issued": "2026-07-07"
+  },
+  "handbook-jr": {
+   "title": "Handbook for Judges and Referees — Ice Dance 2026/27",
+   "issued": "2026-08-03",
+   "checked": "2026-12-03",
+   "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-for-Judges-and-Referees---2026-27-1785741165-3802.pdf"
+  },
+  "handbook-tp": {
+   "title": "Handbook for Ice Dance Technical Panel 2026/27",
+   "issued": "2026-08-10",
+   "checked": "2026-12-03",
+   "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-Ice-Dance-Technical-Panel-2026-27-update-10-8-26-1786538287-0359.pdf"
   }
  },
  "requirementsPages": [
@@ -81,5 +93,26 @@
   "advanced-novice",
   "junior",
   "senior"
+ ],
+ "handbooksChangelog": [
+  {
+   "date": "2026-12-03",
+   "en": "ISU Ice Dance Handbooks 2026/27 published: Handbook for Judges and Referees (7 chapters) and Handbook for the Technical Panel (4 chapters), with all pattern diagrams, search, Russian translation and plain-language notes.",
+   "ru": "Опубликованы ISU Ice Dance Handbooks 2026/27: Handbook для судей и рефери (7 разделов) и Handbook для Technical Panel (4 раздела) — со всеми схемами Pattern Dances, поиском, русским переводом и пояснениями простыми словами."
+  }
+ ],
+ "handbookPages": [
+  "hb-hub",
+  "hb-code-of-ethics",
+  "hb-goe-evaluation",
+  "hb-program-components",
+  "hb-deductions-symbols",
+  "hb-competition-quick-reference",
+  "hb-event-referee",
+  "hb-novice-pattern-dances",
+  "hb-technical-panel-code-of-ethics",
+  "hb-calling-procedures",
+  "hb-junior-senior-overview",
+  "hb-novice-overview"
  ]
 }

@@ -17,7 +17,7 @@ jobs:
         if: hashFiles('report.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "ISU Solo Ice Dance documents changed — $(date -u +%F)" --body-file report.md --label isu-update || gh issue create --title "ISU Solo Ice Dance documents changed — $(date -u +%F)" --body-file report.md
+        run: gh issue create --title "ISU documents changed (Solo Ice Dance / Ice Dance handbooks) — $(date -u +%F)" --body-file report.md --label isu-update || gh issue create --title "ISU documents changed (Solo Ice Dance / Ice Dance handbooks) — $(date -u +%F)" --body-file report.md
       - name: Save state
         run: |
           git config user.name "rules-monitor"

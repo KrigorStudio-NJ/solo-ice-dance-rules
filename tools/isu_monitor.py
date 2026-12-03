@@ -15,6 +15,8 @@ from datetime import datetime, timezone
 SOURCES = [
     # ISU fan site, Solo Ice Dance page: "Documents" block (server-rendered Next.js, links are in the HTML)
     {"id": "isu-skating-solo-ice-dance", "url": "https://isu-skating.com/en/figure-skating/events/solo-ice-dance/", "filter": r"solo"},
+    # isu.org, Figure Skating Rules → Handbooks Ice Dance (Judges & Referees, Technical Panel, Q&A, Sports Rules)
+    {"id": "isu-handbooks-ice-dance", "url": "https://www.isu.org/en/isu-sports-rules/figure-skating-rule/handbooks-ice-dance", "filter": None},
 ]
 UA = "Mozilla/5.0 (compatible; KrigorStudio-RulesMonitor/1.0; +https://www.krigorstudio.com/solo-ice-dance-rules)"
 TIMEOUT, RETRIES = 30, 3
@@ -84,7 +86,7 @@ def main():
         before = old.get("links", {})
         added = [u for u in links if u not in before]
         removed = [u for u in before if u not in links]
-        if (added or removed) and not first_run:
+        if (added or removed) and not first_run and "links" in old:  # a newly added source only saves its baseline
             report.append("### %s\n%s\n" % (src["id"], src["url"]))
             for u in added:
                 report.append("- **new:** [%s](%s)" % (links[u]["text"] or links[u]["file"], u))
@@ -99,9 +101,9 @@ def main():
         f.write("\n")
     if report and a.report:
         with open(a.report, "w", encoding="utf-8") as f:
-            f.write("The ISU document lists for Solo Ice Dance changed (checked %s).\n\n" % now)
+            f.write("The ISU document lists (Solo Ice Dance / Ice Dance handbooks) changed (checked %s).\n\n" % now)
             f.write("\n".join(report))
-            f.write("\n\nCheck whether the Rules Hub needs an update: compare versions, rebuild, update translations.\n")
+            f.write("\n\nCheck whether the Rules Hub or the Ice Dance Handbooks section needs an update: compare versions, rebuild, update translations.\n")
     if first_run:
         log.info("first run: baseline saved, no report")
     return 0 if ok else 1

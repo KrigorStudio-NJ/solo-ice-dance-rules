@@ -1,0 +1,233 @@
+{
+ "slug": "hb-goe-evaluation",
+ "h1": "GOE Evaluation Principles and Guide",
+ "headings": {
+  "goe-1": "Chapter 1 — GOE Evaluation Principles",
+  "goe-1-1": "1. Purpose of GOE",
+  "goe-1-2": "2. GOE Evaluation Workflow",
+  "goe-1-3": "3. Fundamental Judging Principles",
+  "goe-1-4": "4. Practical GOE Decision Guide",
+  "goe-1-5": "5. Judges' Best Practice",
+  "goe-2": "Chapter 2 — GOE Evaluation Guide",
+  "goe-2-1": "1. Pattern Dance / Pattern Dance Elements",
+  "goe-2-2": "2. Rhythm Dance & Free Dance Required Elements",
+  "goe-2-3": "3. Choreographic Elements",
+  "goe-2-4": "4. Practical GOE Advice",
+  "goe-2-5": "Quick Reference"
+ },
+ "items": [
+  {
+   "id": "goe-1-1-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Grade of Execution (GOE) measures the quality of execution of an element after the Technical Panel has identified the element and its Level. Judges evaluate the quality of execution using the ISU Set Criteria and then adjust the GOE according to positive and negative features.</p>"
+  },
+  {
+   "id": "goe-1-2-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Identify the element shown on the judging screen."
+  },
+  {
+   "id": "goe-1-2-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Start the evaluation from the applicable SET CRITERIA."
+  },
+  {
+   "id": "goe-1-2-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Evaluate Musicality/Timing and Falls/Errors/Loss of Control."
+  },
+  {
+   "id": "goe-1-2-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Compare positive and negative features."
+  },
+  {
+   "id": "goe-1-2-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Establish the final GOE."
+  },
+  {
+   "id": "goe-1-2-i6",
+   "lvl": "0",
+   "label": "•",
+   "en": "+4 and +5 can only be awarded if no negative feature(s) are detected"
+  },
+  {
+   "id": "goe-1-2-i7",
+   "lvl": "0",
+   "label": "•",
+   "en": "If an \"e\" symbol appears on a Choreographic Element, reduce the established GOE by one grade (maximum +4)."
+  },
+  {
+   "id": "goe-1-2-i8",
+   "lvl": "0",
+   "label": "•",
+   "en": "“e” symbol means technical error and might not be considered as serious error."
+  },
+  {
+   "id": "goe-1-3-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Judge the entire element, not only one highlight."
+  },
+  {
+   "id": "goe-1-3-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Reward quality, precision and effortless skating."
+  },
+  {
+   "id": "goe-1-3-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Do not compensate technical errors with presentation quality."
+  },
+  {
+   "id": "goe-1-3-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Positive features must outweigh negative features for positive GOE."
+  },
+  {
+   "id": "goe-1-3-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "GOE and Program Components are evaluated independently."
+  },
+  {
+   "id": "goe-1-4-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Begin from the Set Criteria. If the element contains no significant errors and demonstrates numerous positive features, increase the GOE accordingly. If negative features dominate, reduce the GOE. Falls, serious errors and loss of control always have a significant influence on the final GOE.</p>"
+  },
+  {
+   "id": "goe-1-5-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Be consistent throughout the event."
+  },
+  {
+   "id": "goe-1-5-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Apply identical standards to every team."
+  },
+  {
+   "id": "goe-1-5-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Use the complete GOE range."
+  },
+  {
+   "id": "goe-1-5-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Evaluate quality—not reputation."
+  },
+  {
+   "id": "goe-1-5-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Record the final GOE only after considering the complete element."
+  },
+  {
+   "id": "goe-2-1-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Evaluation starts from the Set Criteria. Judges consider step accuracy, timing, required beats, falls/errors and then balance positive and negative features before assigning the final GOE.</p>"
+  },
+  {
+   "id": "goe-2-1-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Correct edges, turns and timing."
+  },
+  {
+   "id": "goe-2-1-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "100% required beats held by both partners is the ideal reference."
+  },
+  {
+   "id": "goe-2-1-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Reward glide, flow, unison and musical character."
+  },
+  {
+   "id": "goe-2-1-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Reduce GOE for incorrect turns, poor holds, spacing or musical errors."
+  },
+  {
+   "id": "goe-2-2-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>All required elements follow the same evaluation philosophy: start with the Set Criteria, then evaluate execution quality using positive and negative features.</p>"
+  },
+  {
+   "id": "goe-2-3-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "If an element receives the \"e\" symbol, reduce the established GOE by one grade."
+  },
+  {
+   "id": "goe-2-3-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "The GOE after applying the \"e\" reduction cannot be higher than +4."
+  },
+  {
+   "id": "goe-2-3-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "As a base, evaluate choreography, innovation, musical relationship and quality of execution."
+  },
+  {
+   "id": "goe-2-4-i1",
+   "lvl": "0",
+   "label": "•",
+   "en": "Judge the complete element."
+  },
+  {
+   "id": "goe-2-4-i2",
+   "lvl": "0",
+   "label": "•",
+   "en": "Count positive and negative features objectively."
+  },
+  {
+   "id": "goe-2-4-i3",
+   "lvl": "0",
+   "label": "•",
+   "en": "Do not reward reputation."
+  },
+  {
+   "id": "goe-2-4-i4",
+   "lvl": "0",
+   "label": "•",
+   "en": "Use the full GOE scale when justified."
+  },
+  {
+   "id": "goe-2-4-i5",
+   "lvl": "0",
+   "label": "•",
+   "en": "Apply the same standard throughout the competition."
+  },
+  {
+   "id": "goe-2-5-p1",
+   "lvl": "p",
+   "label": "",
+   "en": "<p>Always begin with the Set Criteria, then evaluate quality of execution, balance positive and negative features, apply mandatory reductions (including the “e” symbol when applicable), and finally assign the GOE that best reflects the total quality of the element.</p>"
+  }
+ ],
+ "cells": [],
+ "other": [],
+ "lead": "Chapters 1–2: purpose of GOE, the evaluation workflow, judging principles, Pattern Dance and Choreographic Elements, the “e” reduction."
+}
