@@ -16,6 +16,7 @@
       try { copyLinks(root); } catch (e) { warn(e); }
       try { toc(root); } catch (e) { warn(e); }
       try { filters(root); } catch (e) { warn(e); }
+      try { tableViews(root); } catch (e) { warn(e); }
       try { scrollHints(root); } catch (e) { warn(e); }
       try { pageSearch(root); } catch (e) { warn(e); }
       try { search(root); } catch (e) { warn(e); }
@@ -128,7 +129,7 @@
         }
       });
       var cells = d.cells || {};
-      root.querySelectorAll("table th, table td").forEach(function (c) { var k = cellText(c); if (cells[k]) wrap(c, cells[k], STOP); });
+      root.querySelectorAll("table th, table td, .ks-goe-cell").forEach(function (c) { var k = cellText(c); if (cells[k]) wrap(c, cells[k], STOP); });
       Object.keys(d.plain || {}).forEach(function (id) {
         var el = document.getElementById(id); if (!el) return;
         var body = el.querySelector(":scope > .ks-rules-body") || el;
@@ -270,6 +271,109 @@
   }
 
   /* ---------- wide tables get a "Scroll" hint */
+  /* ---------- phone-friendly views generated from the SAME table cells (never retyped) */
+  function tableGrid(table) {
+    var grid = [], rows = table.rows;
+    for (var r = 0; r < rows.length; r++) {
+      grid[r] = grid[r] || [];
+      var c = 0;
+      for (var i = 0; i < rows[r].cells.length; i++) {
+        var cell = rows[r].cells[i];
+        while (grid[r][c]) c++;
+        var cs = cell.colSpan || 1, rs = cell.rowSpan || 1;
+        for (var y = 0; y < rs; y++) for (var x = 0; x < cs; x++) { grid[r + y] = grid[r + y] || []; grid[r + y][c + x] = cell; }
+        c += cs;
+      }
+    }
+    return grid;
+  }
+  function cellHTML(cell) {
+    var x = cell.cloneNode(true);
+    x.querySelectorAll(".ks-rules-meta, .ks-rules-sr").forEach(function (m) { m.remove(); });
+    x.removeAttribute("id");
+    return x.innerHTML.trim();
+  }
+  function hasText(cell) { return !!(cell && cell.textContent.replace(/\s+/g, "").length); }
+  function viewSwitch(block, labelA) {
+    var sw = document.createElement("div"); sw.className = "ks-tview-switch"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Table view");
+    sw.innerHTML = '<button type="button" data-v="simple" aria-pressed="true">' + labelA + '</button><button type="button" data-v="table" aria-pressed="false">Full table</button>';
+    sw.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button[data-v]"); if (!b) return;
+      block.setAttribute("data-tview", b.getAttribute("data-v"));
+      sw.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      track("table_view", { view: b.getAttribute("data-v"), table_id: block.id || "" });
+    });
+    block.setAttribute("data-tview", "simple");
+    return sw;
+  }
+  function tableViews(root) {
+    /* 1. GOE grade grid -> one card per grade (-5 … +5) */
+    root.querySelectorAll("table.ks-rules-goe").forEach(function (table) {
+      var block = table.closest(".ks-rules-table-block"), wrap = table.closest(".ks-rules-table-wrap");
+      if (!block || !wrap || block.querySelector(".ks-goe-grades")) return;
+      var g = tableGrid(table); if (g.length < 2) return;
+      var head = g[0], list = document.createElement("ol"); list.className = "ks-goe-grades";
+      /* a row whose single cell spans every grade is a note for the whole scale: show it once */
+      var notes = [];
+      for (var r0 = 1; r0 < g.length; r0++) {
+        var only = g[r0][1];
+        if (only && only !== g[r0][0] && (only.colSpan || 1) >= head.length - 1 && notes.indexOf(only) === -1) notes.push(only);
+      }
+      for (var c = 1; c < head.length; c++) {
+        var grade = head[c].textContent.trim(); if (!grade) continue;
+        var n = parseFloat(grade.replace("+", ""));
+        var li = document.createElement("li"); li.className = "ks-goe-g"; li.setAttribute("data-sign", n > 0 ? "pos" : n < 0 ? "neg" : "zero");
+        var html = '<div class="ks-goe-g-head"><span class="ks-goe-g-num">' + grade + '</span><span class="ks-goe-g-lbl">GOE</span></div><dl>';
+        var seen = [], lastLabel = null;
+        for (var r = 1; r < g.length; r++) {
+          var lab = g[r][0], cell = g[r][c];
+          if (!cell || cell === lab || seen.indexOf(cell) !== -1 || notes.indexOf(cell) !== -1 || !hasText(cell)) continue;
+          seen.push(cell);
+          if (lab !== lastLabel) { html += '<dt class="ks-goe-cell">' + cellHTML(lab) + '</dt>'; lastLabel = lab; }
+          html += '<dd class="ks-goe-cell">' + cellHTML(cell) + '</dd>';
+        }
+        li.innerHTML = html + '</dl>'; list.appendChild(li);
+      }
+      wrap.parentNode.insertBefore(viewSwitch(block, "By grade"), wrap);
+      if (notes.length) {
+        var nd = document.createElement("dl"); nd.className = "ks-goe-notes";
+        notes.forEach(function (cell) {
+          var r1 = cell.parentNode, lab = r1 && r1.cells[0] !== cell ? r1.cells[0] : null;
+          nd.insertAdjacentHTML("beforeend", (lab ? '<dt class="ks-goe-cell">' + cellHTML(lab) + '</dt>' : "") + '<dd class="ks-goe-cell">' + cellHTML(cell) + '</dd>');
+        });
+        wrap.parentNode.insertBefore(nd, wrap);
+      }
+      wrap.parentNode.insertBefore(list, wrap);
+      block.classList.add("ks-tview");
+    });
+    /* 2. "Negative / Positive features" tables -> two lists with their values */
+    root.querySelectorAll(".ks-rules-table-block table").forEach(function (table) {
+      var block = table.closest(".ks-rules-table-block"), wrap = table.closest(".ks-rules-table-wrap");
+      if (!block || !wrap || block.classList.contains("ks-tview") || table.rows.length < 2) return;
+      var h = table.rows[0].cells;
+      if (h.length !== 4 || !/^negative features/i.test(h[0].textContent.trim()) || !/^positive features/i.test(h[2].textContent.trim())) return;
+      var out = document.createElement("div"); out.className = "ks-feat-lists";
+      [[0, 1, "neg"], [2, 3, "pos"]].forEach(function (k) {
+        var sec = '<section class="ks-feat" data-sign="' + k[2] + '"><h4 class="ks-feat-h ks-goe-cell">' + cellHTML(h[k[0]]) + '</h4><ul>';
+        for (var r = 1; r < table.rows.length; r++) {
+          var cells = table.rows[r].cells; var t = cells[k[0]], v = cells[k[1]];
+          if (!t || !hasText(t)) continue;
+          sec += '<li><div class="ks-feat-t ks-goe-cell">' + cellHTML(t) + '</div>' + (v && hasText(v) ? '<div class="ks-feat-v" title="GOE effect">' + cellHTML(v) + '</div>' : "") + '</li>';
+        }
+        out.insertAdjacentHTML("beforeend", sec + '</ul></section>');
+      });
+      wrap.parentNode.insertBefore(viewSwitch(block, "List"), wrap);
+      wrap.parentNode.insertBefore(out, wrap);
+      block.classList.add("ks-tview");
+    });
+    /* 3. tables whose rows start with a row header: keep that column visible while scrolling sideways */
+    root.querySelectorAll(".ks-rules-table-wrap table").forEach(function (table) {
+      var body = [].slice.call(table.rows, 1);
+      if (body.length && body.every(function (tr) { return tr.cells[0] && (tr.cells[0].tagName === "TH" || tr.cells.length < table.rows[0].cells.length); }) && table.rows[0].cells.length > 3)
+        table.classList.add("ks-rules-rowheads");
+    });
+  }
+
   function scrollHints(root) {
     var wraps = root.querySelectorAll(".ks-rules-table-wrap");
     function check() {

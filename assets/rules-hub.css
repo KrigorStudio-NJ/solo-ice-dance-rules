@@ -243,6 +243,48 @@
   .ks-rules-hub thead { display: table-header-group; } /* repeat table headers on every page */
 }
 
+/* ---------- phone views generated from tables (GOE by grade, features lists) ---------- */
+.ks-rules-hub .ks-tview-switch, .ks-rules-hub .ks-goe-grades, .ks-rules-hub .ks-goe-notes, .ks-rules-hub .ks-feat-lists { display: none; }
+@media (max-width: 640px) {
+  .ks-rules-hub .ks-tview .ks-tview-switch { display: inline-flex; gap: 2px; padding: 3px; margin: 0 0 10px; border: 1px solid var(--ks-rules-border); border-radius: 999px; background: #fff; }
+  .ks-rules-hub .ks-tview-switch button { font: inherit; font-size: 14px; font-weight: 600; line-height: 1; padding: 9px 14px; border: 0; border-radius: 999px; background: none; color: var(--ks-rules-muted); cursor: pointer; }
+  .ks-rules-hub .ks-tview-switch button[aria-pressed="true"] { background: var(--ks-rules-navy); color: #fff; }
+  .ks-rules-hub .ks-tview[data-tview="simple"] .ks-rules-table-wrap, .ks-rules-hub .ks-tview[data-tview="simple"] + .ks-rules-scroll-hint,
+  .ks-rules-hub .ks-tview[data-tview="simple"] .ks-rules-scroll-hint { display: none !important; }
+  .ks-rules-hub .ks-tview[data-tview="simple"] .ks-goe-grades, .ks-rules-hub .ks-tview[data-tview="simple"] .ks-feat-lists { display: block; }
+  .ks-rules-hub .ks-tview[data-tview="simple"] .ks-goe-notes { display: block; }
+}
+.ks-rules-hub .ks-goe-grades { list-style: none; margin: 0; padding: 0; }
+.ks-rules-hub .ks-goe-g { display: grid; grid-template-columns: 56px 1fr; border: 1px solid var(--ks-rules-border); border-radius: 10px; overflow: hidden; margin: 0 0 8px; background: #fff; }
+.ks-rules-hub .ks-goe-g-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 4px; background: var(--ks-rules-ice-2); }
+.ks-rules-hub .ks-goe-g-num { font-size: 22px; font-weight: 700; line-height: 1; color: var(--ks-rules-navy); font-variant-numeric: tabular-nums; }
+.ks-rules-hub .ks-goe-g-lbl { font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--ks-rules-muted); }
+.ks-rules-hub .ks-goe-g[data-sign="pos"] .ks-goe-g-head { background: var(--ks-rules-ice); }
+.ks-rules-hub .ks-goe-g[data-sign="pos"] .ks-goe-g-num { color: var(--ks-rules-link); }
+.ks-rules-hub .ks-goe-g[data-sign="neg"] .ks-goe-g-head { background: #FDF1F0; }
+.ks-rules-hub .ks-goe-g[data-sign="neg"] .ks-goe-g-num { color: #A33A2E; }
+.ks-rules-hub .ks-goe-g dl { margin: 0; padding: 8px 12px 10px; font-size: 14px; line-height: 1.4; }
+.ks-rules-hub .ks-goe-g dt, .ks-rules-hub .ks-goe-notes dt { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ks-rules-muted); margin: 6px 0 1px; }
+.ks-rules-hub .ks-goe-g dt:first-child { margin-top: 0; }
+.ks-rules-hub .ks-goe-g dd, .ks-rules-hub .ks-goe-notes dd { margin: 0; }
+.ks-rules-hub .ks-goe-g dd p, .ks-rules-hub .ks-goe-notes dd p, .ks-rules-hub .ks-goe-g dt p, .ks-rules-hub .ks-goe-notes dt p, .ks-rules-hub .ks-feat p { margin: 0; }
+.ks-rules-hub .ks-goe-notes { margin: 0 0 10px; padding: 10px 12px; font-size: 14px; background: var(--ks-rules-ice-2); border-radius: 8px; }
+.ks-rules-hub .ks-feat { margin: 0 0 14px; }
+.ks-rules-hub .ks-feat-h { font-size: 15px; margin: 0 0 6px; color: var(--ks-rules-navy); }
+.ks-rules-hub .ks-feat[data-sign="neg"] .ks-feat-h { color: #A33A2E; }
+.ks-rules-hub .ks-feat[data-sign="pos"] .ks-feat-h { color: var(--ks-rules-link); }
+.ks-rules-hub .ks-feat ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ks-rules-border); border-radius: 10px; overflow: hidden; }
+.ks-rules-hub .ks-feat li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; font-size: 14px; line-height: 1.4; }
+.ks-rules-hub .ks-feat li + li { border-top: 1px solid var(--ks-rules-border); }
+.ks-rules-hub .ks-feat-t { flex: 1; }
+.ks-rules-hub .ks-feat-v { flex: none; min-width: 44px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; padding: 2px 6px; border-radius: 6px; background: var(--ks-rules-ice-2); }
+.ks-rules-hub .ks-feat[data-sign="neg"] .ks-feat-v { color: #A33A2E; background: #FDF1F0; }
+.ks-rules-hub .ks-feat[data-sign="pos"] .ks-feat-v { color: var(--ks-rules-link); background: var(--ks-rules-ice); }
+/* row headers stay visible while a wide table scrolls sideways */
+.ks-rules-hub table.ks-rules-rowheads tr > :first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--ks-rules-border); }
+.ks-rules-hub table.ks-rules-rowheads .ks-rules-thead-row > :first-child { background: #2B2B2B; }
+@media print { .ks-rules-hub .ks-tview-switch, .ks-rules-hub .ks-goe-grades, .ks-rules-hub .ks-goe-notes, .ks-rules-hub .ks-feat-lists { display: none !important; } .ks-rules-hub .ks-tview .ks-rules-table-wrap { display: block !important; } }
+
 /* ---------- compact search on chapter pages ---------- */
 .ks-rules-hub .ks-psearch { position: relative; margin: 12px 0 0; max-width: 800px; }
 .ks-rules-hub .ks-psearch-open { display: inline-flex; align-items: center; gap: 8px; width: 100%; max-width: 420px; min-height: 44px; padding: 0 12px 0 14px; font: inherit; font-size: 15px; color: var(--ks-rules-muted); text-align: left; background: #fff; border: 1px solid var(--ks-rules-border); border-radius: 999px; cursor: pointer; }
