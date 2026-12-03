@@ -17,6 +17,7 @@
       try { toc(root); } catch (e) { warn(e); }
       try { filters(root); } catch (e) { warn(e); }
       try { tableViews(root); } catch (e) { warn(e); }
+      try { pairPenalties(root); } catch (e) { warn(e); }
       try { scrollHints(root); } catch (e) { warn(e); }
       try { zoomFigures(root); } catch (e) { warn(e); }
       try { pageSearch(root); } catch (e) { warn(e); }
@@ -146,7 +147,7 @@
     }
     var STOP = ".ks-rules-meta, .ks-rules-anchor";
     function cellText(c) {
-      var x = c.cloneNode(true); x.querySelectorAll(".ks-rules-meta").forEach(function (m) { m.remove(); });
+      var x = c.cloneNode(true); x.querySelectorAll(".ks-rules-meta, .ks-ded-v").forEach(function (m) { m.remove(); });
       return norm(x.textContent);
     }
     function apply(d) {
@@ -205,6 +206,7 @@
       if (mode === "en") { root.setAttribute("data-ks-lang", "en"); return; }
       load().then(function (d) {
         apply(d); root.setAttribute("data-ks-lang", mode);
+        try { pairPenalties(root); } catch (e) { warn(e); }
         if (!quiet) track("rules_language", { language_mode: mode, search_page: page });
       }, function () { root.setAttribute("data-ks-lang", "en"); });
     }
@@ -353,6 +355,52 @@
     block.setAttribute("data-tview", "simple");
     return sw;
   }
+  /* ---------- deduction chart: link each range / case in "Description" to its value in "Penalty".
+     The official table stays as published; we only add a small value tag next to each case
+     (in the English text and in its Russian twin) and highlight the matching pair on hover/focus. */
+  var NUM_RE = /^[−-]?\d+(\.\d+)?$/;
+  function pairPenalties(root) {
+    root.querySelectorAll("table").forEach(function (table) {
+      var hr = table.querySelector("tr"); if (!hr) return;
+      var hs = [].map.call(hr.children, function (c) { var o = c.querySelector(":scope > .ks-i18n-o") || c; return (o.textContent || "").trim().toLowerCase(); });
+      var di = hs.indexOf("description"), pi = hs.indexOf("penalty");
+      if (di < 0 || pi < 0) return;
+      [].forEach.call(table.rows, function (tr, ri) {
+        if (!ri || tr.cells.length !== hr.children.length) return;
+        var dc = tr.cells[di], pc = tr.cells[pi];
+        var vals = [].filter.call(pc.querySelectorAll("p"), function (p) { return NUM_RE.test(p.textContent.trim()); });
+        if (vals.length < 2 || vals.length !== pc.querySelectorAll("p").length) return;
+        /* each language version of the description (original, translation, or the cell itself) */
+        var scopes = dc.querySelectorAll(":scope > .ks-i18n-o, :scope > .ks-i18n-t");
+        scopes = scopes.length ? [].slice.call(scopes) : [dc];
+        scopes.forEach(function (sc) {
+          if (sc.querySelector(".ks-ded-v")) return; /* already tagged (tags move with the original text into .ks-i18n-o) */
+          var items = sc.querySelectorAll("li .ks-rules-body");
+          if (items.length !== vals.length) items = sc.querySelectorAll(":scope > p");
+          if (items.length !== vals.length) return;
+          [].forEach.call(items, function (it, k) {
+            var v = vals[k].textContent.trim().replace("-", "−");
+            var tag = document.createElement("span"); tag.className = "ks-ded-v"; tag.textContent = v;
+            tag.setAttribute("title", "Penalty for this case (from the Penalty column)");
+            it.appendChild(tag); /* no extra text node: translation lookup keys on the cell text */
+            it.setAttribute("data-ks-pair", ri + "-" + k); vals[k].setAttribute("data-ks-pair", ri + "-" + k);
+            vals[k].classList.add("ks-ded-pv");
+          });
+          tr.classList.add("ks-ded-paired");
+        });
+        if (tr.hasAttribute("data-ks-pair-ev")) return;
+        tr.setAttribute("data-ks-pair-ev", "1");
+        function hi(e) {
+          var t = e.target.closest ? e.target.closest("[data-ks-pair]") : null;
+          tr.querySelectorAll(".ks-ded-on").forEach(function (x) { x.classList.remove("ks-ded-on"); });
+          if (t) tr.querySelectorAll('[data-ks-pair="' + t.getAttribute("data-ks-pair") + '"]').forEach(function (x) { x.classList.add("ks-ded-on"); });
+        }
+        tr.addEventListener("mouseover", hi);
+        tr.addEventListener("mouseleave", function () { tr.querySelectorAll(".ks-ded-on").forEach(function (x) { x.classList.remove("ks-ded-on"); }); });
+      });
+    });
+  }
+
   function tableViews(root) {
     /* 1. GOE grade grid -> one card per grade (-5 … +5) */
     root.querySelectorAll("table.ks-rules-goe").forEach(function (table) {

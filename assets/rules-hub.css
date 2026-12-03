@@ -196,6 +196,13 @@
 @media (max-width: 640px) { .ks-rules-hub .ks-rules-newlist { columns: 1; } }
 .ks-rules-hub .ks-rules-official { padding: 18px 20px; background: var(--ks-rules-ice-2); border: 1px solid var(--ks-rules-border); border-radius: 10px; }
 
+/* deduction chart: value tag next to each case, linked to the Penalty column */
+.ks-rules-hub .ks-ded-v { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 10px; background: #FBE9E7; color: #8A1C0E; font-size: .85em; font-weight: 600; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ks-rules-hub .ks-ded-on { background: #FFF3C4; border-radius: 4px; }
+.ks-rules-hub .ks-ded-on > .ks-ded-v, .ks-rules-hub .ks-ded-v.ks-ded-on { background: #8A1C0E; color: #fff; }
+.ks-rules-hub .ks-ded-pv { transition: background .15s; }
+@media print { .ks-rules-hub .ks-ded-v { background: none; border: 1px solid #999; color: #000; } }
+
 /* figures, footer, pager */
 .ks-rules-hub .ks-rules-figure { margin: 12px 0 18px; }
 .ks-rules-hub .ks-rules-figure img { max-width: 100%; height: auto; border: 1px solid var(--ks-rules-border); border-radius: 8px; }
