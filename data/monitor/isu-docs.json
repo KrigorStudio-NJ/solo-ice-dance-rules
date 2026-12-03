@@ -1,6 +1,28 @@
 {
- "checked_at": "2026-12-03T13:29:38Z",
+ "checked_at": "2026-12-03T19:06:24Z",
  "sources": {
+  "isu-handbooks-ice-dance": {
+   "hash": "7f0e868f7be2b7fe",
+   "links": {
+    "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Governance/Isu-Regulations/2026-FS---Pair-Sports-Rules-FINAL-20260513-1778685370-9916.pdf": {
+     "file": "2026-FS---Pair-Sports-Rules-FINAL-20260513-1778685370-9916.pdf",
+     "text": "2026 FS   Pair Sports Rules FINAL 20260513"
+    },
+    "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-Ice-Dance-Technical-Panel-2026-27-update-10-8-26-1786538287-0359.pdf": {
+     "file": "Handbook-Ice-Dance-Technical-Panel-2026-27-update-10-8-26-1786538287-0359.pdf",
+     "text": "Handbook Ice Dance Technical Panel 2026 27 update 10 8 26"
+    },
+    "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-for-Judges-and-Referees---2026-27-1785741165-3802.pdf": {
+     "file": "Handbook-for-Judges-and-Referees---2026-27-1785741165-3802.pdf",
+     "text": "Handbook for Judges and Referees   2026 27"
+    },
+    "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/b7e666895218dc96b6355b477f5412094e0246a1a9f4b56b744c3394e8778b72.pdf": {
+     "file": "b7e666895218dc96b6355b477f5412094e0246a1a9f4b56b744c3394e8778b72.pdf",
+     "text": "b7e666895218dc96b6355b477f5412094e0246a1a9f4b56b744c3394e8778b72"
+    }
+   },
+   "url": "https://www.isu.org/en/isu-sports-rules/figure-skating-rule/handbooks-ice-dance"
+  },
   "isu-skating-solo-ice-dance": {
    "hash": "e20503050de28ebb",
    "links": {
