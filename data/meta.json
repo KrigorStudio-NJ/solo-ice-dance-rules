@@ -44,37 +44,7 @@
  "studio": {
   "lessons": "/solo-ice-dance",
   "lessonsAlt": "/ice-dance-lessons",
-  "charts": "/pattern-dance-descriptions-charts",
-  "dances": {
-   "req-pd-ww": [
-    "Willow Waltz",
-    "/willow-waltz"
-   ],
-   "req-pd-fox": [
-    "Foxtrot",
-    "/foxtrot"
-   ],
-   "req-pd-aw": [
-    "American Waltz",
-    "/american-waltz"
-   ],
-   "req-pd-paso": [
-    "Paso Doble",
-    "/paso-doble"
-   ],
-   "req-pd-blues": [
-    "Blues",
-    "/blues"
-   ],
-   "req-pd-jr": [
-    "Westminster Waltz",
-    "/westminster-waltz"
-   ],
-   "req-pd-sr": [
-    "Golden Waltz",
-    "/golden-waltz"
-   ]
-  },
+  "dances": {},
   "pages": [
    "pattern-dance-diagrams",
    "pattern-dance-elements"
