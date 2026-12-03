@@ -597,8 +597,7 @@
     box.innerHTML = '<p class="ks-studio-h">' + bi("Learning the Pattern Dances?", "Учите Pattern Dances?") + '</p><p>' +
       bi("Krigor Studio coaches solo ice dance — from the first Pattern Dances to Junior and Senior.",
          "Krigor Studio тренирует solo ice dance — от первых Pattern Dances до Junior и Senior.") +
-      '</p><p class="ks-studio-links"><a class="ks-studio-btn" href="' + st.lessons + '">' + bi("Solo ice dance lessons", "Занятия solo ice dance") + '</a> ' +
-      '<a href="' + st.charts + '">' + bi("All pattern dance charts", "Все схемы pattern dances") + ' →</a></p>' +
+      '</p><p class="ks-studio-links"><a class="ks-studio-btn" href="' + st.lessons + '">' + bi("Solo ice dance lessons", "Занятия solo ice dance") + '</a></p>' +
       '<p class="ks-studio-note">' + bi("Studio material, not part of the ISU rules.", "Материалы студии, не часть правил ISU.") + "</p>";
     box.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (a) track("select_content", { content_type: "studio_cta", item_id: a.getAttribute("href"), search_page: page }); });
     foot.parentNode.insertBefore(box, foot);
