@@ -42,6 +42,7 @@ async def main():
             assert set(en["items"]) == set(r["items"]), (slug, "items", set(en["items"]) ^ set(r["items"]))
             assert set(en["heads"]) == set(r["heads"]), (slug, "headings")
             assert len(en["cells"]) == len(r["cells"]), (slug, "cells", len(en["cells"]), len(r["cells"]))
+            r["heads"] = {k: ("Частые вопросы" if k.endswith("-faq") else v) for k, v in r["heads"].items()}
             cells, clash = {}, []
             for (k, _), (_, v) in zip(en["cells"], r["cells"]):
                 if k in cells and cells[k] != v: clash.append(k); continue
