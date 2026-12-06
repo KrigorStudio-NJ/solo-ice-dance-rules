@@ -9,6 +9,9 @@ DOC = {
     "publisher": "U.S. Figure Skating",
     "version": "V1", "issued": "2026-11-04", "asof": "November 4, 2026 (V1)", "pages": 99,
     "url": "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf",
+    # The usfigureskating.org /documents/ URL is an HTML viewer page, so "#page=N" is ignored there.
+    # The file itself (same sha256) is served as application/pdf from the USFS CDN; page links use it.
+    "pdf": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf",
 }
 USFS_PAGE = "https://usfigureskating.org/sports/2025/9/10/icedance-solodance-rules-resources.aspx"
 

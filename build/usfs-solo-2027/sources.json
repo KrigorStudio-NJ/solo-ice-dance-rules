@@ -14,7 +14,9 @@
       "updated": "2026-11-04",
       "pages": 99,
       "sha256": "4f216a50eacb90154782c6f12da1a9b6a22628d9879f3c100bf4343a877397dd",
-      "status": "have"
+      "status": "have",
+      "pdf_direct": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf",
+      "note": "The /documents/ URL returns an HTML viewer page (content-type text/html); #page=N only works on pdf_direct (application/pdf, sha256 verified 2026-12-06)."
     }
   ],
   "scope": "Only the 2027 Solo Dance Series Handbook (owner decision 2026-12-06). Other USFS Solo documents are out of scope; the Timing Chart used is the copy inside the Handbook (pp. 98-99)."

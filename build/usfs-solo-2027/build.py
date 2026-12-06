@@ -45,9 +45,9 @@ def inline(s):
 def plain(s): return re.sub(r"\[link:[^|\]]+\|([^\]]+)\]", r"\1", re.sub(r"\*\*|\[new\] ", "", s))
 def pdf_rng(x):
     if "–" in x:
-        a, b = x.split("–"); return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">pp.&nbsp;%s–%s</a>' % (DOC["url"], int(a), a, b)
+        a, b = x.split("–"); return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">pp.&nbsp;%s–%s</a>' % (DOC["pdf"], int(a), a, b)
     return pdf_a(int(x))
-def pdf_a(n): return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">p.&nbsp;%d</a>' % (DOC["url"], n, n)
+def pdf_a(n): return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">p.&nbsp;%d</a>' % (DOC["pdf"], n, n)
 def rich(t):
     out, bl = [], []
     def flush():
@@ -95,7 +95,7 @@ def block(b, bid):
                 '<div class="ks-calc-pane" data-pane="seq" hidden><label for="ks-calc-sec">Seconds for one sequence, from beat one to beat one of the next measure</label><input id="ks-calc-sec" type="number" inputmode="decimal" min="1" max="200" step="0.01"></div>'
                 '<div class="ks-calc-out" aria-live="polite"></div>'
                 '<noscript><p>The calculator needs JavaScript. The same numbers are in the <a href="%s/pattern-dances#pd-timing">timing chart</a>.</p></noscript>'
-                '</div>') % (bid, DOC["url"], data, "".join(opts), BASE)
+                '</div>') % (bid, DOC["pdf"], data, "".join(opts), BASE)
     if k == "note":
         tag = {"studio": '<span class="ks-studio-tag">Krigor Studio</span> ', "warn": '<strong>Check:</strong> '}.get(b["kind"], "")
         return '<p class="ks-note ks-note--%s" id="%s">%s%s</p>' % (b["kind"], bid, tag, inline(b["text"]))
@@ -127,7 +127,7 @@ def level_page(pg):
     return ('<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-%s">' % pg["slug"] +
       '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/figure-skating">Resources</a></li><li><a href="%s">USFS Solo Dance 2027</a></li><li aria-current="page">%s</li></ol></nav>' % (BASE, esc(pg["short"])) +
       '<header class="ks-rules-head">%s<h1>%s</h1><p class="ks-rules-lead">%s</p>' % (BADGE, esc(pg["title"] if "2027" in pg["title"] else pg["title"] + " — 2027 Solo Dance Series"), esc(pg["lead"])) +
-      '<p class="ks-rules-head-meta">USFS PDF: <a href="%s#page=%d" target="_blank" rel="noopener">%s</a> · %s, %s</p>%s</header>' % (DOC["url"], p0, ("p. %d" % p0) if p0 == p1 else "pp. %d–%d" % (p0, p1), DOC["title"], DOC["asof"], ALT) +
+      '<p class="ks-rules-head-meta">USFS PDF: <a href="%s#page=%d" target="_blank" rel="noopener">%s</a> · %s, %s</p>%s</header>' % (DOC["pdf"], p0, ("p. %d" % p0) if p0 == p1 else "pp. %d–%d" % (p0, p1), DOC["title"], DOC["asof"], ALT) +
       '<div class="ks-rules-layout"><nav class="ks-rules-toc" aria-label="On this page"><button type="button" class="ks-rules-toc-toggle" aria-expanded="false" hidden>On this page</button><p class="ks-rules-toc-title">On this page</p><ol>%s</ol></nav>' % toc +
       '<article class="ks-rules-content">%s</article></div>%s%s</div>\n' % (secs, pager(pg), FOOT) +
       ld(pg["title"] + " — USFS 2027 Solo Dance Series", pg["lead"], url, [("Home", "/"), ("USFS Solo Dance 2027", BASE), (pg["short"], url)]))
