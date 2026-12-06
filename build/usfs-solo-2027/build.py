@@ -1,0 +1,157 @@
+"""Build the USFS 2027 Solo Dance Series section (/usfs-solo-dance) with the shared Rules Hub CSS/JS.
+Output: dist/hub.html, dist/body/<slug>.html (one Squarespace Code Block each), dist/preview.html (all pages, for review).
+Usage: KS_COMMIT=<release commit> python3 build.py"""
+import html, json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from content import DOC, USFS_PAGE, LEVEL_PAGES
+
+COMMIT = os.environ.get("KS_COMMIT", "64bee537f09cc39d6231b371b354eadf90f03390")
+CDN = "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@%s/" % COMMIT
+BASE, SITE = "/usfs-solo-dance", "https://krigorstudio.com"
+OUT = os.path.join(HERE, "dist")
+BADGE = '<span class="ks-src ks-src--usfs"><span aria-hidden="true">🇺🇸</span> U.S. Figure Skating · National · 2027 Series</span>'
+
+# Source system: navy/red for USFS (ISU pages get the teal "ISU · International · 2026/27" badge from the shared CSS later)
+CSS = (
+  ".ks-rules-hub[data-ks-src=usfs]{--ks-rules-gold:#B22234;--ks-rules-link:#1F3A93;--ks-rules-blue:#1F3A93;--ks-rules-ice:#EEF1FA;--ks-rules-ice-2:#F6F7FC;border-top:5px solid #1F3A93;box-shadow:inset 0 5px 0 #B22234;padding-top:14px;}"
+  ".ks-rules-hub .ks-src{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;}"
+  ".ks-rules-hub .ks-src--usfs{background:#1F3A93;color:#fff;}"
+  ".ks-rules-hub .ks-src--isu{background:#0F6E6A;color:#fff;}"
+  ".ks-rules-hub .ks-src-alt{margin:12px 0 0;font-size:14px;color:var(--ks-rules-muted);}"
+  ".ks-rules-hub .ks-new{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ks-rules-new-bg);color:var(--ks-rules-new-fg);border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:1px;}"
+  ".ks-rules-hub .ks-note{margin:12px 0;padding:10px 14px;border-left:3px solid #1F3A93;background:var(--ks-rules-ice-2);font-size:14px;border-radius:0 8px 8px 0;}"
+  ".ks-rules-hub .ks-note--studio{border-left-color:#0F7A75;}"
+  ".ks-rules-hub .ks-rules-kv th[scope=row]{width:30%;min-width:150px;background:var(--ks-rules-ice-2);color:var(--ks-rules-navy);font-weight:700;}"
+  ".ks-rules-hub .ks-rules-table caption{caption-side:top;text-align:left;font-weight:700;padding:8px 12px;font-size:14px;}"
+  ".ks-rules-hub .ks-keydates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0 0 8px;}"
+  ".ks-rules-hub .ks-keydates li{border:1px solid var(--ks-rules-border);border-radius:10px;padding:14px 16px;background:#fff;}"
+  ".ks-rules-hub .ks-keydates b{display:block;font-size:20px;color:#1F3A93;}"
+  ".ks-rules-hub .ks-rules-card--soon{opacity:.55;}"
+  ".ks-rules-hub .ks-rules-card--soon .ks-rules-card-facts:after{content:' · coming soon';font-weight:700;}"
+  "@media (max-width:767px){.ks-rules-hub .ks-keydates{grid-template-columns:minmax(0,1fr);}"
+  ".ks-rules-hub .ks-rules-kv,.ks-rules-hub .ks-rules-kv tbody,.ks-rules-hub .ks-rules-kv tr,.ks-rules-hub .ks-rules-kv th,.ks-rules-hub .ks-rules-kv td{display:block;width:100%;}"
+  ".ks-rules-hub .ks-rules-kv th[scope=row]{width:100%;min-width:0;border:0;border-bottom:1px solid var(--ks-rules-border);}}"
+)
+
+esc = lambda s: html.escape(s, quote=True)
+def inline(s):
+    s = esc(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = s.replace("[new] ", '<span class="ks-new" title="New for 2027 (underlined in the Handbook)">New 2027</span>')
+    s = re.sub(r"\(pp?\. ([\d, ]+)\)", lambda m: "(" + ", ".join(pdf_a(int(n)) for n in m.group(1).split(",")) + ")", s)
+    return s
+def plain(s): return re.sub(r"\*\*|\[new\] ", "", s)
+def pdf_a(n): return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">p.&nbsp;%d</a>' % (DOC["url"], n, n)
+def rich(t):
+    out, bl = [], []
+    def flush():
+        if bl: out.append('<ul class="ks-rules-list">' + "".join('<li class="ks-rules-li ks-rules-bullet"><span class="ks-rules-label" aria-hidden="true">•</span><div class="ks-rules-body">%s</div></li>' % inline(b) for b in bl) + "</ul>"); bl.clear()
+    for line in t.split("\n"):
+        if line.startswith("• "): bl.append(line[2:]); continue
+        flush()
+        if line.strip(): out.append("<p>%s</p>" % inline(line))
+    flush(); return "".join(out)
+def meta(page, bid):
+    return '<span class="ks-rules-meta">%s<button type="button" class="ks-rules-copy" data-ks-copy="%s" hidden aria-label="Copy link to this item">Copy link</button></span>' % (pdf_a(page), bid)
+
+def block(b, bid):
+    k = b["k"]
+    if k == "p": return '<div class="ks-rules-p" id="%s">%s%s</div>' % (bid, rich(b["text"]), meta(b["page"], bid))
+    if k == "bullets":
+        return '<ul class="ks-rules-list">%s</ul>' % "".join('<li class="ks-rules-li ks-rules-bullet" id="%s-%d"><span class="ks-rules-label" aria-hidden="true">•</span><div class="ks-rules-body">%s</div></li>' % (bid, i + 1, inline(r)) for i, r in enumerate(b["rows"]))
+    if k == "kv":
+        rows = "".join('<tr id="%s-%d"><th scope="row">%s</th><td>%s</td></tr>' % (bid, i + 1, esc(a), rich(t)) for i, (a, t) in enumerate(b["rows"]))
+        return '<div class="ks-rules-table-block" id="%s"><div class="ks-rules-table-wrap"><table class="ks-rules-table ks-rules-kv">%s</table></div>%s</div>' % (bid, rows, meta(b["page"], bid))
+    if k == "table":
+        h = ['<table class="ks-rules-table ks-rules-table--cards">']
+        if b.get("caption"): h.append("<caption>%s</caption>" % esc(b["caption"]))
+        h.append('<tr class="ks-rules-thead-row">' + "".join('<th scope="col">%s</th>' % inline(x) for x in b["head"]) + "</tr>")
+        for i, r in enumerate(b["rows"]):
+            h.append('<tr id="%s-r%d">' % (bid, i + 1) + "".join('<td data-label="%s">%s</td>' % (esc(plain(b["head"][j])), rich(x)) for j, x in enumerate(r)) + "</tr>")
+        h.append("</table>")
+        return '<div class="ks-rules-table-block" id="%s"><div class="ks-rules-table-wrap">%s</div>%s</div>' % (bid, "".join(h), meta(b["page"], bid))
+    if k == "note":
+        tag = '<span class="ks-studio-tag">Krigor Studio</span> ' if b["kind"] == "studio" else ""
+        return '<p class="ks-note ks-note--%s" id="%s">%s%s</p>' % (b["kind"], bid, tag, inline(b["text"]))
+
+def ld(title, desc, url, crumbs):
+    return '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]},
+        {"@type": "TechArticle", "headline": title, "description": desc, "inLanguage": "en", "url": SITE + url,
+         "isBasedOn": {"@type": "DigitalDocument", "name": DOC["title"], "url": DOC["url"], "datePublished": DOC["issued"],
+                       "publisher": {"@type": "Organization", "name": "U.S. Figure Skating", "url": "https://www.usfigureskating.org/"}},
+         "publisher": {"@type": "Organization", "name": "Krigor Studio", "url": SITE + "/"},
+         "about": ["Solo Ice Dance", "U.S. Figure Skating", "National Solo Dance Series 2027"]}]}, ensure_ascii=False)
+
+FOOT = ('<footer class="ks-rules-foot"><p class="ks-rules-source">Source: U.S. Figure Skating, <a href="%s" target="_blank" rel="noopener">%s</a> (%s), published on the '
+        '<a href="%s" target="_blank" rel="noopener">USFS Ice Dance &amp; Solo Dance documents page</a>. This page is an unofficial structured summary with short quotes; the full text is in the USFS PDF, which always prevails. '
+        'Krigor Studio is not affiliated with or endorsed by U.S. Figure Skating.</p></footer>') % (DOC["url"], DOC["title"], DOC["asof"], USFS_PAGE)
+ALT = '<p class="ks-src-alt">These are the <b>U.S. national</b> rules for the 2027 Solo Dance Series. Competing internationally? See the <a href="/solo-ice-dance-rules">ISU International Solo Ice Dance Rules 2026/27</a>.</p>'
+
+def level_page(pg):
+    secs = "".join('<section class="ks-rules-section" id="%s"><h2 class="ks-rules-h">%s<a class="ks-rules-anchor" href="#%s" aria-label="Link to this section">#</a></h2>%s</section>' % (
+        s["id"], esc(s["title"]), s["id"], "".join(block(b, "%s-b%d" % (s["id"], i + 1)) for i, b in enumerate(s["blocks"]))) for s in pg["sections"])
+    toc = "".join('<li class="ks-rules-toc-l2"><a href="#%s">%s</a></li>' % (s["id"], esc(s["title"])) for s in pg["sections"])
+    p0, p1 = pg["pages"]; url = "%s/%s" % (BASE, pg["slug"])
+    return ('<style>%s</style>\n' % CSS +
+      '<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-%s">' % pg["slug"] +
+      '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/figure-skating">Resources</a></li><li><a href="%s">USFS Solo Dance 2027</a></li><li aria-current="page">%s</li></ol></nav>' % (BASE, esc(pg["short"])) +
+      '<header class="ks-rules-head">%s<h1>%s — 2027 Solo Dance Series</h1><p class="ks-rules-lead">%s</p>' % (BADGE, esc(pg["title"]), esc(pg["lead"])) +
+      '<p class="ks-rules-head-meta">USFS PDF: <a href="%s#page=%d" target="_blank" rel="noopener">pp. %d–%d and diagrams</a> · %s, %s</p>%s</header>' % (DOC["url"], p0, p0, p1, DOC["title"], DOC["asof"], ALT) +
+      '<div class="ks-rules-layout"><nav class="ks-rules-toc" aria-label="On this page"><button type="button" class="ks-rules-toc-toggle" aria-expanded="false" hidden>On this page</button><p class="ks-rules-toc-title">On this page</p><ol>%s</ol></nav>' % toc +
+      '<article class="ks-rules-content">%s</article></div>%s</div>\n' % (secs, FOOT) +
+      ld(pg["title"] + " — USFS 2027 Solo Dance Series", pg["lead"], url, [("Home", "/"), ("USFS Solo Dance 2027", BASE), (pg["short"], url)]))
+
+CARDS = [  # (slug, title, facts, ready)
+  ("whats-new-2027", "What’s new in 2027", "All changes marked in the Handbook, in one list", False),
+  ("general-information", "General information & the Final", "Registration, Sections, invitations to the National Solo Dance Final, costumes, music", False),
+  ("pattern-dance-events", "Solo Pattern Dance events", "Preliminary → International: test levels, two dances per level, Variation Dances", False),
+  ("shadow-dance", "Shadow Dance", "Two skaters side by side, new levels with Key Points", False),
+  ("combined-events", "Combined events & test eligibility", "Pre-Juvenile → Senior: which tests you need and must not have", False),
+]
+LEVELS = [("pre-juvenile", "Pre-Juvenile", "Free Dance 1:30 · pilot event · under 13"), ("juvenile", "Juvenile", "Tango Fiesta + Free Dance 1:30 · up to Level 2"),
+          ("intermediate", "Intermediate", "Foxtrot + Free Dance 1:50 · up to Level 3"), ("novice", "Novice", "Paso Doble + choreo exit + Free Dance 2:20 · up to Level 4"),
+          ("junior", "Junior", "Rhythm Dance (Westminster Waltz) + Free Dance 3:00"), ("senior", "Senior", "Rhythm Dance (Golden Waltz, CDE) + Free Dance 3:30")]
+MORE = [("technical-rules", "Technical rules & levels", "Spins, Edge Elements, Twizzles, Step Sequences, CDE, choreographic elements, illegal elements"),
+        ("pattern-dances", "Pattern dance catalog & timing chart", "24 dances: tempo, sequence times, Key Points, steps needed per level"),
+        ("officials", "Officials, GOE & deductions", "Panels, referee procedure, GOE charts, program components, who deducts what"),
+        ("isu-vs-usfs", "ISU vs USFS — differences", "What changes between the U.S. Series and International Solo Ice Dance"),
+        ("glossary", "Glossary & element codes", "C Step = Mohawk, S Step = Choctaw, SqTw, ChSt, CDE, Key Point…")]
+READY = {pg["slug"] for pg in LEVEL_PAGES}
+
+def card(slug, title, facts, n):
+    soon = slug not in READY
+    return '<li class="ks-rules-card%s"><a href="%s/%s"%s><span class="ks-rules-card-num">%s</span><span class="ks-rules-card-title">%s</span><span class="ks-rules-card-facts">%s</span></a></li>' % (
+        " ks-rules-card--soon" if soon else "", BASE, slug, ' aria-disabled="true" tabindex="-1"' if soon else "", n, esc(title), esc(facts))
+
+def hub():
+    return ('<style>%s</style>\n' % CSS +
+      '<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-hub">' +
+      '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/figure-skating">Resources</a></li><li aria-current="page">USFS Solo Dance 2027</li></ol></nav>' +
+      '<header class="ks-rules-hero">%s<h1>U.S. Figure Skating Solo Dance Series 2027 — Rules</h1>' % BADGE +
+      '<p class="ks-rules-lead">The 2027 Solo Dance Series Handbook of U.S. Figure Skating as a clear, mobile-friendly reference for skaters, parents and coaches: events and levels, test eligibility, required elements, pattern dance timing and deductions. Every item links to its page in the official USFS PDF.</p>%s</header>' % ALT +
+      '<section class="ks-rules-block-sec" id="usfs-dates"><h2>Key dates</h2><ul class="ks-keydates">'
+      '<li><b>Jan 4, 2027</b>Series registration opens %s</li><li><b>Apr 1, 2027</b>Registration closes, 11:59 p.m. MT · test levels for Combined events are assessed</li><li><b>May 1, 2027</b>Late entries close · late fee $150 on top of the registration fee</li></ul></section>' % pdf_a(3) +
+      '<section class="ks-rules-block-sec" id="usfs-levels"><h2>Rules by level (Combined events)</h2><ol class="ks-rules-cards">%s</ol></section>' % "".join(card(s, t, f, i + 1) for i, (s, t, f) in enumerate(LEVELS)) +
+      '<section class="ks-rules-block-sec" id="usfs-start"><h2>Start here</h2><ol class="ks-rules-cards">%s</ol></section>' % "".join(card(s, t, f, chr(65 + i)) for i, (s, t, f, _) in enumerate(CARDS)) +
+      '<section class="ks-rules-block-sec" id="usfs-more"><h2>Reference</h2><ol class="ks-rules-cards">%s</ol></section>' % "".join(card(s, t, f, chr(70 + i)) for i, (s, t, f) in enumerate(MORE)) +
+      '<section class="ks-rules-block-sec" id="usfs-doc"><h2>Official document</h2><p><b>%s</b> · %s · %d pages · published by U.S. Figure Skating. Changes for 2027 are underlined in the PDF; later updates are shown in red.</p>' % (DOC["title"], DOC["asof"], DOC["pages"]) +
+      '<p><a class="ks-rules-btn ks-rules-btn--ghost" href="%s" target="_blank" rel="noopener">Open the USFS PDF</a></p></section>' % DOC["url"] +
+      FOOT + '</div>\n' +
+      ld("U.S. Figure Skating Solo Dance Series 2027 — Rules", "Structured reference to the 2027 USFS Solo Dance Series Handbook.", BASE, [("Home", "/"), ("USFS Solo Dance 2027", BASE)]))
+
+def main():
+    os.makedirs(os.path.join(OUT, "body"), exist_ok=True)
+    h = hub(); open(os.path.join(OUT, "hub.html"), "w").write(h); bodies = [("Hub", h)]
+    for pg in LEVEL_PAGES:
+        b = level_page(pg); open(os.path.join(OUT, "body", pg["slug"] + ".html"), "w").write(b); bodies.append((pg["short"], b))
+    # review preview: both pages on one page, shared CSS/JS from the current release
+    pv = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>USFS Solo Dance 2027 — preview</title>'
+          '<link rel="stylesheet" href="%sassets/rules-hub.min.css"><style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;}'
+          '.pv{max-width:1100px;margin:0 auto;padding:16px;}.pv-sep{margin:48px 0 16px;padding:10px 14px;background:#111;color:#fff;font:600 13px/1.3 system-ui;border-radius:8px;}</style></head><body><div class="pv">' % CDN +
+          "".join('<div class="pv-sep">Preview · page: %s</div>%s' % (n, re.sub(r'<script type="application/ld\+json">.*?</script>', "", b, flags=re.S)) for n, b in bodies) +
+          '</div></body></html>')
+    open(os.path.join(OUT, "preview.html"), "w").write(pv)
+    print("hub", len(h), "pages", [(pg["slug"], os.path.getsize(os.path.join(OUT, "body", pg["slug"] + ".html"))) for pg in LEVEL_PAGES])
+
+if __name__ == "__main__": main()
