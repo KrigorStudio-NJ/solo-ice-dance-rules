@@ -514,3 +514,6 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-rules-r-src--isu { background: #0F6E6A; }
 .ks-rules-hub .ks-rules-r-src--usfs { background: #1F3A93; }
 @media print { .ks-rules-hub .ks-rules-srcf { display: none; } }
+
+/* v2.8: USFS Russian version — EN toggle on list items without a meta block */
+.ks-rules-hub .ks-i18n-orig-wrap { margin-left: 6px; white-space: nowrap; }

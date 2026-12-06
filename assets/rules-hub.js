@@ -7,7 +7,9 @@
   /* pages that have a Russian translation in data/i18n/<page>.ru.json */
   var I18N_PAGES = { "twizzles": 1, "basic-principles": 1, "pattern-dance-elements": 1, "dance-spins": 1, "dance-edge-elements": 1, "step-sequences": 1, "one-foot-turns": 1, "choreographic-elements": 1, "creative-dance-element": 1, "falls-illegal-elements": 1, "appendix-a": 1, "appendix-b": 1, "competition-requirements": 1, "novice-requirements": 1, "junior-requirements": 1, "senior-requirements": 1, "goe-program-components": 1, "deductions-symbols": 1, "pattern-dance-diagrams": 1, "basic-novice": 1, "intermediate-novice": 1, "advanced-novice": 1, "junior": 1, "senior": 1,
     /* ISU Ice Dance Handbooks 2026/27 (/ice-dance-handbooks) */
-    "hb-calling-procedures": 1, "hb-code-of-ethics": 1, "hb-competition-quick-reference": 1, "hb-deductions-symbols": 1, "hb-event-referee": 1, "hb-goe-evaluation": 1, "hb-junior-senior-overview": 1, "hb-novice-overview": 1, "hb-novice-pattern-dances": 1, "hb-program-components": 1, "hb-technical-panel-code-of-ethics": 1 };
+    "hb-calling-procedures": 1, "hb-code-of-ethics": 1, "hb-competition-quick-reference": 1, "hb-deductions-symbols": 1, "hb-event-referee": 1, "hb-goe-evaluation": 1, "hb-junior-senior-overview": 1, "hb-novice-overview": 1, "hb-novice-pattern-dances": 1, "hb-program-components": 1, "hb-technical-panel-code-of-ethics": 1,
+    /* USFS Solo Dance Series 2027 (/usfs-solo-dance) */
+    "usfs-juvenile": 1 };
 
   function init() {
     var roots = document.querySelectorAll("[data-rules-hub]:not([data-ks-init])");
@@ -213,12 +215,13 @@
     if (!I18N_PAGES[page] || !BASE) return;
     var head = root.querySelector(".ks-rules-head"); var h1 = head && head.querySelector("h1");
     if (!h1) return;
+    var US = root.getAttribute("data-ks-section") === "usfs-solo", ORG = US ? "USFS" : "ISU";
     var ui = document.createElement("div"); ui.className = "ks-i18n-ui";
     ui.innerHTML = '<div class="ks-i18n-switch" role="group" aria-label="Text version">' +
       '<button type="button" data-ks-lang="en" aria-pressed="true">Official (EN)</button>' +
       '<button type="button" data-ks-lang="ru" aria-pressed="false" lang="ru">Русский</button>' +
       '<button type="button" data-ks-lang="plain" aria-pressed="false" lang="ru">Простыми словами</button></div>' +
-      '<p class="ks-i18n-note ks-i18n-note--ru" lang="ru">Неофициальный перевод Krigor Studio. При расхождении действует английский текст ISU — кнопка «EN» у каждого пункта.</p>' +
+      '<p class="ks-i18n-note ks-i18n-note--ru" lang="ru">Неофициальный перевод Krigor Studio. При расхождении действует английский текст ' + (US ? "USFS Handbook" : "ISU") + ' — кнопка «EN» у каждого пункта.</p>' +
       '<p class="ks-i18n-note ks-i18n-note--plain" lang="ru">Короткие пояснения Krigor Studio для фигуристов и родителей — смысл правил, а не их текст. Для судейства и споров — официальный текст.</p>' +
       '<p class="ks-i18n-status" aria-live="polite"></p>';
     h1.parentNode.insertBefore(ui, h1.nextSibling);
@@ -271,6 +274,8 @@
         if (wrap(body, d.items[id], STOP)) {
           el.classList.add("ks-i18n-has");
           var meta = body.querySelector(":scope > .ks-rules-meta");
+          /* USFS list items carry their page link inline: the EN toggle goes at the end of the item */
+          if (!meta && US) { meta = document.createElement("span"); meta.className = "ks-i18n-orig-wrap"; body.appendChild(meta); }
           if (meta) {
             var b = document.createElement("button"); b.type = "button"; b.className = "ks-i18n-orig"; b.textContent = "EN";
             b.setAttribute("aria-label", "Show the official English text"); b.setAttribute("aria-pressed", "false");
@@ -280,12 +285,12 @@
         }
       });
       var cells = d.cells || {};
-      root.querySelectorAll("table th, table td, .ks-goe-cell").forEach(function (c) { var k = cellText(c); if (cells[k]) wrap(c, cells[k], STOP); });
+      root.querySelectorAll("table caption, table th, table td, .ks-goe-cell").forEach(function (c) { var k = cellText(c); if (cells[k]) wrap(c, cells[k], STOP); });
       Object.keys(d.plain || {}).forEach(function (id) {
         var el = document.getElementById(id); if (!el) return;
         var body = el.querySelector(":scope > .ks-rules-body") || el;
         var p = document.createElement("div"); p.className = "ks-i18n-plain"; p.setAttribute("lang", "ru");
-        p.innerHTML = '<div class="ks-i18n-plain-txt">' + d.plain[id] + '</div><div class="ks-i18n-plain-meta">Пояснение Krigor Studio, не текст ISU · <button type="button" class="ks-i18n-full">полный перевод</button></div>';
+        p.innerHTML = '<div class="ks-i18n-plain-txt">' + d.plain[id] + '</div><div class="ks-i18n-plain-meta">Пояснение Krigor Studio, не текст ' + ORG + ' · <button type="button" class="ks-i18n-full">полный перевод</button></div>';
         p.querySelector(".ks-i18n-full").addEventListener("click", function () { set("ru"); el.scrollIntoView({ block: "center" }); });
         var meta = body.querySelector(":scope > .ks-rules-meta"); body.insertBefore(p, meta || null);
         el.classList.add("ks-i18n-has-plain");
@@ -298,7 +303,7 @@
       Object.keys(d.plainSections || {}).forEach(function (id) {
         var s = document.getElementById(id); var h = s && s.querySelector(":scope > .ks-rules-h"); if (!h) return;
         var p = document.createElement("div"); p.className = "ks-i18n-plain ks-i18n-plain--sec"; p.setAttribute("lang", "ru");
-        p.innerHTML = '<div class="ks-i18n-plain-txt">' + d.plainSections[id] + '</div><div class="ks-i18n-plain-meta">Пояснение Krigor Studio, не текст ISU</div>';
+        p.innerHTML = '<div class="ks-i18n-plain-txt">' + d.plainSections[id] + '</div><div class="ks-i18n-plain-meta">Пояснение Krigor Studio, не текст ' + ORG + '</div>';
         h.parentNode.insertBefore(p, h.nextSibling);
       });
     }

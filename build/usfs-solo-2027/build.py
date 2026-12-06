@@ -5,6 +5,7 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from content import DOC, USFS_PAGE, LEVEL_PAGES, GUIDE_PAGES, REF_PAGES, ALL_PAGES
 from faq import FAQ
+from i18n_ru import RU
 
 COMMIT = os.environ.get("KS_COMMIT", "64bee537f09cc39d6231b371b354eadf90f03390")
 CDN = "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@%s/" % COMMIT
@@ -236,3 +237,29 @@ def index_records():
     print("index records", len(recs))
 
 if __name__ == "__main__": index_records()
+
+# ---------------------------------------------------------------- Russian versions (data/i18n/usfs-<slug>.ru.json)
+def ru_html(t):
+    studio = t.startswith("STUDIO ")
+    if studio: t = t[7:]
+    return ('<span class="ks-studio-tag">Krigor Studio</span> ' if studio else "") + (rich(t) if "\n" in t else inline(t))
+def i18n_files():
+    REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+    for slug, d in RU.items():
+        page = open(os.path.join(OUT, "body", slug + ".html")).read()
+        ids = set(re.findall(r'id="([^"]+)"', page))
+        bad = [k for k in list(d["items"]) + list(d["headings"]) + list(d.get("plainSections", {})) if k not in ids]
+        assert not bad, (slug, bad)
+        items = {}
+        for k, v in d["items"].items():
+            if "|||" in v:
+                q, a = v.split("|||"); items[k] = '<h3 class="ks-rules-h">%s</h3>%s' % (esc(q), rich(a))
+            else: items[k] = ru_html(v)
+        out = {"v": 1, "page": "usfs-" + slug, "source": "Krigor Studio unofficial translation of the USFS 2027 Solo Dance Series Handbook",
+               "h1": esc(d["h1"]), "lead": inline(d["lead"]), "headings": {k: esc(v) for k, v in d["headings"].items()},
+               "items": items, "cells": {k: ru_html(v) for k, v in d["cells"].items()},
+               "plainSections": {k: inline(v) for k, v in d.get("plainSections", {}).items()}}
+        json.dump(out, open(os.path.join(REPO, "data", "i18n", "usfs-%s.ru.json" % slug), "w"), ensure_ascii=False, indent=1)
+        print("i18n usfs-%s: %d items, %d cells" % (slug, len(items), len(out["cells"])))
+
+if __name__ == "__main__": i18n_files()
