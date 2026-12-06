@@ -87,18 +87,519 @@ LEVEL_PAGES.append({
         "Music and theme must be age appropriate for Novice and below. (p. 4)",
       ], 11),
       note("Changes are taken from the underlined and struck-through text in the Handbook (V1). Krigor Studio summary — the Handbook prevails.", None)),
-    sec("juv-ded", "Deductions for Juvenile", 96,
-      table(["Deduction", "Junior/Senior value", "Juvenile"], [
-        ["Fall", "−1.0 per fall", "−0.5"],
-        ["Program time violation", "−1.0 per 5 s short or over", "−0.5"],
-        ["Pattern Dance tempo (music)", "−1.0", "−0.5"],
-        ["Extended Edge Element (> 8 s)", "−1.0", "−0.5"],
-        ["Late start (30 s – 1 min)", "−1.0", "−0.5"],
-        ["Costume / decoration falls on the ice", "−1.0", "−0.5"],
-        ["Music requirements", "−2.0", "−1.0"],
-        ["Extra Element (ExEl)", "−1.0", "−0.5"],
-        ["**Illegal Element / Movement / Pose**", "−2.0", "**−2.0** (not halved)"],
-      ], 96, caption="Juvenile values = half of the chart, per the note on pp. 91 and 96"),
-      note("The Juvenile column is our calculation from the Handbook rule “half the normal deductions … with the exception of Illegal Elements”. Interruption deductions follow the same chart (p. 96).", 96)),
+    sec("juv-ded", "Deductions for Juvenile", 96),
   ],
 })
+
+# ------------------------------------------------------------------ shared pieces
+def lvl_table(max_level, steps, kp_word="the Key Point", page=21, n_kp=None):
+    """Level chart for Pattern Dance Elements (p. 21). steps = (base, 75%, 90%, total)."""
+    b, s75, s90, tot = steps
+    rows = [["Base", "50% of the Pattern Dance Element completed", str(b)],
+            ["Level 1", "75% completed", str(s75)],
+            ["Level 2", "75% completed **and** 1 Key Point correctly executed", "%d + 1 Key Point" % s75]]
+    if max_level >= 3: rows.append(["Level 3", "90% completed **and** 2 Key Points correctly executed", "%d + 2 Key Points" % s90])
+    if max_level >= 4: rows.append(["Level 4", "100% completed without interruption **and** 3 Key Points correctly executed", "%d + 3 Key Points" % tot])
+    return table(["Level", "Requirement", "Steps needed (of %d per sequence)" % tot], rows, page, caption="How the level is called (up to Level %d)" % max_level)
+
+PD_NOTES = lambda page: bullets([
+    "[new] An interruption can lower the level down to Base, even if 75% of the pattern was completed: −1 level for one measure or less (“<”), −2 levels for more than one measure (“<<”). (pp. 5, 20)",
+    "A sequence with less than 50% of the steps is ignored. (p. 20)",
+    "Touching the ice with the hand(s) at any time during a pattern dance is an illegal element. (p. 6)",
+], page)
+
+def deductions(level_name, half=True):
+    rows = [["Fall", "−1.0 per fall"], ["Program time violation", "−1.0 per 5 s short or over"], ["Pattern Dance / PDE tempo", "−1.0"],
+            ["Extended Edge Element (short > 8 s, combination > 13 s)", "−1.0"], ["Late start (30 s – 1 min)", "−1.0"],
+            ["Costume / decoration falls on the ice", "−1.0"], ["Costume / prop violation (panel majority)", "−1.0"],
+            ["Music requirements (panel majority)", "−2.0"], ["Choreography restrictions, e.g. stops (panel majority)", "−1.0"],
+            ["Extra Element (ExEl)", "−1.0"], ["Interruption 10–20 s / 20–30 s / 30–40 s", "−1.0 / −2.0 / −3.0"],
+            ["**Illegal Element / Movement / Pose**", "−2.0"]]
+    if not half:
+        return table(["Deduction", level_name], rows, 96, caption="Deductions — full values (pp. 96–97)")
+    def h(v):
+        if "Illegal" in v[0]: return "**−2.0** (not halved)"
+        return " / ".join("−%s" % ("%.1f" % (float(x.strip().lstrip("−").split()[0]) / 2)) for x in v[1].split("/")) + (" per fall" if "fall" in v[1] else "") + (" per 5 s" if "per 5 s" in v[1] else "")
+    return table(["Deduction", "Junior/Senior value", level_name], [[r[0], r[1], h(r)] for r in rows], 96,
+                 caption="%s values = half of the chart, except Illegal Elements (pp. 91, 96)" % level_name)
+
+HALF_NOTE = note("The halved column is our calculation from the Handbook rule: deductions for Pre-Juvenile to Novice are “half the normal deductions for Junior/Senior” — Illegal Elements stay at −2.0. (pp. 91, 96)", 96)
+FD_MUSIC = "Music must have a rhythmic beat (up to 10 s without a beat at the beginning or end, and another 10 s during the program). Vocal music allowed; it must suit ice dance as a sport discipline."
+EDGE_SHORT = "One Short Edge Element, held **3–8 seconds**. Types: Spiral, Crouch, Spread Eagle, Ina Bauer."
+SPIN = "One Dance Spin, on the spot, on one foot, with or without change of foot. Flying spins or flying entries are illegal."
+SQTW = "Two Twizzles one after the other, [new] with up to **two** steps in between (was one). Each push, scooter push, hop or weight transfer on two feet counts as a step."
+
+def fd_rows(dur, extra):
+    return [["Duration & music", dur + " " + FD_MUSIC]] + extra
+
+LEVEL_PAGES[0]["sections"][-1]["blocks"] = [deductions("Juvenile"), HALF_NOTE]
+
+# ------------------------------------------------------------------ PRE-JUVENILE
+LEVEL_PAGES.insert(0, {
+  "slug": "pre-juvenile", "title": "Pre-Juvenile Free Dance (pilot)", "short": "Pre-Juvenile",
+  "lead": "A 2027 pilot event: one Free Dance of 1:30 for skaters under 13. No Series registration, no Final, no national ranking.",
+  "pages": (4, 10),
+  "sections": [
+    sec("pj-glance", "At a glance", 10,
+      kv([("Segments", "Free Dance only, **1:30 ± 10 seconds**."),
+          ("Status", "Pilot program at Series events in 2027. Not offered at the National Solo Dance Final; Series registration is not required; no national ranking is published. (p. 4)"),
+          ("Age", "Must not have reached **13 years of age as of January 1, 2027**. (p. 9)"),
+          ("Maximum level", "Level 1"),
+          ("Warm-up", "3 minutes, up to 8 skaters per group. (p. 85)"),
+          ("Deductions", "Half of the Junior/Senior values — except Illegal Elements, which stay at −2.0.")], 10)),
+    sec("pj-elig", "Who can enter", 9,
+      table(["Must have passed", "Must NOT have passed"], [
+        ["No test requirement", "• Pre-Silver Pattern Dance test or higher\n• a Free Dance test above Bronze\n• Silver Skating Skills test or higher"]], 9,
+        caption="Test requirements (standard-track tests; solo or partnered)"),
+      bullets(["Pre-Juvenile status is assessed **as of April 1, 2027**. (p. 9)"], 9)),
+    sec("pj-fd", "Free Dance requirements", 10,
+      table(["Element", "Requirement"], fd_rows("1:30 ± 10 s.", [
+        ["Edge Element", EDGE_SHORT], ["Dance Spin", SPIN],
+        ["Choreographic Character Step Sequence (ChSt)", "On the **short axis**, started with a stop or skidding movement, barrier to barrier.\nNot permitted: touching the ice with any part of the body other than the blades (or one knee).\n[new] One retrogression or loop is permitted."],
+        ["Sequential Twizzles (SqTw)", "Two Twizzles one after the other, with up to two steps in between."],
+        ["Maximum level", "Level 1"]]), 10)),
+    sec("pj-ded", "Deductions for Pre-Juvenile", 96, deductions("Pre-Juvenile"), HALF_NOTE),
+  ]})
+
+# ------------------------------------------------------------------ INTERMEDIATE
+LEVEL_PAGES.append({
+  "slug": "intermediate", "title": "Intermediate Combined Event", "short": "Intermediate",
+  "lead": "Pattern Dance (Foxtrot, A- and B-Steps) + Free Dance 1:50 with one extra choreographic element. Eligibility, Key Points, levels up to 3 and deductions.",
+  "pages": (9, 12),
+  "sections": [
+    sec("int-glance", "At a glance", 12,
+      kv([("Segments", "Pattern Dance + Free Dance. Results of both segments are combined."),
+          ("Pattern Dance", "**Foxtrot**, 2 sequences: Sequence 1 A-Steps, Sequence 2 B-Steps. Max **Level 3**."),
+          ("Free Dance", "**1:50 ± 10 seconds**. Six required elements. Max **Level 3**."),
+          ("Music", "Skater’s Choice for the Pattern Dance (100 BPM ± 2, foxtrot style); any music with a rhythmic beat for the Free Dance."),
+          ("Warm-up", "Pattern Dance and Free Dance: 3 minutes, up to 8 skaters per group. (p. 85)"),
+          ("Final", "Top 6 per Section (total IJS score) are invited to the National Solo Dance Final, after at least 2 Series competitions in this event. (p. 4)"),
+          ("Deductions", "Half of the Junior/Senior values — except Illegal Elements, which stay at −2.0.")], 12)),
+    sec("int-elig", "Who can enter", 9,
+      table(["Must have passed (either)", "Must NOT have passed"], [
+        ["Bronze Pattern Dance test\n— or —\nPre-Silver Free Dance test", "• Pre-Gold Pattern Dance test or higher\n• a Free Dance test above Silver\n• Gold Skating Skills test"]], 9,
+        caption="Test requirements (standard-track tests; solo or partnered)"),
+      bullets(["Test status is assessed **as of April 1, 2027**, or when the Series registration is submitted — whichever is earlier. (p. 9)",
+               "A skater may **skate up one level**; after competing at a level in an earlier Series, a lower level is closed. (p. 5)"], 9)),
+    sec("int-pd", "Pattern Dance: Foxtrot", 65,
+      kv([("Sequences", "2 sequences: Sequence 1 **A-Steps**, Sequence 2 **B-Steps** (pattern optional)"),
+          ("Tempo", "100 beats per minute ± 2 · Foxtrot 4/4 · 7 measures of 4 beats per sequence"),
+          ("Sequence time", "minimum 0:16.5 · maximum 0:17.1"),
+          ("Maximum skating time", "1:10"),
+          ("Key Point 1", "Sequence 1, A-Steps 5–6 (**CR-LFO3, RBO**) · Sequence 2, B-Steps 3–4b (**LFO, CR-RFO3, LBO**)"),
+          ("Key Point 2", "Sequences 1 and 2, Steps 13–14 (**LFI, RFI**)"),
+          ("Key Point features", "Correct turns, edges, foot placement and timing; additional feature: correct cross rolls"),
+          ("Maximum level", "Level 3")], 65),
+      lvl_table(3, (7, 11, 13, 14)), PD_NOTES(20)),
+    sec("int-fd", "Free Dance requirements", 12,
+      table(["Element", "Requirement"], fd_rows("1:50 ± 10 s.", [
+        ["Edge Element", EDGE_SHORT], ["Dance Spin", SPIN],
+        ["Choreographic Character Step Sequence (ChSt)", "On the **long axis**, started with a stop or skidding movement, barrier to barrier.\n[new] One retrogression or loop is now permitted.\n[new] Touching the ice with the hand(s) on purpose is an illegal element."],
+        ["Sequential Twizzles (SqTw)", SQTW],
+        ["One additional Choreographic Element", "Choose one: Choreographic Sliding Movement (ChSl), Spinning Movement (ChSp) or Twizzling Movement (ChTw)."],
+        ["Maximum level", "Level 3"]]), 12),
+      note("If the ChSt is not among the first two Choreographic Elements performed, the second one gets the * symbol (not according to requirements); a ChSt skated later is not identified. (p. 12)", 12, kind="rule")),
+    sec("int-new", "What changed for Intermediate in 2027", 12,
+      bullets(["ChSt: one retrogression or loop permitted; the earlier ban on stops, retrogressions and loops is struck out. (p. 12)",
+               "SqTw: up to two steps between the Twizzles instead of one. (p. 12)",
+               "Stops in the ChSt: 5-second limit for every level — the exception for Juvenile and Intermediate is struck out. (p. 38)",
+               "Illegal elements: −2.0 for every category. (pp. 41, 96)",
+               "Pattern Dance interruption can lower the level to Base. (p. 5)",
+               "Music and theme must be age appropriate for Novice and below. (p. 4)"], 12)),
+    sec("int-ded", "Deductions for Intermediate", 96, deductions("Intermediate"), HALF_NOTE),
+  ]})
+
+# ------------------------------------------------------------------ NOVICE
+LEVEL_PAGES.append({
+  "slug": "novice", "title": "Novice Combined Event", "short": "Novice",
+  "lead": "Pattern Dance (Paso Doble + choreographic exit) + Free Dance 2:20 with a Style B Step Sequence and two choreographic elements. Up to Level 4.",
+  "pages": (9, 13),
+  "sections": [
+    sec("nov-glance", "At a glance", 13,
+      kv([("Segments", "Pattern Dance + Free Dance. Results of both segments are combined."),
+          ("Pattern Dance", "**Paso Doble**, 2 sequences (A-Steps, then B-Steps) **+ a Choreographic Exit Element**. Max **Level 4**."),
+          ("Free Dance", "**2:20 ± 10 seconds**, with at least one obvious change of tempo/rhythm and expression. Max **Level 4**."),
+          ("Warm-up", "Pattern Dance: 3 minutes, up to 8 per group. Free Dance: 3 minutes, up to 6 per group. (p. 85)"),
+          ("Final", "Top 6 per Section are invited to the National Solo Dance Final, after at least 2 Series competitions in this event. (p. 4)"),
+          ("Deductions", "Half of the Junior/Senior values — except Illegal Elements, which stay at −2.0. Extra Element −0.5.")], 13)),
+    sec("nov-elig", "Who can enter", 9,
+      table(["Must have passed (either)", "Must NOT have passed"], [
+        ["At least one dance of the Silver Pattern Dance test\n— or —\nSilver Free Dance test", "No restrictions"]], 9,
+        caption="Test requirements (standard-track tests; solo or partnered)"),
+      bullets(["Test status is assessed **as of April 1, 2027**, or when the Series registration is submitted — whichever is earlier. (p. 9)"], 9)),
+    sec("nov-pd", "Pattern Dance: Paso Doble + Choreographic Exit", 66,
+      kv([("Sequences", "2 sequences: Sequence 1 **A-Steps**, Sequence 2 **B-Steps**, then the Choreographic Exit Element"),
+          ("Tempo", "112 beats per minute ± 2 · Paso Doble 4/4 · 8 measures of 4 beats per sequence"),
+          ("Sequence time", "minimum 0:16.8 · maximum 0:17.5"),
+          ("Maximum skating time", "1:10"),
+          ("Key Point 1", "Seq. 1 A-Steps 3–6 (**RBO, LBI-Ch, RBO, LBI-Ch**) · Seq. 2 B-Steps 3–6 (**LFO, RFI-Ch, LFO, RFI-Ch**)"),
+          ("Key Point 2", "Seq. 1 A-Steps 12–17 (**XB-LBI, RBO, XB-LBI, RBO, XF-LFI, RFI**) · Seq. 2 B-Steps 12–18 (**XF-RFI, LFO, RFI-Pr, XB-LFO OpCSt, RBO, LBI, RBO**)"),
+          ("Key Point 3", "Sequences 1 and 2, Steps 25–28 (**LFO, CR-RFO, CR-LFO, CR-RFO-SwR**). The Open C Step in Sequence 2 is not part of a Key Point."),
+          ("Key Point features", "Correct turns, edges, foot placement and timing"),
+          ("Choreographic Exit Element", "One of: Choreographic Sliding Movement (ChSl), Spinning Movement (ChSp) or Twizzling Movement (ChTw). It must reflect the character of the Paso Doble, or its GOE is capped at −1, and it may not be repeated in the Free Dance."),
+          ("Maximum level", "Level 4")], 66),
+      lvl_table(4, (14, 21, 25, 28)), PD_NOTES(20)),
+    sec("nov-fd", "Free Dance requirements", 13,
+      table(["Element", "Requirement"], fd_rows("2:20 ± 10 s. At least one obvious change of tempo/rhythm and expression (gradual or immediate).", [
+        ["Edge Element", EDGE_SHORT], ["Dance Spin", SPIN],
+        ["Step Sequence (Style B)", "One: Midline, Diagonal or Circular. Must keep the basic shape of the pattern and differ from the ChSt pattern, if a ChSt is chosen. Not permitted: stops, loops, retrogressions."],
+        ["Sequential Twizzles (SqTw)", SQTW],
+        ["Two Choreographic Elements", "Choose two different: Choreographic Character Step Sequence (stop/skid start; [new] one retrogression or loop permitted), Sliding Movement, Spinning Movement, Twizzling Movement. The element used as the Paso Doble exit may not be repeated — a repeat gets * and no value."],
+        ["Maximum level", "Level 4"]]), 13),
+      note("In the ChSt, controlled touching of the ice with any part of the body is allowed for Novice, Junior and Senior. (p. 38)", 38, kind="rule")),
+    sec("nov-new", "What changed for Novice in 2027", 13,
+      bullets(["SqTw: up to two steps between the Twizzles instead of one. (p. 13)",
+               "ChSt (as a Choreographic Element): one retrogression or loop permitted. (p. 13)",
+               "Illegal elements: −2.0 for every category, including Novice. (pp. 41, 96)",
+               "Pattern Dance interruption can lower the level to Base. (p. 5)",
+               "Music and theme must be age appropriate for Novice and below. (p. 4)"], 13)),
+    sec("nov-ded", "Deductions for Novice", 96, deductions("Novice"), HALF_NOTE),
+  ]})
+
+# ------------------------------------------------------------------ JUNIOR
+LEVEL_PAGES.append({
+  "slug": "junior", "title": "Junior Combined Event", "short": "Junior",
+  "lead": "Rhythm Dance “Rhythm and Waltz” with the Westminster Waltz Pattern Dance Element + Free Dance 3:00. Required elements, Key Points and deductions.",
+  "pages": (9, 15),
+  "sections": [
+    sec("jr-glance", "At a glance", 14,
+      kv([("Segments", "Rhythm Dance + Free Dance. Results of both segments are combined."),
+          ("Rhythm Dance", "**2:50 ± 10 seconds**. Theme “Rhythm and Waltz”. PDE: **Westminster Waltz** (1WW + 2WW)."),
+          ("Free Dance", "**3:00 ± 10 seconds**. Starting order: reverse of the Rhythm Dance results. (p. 3)"),
+          ("Warm-up", "4 minutes, up to 6 skaters per group. (p. 85)"),
+          ("Large events", "More than 18 skaters: the event is split into sections of up to 18, same officials, no final round. (p. 3)"),
+          ("Final", "Top 6 per Section are invited to the National Solo Dance Final, after at least 2 Series competitions in this event. (p. 4)"),
+          ("Deductions", "Full values (see below).")], 14)),
+    sec("jr-elig", "Who can enter", 9,
+      table(["Must have passed (either)", "Must NOT have passed"], [
+        ["At least two dances of the Pre-Gold Pattern Dance test\n— or —\nPre-Gold Free Dance test", "No restrictions"]], 9, caption="Test requirements")),
+    sec("jr-rd", "Rhythm Dance requirements", 14,
+      table(["Element", "Requirement"], [
+        ["Duration & music", "2:50 ± 10 s. [new] Theme **“Rhythm and Waltz”**: any style of waltz in 3/4 or 6/8 time, plus at least one additional rhythm and dance style that supports the concept. Remixes, covers and AI-created music are permitted; up to 5 s without a beat at the start; no aggressive or offending lyrics. Not to be skated in the style of a Free Dance."],
+        ["Edge Element", "One Short Edge Element, held 3–8 seconds."],
+        ["Step Sequence (Style B)", "Any dance rhythm. Pattern: **Midline or Diagonal only**. No loops or retrogressions. The one permitted stop (up to 5 s) may be performed during the Step Sequence."],
+        ["Sequential Twizzles (SqTw)", "Two Twizzles with up to **one** step in between. “C” features attempted here may not be repeated in the Free Dance for level."],
+        ["Pattern Dance Element", "[new] One sequence of the **Westminster Waltz**, evaluated as two sections: 1WW (steps 1–12) followed immediately by 2WW (steps 13–22). Step 1 on the judges’ left side and on beat one of a musical phrase. Any waltz music with a constant tempo of **at least 162 BPM** (54 measures per minute), 3/4 or 6/8. Pattern optional."],
+        ["Stops", "No more than 5 s in one place at the beginning and/or end. During the program, one full stop of up to 5 s. A stationary spinning movement is not a stop."],
+        ["Touching the ice", "Touching the ice with the hands is an illegal element. Kneeling or sliding on two knees counts as a fall."],
+      ], 14)),
+    sec("jr-pde", "Westminster Waltz — Key Points", 67,
+      table(["Section", "Key Point", "Steps"], [
+        ["1WW", "Key Point 1", "A-Step 3 (LFOI)"], ["1WW", "Key Point 2", "A-Steps 5–7 (LFI OpCSt, RBI, LBO)"], ["1WW", "Key Point 3", "A-Steps 9–10b (LFO, CR-RFO3, LBO)"],
+        ["2WW", "Key Point 1", "A-Steps 13–14 (RFI-SwRk, LBO)"], ["2WW", "Key Point 2", "A-Steps 16–19 (CR-LBO, RBI-Pr, Wd-LBI, RBO)"], ["2WW", "Key Point 3", "A-Step 22 (RFOI-SwR)"],
+      ], 67, caption="Features: correct turns, edges, foot placement and timing · one full sequence should take no more than 0:28.89"),
+      lvl_table(4, (6, 9, 11, 12), page=21),
+      note("Steps needed are shown for Section 1 (12 steps). Section 2 has 10 steps: 5 / 8 / 9 / 10. (p. 67)", 67, kind="rule")),
+    sec("jr-fd", "Free Dance requirements", 15,
+      table(["Element", "Requirement"], [
+        ["Duration & music", "3:00 ± 10 s. " + FD_MUSIC + " At least one change of tempo/rhythm and expression."],
+        ["Edge Elements", "Either **one Combination Edge Element** (max 13 s in total) **or two different types of Short Edge Elements** (max 8 s each; Spiral type may be repeated once in a different position)."],
+        ["Dance Spin", "One Dance Spin, minimum three revolutions on one foot, with or without change of foot. Flying spins or entries are illegal."],
+        ["Step Sequence (Style B)", "Serpentine, Circular, Midline or Diagonal — a different pattern from the ChSt. No stops, loops or retrogressions."],
+        ["One Foot Turns Sequence (OFT)", "Rocker, Bracket, Counter and Twizzle (single Twizzle counts for Levels 1–2, double for 1–4). Not ending with the Twizzle is a positive GOE feature."],
+        ["Solo Twizzle Series (SoTw)", "Two Twizzles with **2 to 4 steps** between them. “C” features already attempted in the Rhythm Dance are ignored for level."],
+        ["Two Choreographic Elements", "Two different: Character Step Sequence ([new] one retrogression or loop permitted), Sliding, Spinning, Twizzling Movement (only after the required Twizzles)."],
+      ], 15)),
+    sec("jr-ded", "Deductions for Junior", 96, deductions("Junior / Senior", half=False)),
+  ]})
+
+# ------------------------------------------------------------------ SENIOR
+LEVEL_PAGES.append({
+  "slug": "senior", "title": "Senior Combined Event", "short": "Senior",
+  "lead": "Rhythm Dance “Rhythm and Waltz” with the Golden Waltz and the new Creative Dance Element + Free Dance 3:30 with three Solo Twizzles.",
+  "pages": (9, 17),
+  "sections": [
+    sec("sr-glance", "At a glance", 16,
+      kv([("Segments", "Rhythm Dance + Free Dance. Results of both segments are combined."),
+          ("Rhythm Dance", "**2:50 ± 10 seconds**. Theme “Rhythm and Waltz”. PDE: **Golden Waltz** (A-Steps 33 → 20). New: **Creative Dance Element (CDE)**."),
+          ("Free Dance", "**3:30 ± 10 seconds**. Starting order: reverse of the Rhythm Dance results. (p. 3)"),
+          ("Warm-up", "4 minutes, up to 6 skaters per group. (p. 85)"),
+          ("Final", "Top 6 per Section are invited to the National Solo Dance Final, after at least 2 Series competitions in this event. (p. 4)"),
+          ("Deductions", "Full values (see below).")], 16)),
+    sec("sr-elig", "Who can enter", 9,
+      table(["Must have passed (either)", "Must NOT have passed"], [["Gold Pattern Dance test\n— or —\nGold Free Dance test", "No restrictions"]], 9, caption="Test requirements")),
+    sec("sr-rd", "Rhythm Dance requirements", 16,
+      table(["Element", "Requirement"], [
+        ["Duration & music", "2:50 ± 10 s. [new] Theme **“Rhythm and Waltz”**: waltz section in 3/4 or 6/8 plus at least one other rhythm and dance style. Remixes, covers and AI music permitted; up to 5 s without a beat at the start; no aggressive or offending lyrics."],
+        ["Edge Element", "One Short Edge Element, held 3–8 seconds."],
+        ["Step Sequence (Style B)", "[new] Pattern: **Circular, clockwise only**. No loops, retrogressions or stops."],
+        ["Sequential Twizzles (SqTw)", "Two Twizzles with up to **one** step in between. “C” features attempted here may not be repeated in the Free Dance for level."],
+        ["Creative Dance Element (CDE)", "[new] Any dance rhythm/style. Starts with a brief stop or skid, then barrier to barrier (within 2 m of each barrier) on either axis. Required for levels: a dance stop of up to 5 s, a moving Choreographic Sliding Movement of at least 2 s, and presentation to all four sides of the rink. Loops and retrogressions permitted. Touching the ice is allowed only during the sliding movement."],
+        ["Pattern Dance Element", "[new] **Golden Waltz**, A-Step 33 (LFO, cross roll not required) through the restart to A-Step 20, started on the judges’ **right** side past the short axis, on beat one. Any waltz music with a constant tempo of **at least 186 BPM**, 3/4 or 6/8. Pattern optional."],
+        ["Stops", "No more than 5 s in one place at the beginning and/or end. During the program: one brief stop and one full stop of up to 5 s, **only within the CDE**."],
+        ["Touching the ice", "Touching the ice with the hand(s) on purpose is illegal, except in the CDE. Kneeling or sliding on two knees counts as a fall, except where permitted in the CDE."],
+      ], 16)),
+    sec("sr-pde", "Golden Waltz — Key Points and levels", 68,
+      table(["Key Point", "Steps"], [
+        ["Key Point 1", "A-Steps 34–35 (RFI Sw OpSSt, LBO)"], ["Key Point 2", "A-Step 7 (CR-LBO-Tw1 / LBO-Sw)"],
+        ["Key Point 3", "A-Step 15 (XB-LFI-Br)"], ["Key Point 4", "A-Step 20 (RFI3 / RBO3)"]], 68,
+        caption="Features: correct turns, edges, foot placement and timing · one section should take no more than 0:33.87"),
+      table(["Level", "Requirement", "Steps needed (of 35)"], [
+        ["Base", "50% completed", "18"], ["Level 1", "75% completed **and** 1 Key Point", "26 + 1 Key Point"],
+        ["Level 2", "75% completed **and** 2 Key Points", "26 + 2 Key Points"], ["Level 3", "90% completed **and** 3 Key Points", "32 + 3 Key Points"],
+        ["Level 4", "100% without interruption **and** 4 Key Points", "35 + 4 Key Points"]], 21, caption="[new] Separate level chart for the Golden Waltz (4 Key Points)")),
+    sec("sr-cde", "Creative Dance Element — levels", 37,
+      table(["Level", "Requirement"], [
+        ["Base", "Brief stop or skid, then steps and movements around the chosen axis reaching at least half way across."],
+        ["Level 1", "Requirement 1: barrier to barrier (within 2 m of each barrier)."],
+        ["Level 2", "Level 1 + one more requirement (stop · sliding movement · presentation to four sides)."],
+        ["Level 3", "Level 1 + two more requirements."],
+        ["Level 4", "Level 1 + all three requirements."]], 37)),
+    sec("sr-fd", "Free Dance requirements", 17,
+      table(["Element", "Requirement"], [
+        ["Duration & music", "3:30 ± 10 s. " + FD_MUSIC + " At least one change of tempo/rhythm and expression."],
+        ["Edge Elements", "Either **one Combination Edge Element + one Short Edge Element of a different type**, or **three different types of Short Edge Elements** (Spiral may be repeated once in a different position). Combination max 13 s; short max 8 s."],
+        ["Dance Spin", "One Dance Spin, minimum three revolutions on one foot. Flying spins or entries are illegal."],
+        ["Step Sequence (Style B)", "Serpentine, Circular, Midline or Diagonal — a different pattern from the ChSt. No stops, loops or retrogressions."],
+        ["One Foot Turns Sequence (OFT)", "Rocker, Bracket, Counter, Twizzle (single Twizzle: Levels 1–2, double: 1–4). [new] A Twizzle performed as the last turn is not considered for level."],
+        ["Solo Twizzle Series (SoTw)", "[new] **Three Twizzles**, at least **four rotations each**; 2–4 steps between the 1st and 2nd, up to 1 step between the 2nd and 3rd. Levels 3–4 need a different skating foot on one of them; Levels 2–4 need different entry edges and two different directions of rotation."],
+        ["Choreographic Elements", "Different elements from: Character Step Sequence ([new] one retrogression or loop permitted), Sliding, Spinning, Twizzling Movement (only after the required Twizzles)."],
+      ], 17),
+      note("The Handbook V1 says “Three (2) Different Choreographic Elements” for the Senior Free Dance — the number is ambiguous. Check with the event or USFS before building the program. (p. 17)", 17, kind="warn")),
+    sec("sr-ded", "Deductions for Senior", 96, deductions("Junior / Senior", half=False)),
+  ]})
+
+ORDER = ["pre-juvenile", "juvenile", "intermediate", "novice", "junior", "senior"]
+LEVEL_PAGES.sort(key=lambda pg: ORDER.index(pg["slug"]))
+
+# ================================================================== GUIDE PAGES
+GUIDE_PAGES = []
+
+GUIDE_PAGES.append({
+  "slug": "whats-new-2027", "title": "What’s new in 2027", "short": "What’s new 2027",
+  "lead": "Every rule change for the 2027 Solo Dance Series in one list: Rhythm and Free Dance, Shadow Dance, Pattern Dance and all events.",
+  "pages": (5, 5),
+  "sections": [
+    sec("new-how", "How changes are marked", 3,
+      p("In the Handbook, new rules for 2027 are **underlined** and removed rules are **struck through**. Text changed after the first publication will be shown in red. On our pages, new rules carry the [new] label and the PDF page. (p. 3)", 3)),
+    sec("new-rdfd", "Rhythm Dance and Free Dance", 5,
+      bullets([
+        "Junior and Senior Rhythm Dance theme: **“Rhythm and Waltz”** — a waltz section in 3/4 or 6/8 plus at least one more rhythm and dance style. (p. 5)",
+        "Pattern Dance Elements: **Westminster Waltz** for Junior, **Golden Waltz** for Senior. The Pattern Dance type Step Sequence is retired. (p. 5)",
+        "The Golden Waltz has its own level chart with **4 Key Points**, up to Level 4. (pp. 5, 21)",
+        "Senior Rhythm Dance Step Sequence: **Circular, clockwise only**, no stops. (p. 5)",
+        "New for Senior: the **Creative Dance Element (CDE)** with a choreographic slide. (pp. 5, 37)",
+        "Senior Free Dance Solo Twizzles: **three Twizzles, at least four rotations each**. (pp. 5, 17)",
+        "Charlotte position in Dance Spins: **45 degrees or less** between torso and skating leg (was “less than 45”). (pp. 5, 24)",
+        "Choreographic Character Step Sequence: **one retrogression or loop** is now permitted. (pp. 5, 38)",
+        "New **“e” symbol**: a choreographic element with an error gets its GOE reduced by one grade, capped at +4. (pp. 5, 40)",
+      ], 5)),
+    sec("new-shadow", "Shadow Dance", 5,
+      bullets(["Shadow Dance now has **levels, Base to Level 4**, built on the percentage of steps, correct cross tracking, distance between partners (no more than two arm lengths) and, from Pre-Gold up, a Key Point skated correctly by both partners. (pp. 5, 22)"], 5)),
+    sec("new-all", "All events", 5,
+      bullets([
+        "Pattern Dance: after an interruption the level can now go down to Base, even if 75% of the pattern was completed. (pp. 5, 46)",
+        "Touching the ice is now an **illegal element** (−2.0) instead of a choreographic violation — except in the ChSl, the ChSt (not for Juvenile and Intermediate) and the CDE. (pp. 5, 41)",
+        "Illegal elements are −2.0 in every category; the reduced −1.0 for Juvenile to Novice is struck out. (pp. 41, 96)",
+        "The U.S. ban on illusions of any kind stays. International Solo Ice Dance (ISU) now permits illusions of a single rotation. (p. 5)",
+        "All pattern dance selections are new for 2027. (pp. 6–7, 46–77)",
+        "Pre-Gold Pattern Dance: **three Key Points**, scored up to Level 4. (pp. 5, 57)",
+        "Sequential Twizzles (Pre-Juvenile to Novice): up to **two** steps between the Twizzles. (pp. 10–13)",
+        "Music and theme must be age appropriate for Novice and below. (p. 4)",
+        "Earbuds and headphones are not allowed on any Series practice or warm-up — risk of disqualification. (p. 4)",
+        "A skater may compete in only one Shadow Dance event. (p. 7)",
+        "Pre-Juvenile Free Dance is offered as a pilot at Series events. (p. 4)",
+        "The Series Officials’ Manual is now part of the Handbook (Appendix F). (p. 5)",
+      ], 5)),
+    sec("new-open", "Open questions in Handbook V1", 17,
+      bullets([
+        "Senior Free Dance: “Three (2) Different Choreographic Elements” — the number is ambiguous. (p. 17)",
+        "Illusions: banned outright on p. 41 and p. 5, but the deduction chart lists “Illusions of more than one rotation” (ISU wording). (pp. 41, 97)",
+        "Viennese Waltz diagram: maximum sequence time 0:35.7; the timing chart gives 0:23.4. (pp. 59, 99)",
+      ], 17),
+      note("Our verification notes for Handbook V1. Until USFS publishes a corrected version, check with the event Referee.", None)),
+  ]})
+
+GUIDE_PAGES.append({
+  "slug": "general-information", "title": "General information & the National Solo Dance Final", "short": "General information",
+  "lead": "Registration, how skaters qualify for the National Solo Dance Final, costumes, music, behavior, warm-up groups and competition basics.",
+  "pages": (3, 5),
+  "sections": [
+    sec("gen-scope", "Who the Handbook applies to", 3,
+      bullets(["Series and non-Series (Nonqualifying, “NQ”) events use the same pattern dance selections and technical rules. An NQ event may add its own specifications in its announcement. (p. 3)",
+               "No formal critiques or feedback during Series competitions. Coaches may ask the Referee about deductions or time/tempo, and the Technical Controller about levels or technical deductions — for their own athlete only. (p. 3)"], 3)),
+    sec("gen-reg", "Registration", 3,
+      kv([("Series registration", "**January 4 – April 1, 2027**, 11:59 p.m. Mountain Time"),
+          ("Late entries", "until **May 1, 2027**, 11:59 p.m. MT, with a **$150 late fee** on top of the registration fee"),
+          ("Why register", "Only registered skaters have their scores counted toward the National Solo Dance Final"),
+          ("Section", "Set by the skater’s Home Club and fixed for the whole Series. For Shadow Dance: the Section of the skater who registers the team"),
+          ("Changing level", "Skaters may test during the season, but may not change their Series level once registered (Pattern Dance events)")], 3)),
+    sec("gen-final", "Qualifying for the National Solo Dance Final", 3,
+      table(["Event", "Invited from each Section"], [
+        ["Solo Pattern Dance and Combined events", "Top **6** by total IJS score in each level"],
+        ["Shadow Pattern Dance", "Top **3** teams by total IJS score in each level"]], 4),
+      bullets([
+        "Qualification uses the skater’s **two highest combined IJS scores** from designated Series competitions. (p. 3)",
+        "The skater must compete **in that same event** at 2 or more Series competitions — Pattern Dance at one and Combined at another does not count. (p. 3)",
+        "After the invitation, the skater has **48 hours** to register in EMS; otherwise the next skater in the Section is invited and has 24 hours. (p. 4)",
+        "With no alternates left in a Section, a skater from another Section may fill the spot (higher score first). A fill-up rule may be used when fewer than 6 skaters (3 teams) qualify. (p. 4)",
+        "Skaters who qualify are expected to compete at the Final. (p. 4)",
+      ], 3)),
+    sec("gen-rules", "Costumes, behavior and music", 4,
+      bullets([
+        "Costumes: Ice Dance rules of the 2026–27 U.S. Figure Skating Rulebook (Rule 8020). (p. 4)",
+        "Behavior and IJS Call to Start: Rulebook Rule 1321. (p. 4)",
+        "[new] No earbuds or headphones on any Series practice session or warm-up — a skater found wearing them may be disqualified (Rule 1322). (p. 4)",
+        "[new] Music and theme must be age appropriate for Novice and below. (p. 4)",
+        "Pattern Dances start on the judges’ left side unless the dance rules or the Referee say otherwise. (p. 4)",
+        "Rhythm and Free Dance: more than two consecutive crossovers lower the Composition and Skating Skills marks. (p. 5)",
+        "Lip synching is not permitted and counts as a choreographic deduction. (p. 5)",
+        "Planned Program Content (PPC) sheet: a skater cannot take the ice if the Technical Panel has no PPC. (p. 5)",
+      ], 4)),
+    sec("gen-elig", "Levels, tests and skating up", 5,
+      bullets([
+        "Pattern Dance events: the level is set by passing **all** Pattern Dance tests of that level. (p. 5)",
+        "No skater may enter an event if they have passed the Skating Skills test **three levels above** that event level. (p. 5)",
+        "Skaters may **skate up one level** in all events. (p. 5)",
+        "Once a skater has competed at a level in an earlier Series, they may not register for a lower level. (p. 5)",
+      ], 5)),
+    sec("gen-warmup", "Warm-up groups", 85,
+      table(["Event", "Warm-up", "Skaters per group"], [
+        ["Pattern Dance: Preliminary – Bronze, Juvenile Combined", "3 min", "10"],
+        ["Pattern Dance: Pre-Silver – International, Intermediate and Novice Combined", "3 min", "8"],
+        ["Shadow Dance", "3 min", "5 teams"],
+        ["Free Dance: Pre-Juvenile – Intermediate", "3 min", "8"],
+        ["Free Dance: Novice", "3 min", "6"],
+        ["Junior and Senior Rhythm Dance and Free Dance", "4 min", "6"]], 85,
+        caption="One extra skater may be added to one group at the Referee’s discretion")),
+    sec("gen-comp", "How competitions run", 3,
+      bullets([
+        "IJS Mini systems for all Series events (IJS Micro allowed under conditions); paper system only in emergencies; ijsLive is required. (p. 3)",
+        "Junior and Senior Free Dance start in reverse order of the Rhythm Dance results, including at the Final. (p. 3)",
+        "Junior and Senior Combined with more than 18 skaters are split into sections of up to 18; the same officials judge all sections; no final rounds. (p. 3)",
+      ], 3)),
+  ]})
+
+PD_LEVELS = [
+  ("Preliminary", "No test, or the complete Preliminary Dance test; not the Bronze Skating Skills test", "Rhythm Blues (3 seq.)", "Dutch Waltz (3 seq.)", "2"),
+  ("Pre-Bronze", "Complete Preliminary or Pre-Bronze Dance test; not the Pre-Silver Skating Skills test", "Swing Dance (1 seq., A-Steps, 2 sections)", "Cha Cha (3 seq.)", "2"),
+  ("Bronze", "Complete Pre-Bronze or Bronze Dance test; not the Silver Skating Skills test", "Ten Fox (3 seq., A-Steps)", "Hickory Hoedown — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "2"),
+  ("Pre-Silver", "Complete Bronze or Pre-Silver Dance test", "Fourteenstep (4 seq., A-Steps)", "European Waltz — Variation (Seq. 1 B-Steps, Seq. 2 Variation)", "3"),
+  ("Silver", "Complete Pre-Silver or Silver Dance test", "Rocker Foxtrot (3 seq.: A, B, A)", "Tango — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "3"),
+  ("Pre-Gold", "Complete Silver or Pre-Gold Dance test", "Paso Doble (3 seq.: A, B, A)", "Blues — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "4"),
+  ("Gold", "Complete Pre-Gold or Gold Dance test", "Viennese Waltz (2 seq.: B-Steps #24–#25, then A-Steps)", "Quickstep — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "4"),
+  ("International", "Complete Gold or International Dance test", "Silver Samba (2 seq., A-Steps)", "Midnight Blues — Variation (1 seq.: Section 1 A-Steps 5–15, Section 2 Variation)", "4"),
+]
+VARIATION_TURNS = [
+  ("Hickory Hoedown (Bronze)", "first forward outside 3-Turn"),
+  ("European Waltz (Pre-Silver)", "first left forward outside 3-Turn and first right forward outside 3-Turn"),
+  ("Tango (Silver)", "first back outside C Step and first single Twizzle (only the first Twizzle attempted counts)"),
+  ("Blues (Pre-Gold)", "first S Step, first forward Counter and first forward outside 3-Turn"),
+  ("Quickstep (Gold)", "first forward S Step, first forward Counter and first double Twizzle"),
+  ("Midnight Blues (International)", "first forward Bracket, first forward Rocker and first triple Twizzle"),
+]
+GUIDE_PAGES.append({
+  "slug": "pattern-dance-events", "title": "Solo Pattern Dance events", "short": "Pattern Dance events",
+  "lead": "Eight levels from Preliminary to International: test requirements, the two dances of each level, Variation Dance rules, Key Points and how levels are called.",
+  "pages": (6, 23),
+  "sections": [
+    sec("pde-levels", "Levels and dances", 6,
+      table(["Level", "Test requirement", "1st dance", "2nd dance", "Max level"], [list(r) for r in PD_LEVELS], 6,
+            caption="Two pattern dances per level; the results are combined"),
+      bullets(["All skaters use the same **Solo Series Dance Steps** shown on the diagrams. (p. 6)",
+               "From Bronze up, the second dance is a **Variation Dance**. (p. 6)",
+               "Music is Skater’s Choice (see below); every dance has Key Points that count toward the level. (p. 6)",
+               "Touching the ice with the hand(s) at any time is an illegal element. (p. 6)"], 6)),
+    sec("pde-music", "Skater’s Choice music", 8,
+      bullets(["Upload a separate track for each event and keep a backup CD rinkside, labelled with the skater’s name and the dance. (p. 8)",
+               "Original music or the selections on USFS Members Only; vocal or orchestral. (p. 8)",
+               "Tempo within **± 2 BPM** of the required tempo (**± 3** for waltzes), and in the style of the dance — otherwise a music deduction may apply. (p. 8)",
+               "Skating time runs from the first movement until the skater stops completely; the maximum is on each diagram. (p. 8)"], 8)),
+    sec("pde-variation", "Variation Dances", 23,
+      bullets([
+        "The skater first skates one sequence (or section) of the dance with the Solo Series Steps, starting on the judges’ side. (p. 23)",
+        "Then a creative, pattern-dance-like step sequence follows immediately, within the maximum time on the diagram. A repeated variation must match the first one exactly. (p. 23)",
+        "The pattern travels in the direction of the dance and crosses the long axis only at the ends; it must not loop over itself. (p. 23)",
+        "The variation ends where step 1 of the dance would be, with a short ending of about 4 measures. (p. 23)",
+        "Not permitted in the variation: retrogressions, spins, stops, jumps of ½ revolution and anything that meets a basic-level Edge Element. (p. 23)",
+        "Basic Level for the variation needs at least 50% of the distance from the last step of the dance back to step 1. (p. 23)",
+        "In the variation, **required turns** act as Key Points; turns outside the prescribed pattern do not count. (p. 23)",
+      ], 23),
+      table(["Variation Dance", "Required turns (Key Points)"], [list(r) for r in VARIATION_TURNS], 52)),
+    sec("pde-levelchart", "How levels are called", 21,
+      table(["Level", "Requirement"], [
+        ["Base", "50% of the steps completed"], ["Level 1", "75% completed"], ["Level 2", "75% **and** 1 Key Point correctly executed"],
+        ["Level 3", "90% **and** 2 Key Points"], ["Level 4", "100% without interruption **and** 3 Key Points"]], 21,
+        caption="Preliminary – Bronze up to Level 2 · Pre-Silver, Silver up to Level 3 · Pre-Gold – International up to Level 4"),
+      bullets([
+        "A Key Point is called **Yes** (all features, correct beats), **Timing** (features met, beats wrong), **No** or **X** (not attempted). Only “Yes” counts. (p. 20)",
+        "[new] Interruption: −1 level for one measure or less (“<”), −2 levels for more (“<<”); the level can go down to Base. (pp. 20, 46)",
+        "A wrong step, wrong number of beats or incorrect free leg is not an interruption — it is reflected in the GOE and in that Key Point. (p. 20)",
+        "Starting on the wrong side: the Referee whistles and the skater restarts on the correct side, without penalty. (p. 20)",
+      ], 20)),
+  ]})
+
+SHADOW = [
+  ("Preliminary", "One partner has passed no higher than the complete Preliminary Dance test", "Tango Canasta", "3 seq.", "104 ± 2", "Steps 10–14", "3"),
+  ("Pre-Bronze", "One partner no higher than the complete Pre-Bronze Dance test", "Tango Fiesta", "3 seq.", "108 ± 2", "Steps 10–16", "3"),
+  ("Bronze", "One partner no higher than the complete Bronze Dance test", "Willow Waltz", "Seq. 1 B-Steps (#20–#21), Seq. 2 A-Steps", "138 ± 3", "Steps 4–7", "3"),
+  ("Pre-Silver", "One partner no higher than the complete Pre-Silver Dance test", "Foxtrot", "3 seq.: A, B, A", "100 ± 2", "Steps 8–14", "3"),
+  ("Silver", "One partner no higher than the complete Silver Dance test", "American Waltz", "Seq. 1 A-Steps, Seq. 2 B-Steps", "198 ± 3", "Steps 10–14", "3"),
+  ("Pre-Gold", "One partner no higher than the complete Pre-Gold Dance test", "Starlight Waltz", "Seq. 1 A, Seq. 2 B (2 sections each)", "174 ± 3", "Steps 13–17 and 29–32", "4"),
+  ("Gold", "One partner no higher than the complete Gold Dance test", "Argentine Tango", "Seq. 1 A, Seq. 2 B (2 sections each)", "96 ± 2", "Steps 1–7 and 17–22", "4"),
+  ("International", "Open, no restrictions", "Tea-Time Foxtrot", "1 seq. A-Steps (2 sections)", "108 ± 2", "Steps 12–23 and 43–50", "4"),
+]
+GUIDE_PAGES.append({
+  "slug": "shadow-dance", "title": "Shadow Dance", "short": "Shadow Dance",
+  "lead": "Two skaters side by side, one pattern dance per level. New for 2027: levels with Key Points for cross tracking, distance and required turns.",
+  "pages": (7, 22),
+  "sections": [
+    sec("sh-basics", "The event", 7,
+      bullets(["A team is **two skaters of any gender**; Solo Series Steps are used. (p. 7)",
+               "[new] A skater may compete in **only one** Shadow Dance event. (p. 7)",
+               "One pattern dance per level; Skater’s Choice music provided by the skaters. (p. 7)",
+               "Top **3 teams** per Section are invited to the Final; the team’s Section is that of the skater who registers it. (pp. 3–4)",
+               "Warm-up: 3 minutes, 5 teams per group. (p. 85)"], 7)),
+    sec("sh-levels", "Levels and dances", 7,
+      table(["Level", "Eligibility", "Dance", "Sequences", "BPM", "Cross Tracking", "Max level"], [list(r) for r in SHADOW], 7)),
+    sec("sh-kp", "Key Points", 22,
+      kv([("Key Point 1 — Cross Tracking", "Skaters dance down the length of the rink side by side without intentionally touching, then cross each other’s track on the end pattern so they are on opposite sides for the next sequence. Once per sequence or section. “Follow the leader” down the sides does not count (allowed on the end pattern to change sides)."),
+          ("Key Point 2 — Distance", "No more than **two arm lengths** apart, measured between the nearer shoulders (fingertips can touch), for at least 50% of the sequence or section."),
+          ("Key Point 3 — Required Turn/Steps", "Pre-Gold and above only: the required turn or steps executed correctly **by both partners**; a “No” or “Timing” for either partner means the Key Point is not met.")], 22),
+      table(["Level", "Requirement"], [
+        ["Base", "50% of the steps completed"], ["Level 1", "75% completed"], ["Level 2", "75% **and** 1 Key Point"],
+        ["Level 3", "90% **and** 2 Key Points"], ["Level 4", "100% without interruption **and** 3 Key Points"]], 22,
+        caption="[new] Levels for Shadow Dance"),
+      bullets(["The percentage of steps is counted on the partner who completes **fewer** steps; a step counts only if both partners skate it. (p. 22)",
+               "A sequence with less than 50% of the steps is ignored. (p. 22)"], 22)),
+    sec("sh-req", "Required Turn/Steps from Pre-Gold", 75,
+      table(["Dance", "Section", "Required Turn/Steps"], [
+        ["Starlight Waltz (Pre-Gold)", "Seq. 1, Section 1 (A)", "Step 9 RBOI — free leg must not pass the skating leg in the first 3 beats before the change of edge"],
+        ["Starlight Waltz", "Seq. 1, Section 2 (A)", "Steps 21–23 LFI OpCSt RBI, LBO-SwR"],
+        ["Starlight Waltz", "Seq. 2, Section 1 (B)", "Step 9 LFOI (same free-leg rule)"],
+        ["Starlight Waltz", "Seq. 2, Section 2 (B)", "Steps 21–23 RFO LFI-Ch, RFO-SwR"],
+        ["Argentine Tango (Gold)", "Seq. 1, Section 1 (A)", "Step 13 CR-RFO3"], ["Argentine Tango", "Seq. 1, Section 2 (A)", "Step 23 LFO Sw-“Tw”"],
+        ["Argentine Tango", "Seq. 2, Section 1 (B)", "Step 13 CR-LBO"], ["Argentine Tango", "Seq. 2, Section 2 (B)", "Step 23 LFO Sw-OpSSt"],
+        ["Tea-Time Foxtrot (International)", "Section 1", "Step 11 RFI Tw2 (two full rotations)"], ["Tea-Time Foxtrot", "Section 2", "Steps 40–41 RFI-Pr3-ClCSt, LFO"],
+      ], 75, caption="Features: correct turns, edges, foot placement and timing")),
+  ]})
+
+GUIDE_PAGES.append({
+  "slug": "combined-events", "title": "Combined events & test eligibility", "short": "Combined events",
+  "lead": "Which segments each Combined level skates and which tests a skater must have — and must not have — passed for the 2027 Series.",
+  "pages": (8, 9),
+  "sections": [
+    sec("cmb-seg", "Segments", 8,
+      table(["Level", "First segment", "Free Dance"], [
+        ["Pre-Juvenile (pilot)", "—", "1:30"], ["Juvenile", "Pattern Dance: Tango Fiesta", "1:30"], ["Intermediate", "Pattern Dance: Foxtrot", "1:50"],
+        ["Novice", "Pattern Dance: Paso Doble + choreographic exit", "2:20"], ["Junior", "Rhythm Dance 2:50 (Westminster Waltz PDE)", "3:00"],
+        ["Senior", "Rhythm Dance 2:50 (Golden Waltz PDE, CDE)", "3:30"]], 8, caption="All durations ± 10 seconds")),
+    sec("cmb-tests", "Test qualifications", 9,
+      table(["Event", "Must have passed (either)", "Must NOT have passed: Pattern Dance", "… Free Dance", "… Skating Skills"], [
+        ["Pre-Juvenile", "No test requirement", "Pre-Silver or higher", "Above Bronze", "Silver or higher"],
+        ["Juvenile", "Preliminary PD or Bronze FD", "Silver or higher", "Above Bronze", "Pre-Gold or higher"],
+        ["Intermediate", "Bronze PD or Pre-Silver FD", "Pre-Gold or higher", "Above Silver", "Gold"],
+        ["Novice", "1+ dance of Silver PD, or Silver FD", "No restrictions", "No restrictions", "No restrictions"],
+        ["Junior", "2+ dances of Pre-Gold PD, or Pre-Gold FD", "No restrictions", "No restrictions", "No restrictions"],
+        ["Senior", "Gold PD or Gold FD", "No restrictions", "No restrictions", "No restrictions"]], 9),
+      bullets(["Tests may be solo or partnered; all are standard-track tests. (p. 9)",
+               "Assessed **as of April 1, 2027**, or when the Series registration is submitted — whichever is earlier. Pre-Juvenile: as of April 1, 2027. (p. 9)",
+               "Pre-Juvenile only: under 13 on January 1, 2027. (p. 9)",
+               "Rule 8361: a standard solo free dance test may be taken only after the prerequisites of that level. (p. 9)",
+               "No skater may enter where they have passed the Skating Skills test three levels above the event level; skating up one level is allowed. (p. 5)"], 9)),
+    sec("cmb-music", "Pattern Dance music in Combined events", 8,
+      bullets(["Skater’s Choice; tempo within ± 2 BPM (± 3 for waltzes) and in the style of the dance. (p. 8)",
+               "One track per event uploaded, plus a labelled backup CD rinkside. (p. 8)"], 8)),
+  ]})
+
+ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES

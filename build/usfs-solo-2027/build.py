@@ -3,7 +3,7 @@ Output: dist/hub.html, dist/body/<slug>.html (one Squarespace Code Block each), 
 Usage: KS_COMMIT=<release commit> python3 build.py"""
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from content import DOC, USFS_PAGE, LEVEL_PAGES
+from content import DOC, USFS_PAGE, LEVEL_PAGES, GUIDE_PAGES, ALL_PAGES
 
 COMMIT = os.environ.get("KS_COMMIT", "64bee537f09cc39d6231b371b354eadf90f03390")
 CDN = "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@%s/" % COMMIT
@@ -20,7 +20,8 @@ CSS = (
   ".ks-rules-hub .ks-src-alt{margin:12px 0 0;font-size:14px;color:var(--ks-rules-muted);}"
   ".ks-rules-hub .ks-new{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ks-rules-new-bg);color:var(--ks-rules-new-fg);border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:1px;}"
   ".ks-rules-hub .ks-note{margin:12px 0;padding:10px 14px;border-left:3px solid #1F3A93;background:var(--ks-rules-ice-2);font-size:14px;border-radius:0 8px 8px 0;}"
-  ".ks-rules-hub .ks-note--studio{border-left-color:#0F7A75;}"
+  ".ks-rules-hub .ks-note--studio{border-left-color:#0F7A75;}.ks-rules-hub .ks-note--warn{border-left-color:#B22234;background:#FDF2F3;}"
+  ".ks-rules-hub .ks-usfs-pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 0;font-size:15px;}"
   ".ks-rules-hub .ks-rules-kv th[scope=row]{width:30%;min-width:150px;background:var(--ks-rules-ice-2);color:var(--ks-rules-navy);font-weight:700;}"
   ".ks-rules-hub .ks-rules-table caption{caption-side:top;text-align:left;font-weight:700;padding:8px 12px;font-size:14px;}"
   ".ks-rules-hub .ks-keydates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0 0 8px;}"
@@ -38,9 +39,13 @@ def inline(s):
     s = esc(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = s.replace("[new] ", '<span class="ks-new" title="New for 2027 (underlined in the Handbook)">New 2027</span>')
-    s = re.sub(r"\(pp?\. ([\d, ]+)\)", lambda m: "(" + ", ".join(pdf_a(int(n)) for n in m.group(1).split(",")) + ")", s)
+    s = re.sub(r"\(pp?\. ([\d,– ]+)\)", lambda m: "(" + ", ".join(pdf_rng(x.strip()) for x in m.group(1).split(",")) + ")", s)
     return s
 def plain(s): return re.sub(r"\*\*|\[new\] ", "", s)
+def pdf_rng(x):
+    if "–" in x:
+        a, b = x.split("–"); return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">pp.&nbsp;%s–%s</a>' % (DOC["url"], int(a), a, b)
+    return pdf_a(int(x))
 def pdf_a(n): return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">p.&nbsp;%d</a>' % (DOC["url"], n, n)
 def rich(t):
     out, bl = [], []
@@ -71,7 +76,7 @@ def block(b, bid):
         h.append("</table>")
         return '<div class="ks-rules-table-block" id="%s"><div class="ks-rules-table-wrap">%s</div>%s</div>' % (bid, "".join(h), meta(b["page"], bid))
     if k == "note":
-        tag = '<span class="ks-studio-tag">Krigor Studio</span> ' if b["kind"] == "studio" else ""
+        tag = {"studio": '<span class="ks-studio-tag">Krigor Studio</span> ', "warn": '<strong>Check:</strong> '}.get(b["kind"], "")
         return '<p class="ks-note ks-note--%s" id="%s">%s%s</p>' % (b["kind"], bid, tag, inline(b["text"]))
 
 def ld(title, desc, url, crumbs):
@@ -88,6 +93,11 @@ FOOT = ('<footer class="ks-rules-foot"><p class="ks-rules-source">Source: U.S. F
         'Krigor Studio is not affiliated with or endorsed by U.S. Figure Skating.</p></footer>') % (DOC["url"], DOC["title"], DOC["asof"], USFS_PAGE)
 ALT = '<p class="ks-src-alt">These are the <b>U.S. national</b> rules for the 2027 Solo Dance Series. Competing internationally? See the <a href="/solo-ice-dance-rules">ISU International Solo Ice Dance Rules 2026/27</a>.</p>'
 
+def pager(pg):
+    i = ALL_PAGES.index(pg); pr = ALL_PAGES[i - 1] if i else None; nx = ALL_PAGES[i + 1] if i + 1 < len(ALL_PAGES) else None
+    a = lambda q, w: '<a href="%s/%s" rel="%s">%s %s</a>' % (BASE, q["slug"], w, "←" if w == "prev" else "", esc(q["short"])) if w == "prev" else '<a href="%s/%s" rel="next">%s →</a>' % (BASE, q["slug"], esc(q["short"]))
+    return '<nav class="ks-usfs-pager" aria-label="Pages">%s<a href="%s">All USFS Solo Dance 2027 pages</a>%s</nav>' % (a(pr, "prev") if pr else "<span></span>", BASE, a(nx, "next") if nx else "<span></span>")
+
 def level_page(pg):
     secs = "".join('<section class="ks-rules-section" id="%s"><h2 class="ks-rules-h">%s<a class="ks-rules-anchor" href="#%s" aria-label="Link to this section">#</a></h2>%s</section>' % (
         s["id"], esc(s["title"]), s["id"], "".join(block(b, "%s-b%d" % (s["id"], i + 1)) for i, b in enumerate(s["blocks"]))) for s in pg["sections"])
@@ -96,10 +106,10 @@ def level_page(pg):
     return ('<style>%s</style>\n' % CSS +
       '<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-%s">' % pg["slug"] +
       '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/figure-skating">Resources</a></li><li><a href="%s">USFS Solo Dance 2027</a></li><li aria-current="page">%s</li></ol></nav>' % (BASE, esc(pg["short"])) +
-      '<header class="ks-rules-head">%s<h1>%s — 2027 Solo Dance Series</h1><p class="ks-rules-lead">%s</p>' % (BADGE, esc(pg["title"]), esc(pg["lead"])) +
-      '<p class="ks-rules-head-meta">USFS PDF: <a href="%s#page=%d" target="_blank" rel="noopener">pp. %d–%d and diagrams</a> · %s, %s</p>%s</header>' % (DOC["url"], p0, p0, p1, DOC["title"], DOC["asof"], ALT) +
+      '<header class="ks-rules-head">%s<h1>%s</h1><p class="ks-rules-lead">%s</p>' % (BADGE, esc(pg["title"] if "2027" in pg["title"] else pg["title"] + " — 2027 Solo Dance Series"), esc(pg["lead"])) +
+      '<p class="ks-rules-head-meta">USFS PDF: <a href="%s#page=%d" target="_blank" rel="noopener">%s</a> · %s, %s</p>%s</header>' % (DOC["url"], p0, ("p. %d" % p0) if p0 == p1 else "pp. %d–%d" % (p0, p1), DOC["title"], DOC["asof"], ALT) +
       '<div class="ks-rules-layout"><nav class="ks-rules-toc" aria-label="On this page"><button type="button" class="ks-rules-toc-toggle" aria-expanded="false" hidden>On this page</button><p class="ks-rules-toc-title">On this page</p><ol>%s</ol></nav>' % toc +
-      '<article class="ks-rules-content">%s</article></div>%s</div>\n' % (secs, FOOT) +
+      '<article class="ks-rules-content">%s</article></div>%s%s</div>\n' % (secs, pager(pg), FOOT) +
       ld(pg["title"] + " — USFS 2027 Solo Dance Series", pg["lead"], url, [("Home", "/"), ("USFS Solo Dance 2027", BASE), (pg["short"], url)]))
 
 CARDS = [  # (slug, title, facts, ready)
@@ -117,7 +127,7 @@ MORE = [("technical-rules", "Technical rules & levels", "Spins, Edge Elements, T
         ("officials", "Officials, GOE & deductions", "Panels, referee procedure, GOE charts, program components, who deducts what"),
         ("isu-vs-usfs", "ISU vs USFS — differences", "What changes between the U.S. Series and International Solo Ice Dance"),
         ("glossary", "Glossary & element codes", "C Step = Mohawk, S Step = Choctaw, SqTw, ChSt, CDE, Key Point…")]
-READY = {pg["slug"] for pg in LEVEL_PAGES}
+READY = {pg["slug"] for pg in ALL_PAGES}
 
 def card(slug, title, facts, n):
     soon = slug not in READY
@@ -143,7 +153,7 @@ def hub():
 def main():
     os.makedirs(os.path.join(OUT, "body"), exist_ok=True)
     h = hub(); open(os.path.join(OUT, "hub.html"), "w").write(h); bodies = [("Hub", h)]
-    for pg in LEVEL_PAGES:
+    for pg in ALL_PAGES:
         b = level_page(pg); open(os.path.join(OUT, "body", pg["slug"] + ".html"), "w").write(b); bodies.append((pg["short"], b))
     # review preview: both pages on one page, shared CSS/JS from the current release
     pv = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>USFS Solo Dance 2027 — preview</title>'
@@ -152,6 +162,6 @@ def main():
           "".join('<div class="pv-sep">Preview · page: %s</div>%s' % (n, re.sub(r'<script type="application/ld\+json">.*?</script>', "", b, flags=re.S)) for n, b in bodies) +
           '</div></body></html>')
     open(os.path.join(OUT, "preview.html"), "w").write(pv)
-    print("hub", len(h), "pages", [(pg["slug"], os.path.getsize(os.path.join(OUT, "body", pg["slug"] + ".html"))) for pg in LEVEL_PAGES])
+    print("hub", len(h)); [print("%-24s %6d" % (pg["slug"], os.path.getsize(os.path.join(OUT, "body", pg["slug"] + ".html")))) for pg in ALL_PAGES]
 
 if __name__ == "__main__": main()
