@@ -28,6 +28,7 @@
       try { provenance(root); } catch (e) { warn(e); }
       try { search(root); } catch (e) { warn(e); }
       try { i18n(root); } catch (e) { warn(e); }
+      try { musicCalc(root); } catch (e) { warn(e); }
     }
   }
   /* ---------- source badge: ISU pages get "ISU · International" (USFS pages carry their own badge in the HTML) */
@@ -45,6 +46,88 @@
       var lead = head.querySelector(".ks-rules-lead"); (lead || h1).insertAdjacentElement("afterend", a);
     }
   }
+
+  /* ---------- Skater's Choice music calculator (USFS Solo Dance 2027): BPM / tap tempo / referee timing of one sequence */
+  function musicCalc(root) {
+    var box = root.querySelector("[data-ks-calc]"); if (!box || box.getAttribute("data-ks-calc-init")) return;
+    box.setAttribute("data-ks-calc-init", "1");
+    var D = JSON.parse(box.querySelector(".ks-calc-data").textContent), pdf = box.getAttribute("data-pdf");
+    var sel = box.querySelector("#ks-calc-dance"), facts = box.querySelector(".ks-calc-facts"), out = box.querySelector(".ks-calc-out");
+    var bpmIn = box.querySelector("#ks-calc-bpm"), secIn = box.querySelector("#ks-calc-sec"), tapBtn = box.querySelector(".ks-calc-tap");
+    var mode = "bpm", taps = [], tapBpm = null, sent = {};
+    function cur() { for (var i = 0; i < D.length; i++) if (D[i].id === sel.value) return D[i]; return D[0]; }
+    function f2(x) { return (Math.round(x * 100) / 100).toFixed(2); }
+    function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+    function mmss(s) { s = Math.max(0, s); var m = Math.floor(s / 60), r = s - m * 60; return m + ":" + (r < 10 ? "0" : "") + f1(r); }
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function showFacts() {
+      var d = cur();
+      facts.innerHTML = "<b>" + esc(d.name) + "</b> · " + (d.atLeast ? "at least " + d.bpm : d.bpm + " ± " + d.tol) + " BPM · " + d.beats + " beats per " + (d.atLeast ? "section" : "sequence") +
+        (d.atLeast ? " · section max " : " · sequence ") + (d.tmin ? "0:" + f1(d.tmin) + " – " : "") + "0:" + f2(d.tmax).replace(/0$/, "") + (d.overall ? " · " + d.seqs + " × required, max skating time " + mmss(d.overall).replace(/\.0$/, "") : "") +
+        ' · <a href="' + pdf + "#page=" + d.page + '" target="_blank" rel="noopener">diagram p. ' + d.page + "</a>";
+    }
+    function verdict(bpm) {
+      var d = cur();
+      if (!(bpm > 0)) { out.innerHTML = ""; return; }
+      var t = d.beats * 60 / bpm, rows = [], ok = true;
+      var tempoOk = d.atLeast ? bpm >= d.bpm - 1e-9 : Math.abs(bpm - d.bpm) <= d.tol + 1e-9;
+      rows.push([tempoOk, "Tempo " + f1(bpm) + " BPM", d.atLeast ? (tempoOk ? "at or above the minimum " + d.bpm : "below the minimum " + d.bpm + " BPM") :
+        (tempoOk ? "within " + d.bpm + " ± " + d.tol : (bpm > d.bpm ? "too fast" : "too slow") + " — allowed " + (d.bpm - d.tol) + "–" + (d.bpm + d.tol))]);
+      var lo = d.tmin, hi = d.tmax, inWin = (!lo || t >= lo - 0.005) && t <= hi + 0.005;
+      var close = !inWin && ((lo && Math.abs(t - lo) <= 0.05) || Math.abs(t - hi) <= 0.05);
+      rows.push([inWin ? true : (close ? "warn" : false), "Sequence time 0:" + f2(t), inWin ? "inside the Referee’s window" + (lo ? " 0:" + f1(lo) + "–0:" + f1(hi) : " (max 0:" + f2(hi) + ")") :
+        (close ? "on the edge of the window — very close timing goes to the athlete, but leave a margin" : (t < lo ? "shorter" : "longer") + " than the window " + (lo ? "0:" + f1(lo) + "–" : "max ") + "0:" + f1(hi))]);
+      ok = tempoOk && inWin;
+      if (d.overall) {
+        var skate = d.seqs * t, left = d.overall - skate;
+        rows.push([left >= 8 ? true : (left >= 0 ? "warn" : false), d.seqs + " × sequence = " + mmss(skate).replace(/\.0$/, ""),
+          left >= 0 ? mmss(left).replace(/\.0$/, "") + " left for the introduction and ending (max skating time " + mmss(d.overall).replace(/\.0$/, "") + ")" : "already over the maximum skating time " + mmss(d.overall)]);
+      }
+      var tl = ok ? "Fits the 2027 rules" : "Does not fit — adjust the tempo";
+      out.innerHTML = '<p class="ks-calc-v ks-calc-v--' + (ok ? "ok" : "no") + '">' + tl + "</p><ul>" + rows.map(function (r) {
+        var c = r[0] === true ? "ok" : r[0] === "warn" ? "warn" : "no", ic = r[0] === true ? "✓" : r[0] === "warn" ? "!" : "✕";
+        return '<li class="ks-calc-' + c + '"><span aria-hidden="true">' + ic + "</span> <b>" + r[1] + "</b> — " + r[2] + "</li>";
+      }).join("") + "</ul>" + (d.tol === 3 && Math.abs(bpm - d.bpm) > 2 && tempoOk && !inWin ? '<p class="ks-calc-hint">This waltz’s time window matches ±2 BPM, although its diagram says ±3. Stay within ±2 to be safe.</p>' : "");
+      var key = d.id + ":" + (ok ? 1 : 0);
+      if (!sent[key]) { sent[key] = 1; track("select_content", { content_type: "music_calc", item_id: d.id, search_page: mode + (ok ? "_ok" : "_fail") }); }
+    }
+    function run() {
+      showFacts();
+      if (mode === "bpm") verdict(parseFloat(String(bpmIn.value).replace(",", ".")));
+      else if (mode === "seq") { var s = parseFloat(String(secIn.value).replace(",", ".")); verdict(s > 0 ? cur().beats * 60 / s : NaN); }
+      else verdict(tapBpm);
+    }
+    function tap() {
+      var now = performance.now();
+      if (taps.length && now - taps[taps.length - 1] > 2500) taps = [];
+      taps.push(now); if (taps.length > 24) taps.shift();
+      if (taps.length >= 4) { tapBpm = (taps.length - 1) * 60000 / (taps[taps.length - 1] - taps[0]); }
+      tapBtn.textContent = taps.length < 4 ? "Keep tapping… (" + taps.length + ")" : f1(tapBpm) + " BPM · " + taps.length + " taps";
+      run();
+    }
+    box.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mode = b.getAttribute("data-mode");
+        box.querySelectorAll("[data-mode]").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+        box.querySelectorAll("[data-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== mode; });
+        run();
+      });
+    });
+    sel.addEventListener("change", function () { try { localStorage.setItem("ksCalcDance", sel.value); } catch (e) {} run(); });
+    bpmIn.addEventListener("input", run); secIn.addEventListener("input", run);
+    tapBtn.addEventListener("click", tap);
+    box.querySelector(".ks-calc-reset").addEventListener("click", function () { taps = []; tapBpm = null; tapBtn.textContent = "Tap on every beat"; run(); });
+    document.addEventListener("keydown", function (e) {
+      if (mode !== "tap" || e.code !== "Space") return;
+      var t = e.target && e.target.tagName; if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+      e.preventDefault(); tap();
+    });
+    var want = (location.hash.match(/^#dance-([a-z0-9-]+)/) || [])[1];
+    try { want = want || localStorage.getItem("ksCalcDance"); } catch (e) {}
+    if (want && D.some(function (d) { return d.id === want; })) sel.value = want;
+    run();
+  }
+
   function warn(e) { if (window.console) console.warn("[ks-rules]", e); }
 
   /* ---------- analytics: GA4 via gtag (falls back to dataLayer; silently no-op without either) */

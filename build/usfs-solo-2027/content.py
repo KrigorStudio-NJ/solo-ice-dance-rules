@@ -504,7 +504,8 @@ GUIDE_PAGES.append({
       bullets(["Upload a separate track for each event and keep a backup CD rinkside, labelled with the skater’s name and the dance. (p. 8)",
                "Original music or the selections on USFS Members Only; vocal or orchestral. (p. 8)",
                "Tempo within **± 2 BPM** of the required tempo (**± 3** for waltzes), and in the style of the dance — otherwise a music deduction may apply. (p. 8)",
-               "Skating time runs from the first movement until the skater stops completely; the maximum is on each diagram. (p. 8)"], 8)),
+               "Skating time runs from the first movement until the skater stops completely; the maximum is on each diagram. (p. 8)"], 8),
+      note("Check your track with the [link:/usfs-solo-dance/music-calculator|music tempo calculator] — BPM, tap tempo or Referee timing of one sequence.", None)),
     sec("pde-variation", "Variation Dances", 23,
       bullets([
         "The skater first skates one sequence (or section) of the dance with the Solo Series Steps, starting on the judges’ side. (p. 23)",
@@ -631,6 +632,7 @@ REF_PAGES.append({
                "**Sequence time** is the window the Referee checks when timing your music: start the watch on beat one and stop on beat one of the measure after the last measure of the sequence. (p. 86)",
                "**Maximum skating time** runs from the first movement to the final stop; going over costs a program-time deduction. (p. 8)",
                "Steps needed are the Handbook’s own numbers for 50%, 75% and 90% of the steps; Level 4 needs 100% without interruption. (pp. 46, 63, 69)"], 46)),
+    sec("pd-calc", "Check your music", 8, note("Enter your track’s BPM or tap the beat in the [link:/usfs-solo-dance/music-calculator|music tempo calculator] to see whether it fits the tempo and sequence-time window of your dance.", None)),
     sec("pd-b", "Solo Pattern Dance events (Appendix B)", 46, p("Preliminary to International — first dance and second (Variation) dance of each level.", 46)),
     *[_dance_sec(x) for x in DANCES if 47 <= x["page"] <= 62],
     sec("pd-c", "Combined events (Appendix C)", 63, p("The Pattern Dance of Juvenile, Intermediate and Novice, and the Pattern Dance Elements of the Junior and Senior Rhythm Dance.", 63)),
@@ -902,5 +904,41 @@ REF_PAGES.insert(1, {
         ["Extra element (ExEl)", "−1.0", "Technical panel"], ["Element not according to requirements (*)", "No value, no deduction", "Computer + TC"]], 96,
         caption="Half values for Pre-Juvenile – Novice and Preliminary – Silver pattern events, except illegal elements"),
       note("The deduction chart still lists “Illusions of more than one rotation” (ISU wording), while p. 41 and p. 5 ban all illusions in the U.S. (p. 97)", 97, kind="warn")),
+  ]})
+ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES + REF_PAGES
+
+# ================================================================== MUSIC TEMPO CALCULATOR
+import re as _re
+def _secs(s):
+    if not s or s == "—": return None
+    m, _, sec = s.rpartition(":"); return round((int(m) if m else 0) * 60 + float(sec), 2)
+def _calc_data():
+    out = []
+    for x in DANCES:
+        meas = _re.match(r"(\d+) of (\d+)", x["meas"] or "")
+        if x["slug"] == "golden-waltz": beats = 105
+        elif meas: beats = int(meas.group(1)) * int(meas.group(2))
+        else: continue
+        bm = _re.match(r"(?:at least )?(\d+)(?: ± (\d))?", x["bpm"])
+        sk = x["skate"]; m1 = _re.match(r"(\d) sequences?", sk)
+        seqs = int(m1.group(1)) if m1 else max(1, len(_re.findall(r"Seq\. \d", sk))) if "Seq." in sk else 1
+        out.append({"id": x["slug"], "name": x["name"], "event": x["event"], "page": x["page"], "beats": beats,
+                    "bpm": int(bm.group(1)), "tol": int(bm.group(2)) if bm.group(2) else None, "atLeast": x["bpm"].startswith("at least"),
+                    "tmin": _secs(x["tmin"]), "tmax": _secs(x["tmax"]), "overall": _secs(x["overall"]), "seqs": seqs})
+    return out
+CALC = _calc_data()
+
+REF_PAGES.insert(3, {
+  "slug": "music-calculator", "title": "Skater’s Choice music tempo calculator", "short": "Music calculator",
+  "lead": "Check Skater’s Choice music before you upload it: enter the BPM, tap the beat or time one sequence like the Referee does — and see whether the tempo and sequence time fit the 2027 Series rules for your dance.",
+  "pages": (8, 99),
+  "sections": [
+    sec("calc-tool", "Check your music", 8, {"k": "calc", "data": CALC, "page": 8}),
+    sec("calc-how", "How the check works", 86,
+      bullets(["**Tempo:** the music must be within ±2 beats per minute of the required tempo (±3 for waltzes) and in the style of the dance. (p. 8)",
+               "**Sequence time:** the Referee times one sequence from beat one to beat one of the next measure and compares it with the window on the diagram; very close timing benefits the athlete. (pp. 86, 99)",
+               "**Skating time:** timed from the first movement to the final stop; the maximum is on each diagram. The calculator shows how much of it is left for the introduction and ending. (p. 8)",
+               "For the Dutch, Willow, Starlight and Viennese Waltz the time windows correspond to ±2 BPM although the diagrams say ±3 — the calculator checks both and shows which one fails. (pp. 48, 59, 72, 75)"], 86),
+      note("A planning aid by Krigor Studio, not an official USFS tool. The Referee’s stopwatch timing at the event decides.", None)),
   ]})
 ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES + REF_PAGES

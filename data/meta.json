@@ -125,6 +125,11 @@
  "usfsChangelog": [
   {
    "date": "2026-12-06",
+   "en": "New: Skater’s Choice music tempo calculator — check BPM, tap the beat or time one sequence for any 2027 Series dance.",
+   "ru": "Новое: калькулятор темпа музыки Skater’s Choice — проверка BPM, тап-темп или замер одной последовательности для любого танца Series 2027."
+  },
+  {
+   "date": "2026-12-06",
    "en": "Added Technical rules & levels and Officials, GOE & deductions — all sections of the Handbook are now covered.",
    "ru": "Добавлены «Технические правила и уровни» и «Судьи, GOE и вычеты» — теперь охвачены все разделы Handbook."
   },

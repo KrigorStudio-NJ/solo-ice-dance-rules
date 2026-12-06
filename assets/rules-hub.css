@@ -479,3 +479,24 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-rules-card-in { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border: 1px solid var(--ks-rules-border); border-radius: 10px; color: var(--ks-rules-text); background: #fff; }
 .ks-rules-hub .ks-rules-head .ks-src, .ks-rules-hub .ks-rules-hero .ks-src { margin: 0 8px 8px 0; }
 @media (max-width: 767px) { .ks-rules-hub .ks-rules-table--cards caption { display: block; width: 100%; } }
+
+/* ---------- USFS Skater's Choice music calculator */
+.ks-rules-hub .ks-calc { border: 1px solid var(--ks-rules-border); border-radius: 12px; padding: 18px 20px; background: #fff; margin: 8px 0 16px; }
+.ks-rules-hub .ks-calc label { display: block; font-weight: 700; font-size: 14px; margin: 0 0 6px; }
+.ks-rules-hub .ks-calc select, .ks-rules-hub .ks-calc input { width: 100%; min-height: 46px; font-size: 16px; padding: 8px 12px; border: 1px solid var(--ks-rules-border); border-radius: 8px; background: #fff; color: var(--ks-rules-text); }
+.ks-rules-hub .ks-calc-facts { font-size: 14px; color: var(--ks-rules-muted); margin: 10px 0 14px; }
+.ks-rules-hub .ks-calc-modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.ks-rules-hub .ks-calc-modes button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ks-rules-border); background: var(--ks-rules-ice-2); font-size: 14px; font-weight: 600; cursor: pointer; color: var(--ks-rules-text); }
+.ks-rules-hub .ks-calc-modes button[aria-selected="true"] { background: var(--ks-rules-blue); border-color: var(--ks-rules-blue); color: #fff; }
+.ks-rules-hub .ks-calc-tap { width: 100%; min-height: 96px; border-radius: 12px; border: 2px dashed var(--ks-rules-blue); background: var(--ks-rules-ice); font-size: 20px; font-weight: 700; color: var(--ks-rules-blue); cursor: pointer; touch-action: manipulation; }
+.ks-rules-hub .ks-calc-hint { font-size: 13px; color: var(--ks-rules-muted); margin: 8px 0 0; }
+.ks-rules-hub .ks-calc-reset { border: 0; background: none; color: var(--ks-rules-link); text-decoration: underline; cursor: pointer; font-size: 13px; padding: 0; }
+.ks-rules-hub .ks-calc-out { margin-top: 14px; }
+.ks-rules-hub .ks-calc-out ul { list-style: none; padding: 0; margin: 0; }
+.ks-rules-hub .ks-calc-out li { padding: 8px 10px; border-radius: 8px; margin: 0 0 6px; font-size: 15px; }
+.ks-rules-hub .ks-calc-ok { background: #ECF7EE; color: #145A24; }
+.ks-rules-hub .ks-calc-warn { background: #FFF4CC; color: #6B4E00; }
+.ks-rules-hub .ks-calc-no { background: #FDECEE; color: #8A1C2B; }
+.ks-rules-hub .ks-calc-v { font-size: 20px; font-weight: 800; margin: 0 0 8px; }
+.ks-rules-hub .ks-calc-v--ok { color: #145A24; }
+.ks-rules-hub .ks-calc-v--no { color: #8A1C2B; }

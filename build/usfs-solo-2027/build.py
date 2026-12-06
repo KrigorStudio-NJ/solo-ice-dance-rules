@@ -76,6 +76,26 @@ def block(b, bid):
             h.append('<tr id="%s-r%d">' % (bid, i + 1) + "".join('<td data-label="%s">%s</td>' % (esc(plain(b["head"][j])), rich(x)) for j, x in enumerate(r)) + "</tr>")
         h.append("</table>")
         return '<div class="ks-rules-table-block" id="%s"><div class="ks-rules-table-wrap">%s</div>%s</div>' % (bid, "".join(h), meta(b["page"], bid))
+    if k == "calc":
+        opts, grp = [], None
+        groups = [("Solo Pattern Dance events", 47, 62), ("Combined events", 64, 68), ("Shadow Dance", 70, 77)]
+        for g, lo, hi in groups:
+            opts.append('<optgroup label="%s">' % esc(g) + "".join('<option value="%s">%s — %s</option>' % (esc(d["id"]), esc(d["name"]), esc(d["event"])) for d in b["data"] if lo <= d["page"] <= hi) + "</optgroup>")
+        data = json.dumps(b["data"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        return ('<div class="ks-calc" id="%s" data-ks-calc data-pdf="%s">'
+                '<script type="application/json" class="ks-calc-data">%s</script>'
+                '<div class="ks-calc-row"><label for="ks-calc-dance">Dance</label><select id="ks-calc-dance">%s</select></div>'
+                '<p class="ks-calc-facts" aria-live="polite"></p>'
+                '<div class="ks-calc-modes" role="tablist" aria-label="How to measure">'
+                '<button type="button" role="tab" data-mode="bpm" aria-selected="true">I know the BPM</button>'
+                '<button type="button" role="tab" data-mode="tap" aria-selected="false">Tap the beat</button>'
+                '<button type="button" role="tab" data-mode="seq" aria-selected="false">Time one sequence</button></div>'
+                '<div class="ks-calc-pane" data-pane="bpm"><label for="ks-calc-bpm">Beats per minute of your music</label><input id="ks-calc-bpm" type="number" inputmode="decimal" min="40" max="260" step="0.1"></div>'
+                '<div class="ks-calc-pane" data-pane="tap" hidden><button type="button" class="ks-calc-tap">Tap on every beat</button><p class="ks-calc-hint">Tap at least 8 beats while the music plays (or press the space bar). <button type="button" class="ks-calc-reset">Reset</button></p></div>'
+                '<div class="ks-calc-pane" data-pane="seq" hidden><label for="ks-calc-sec">Seconds for one sequence, from beat one to beat one of the next measure</label><input id="ks-calc-sec" type="number" inputmode="decimal" min="1" max="200" step="0.01"></div>'
+                '<div class="ks-calc-out" aria-live="polite"></div>'
+                '<noscript><p>The calculator needs JavaScript. The same numbers are in the <a href="%s/pattern-dances#pd-timing">timing chart</a>.</p></noscript>'
+                '</div>') % (bid, DOC["url"], data, "".join(opts), BASE)
     if k == "note":
         tag = {"studio": '<span class="ks-studio-tag">Krigor Studio</span> ', "warn": '<strong>Check:</strong> '}.get(b["kind"], "")
         return '<p class="ks-note ks-note--%s" id="%s">%s%s</p>' % (b["kind"], bid, tag, inline(b["text"]))
@@ -125,6 +145,7 @@ LEVELS = [("pre-juvenile", "Pre-Juvenile", "Free Dance 1:30 · pilot event · un
 MORE = [("technical-rules", "Technical rules & levels", "Spins, Edge Elements, Twizzles, Step Sequences, CDE, choreographic elements, illegal elements"),
         ("pattern-dances", "Pattern dance catalog & timing chart", "29 dance diagrams: tempo, sequence times, Key Points, steps needed per level"),
         ("officials", "Officials, GOE & deductions", "Panels, referee procedure, GOE charts, program components, who deducts what"),
+        ("music-calculator", "Music tempo calculator", "Check your Skater’s Choice music: BPM, tap tempo or Referee timing of one sequence"),
         ("isu-vs-usfs", "ISU vs USFS — differences", "What changes between the U.S. Series and International Solo Ice Dance"),
         ("glossary", "Glossary & element codes", "C Step = Mohawk, S Step = Choctaw, SqTw, ChSt, CDE, Key Point…")]
 READY = {pg["slug"] for pg in ALL_PAGES}
