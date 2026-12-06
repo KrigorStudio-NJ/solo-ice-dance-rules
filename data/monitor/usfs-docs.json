@@ -1,4 +1,41 @@
 {
- "checked_at": "2026-12-06T00:00:00Z",
- "file": {"url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf", "sha256": "4f216a50eacb90154782c6f12da1a9b6a22628d9879f3c100bf4343a877397dd", "note": "baseline: Handbook V1 (Nov 4, 2026) used for the site"}
+ "checked_at": "2026-12-06T21:32:51Z",
+ "file": {
+  "bytes": 3750095,
+  "last_modified": "Tue, 10 Nov 2026 17:19:03 GMT",
+  "sha256": "4f216a50eacb90154782c6f12da1a9b6a22628d9879f3c100bf4343a877397dd",
+  "url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf"
+ },
+ "page": {
+  "links": {
+   "https://usfigureskating.org/documents/2025/9/12/US_How_to_Judge_Solo_Ice_Dance_PDF.pdf": {
+    "file": "US_How_to_Judge_Solo_Ice_Dance_PDF.pdf"
+   },
+   "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf": {
+    "file": "2027_Solo_Dance_Series_Handbook.pdf"
+   },
+   "https://usfigureskating.org/documents/2026/11/10/PJ_Solo_FD_1027.pdf": {
+    "file": "PJ_Solo_FD_1027.pdf"
+   },
+   "https://usfigureskating.org/documents/2026/11/23/2027_Solo_Dance_Series_Approved_Competitions.pdf": {
+    "file": "2027_Solo_Dance_Series_Approved_Competitions.pdf"
+   },
+   "https://usfigureskating.org/documents/2026/11/4/2027_Solo_Dance_Series_-_GOE_Marking_Guides_v1.0_-_Oct._30__2026_MM.pdf": {
+    "file": "2027_Solo_Dance_Series_-_GOE_Marking_Guides_v1.0_-_Oct._30__2026_MM.pdf"
+   },
+   "https://usfigureskating.org/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf": {
+    "file": "2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf"
+   },
+   "https://usfigureskating.org/documents/2026/7/1/2027_Solo_Dance_Series_-_Pattern_Dance_Selections.pdf.pdf": {
+    "file": "2027_Solo_Dance_Series_-_Pattern_Dance_Selections.pdf.pdf"
+   },
+   "https://usfigureskating.org/documents/2026/7/6/Requirements_for_2026-27_International_Solo_Ice_Dance.pdf": {
+    "file": "Requirements_for_2026-27_International_Solo_Ice_Dance.pdf"
+   },
+   "https://usfigureskating.org/documents/2026/9/2/2027_National_Solo_Dance_Series_LOC_Handbook.pdf": {
+    "file": "2027_National_Solo_Dance_Series_LOC_Handbook.pdf"
+   }
+  },
+  "url": "https://usfigureskating.org/sports/2025/9/10/icedance-solodance-rules-resources.aspx"
+ }
 }
