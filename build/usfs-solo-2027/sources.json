@@ -1,0 +1,23 @@
+{
+  "section": "usfs-solo",
+  "url_path": "/usfs-solo-dance",
+  "season_label": "2027 Series",
+  "publisher": "U.S. Figure Skating",
+  "index_page": "https://usfigureskating.org/sports/2025/9/10/icedance-solodance-rules-resources.aspx",
+  "policy": "Structured reference with short quotes; full text stays in the USFS PDF (owner decision 2026-12-06). PDFs are NOT stored in this repo.",
+  "documents": [
+    {"id": "handbook", "title": "2027 Solo Dance Series Handbook", "url": "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf", "version": "V1", "updated": "2026-11-04", "pages": 99, "sha256": "4f216a50eacb90154782c6f12da1a9b6a22628d9879f3c100bf4343a877397dd", "status": "have"},
+    {"id": "approved-competitions", "title": "2027 Solo Dance Series Approved Competitions", "url": "https://usfigureskating.org/documents/2026/11/23/2027_Solo_Dance_Series_Approved_Competitions.pdf", "updated": "2026-11-23", "status": "need"},
+    {"id": "pre-juvenile-fd", "title": "2027 Pre-Juvenile Solo Free Dance Information", "url": "https://usfigureskating.org/documents/2026/11/10/PJ_Solo_FD_1027.pdf", "updated": "2026-11-10", "status": "need"},
+    {"id": "pd-selections-series", "title": "2027 Solo Dance Series Pattern Dance Selections", "url": "https://usfigureskating.org/documents/2026/7/1/2027_Solo_Dance_Series_-_Pattern_Dance_Selections.pdf.pdf", "updated": "2026-10-06", "status": "need"},
+    {"id": "pd-selections-nq", "title": "2027 Non-Series Solo Dance Pattern Dance Selections", "url": "https://usfigureskating.org/documents/2026/10/6/2026_-_2027_Pattern_Dance_Selections_-_NQ_and_Non-Series_Events.pdf", "updated": "2026-10-06", "status": "need"},
+    {"id": "timing-chart", "title": "Skater's Choice Pattern Dance Timing Chart", "url": "https://usfigureskating.org/documents/2026/11/3/2026_-_2027_Skater_s_Choice_PD_TIming_Chart_-_Final_-_October_30__2026.pdf", "version": "v2.0", "updated": "2026-10-30", "status": "transcribed from Handbook pp. 98-99; separate PDF still to compare"},
+    {"id": "goe-guides", "title": "2027 Solo Dance Series GOE Marking Guides", "url": "https://usfigureskating.org/documents/2026/11/4/2027_Solo_Dance_Series_-_GOE_Marking_Guides_v1.0_-_Oct._30__2026_MM.pdf", "version": "v1.0", "updated": "2026-10-30", "status": "need (same charts as Handbook pp. 92-93?)"},
+    {"id": "jr-sr-pde-diagrams", "title": "2026-27 Solo Dance Junior and Senior Pattern Dance Diagrams", "url": "https://usfigureskating.org/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf", "updated": "2026-12-02", "status": "need"},
+    {"id": "how-to-judge", "title": "How To Judge Solo Ice Dance", "url": "https://usfigureskating.org/documents/2025/9/12/US_How_to_Judge_Solo_Ice_Dance_PDF.pdf", "status": "need"},
+    {"id": "conflict-of-interest", "title": "Solo Dance Series Officials Conflict of Interest Document", "url": "https://usfigureskating.org/documents/2026/9/24/SDS_Confl_of_Interest.pdf", "status": "need"},
+    {"id": "clarification-18", "title": "Solo Dance Series Clarification for Scoring Officials & Referees", "url": "https://usfigureskating.org/documents/2026/2/20/Clarification_18__Rule.pdf", "status": "need"},
+    {"id": "loc-handbook", "title": "2027 Solo Dance Series LOC Handbook", "url": "https://usfigureskating.org/documents/2026/9/2/2027_National_Solo_Dance_Series_LOC_Handbook.pdf", "status": "need"},
+    {"id": "nsdf-schedule", "title": "National Solo Dance Final — standard schedule", "url": "https://usfigureskating.org/documents/2026/3/11/NSDF_Sked.pdf", "status": "link 404 on 2026-12-06"}
+  ]
+}
