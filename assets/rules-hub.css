@@ -478,3 +478,4 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 }
 .ks-rules-hub .ks-rules-card-in { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border: 1px solid var(--ks-rules-border); border-radius: 10px; color: var(--ks-rules-text); background: #fff; }
 .ks-rules-hub .ks-rules-head .ks-src, .ks-rules-hub .ks-rules-hero .ks-src { margin: 0 8px 8px 0; }
+@media (max-width: 767px) { .ks-rules-hub .ks-rules-table--cards caption { display: block; width: 100%; } }

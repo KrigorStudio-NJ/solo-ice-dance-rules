@@ -3,7 +3,7 @@ Output: dist/hub.html, dist/body/<slug>.html (one Squarespace Code Block each), 
 Usage: KS_COMMIT=<release commit> python3 build.py"""
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from content import DOC, USFS_PAGE, LEVEL_PAGES, GUIDE_PAGES, ALL_PAGES
+from content import DOC, USFS_PAGE, LEVEL_PAGES, GUIDE_PAGES, REF_PAGES, ALL_PAGES
 
 COMMIT = os.environ.get("KS_COMMIT", "64bee537f09cc39d6231b371b354eadf90f03390")
 CDN = "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@%s/" % COMMIT
@@ -38,10 +38,11 @@ esc = lambda s: html.escape(s, quote=True)
 def inline(s):
     s = esc(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\[link:([^|\]]+)\|([^\]]+)\]", r'<a href="\1">\2</a>', s)
     s = s.replace("[new] ", '<span class="ks-new" title="New for 2027 (underlined in the Handbook)">New 2027</span>')
     s = re.sub(r"\(pp?\. ([\d,– ]+)\)", lambda m: "(" + ", ".join(pdf_rng(x.strip()) for x in m.group(1).split(",")) + ")", s)
     return s
-def plain(s): return re.sub(r"\*\*|\[new\] ", "", s)
+def plain(s): return re.sub(r"\[link:[^|\]]+\|([^\]]+)\]", r"\1", re.sub(r"\*\*|\[new\] ", "", s))
 def pdf_rng(x):
     if "–" in x:
         a, b = x.split("–"); return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">pp.&nbsp;%s–%s</a>' % (DOC["url"], int(a), a, b)
@@ -99,9 +100,9 @@ def pager(pg):
     return '<nav class="ks-usfs-pager" aria-label="Pages">%s<a href="%s">All USFS Solo Dance 2027 pages</a>%s</nav>' % (a(pr, "prev") if pr else "<span></span>", BASE, a(nx, "next") if nx else "<span></span>")
 
 def level_page(pg):
-    secs = "".join('<section class="ks-rules-section" id="%s"><h2 class="ks-rules-h">%s<a class="ks-rules-anchor" href="#%s" aria-label="Link to this section">#</a></h2>%s</section>' % (
-        s["id"], esc(s["title"]), s["id"], "".join(block(b, "%s-b%d" % (s["id"], i + 1)) for i, b in enumerate(s["blocks"]))) for s in pg["sections"])
-    toc = "".join('<li class="ks-rules-toc-l2"><a href="#%s">%s</a></li>' % (s["id"], esc(s["title"])) for s in pg["sections"])
+    secs = "".join('<section class="ks-rules-section" id="%s"><h%d class="ks-rules-h">%s<a class="ks-rules-anchor" href="#%s" aria-label="Link to this section">#</a></h%d>%s</section>' % (
+        s["id"], s.get("level", 2), esc(s["title"]), s["id"], s.get("level", 2), "".join(block(b, "%s-b%d" % (s["id"], i + 1)) for i, b in enumerate(s["blocks"]))) for s in pg["sections"])
+    toc = "".join('<li class="ks-rules-toc-l%d"><a href="#%s">%s</a></li>' % (s.get("level", 2), s["id"], esc(s["title"])) for s in pg["sections"])
     p0, p1 = pg["pages"]; url = "%s/%s" % (BASE, pg["slug"])
     return ('<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-%s">' % pg["slug"] +
       '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/figure-skating">Resources</a></li><li><a href="%s">USFS Solo Dance 2027</a></li><li aria-current="page">%s</li></ol></nav>' % (BASE, esc(pg["short"])) +
@@ -122,7 +123,7 @@ LEVELS = [("pre-juvenile", "Pre-Juvenile", "Free Dance 1:30 · pilot event · un
           ("intermediate", "Intermediate", "Foxtrot + Free Dance 1:50 · up to Level 3"), ("novice", "Novice", "Paso Doble + choreo exit + Free Dance 2:20 · up to Level 4"),
           ("junior", "Junior", "Rhythm Dance (Westminster Waltz) + Free Dance 3:00"), ("senior", "Senior", "Rhythm Dance (Golden Waltz, CDE) + Free Dance 3:30")]
 MORE = [("technical-rules", "Technical rules & levels", "Spins, Edge Elements, Twizzles, Step Sequences, CDE, choreographic elements, illegal elements"),
-        ("pattern-dances", "Pattern dance catalog & timing chart", "24 dances: tempo, sequence times, Key Points, steps needed per level"),
+        ("pattern-dances", "Pattern dance catalog & timing chart", "29 dance diagrams: tempo, sequence times, Key Points, steps needed per level"),
         ("officials", "Officials, GOE & deductions", "Panels, referee procedure, GOE charts, program components, who deducts what"),
         ("isu-vs-usfs", "ISU vs USFS — differences", "What changes between the U.S. Series and International Solo Ice Dance"),
         ("glossary", "Glossary & element codes", "C Step = Mohawk, S Step = Choctaw, SqTw, ChSt, CDE, Key Point…")]
@@ -174,8 +175,8 @@ def index_records():
     REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
     recs = []
     def add(pg, rid, typ, title, text, page):
-        t = re.sub(r"\s+", " ", re.sub(r"\[new\] |\*\*|\{\{q:|\}\}", "", text)).strip()
-        recs.append({"id": rid, "type": typ, "title": re.sub(r"\*\*|\[new\] ", "", title), "chapter": "USFS 2027 · " + pg["short"],
+        t = re.sub(r"\s+", " ", plain(text)).strip()
+        recs.append({"id": rid, "type": typ, "title": plain(title), "chapter": "USFS 2027 · " + pg["short"],
                      "chapterNumber": 300 + ALL_PAGES.index(pg), "sourcePages": [page or pg["pages"][0]], "new": "[new]" in text,
                      "url": "%s/%s#%s" % (BASE, pg["slug"], rid), "text": t[:480], "codes": sorted(set(CODES.findall(t)))})
     for pg in ALL_PAGES:
@@ -188,7 +189,7 @@ def index_records():
                 if b["k"] == "kv":
                     for j, (a, t) in enumerate(b["rows"]): add(pg, "%s-%d" % (bid, j + 1), "rule", "%s — %s" % (s["title"], a), t, b["page"])
                 elif b["k"] == "bullets":
-                    for j, t in enumerate(b["rows"]): add(pg, "%s-%d" % (bid, j + 1), "rule", "%s — %s" % (s["title"], re.sub(r"\(pp?\..*?\)", "", t)[:60]), t, b["page"])
+                    for j, t in enumerate(b["rows"]): add(pg, "%s-%d" % (bid, j + 1), "rule", "%s — %s" % (s["title"], re.sub(r"\(pp?\..*?\)", "", plain(t))[:60]), t, b["page"])
                 elif b["k"] == "table":
                     for j, r in enumerate(b["rows"]): add(pg, "%s-r%d" % (bid, j + 1), "rule", "%s — %s" % (s["title"], r[0].split("\n")[0][:60]), " · ".join(r), b["page"])
                 elif b["k"] in ("p", "note"): add(pg, bid, "text", s["title"], b["text"], b.get("page"))

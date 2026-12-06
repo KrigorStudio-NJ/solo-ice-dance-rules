@@ -603,3 +603,123 @@ GUIDE_PAGES.append({
   ]})
 
 ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES
+
+# ================================================================== REFERENCE PAGES (stage 3)
+from dances import D as DANCES
+import csv as _csv, os as _os
+
+def _dance_sec(x):
+    rows = [("Event", x["event"]), ("What is skated", x["skate"]), ("Tempo", x["bpm"] + " beats per minute"), ("Measures per sequence", x["meas"]),
+            ("Sequence time", "minimum %s · maximum %s" % (x["tmin"], x["tmax"]) if x["tmin"] != "—" else "maximum %s" % x["tmax"]),
+            ("Maximum skating time", x["overall"]), ("Maximum level", "Level %d" % x["maxlv"])]
+    rows.append(("Key Points" if not x["kps"][0].startswith("Cross") else "Key Points (Shadow)", "\n".join("• " + k for k in x["kps"])))
+    blocks = [kv(rows, x["page"]),
+              table(["Part", "Steps", "No. of steps", "Base (50%)", "75%", "90%"], [[a, b, str(n), str(s5), str(s7), str(s9)] for a, b, n, s5, s7, s9 in x["steps"]], x["page"],
+                    caption="Steps needed for each level threshold")]
+    if x.get("note"): blocks.append(note(x["note"] + " (p. %d)" % x["page"], x["page"], kind="warn"))
+    return sec("pd-" + x["slug"], x["name"], x["page"], *blocks, level=3)
+
+_tc = list(_csv.DictReader(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "timing-chart-v2.0.csv"))))
+REF_PAGES = []
+REF_PAGES.append({
+  "slug": "pattern-dances", "title": "Pattern dance catalog & timing chart", "short": "Pattern dance catalog",
+  "lead": "All 29 pattern dance diagrams of the 2027 Series in one place: tempo, sequence times, maximum skating time, Key Points and how many steps each level needs — plus the Skater’s Choice timing chart.",
+  "pages": (46, 99),
+  "sections": [
+    sec("pd-how", "How to read this page", 46,
+      bullets(["Every dance uses the **Solo Series Dance Steps** shown on its diagram; the diagrams themselves are in the USFS PDF (link at each dance). (p. 44)",
+               "**Sequence time** is the window the Referee checks when timing your music: start the watch on beat one and stop on beat one of the measure after the last measure of the sequence. (p. 86)",
+               "**Maximum skating time** runs from the first movement to the final stop; going over costs a program-time deduction. (p. 8)",
+               "Steps needed are the Handbook’s own numbers for 50%, 75% and 90% of the steps; Level 4 needs 100% without interruption. (pp. 46, 63, 69)"], 46)),
+    sec("pd-b", "Solo Pattern Dance events (Appendix B)", 46, p("Preliminary to International — first dance and second (Variation) dance of each level.", 46)),
+    *[_dance_sec(x) for x in DANCES if 47 <= x["page"] <= 62],
+    sec("pd-c", "Combined events (Appendix C)", 63, p("The Pattern Dance of Juvenile, Intermediate and Novice, and the Pattern Dance Elements of the Junior and Senior Rhythm Dance.", 63)),
+    *[_dance_sec(x) for x in DANCES if 64 <= x["page"] <= 68],
+    sec("pd-d", "Shadow Dance (Appendix D)", 69, p("One dance per Shadow level. Key Points: cross tracking, distance and — from Pre-Gold — the required turn/steps.", 69)),
+    *[_dance_sec(x) for x in DANCES if x["page"] >= 70],
+    sec("pd-timing", "Skater’s Choice timing chart (v2.0, October 30, 2026)", 98,
+      table(["Dance", "Sequences", "BPM", "Measures × beats", "Min. sequence", "Max. sequence", "Max. overall"],
+            [[r["dance"], r["sequences"], r["bpm"], "%s × %s" % (r["measures_per_sequence"], r["beats_per_measure"]), ":" + r["min_seq"], ":" + r["max_seq"], r["max_overall"]] for r in _tc], 98,
+            caption="All dances in the chart, including dances not skated in the 2027 Series"),
+      note("For Juvenile–Novice qualifying partnered dances the chart refers to the referee timing marks on the domestic key point diagrams. If the timing is very close, the benefit goes to the athlete. (pp. 98–99)", 99, kind="rule"),
+      note("Cross-check: every sequence time on the diagrams matches this chart except the Viennese Waltz maximum (diagram 0:35.7, chart 0:23.4). For the Dutch, Willow, Starlight and Viennese Waltz the time windows correspond to ±2 BPM, although the diagrams say ±3.", None)),
+  ]})
+
+ISU = "/solo-ice-dance-rules"
+REF_PAGES.append({
+  "slug": "isu-vs-usfs", "title": "ISU vs USFS Solo Ice Dance — differences", "short": "ISU vs USFS",
+  "lead": "The U.S. Series and International Solo Ice Dance share most technical rules, but not all. Where they differ in 2026/27 and 2027 — categories, pattern dances, illusions, deductions and more.",
+  "pages": (5, 41),
+  "sections": [
+    sec("cmp-why", "Why this matters", 5,
+      p("Most of the USFS Handbook follows the ISU Solo Ice Dance texts — often word for word — and uses the same element codes. A skater who competes in both systems can still lose points on the differences below. The USFS Handbook itself warns about one of them: illusions. (p. 5)", 5)),
+    sec("cmp-table", "Side by side", 5,
+      table(["Topic", "ISU International Solo Ice Dance 2026/27", "USFS Solo Dance Series 2027"], [
+        ["Season", "2026/27 (ISU season)", "“2027” Series: registration Jan 4 – Apr 1, 2027, ending with the National Solo Dance Final"],
+        ["How the category is set", "By **age** (before July 1): Basic Novice under 14 · Intermediate Novice under 16 · Advanced Novice 10–17 · Junior 13–20 · Senior 17+", "By **tests passed** (and not passed): Pre-Juvenile (under 13, pilot) · Juvenile · Intermediate · Novice · Junior · Senior"],
+        ["Novice-level segments", "**Two** Pattern Dances + Free Dance", "**One** Pattern Dance + Free Dance"],
+        ["Pattern dances", "Basic Novice: Willow Waltz, Tango Fiesta · Intermediate Novice: Foxtrot, American Waltz · Advanced Novice: Paso Doble + choreographic exit, Blues", "Juvenile: Tango Fiesta · Intermediate: Foxtrot · Novice: Paso Doble + choreographic exit"],
+        ["Free Dance duration", "1:30 / 1:50 / 2:20 / 3:00 / 3:30", "Same: 1:30 (Pre-Juvenile, Juvenile) / 1:50 / 2:20 / 3:00 / 3:30"],
+        ["Free Dance maximum level (novice levels)", "Basic Novice L1 · Intermediate Novice L2 · Advanced Novice L3", "Pre-Juvenile L1 · Juvenile L2 · Intermediate L3 · Novice L4"],
+        ["Junior / Senior Rhythm Dance", "“Rhythm and Waltz”; Westminster Waltz (Junior), Golden Waltz + CDE (Senior)", "Same theme, same Pattern Dance Elements and CDE"],
+        ["Senior Free Dance choreographic elements", "**Two** different", "Handbook V1 says “Three (2)” — most likely two, as in ISU; confirm with the event"],
+        ["Illusions", "Illegal only if **more than one rotation** — a single-rotation illusion is allowed", "**All illusions are illegal** (U.S. ban stays)"],
+        ["Illegal element deduction", "−2.0 Junior/Senior, **−1.0** Novice categories", "**−2.0 for every category** (the −1.0 is struck out)"],
+        ["Other deductions", "Half for Novice categories", "Half for Pre-Juvenile to Novice and for Preliminary–Silver pattern, Variation and Shadow events"],
+        ["Turn names", "Mohawk, Choctaw", "C Step (= Mohawk), S Step (= Choctaw) on the diagrams"],
+        ["Events only in the U.S.", "—", "Solo Pattern Dance events Preliminary–International, Variation Dances, Shadow Dance (pairs of skaters), Pre-Juvenile Free Dance pilot"],
+      ], 5, caption="ISU column: ISU General Rules and Requirements v4.1 and Technical Rules v5.0 as published on our ISU pages")),
+    sec("cmp-same", "What is the same", 18,
+      bullets(["Characteristics of levels for Dance Spins, Edge Elements, Twizzles, Step Sequences, One Foot Turns, CDE and choreographic elements follow the ISU texts. (pp. 18–41)",
+               "One retrogression or loop in the Choreographic Character Step Sequence, the “e” symbol for choreographic elements, the Charlotte “45 degrees or less”. (p. 5)",
+               "Sequential Twizzles at novice levels: up to two steps between the Twizzles. (pp. 11–13)"], 18)),
+    sec("cmp-links", "Read the full rules", 5,
+      bullets(["ISU: [link:/solo-ice-dance-rules|Solo Ice Dance Rules 2026/27] — by category: [link:/solo-ice-dance-rules/basic-novice|Basic Novice], [link:/solo-ice-dance-rules/intermediate-novice|Intermediate Novice], [link:/solo-ice-dance-rules/advanced-novice|Advanced Novice], [link:/solo-ice-dance-rules/junior|Junior], [link:/solo-ice-dance-rules/senior|Senior].",
+               "USFS: [link:/usfs-solo-dance/juvenile|Juvenile], [link:/usfs-solo-dance/intermediate|Intermediate], [link:/usfs-solo-dance/novice|Novice], [link:/usfs-solo-dance/junior|Junior], [link:/usfs-solo-dance/senior|Senior]."], 5),
+      note("Comparison prepared by Krigor Studio from both official documents. Each federation’s own text prevails for its competitions.", None)),
+  ]})
+
+GLOSS = [
+  ("A-Steps / B-Steps", "The “woman’s” (follow) and “man’s” (lead) steps of a pattern dance. Solo skaters skate the steps named for each dance.", 45),
+  ("Solo Series Dance Steps", "The set of steps every competitor skates for a dance in the Series, as shown on the diagram.", 44),
+  ("Sequence / Section", "One full pattern of a dance; some dances are judged in two sections per sequence.", 45),
+  ("Key Point", "A group of steps checked for correct edges, turns, foot placement and timing; called Yes, Timing, No or X. Only “Yes” counts for level.", 44),
+  ("Interruption", "Prescribed steps are missed because of a fall, stumble, loss of balance or touchdown. A wrong step or wrong timing alone is not an interruption.", 44),
+  ("C Step (Mohawk)", "A turn from one foot to the other, forward to backward or back, on the same kind of edge (outside to outside or inside to inside). Open and Closed C Steps differ in where the free foot is placed.", 43),
+  ("S Step (Choctaw)", "A turn from one foot to the other that changes the edge (outside to inside or inside to outside). Open, Closed and Swing S Steps exist.", 44),
+  ("Cross Roll (CR)", "The free leg passes the skating foot and is placed on the ice for a new outside curve, creating a rolling movement.", 43),
+  ("Cross Stroke (XS)", "A step started with the feet crossed so the push comes from the outside edge of the foot becoming free.", 44),
+  ("Crossed step in front / behind (XF / XB)", "The free foot is placed on the ice crossed tightly in front of / behind the skating leg (crossed below the knees).", 44),
+  ("Swing Roll / Swing Rocker / Swing Counter", "Steps or turns where the free leg swings past the skating foot before or after.", 45),
+  ("Slip Step", "A straight-line step with both blades flat while the free foot slides forward to full extension.", 45),
+  ("Twizzle", "A travelling turn on one foot with one or more quick continuous rotations. Single = 1–1.5, double = 2–2.5, triple = 3–3.5 rotations.", 45),
+  ("Cross Tracking (Shadow)", "Partners skate side by side down the rink and cross each other’s track on the end pattern so they change sides for the next sequence.", 45),
+  ("Variation Dance", "One sequence of a pattern dance followed by the skater’s own pattern-dance-like step sequence with required turns.", 23),
+  ("PDE", "Pattern Dance Element — the part of a pattern dance skated inside the Junior/Senior Rhythm Dance (1WW, 2WW, 1GW).", 89),
+  ("CDE", "Creative Dance Element — new Senior Rhythm Dance element with a stop, a sliding movement and presentation to all four sides.", 37),
+  ("ChSt · ChSl · ChSp · ChTw", "Choreographic Character Step Sequence · Sliding Movement · Spinning Movement · Twizzling Movement.", 89),
+  ("SpEe · CrEe · SeEe · IBEe", "Edge Elements: Spiral · Crouch · Spread Eagle · Ina Bauer type.", 89),
+  ("DSp", "Dance Spin.", 89),
+  ("MiSt · DiSt · CiSt · SeSt", "Step Sequences: Midline · Diagonal · Circular · Serpentine.", 89),
+  ("OFT", "One Foot Turns Sequence: Rocker, Bracket, Counter and Twizzle on one foot.", 89),
+  ("SqTw · SoTw", "Sequential Twizzles (two Twizzles, few steps between) · Solo Twizzle Series (Junior/Senior Free Dance).", 89),
+  ("ExEl", "Extra Element — an element beyond the allowed number, or a spin/edge element inside a step sequence: no value and a deduction.", 91),
+  ("* (asterisk)", "Element not according to requirements: no value, but no deduction.", 91),
+  ("e", "A confirmed choreographic element with an error: GOE reduced by one grade, capped at +4.", 91),
+  ("< / <<", "Pattern Dance Element interrupted for one measure or less / more than one measure: level −1 / −2.", 91),
+  ("F / Fx", "Fall in an element / multiple falls in an element.", 91),
+  ("PPC", "Planned Program Content sheet — required before the skater may take the ice.", 5),
+  ("NQ", "Nonqualifying (non-Series) event; same pattern dances and technical rules unless its announcement adds specifications.", 3),
+  ("NSDF", "National Solo Dance Final — the end of the Series; invitations go to the top skaters of each Section.", 3),
+  ("IJS · ijsLive", "International Judging System; ijsLive publishes results live and is required at Series events.", 3),
+]
+REF_PAGES.append({
+  "slug": "glossary", "title": "Glossary & element codes", "short": "Glossary",
+  "lead": "Terms and codes used in the 2027 Solo Dance Series Handbook, in plain words — from C Step and Key Point to ExEl and the “e” symbol.",
+  "pages": (43, 91),
+  "sections": [
+    sec("gl-terms", "Terms and codes", 43,
+      table(["Term / code", "Meaning", "Handbook page"], [[a, b, "(p. %d)" % pg] for a, b, pg in GLOSS], 43)),
+  ]})
+
+ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES + REF_PAGES
