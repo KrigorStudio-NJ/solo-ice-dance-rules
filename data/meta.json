@@ -130,6 +130,11 @@
  "usfsChangelog": [
   {
    "date": "2026-12-06",
+   "en": "Russian version of every USFS page: Official (EN) · Русский · Простыми словами — unofficial Krigor Studio translation, the English Handbook prevails.",
+   "ru": "Русская версия всех страниц USFS: Official (EN) · Русский · Простыми словами — неофициальный перевод Krigor Studio, приоритет у английского текста Handbook."
+  },
+  {
+   "date": "2026-12-06",
    "en": "One search for ISU and USFS rules with a source filter; Golden Waltz PDE: the USFS TI diagram gives 27 steps for 75% (Handbook: 26) — see the Senior page.",
    "ru": "Единый поиск по правилам ISU и USFS с фильтром источника; Golden Waltz PDE: в TI-схеме USFS для 75% указано 27 шагов (в Handbook — 26), см. страницу Senior."
   },

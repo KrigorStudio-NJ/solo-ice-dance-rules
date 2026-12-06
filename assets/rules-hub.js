@@ -9,7 +9,7 @@
     /* ISU Ice Dance Handbooks 2026/27 (/ice-dance-handbooks) */
     "hb-calling-procedures": 1, "hb-code-of-ethics": 1, "hb-competition-quick-reference": 1, "hb-deductions-symbols": 1, "hb-event-referee": 1, "hb-goe-evaluation": 1, "hb-junior-senior-overview": 1, "hb-novice-overview": 1, "hb-novice-pattern-dances": 1, "hb-program-components": 1, "hb-technical-panel-code-of-ethics": 1,
     /* USFS Solo Dance Series 2027 (/usfs-solo-dance) */
-    "usfs-juvenile": 1 };
+    "usfs-pre-juvenile": 1, "usfs-juvenile": 1, "usfs-intermediate": 1, "usfs-novice": 1, "usfs-junior": 1, "usfs-senior": 1, "usfs-whats-new-2027": 1, "usfs-general-information": 1, "usfs-pattern-dance-events": 1, "usfs-shadow-dance": 1, "usfs-combined-events": 1, "usfs-technical-rules": 1, "usfs-officials": 1, "usfs-pattern-dances": 1, "usfs-music-calculator": 1, "usfs-isu-vs-usfs": 1, "usfs-glossary": 1 };
 
   function init() {
     var roots = document.querySelectorAll("[data-rules-hub]:not([data-ks-init])");
