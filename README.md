@@ -31,7 +31,7 @@ These two lines live once in Squarespace → Website Tools → Code Injection �
 through its `data-ks-index` attribute. The page Code Blocks contain only page HTML (and, on the
 Requirements pages, a small page-specific `<style>` plus JSON-LD).
 
-Current release: **v2.4.0 = `64bee537f09cc39d6231b371b354eadf90f03390`** (2026-12-03) — adds the ISU Ice Dance Handbooks section (`/ice-dance-handbooks`).
+Current release: **v2.5.0 = `bb56a5c39bcb89d8dd1dcdfc6fac136b7fbcd0ef`** (2026-12-06) — adds the USFS Solo Dance Series 2027 section (`/usfs-solo-dance`, 12 pages, sources in `build/usfs-solo-2027/`) and the ISU / USFS source badges.
 
 ## Releasing a change
 

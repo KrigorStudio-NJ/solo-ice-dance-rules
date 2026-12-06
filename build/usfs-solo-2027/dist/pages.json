@@ -1,0 +1,86 @@
+[
+ {
+  "title": "USFS Solo Dance 2027",
+  "slug": "usfs-solo-dance",
+  "seo": "USFS Solo Dance Series 2027 Rules — Levels, Pattern Dances, Deductions",
+  "desc": "The 2027 U.S. Figure Skating Solo Dance Series Handbook as a clear, mobile-friendly reference: levels, test eligibility, pattern dances, Free Dance elements and deductions.",
+  "file": "hub"
+ },
+ {
+  "title": "USFS · What’s new 2027",
+  "slug": "usfs-solo-dance/whats-new-2027",
+  "seo": "What’s New in the 2027 USFS Solo Dance Series Rules",
+  "desc": "All 2027 rule changes for the U.S. Figure Skating Solo Dance Series: Rhythm and Waltz, Golden Waltz, CDE, Shadow Dance levels, illegal elements and more.",
+  "file": "body/whats-new-2027"
+ },
+ {
+  "title": "USFS · General information",
+  "slug": "usfs-solo-dance/general-information",
+  "seo": "USFS Solo Dance Series 2027: Registration & National Final Qualifying",
+  "desc": "2027 Solo Dance Series registration dates, late fee, how skaters qualify for the National Solo Dance Final, costumes, music, earbuds rule and warm-up groups.",
+  "file": "body/general-information"
+ },
+ {
+  "title": "USFS · Pattern Dance events",
+  "slug": "usfs-solo-dance/pattern-dance-events",
+  "seo": "USFS Solo Pattern Dance Events 2027: Levels, Dances, Variation Rules",
+  "desc": "Preliminary to International solo pattern dance events in the 2027 USFS Series: test requirements, the two dances per level, Variation Dance rules and levels.",
+  "file": "body/pattern-dance-events"
+ },
+ {
+  "title": "USFS · Shadow Dance",
+  "slug": "usfs-solo-dance/shadow-dance",
+  "seo": "USFS Shadow Dance 2027: Dances, Key Points and Levels",
+  "desc": "Shadow Dance in the 2027 U.S. Solo Dance Series: dances by level, eligibility, cross tracking, distance and required turns, and the new Base–Level 4 chart.",
+  "file": "body/shadow-dance"
+ },
+ {
+  "title": "USFS · Combined events",
+  "slug": "usfs-solo-dance/combined-events",
+  "seo": "USFS Solo Dance Combined Events 2027: Test Eligibility by Level",
+  "desc": "Which tests skaters must have — and must not have — passed for Pre-Juvenile to Senior Combined events in the 2027 USFS Solo Dance Series.",
+  "file": "body/combined-events"
+ },
+ {
+  "title": "USFS · Pre-Juvenile",
+  "slug": "usfs-solo-dance/pre-juvenile",
+  "seo": "Pre-Juvenile Solo Free Dance 2027 (USFS Pilot): Requirements",
+  "desc": "Pre-Juvenile Solo Free Dance in the 2027 USFS Series: age and test eligibility, required elements, Level 1 and deductions.",
+  "file": "body/pre-juvenile"
+ },
+ {
+  "title": "USFS · Juvenile",
+  "slug": "usfs-solo-dance/juvenile",
+  "seo": "Juvenile Solo Dance 2027 (USFS): Tango Fiesta, Free Dance, Eligibility",
+  "desc": "Juvenile Combined event in the 2027 USFS Solo Dance Series: tests, Tango Fiesta tempo and Key Point, Free Dance elements, levels and deductions.",
+  "file": "body/juvenile"
+ },
+ {
+  "title": "USFS · Intermediate",
+  "slug": "usfs-solo-dance/intermediate",
+  "seo": "Intermediate Solo Dance 2027 (USFS): Foxtrot, Free Dance, Eligibility",
+  "desc": "Intermediate Combined event in the 2027 USFS Solo Dance Series: tests, Foxtrot Key Points, Free Dance elements, Level 3 chart and deductions.",
+  "file": "body/intermediate"
+ },
+ {
+  "title": "USFS · Novice",
+  "slug": "usfs-solo-dance/novice",
+  "seo": "Novice Solo Dance 2027 (USFS): Paso Doble, Free Dance, Eligibility",
+  "desc": "Novice Combined event in the 2027 USFS Solo Dance Series: tests, Paso Doble Key Points and choreographic exit, Free Dance elements and deductions.",
+  "file": "body/novice"
+ },
+ {
+  "title": "USFS · Junior",
+  "slug": "usfs-solo-dance/junior",
+  "seo": "Junior Solo Dance 2027 (USFS): Rhythm Dance Westminster Waltz, Free Dance",
+  "desc": "Junior Combined event in the 2027 USFS Solo Dance Series: Rhythm and Waltz, Westminster Waltz Key Points, Free Dance requirements and deductions.",
+  "file": "body/junior"
+ },
+ {
+  "title": "USFS · Senior",
+  "slug": "usfs-solo-dance/senior",
+  "seo": "Senior Solo Dance 2027 (USFS): Golden Waltz, CDE, Free Dance",
+  "desc": "Senior Combined event in the 2027 USFS Solo Dance Series: Golden Waltz Key Points, Creative Dance Element, three Solo Twizzles and deductions.",
+  "file": "body/senior"
+ }
+]
