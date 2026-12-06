@@ -29,6 +29,13 @@
    "issued": "2026-08-10",
    "checked": "2026-12-03",
    "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-Ice-Dance-Technical-Panel-2026-27-update-10-8-26-1786538287-0359.pdf"
+  },
+  "usfs-solo-handbook": {
+   "title": "2027 Solo Dance Series Handbook",
+   "version": "V1",
+   "issued": "2026-11-04",
+   "checked": "2026-12-06",
+   "url": "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf"
   }
  },
  "requirementsPages": [
@@ -114,5 +121,12 @@
   "hb-calling-procedures",
   "hb-junior-senior-overview",
   "hb-novice-overview"
+ ],
+ "usfsChangelog": [
+  {
+   "date": "2026-12-06",
+   "en": "Section launched: hub, What’s new in 2027, General information, Pattern Dance, Shadow Dance, Combined events and all six levels (Pre-Juvenile to Senior), based on the Handbook V1 of November 4, 2026.",
+   "ru": "Раздел открыт: хаб, «Что нового в 2027», общие правила, Pattern Dance, Shadow Dance, Combined events и все шесть уровней (Pre-Juvenile – Senior) по Handbook V1 от 4 ноября 2026."
+  }
  ]
 }

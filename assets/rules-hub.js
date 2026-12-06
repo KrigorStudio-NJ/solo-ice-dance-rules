@@ -15,6 +15,7 @@
     for (var i = 0; i < roots.length; i++) {
       var root = roots[i];
       root.setAttribute("data-ks-init", "1");
+      try { sourceBadge(root); } catch (e) { warn(e); }
       try { copyLinks(root); } catch (e) { warn(e); }
       try { toc(root); } catch (e) { warn(e); }
       try { filters(root); } catch (e) { warn(e); }
@@ -27,6 +28,21 @@
       try { provenance(root); } catch (e) { warn(e); }
       try { search(root); } catch (e) { warn(e); }
       try { i18n(root); } catch (e) { warn(e); }
+    }
+  }
+  /* ---------- source badge: ISU pages get "ISU · International" (USFS pages carry their own badge in the HTML) */
+  function sourceBadge(root) {
+    if (root.querySelector(".ks-src")) return;
+    var head = root.querySelector(".ks-rules-head, .ks-rules-hero"); if (!head) return;
+    var season = head.querySelector(".ks-rules-season");
+    var b = document.createElement("span"); b.className = "ks-src ks-src--isu";
+    b.innerHTML = '<span aria-hidden="true">🌐</span> ISU · International · 2026/27';
+    if (season) season.parentNode.insertBefore(b, season); else head.insertBefore(b, head.firstChild);
+    var h1 = head.querySelector("h1");
+    if (h1 && !root.querySelector(".ks-src-alt")) {
+      var a = document.createElement("p"); a.className = "ks-src-alt";
+      a.innerHTML = 'These are the <b>ISU international</b> rules. For U.S. Figure Skating national events see the <a href="/usfs-solo-dance">USFS Solo Dance Series 2027 rules</a>.';
+      var lead = head.querySelector(".ks-rules-lead"); (lead || h1).insertAdjacentElement("afterend", a);
     }
   }
   function warn(e) { if (window.console) console.warn("[ks-rules]", e); }
@@ -541,18 +557,21 @@
     if (!BASE || root.querySelector(".ks-prov")) return;
     var page = root.getAttribute("data-page") || "hub";
     var foot = root.querySelector(".ks-rules-foot"); if (!foot) return;
-    var hb = root.getAttribute("data-ks-section") === "handbooks";
+    var hb = root.getAttribute("data-ks-section") === "handbooks", us = root.getAttribute("data-ks-section") === "usfs-solo";
     fetch(BASE + "data/meta.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (m) {
       var isReq = (m.requirementsPages || []).indexOf(page) > -1;
       var both = page === "hub" || root.hasAttribute("data-ks-category");
       var docs = both ? [m.documents.levels, m.documents.requirements] : [isReq ? m.documents.requirements : m.documents.levels];
       var hbDoc = root.getAttribute("data-ks-doc");
+      if (us) docs = [m.documents["usfs-solo-handbook"]];
       if (hb) docs = hbDoc === "both" ? [m.documents["handbook-jr"], m.documents["handbook-tp"]] : [m.documents["handbook-" + hbDoc]];
-      var isHub = page === "hub" || page === "hb-hub", hubUrl = hb ? "/ice-dance-handbooks" : "/solo-ice-dance-rules";
-      var changelog = hb ? m.handbooksChangelog : m.changelog;
+      var isHub = page === "hub" || page === "hb-hub" || page === "usfs-hub", hubUrl = us ? "/usfs-solo-dance" : hb ? "/ice-dance-handbooks" : "/solo-ice-dance-rules";
+      var changelog = us ? m.usfsChangelog : hb ? m.handbooksChangelog : m.changelog;
       var box = document.createElement("div"); box.className = "ks-prov";
       var stamp = docs.map(function (d) {
         var v = d.version ? " v" + d.version : "";
+        if (us) return bi("Checked against the official U.S. Figure Skating PDF <b>" + d.title + " " + d.version + "</b> (" + fmtDate(d.issued) + ") on " + fmtDate(d.checked) + ".",
+                          "Сверено с официальным PDF U.S. Figure Skating <b>" + d.title + " " + d.version + "</b> (" + fmtDate(d.issued, true) + ") " + fmtDate(d.checked, true) + ".");
         return bi("Checked against the official ISU PDF <b>" + d.title + v + "</b> (" + fmtDate(d.issued) + ") on " + fmtDate(d.checked) + ".",
                   "Сверено с официальным PDF ISU <b>" + d.title + v + "</b> (" + fmtDate(d.issued, true) + ") " + fmtDate(d.checked, true) + ".");
       }).join("<br>");
@@ -563,8 +582,8 @@
       var rep = box.querySelector(".ks-prov-report");
       rep.addEventListener("click", function (e) {
         var where = location.origin + location.pathname;
-        var subj = (hb ? "ISU Ice Dance Handbooks" : "Rules Hub") + ": inaccuracy on " + (isHub ? "the hub" : page);
-        var body = "Page: " + where + "\nRule / section (if any): " + (location.hash || "—") + "\n\nWhat is wrong (please quote the ISU PDF page if you can):\n\n";
+        var subj = (us ? "USFS Solo Dance 2027" : hb ? "ISU Ice Dance Handbooks" : "Rules Hub") + ": inaccuracy on " + (isHub ? "the hub" : page);
+        var body = "Page: " + where + "\nRule / section (if any): " + (location.hash || "—") + "\n\nWhat is wrong (please quote the PDF page if you can):\n\n";
         rep.href = "mailto:" + m.contact + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
         track("select_content", { content_type: "report_inaccuracy", item_id: location.hash || page, search_page: page });
       });
@@ -578,7 +597,7 @@
         foot.parentNode.insertBefore(cl, foot);
         if (location.hash === "#ks-changelog") cl.scrollIntoView();
       }
-      if (!hb) studioLinks(root, page, m.studio);
+      if (!hb && !us) studioLinks(root, page, m.studio);
       /* the ISU text of 1.9 says the SOV "will be published": it is — link it where 1.9 appears */
       var sov = m.documents.sov, s19 = sov && document.getElementById("req-1-9");
       if (s19 && root.contains(s19) && !s19.querySelector(".ks-sov")) {
@@ -591,7 +610,7 @@
         after.parentNode.insertBefore(n, after);
       }
       /* daily ISU monitor (GitHub Action) — live state from the main branch, best effort */
-      if (m.monitor) fetch(m.monitor, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+      if (m.monitor && !us) fetch(m.monitor, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
         if (!s || !s.checked_at) return;
         box.querySelector(".ks-prov-mon").innerHTML = bi("ISU document list auto-checked daily, last check " + fmtDate(s.checked_at) + ".",
                                                          "Список документов ISU проверяется автоматически каждый день, последняя проверка " + fmtDate(s.checked_at, true) + ".");
@@ -629,8 +648,8 @@
     var head = root.querySelector(".ks-rules-head"); var h1 = head && head.querySelector("h1");
     if (!h1) return;
     var w = document.createElement("div"); w.className = "ks-psearch"; w.setAttribute("data-open", "false");
-    var hbs = root.getAttribute("data-ks-section") === "handbooks";
-    var IDX = hbs ? "data/handbooks-index.json" : "data/search-index.json", LBL = hbs ? "Search the handbooks" : "Search all rules";
+    var hbs = root.getAttribute("data-ks-section") === "handbooks", uss = root.getAttribute("data-ks-section") === "usfs-solo";
+    var IDX = uss ? "data/usfs-solo-index.json" : hbs ? "data/handbooks-index.json" : "data/search-index.json", LBL = uss ? "Search USFS Solo 2027" : hbs ? "Search the handbooks" : "Search all rules";
     w.innerHTML =
       '<button type="button" class="ks-psearch-open" aria-expanded="false" aria-controls="ks-psearch-panel">' +
         '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
@@ -638,9 +657,9 @@
       '<div class="ks-psearch-panel" id="ks-psearch-panel" hidden>' +
         '<div class="ks-rules-search ks-rules-search--page" role="search" data-ks-compact data-ks-index="' + BASE + IDX + '">' +
           '<div class="ks-psearch-bar"><label for="ks-rules-q" class="ks-rules-sr">' + LBL + '</label>' +
-          '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="' + (hbs ? "Search the handbooks: GOE, Key Point, review…" : "Search all rules: elements, codes, levels…") + '" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
+          '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="' + (uss ? "Search USFS Solo 2027: Juvenile, Key Point, Shadow…" : hbs ? "Search the handbooks: GOE, Key Point, review…" : "Search all rules: elements, codes, levels…") + '" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
           '<button type="button" class="ks-psearch-close" aria-label="Close search">×</button></div>' +
-          '<p class="ks-psearch-hint" lang="ru">Поиск — по английскому тексту ISU: вводите термины, например twizzle, ChSt, Level 4.</p>' +
+          '<p class="ks-psearch-hint" lang="ru">Поиск — по английскому тексту ' + (uss ? "USFS" : "ISU") + ': вводите термины, например twizzle, ChSt, Level 4.</p>' +
           '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p>' +
           '<ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul>' +
         '</div></div>';

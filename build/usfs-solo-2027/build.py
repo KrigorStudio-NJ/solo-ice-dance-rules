@@ -103,8 +103,7 @@ def level_page(pg):
         s["id"], esc(s["title"]), s["id"], "".join(block(b, "%s-b%d" % (s["id"], i + 1)) for i, b in enumerate(s["blocks"]))) for s in pg["sections"])
     toc = "".join('<li class="ks-rules-toc-l2"><a href="#%s">%s</a></li>' % (s["id"], esc(s["title"])) for s in pg["sections"])
     p0, p1 = pg["pages"]; url = "%s/%s" % (BASE, pg["slug"])
-    return ('<style>%s</style>\n' % CSS +
-      '<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-%s">' % pg["slug"] +
+    return ('<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-%s">' % pg["slug"] +
       '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/figure-skating">Resources</a></li><li><a href="%s">USFS Solo Dance 2027</a></li><li aria-current="page">%s</li></ol></nav>' % (BASE, esc(pg["short"])) +
       '<header class="ks-rules-head">%s<h1>%s</h1><p class="ks-rules-lead">%s</p>' % (BADGE, esc(pg["title"] if "2027" in pg["title"] else pg["title"] + " — 2027 Solo Dance Series"), esc(pg["lead"])) +
       '<p class="ks-rules-head-meta">USFS PDF: <a href="%s#page=%d" target="_blank" rel="noopener">%s</a> · %s, %s</p>%s</header>' % (DOC["url"], p0, ("p. %d" % p0) if p0 == p1 else "pp. %d–%d" % (p0, p1), DOC["title"], DOC["asof"], ALT) +
@@ -131,15 +130,18 @@ READY = {pg["slug"] for pg in ALL_PAGES}
 
 def card(slug, title, facts, n):
     soon = slug not in READY
-    return '<li class="ks-rules-card%s"><a href="%s/%s"%s><span class="ks-rules-card-num">%s</span><span class="ks-rules-card-title">%s</span><span class="ks-rules-card-facts">%s</span></a></li>' % (
-        " ks-rules-card--soon" if soon else "", BASE, slug, ' aria-disabled="true" tabindex="-1"' if soon else "", n, esc(title), esc(facts))
+    inner = '<span class="ks-rules-card-num">%s</span><span class="ks-rules-card-title">%s</span><span class="ks-rules-card-facts">%s</span>' % (n, esc(title), esc(facts))
+    if soon: return '<li class="ks-rules-card ks-rules-card--soon"><div class="ks-rules-card-in">%s</div></li>' % inner
+    return '<li class="ks-rules-card"><a href="%s/%s">%s</a></li>' % (BASE, slug, inner)
 
 def hub():
-    return ('<style>%s</style>\n' % CSS +
-      '<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-hub">' +
+    return ('<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-hub">' +
       '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/figure-skating">Resources</a></li><li aria-current="page">USFS Solo Dance 2027</li></ol></nav>' +
       '<header class="ks-rules-hero">%s<h1>U.S. Figure Skating Solo Dance Series 2027 — Rules</h1>' % BADGE +
       '<p class="ks-rules-lead">The 2027 Solo Dance Series Handbook of U.S. Figure Skating as a clear, mobile-friendly reference for skaters, parents and coaches: events and levels, test eligibility, required elements, pattern dance timing and deductions. Every item links to its page in the official USFS PDF.</p>%s</header>' % ALT +
+      '<div class="ks-rules-search" role="search" data-ks-index="%sdata/usfs-solo-index.json"><label class="ks-rules-search-label" for="ks-rules-q">Search the USFS Solo Dance 2027 rules</label>' % CDN +
+      '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="Juvenile, Tango Fiesta, Shadow, Key Point, deductions…" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
+      '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p><ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul></div>' +
       '<section class="ks-rules-block-sec" id="usfs-dates"><h2>Key dates</h2><ul class="ks-keydates">'
       '<li><b>Jan 4, 2027</b>Series registration opens %s</li><li><b>Apr 1, 2027</b>Registration closes, 11:59 p.m. MT · test levels for Combined events are assessed</li><li><b>May 1, 2027</b>Late entries close · late fee $150 on top of the registration fee</li></ul></section>' % pdf_a(3) +
       '<section class="ks-rules-block-sec" id="usfs-levels"><h2>Rules by level (Combined events)</h2><ol class="ks-rules-cards">%s</ol></section>' % "".join(card(s, t, f, i + 1) for i, (s, t, f) in enumerate(LEVELS)) +
@@ -165,3 +167,33 @@ def main():
     print("hub", len(h)); [print("%-24s %6d" % (pg["slug"], os.path.getsize(os.path.join(OUT, "body", pg["slug"] + ".html")))) for pg in ALL_PAGES]
 
 if __name__ == "__main__": main()
+
+# ---------------------------------------------------------------- search index (data/usfs-solo-index.json)
+CODES = re.compile(r"\b(ChSt|ChSl|ChSp|ChTw|CDE|SqTw|SoTw|OFT|DSp|PDE|1WW|2WW|1GW|ExEl|GOE|IJS|PPC|SpEe|CrEe|SeEe|IBEe|MiSt|DiSt|CiSt|SeSt)\b")
+def index_records():
+    REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+    recs = []
+    def add(pg, rid, typ, title, text, page):
+        t = re.sub(r"\s+", " ", re.sub(r"\[new\] |\*\*|\{\{q:|\}\}", "", text)).strip()
+        recs.append({"id": rid, "type": typ, "title": re.sub(r"\*\*|\[new\] ", "", title), "chapter": "USFS 2027 · " + pg["short"],
+                     "chapterNumber": 300 + ALL_PAGES.index(pg), "sourcePages": [page or pg["pages"][0]], "new": "[new]" in text,
+                     "url": "%s/%s#%s" % (BASE, pg["slug"], rid), "text": t[:480], "codes": sorted(set(CODES.findall(t)))})
+    for pg in ALL_PAGES:
+        recs.append({"id": "usfs-page-" + pg["slug"], "type": "category", "title": pg["title"], "chapter": "USFS Solo Dance 2027",
+                     "chapterNumber": 299, "sourcePages": [pg["pages"][0]], "new": False, "url": "%s/%s" % (BASE, pg["slug"]), "text": pg["lead"], "codes": []})
+        for s in pg["sections"]:
+            add(pg, s["id"], "section", s["title"], s["title"], s["page"])
+            for i, b in enumerate(s["blocks"]):
+                bid = "%s-b%d" % (s["id"], i + 1)
+                if b["k"] == "kv":
+                    for j, (a, t) in enumerate(b["rows"]): add(pg, "%s-%d" % (bid, j + 1), "rule", "%s — %s" % (s["title"], a), t, b["page"])
+                elif b["k"] == "bullets":
+                    for j, t in enumerate(b["rows"]): add(pg, "%s-%d" % (bid, j + 1), "rule", "%s — %s" % (s["title"], re.sub(r"\(pp?\..*?\)", "", t)[:60]), t, b["page"])
+                elif b["k"] == "table":
+                    for j, r in enumerate(b["rows"]): add(pg, "%s-r%d" % (bid, j + 1), "rule", "%s — %s" % (s["title"], r[0].split("\n")[0][:60]), " · ".join(r), b["page"])
+                elif b["k"] in ("p", "note"): add(pg, bid, "text", s["title"], b["text"], b.get("page"))
+    ids = [r["id"] for r in recs]; assert len(ids) == len(set(ids))
+    json.dump(recs, open(os.path.join(REPO, "data", "usfs-solo-index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    print("index records", len(recs))
+
+if __name__ == "__main__": index_records()

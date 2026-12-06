@@ -453,3 +453,28 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-sov .ks-i18n-t { display: none; }
 .ks-rules-hub[data-ks-lang="ru"] .ks-sov .ks-i18n-o, .ks-rules-hub[data-ks-lang="plain"] .ks-sov .ks-i18n-o { display: none; }
 .ks-rules-hub[data-ks-lang="ru"] .ks-sov .ks-i18n-t, .ks-rules-hub[data-ks-lang="plain"] .ks-sov .ks-i18n-t { display: inline; }
+
+/* ---------- Source badges (ISU / USFS) and the USFS Solo Dance 2027 section (/usfs-solo-dance) */
+.ks-rules-hub[data-ks-src=usfs]{--ks-rules-gold:#B22234;--ks-rules-link:#1F3A93;--ks-rules-blue:#1F3A93;--ks-rules-ice:#EEF1FA;--ks-rules-ice-2:#F6F7FC;border-top:5px solid #1F3A93;box-shadow:inset 0 5px 0 #B22234;padding-top:14px;}
+.ks-rules-hub .ks-src{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;}
+.ks-rules-hub .ks-src--usfs{background:#1F3A93;color:#fff;}
+.ks-rules-hub .ks-src--isu{background:#0F6E6A;color:#fff;}
+.ks-rules-hub .ks-src-alt{margin:12px 0 0;font-size:14px;color:var(--ks-rules-muted);}
+.ks-rules-hub .ks-new{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ks-rules-new-bg);color:var(--ks-rules-new-fg);border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:1px;}
+.ks-rules-hub .ks-note{margin:12px 0;padding:10px 14px;border-left:3px solid #1F3A93;background:var(--ks-rules-ice-2);font-size:14px;border-radius:0 8px 8px 0;}
+.ks-rules-hub .ks-note--studio{border-left-color:#0F7A75;}
+.ks-rules-hub .ks-note--warn{border-left-color:#B22234;background:#FDF2F3;}
+.ks-rules-hub .ks-usfs-pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 0;font-size:15px;}
+.ks-rules-hub .ks-rules-kv th[scope=row]{width:30%;min-width:150px;background:var(--ks-rules-ice-2);color:var(--ks-rules-navy);font-weight:700;}
+.ks-rules-hub .ks-rules-table caption{caption-side:top;text-align:left;font-weight:700;padding:8px 12px;font-size:14px;}
+.ks-rules-hub .ks-keydates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0 0 8px;}
+.ks-rules-hub .ks-keydates li{border:1px solid var(--ks-rules-border);border-radius:10px;padding:14px 16px;background:#fff;}
+.ks-rules-hub .ks-keydates b{display:block;font-size:20px;color:#1F3A93;}
+.ks-rules-hub .ks-rules-card--soon{opacity:.55;}
+.ks-rules-hub .ks-rules-card--soon .ks-rules-card-facts:after{content:' · coming soon';font-weight:700;}
+@media (max-width:767px){.ks-rules-hub .ks-keydates{grid-template-columns:minmax(0,1fr);}
+.ks-rules-hub .ks-rules-kv,.ks-rules-hub .ks-rules-kv tbody,.ks-rules-hub .ks-rules-kv tr,.ks-rules-hub .ks-rules-kv th,.ks-rules-hub .ks-rules-kv td{display:block;width:100%;}
+.ks-rules-hub .ks-rules-kv th[scope=row]{width:100%;min-width:0;border:0;border-bottom:1px solid var(--ks-rules-border);}
+}
+.ks-rules-hub .ks-rules-card-in { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border: 1px solid var(--ks-rules-border); border-radius: 10px; color: var(--ks-rules-text); background: #fff; }
+.ks-rules-hub .ks-rules-head .ks-src, .ks-rules-hub .ks-rules-hero .ks-src { margin: 0 8px 8px 0; }
