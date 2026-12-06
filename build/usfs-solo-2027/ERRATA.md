@@ -31,3 +31,10 @@ and cross-checked against every diagram page (47–77).
 
 ## Detector notes
 Table rows on pp. 22, 34, 69 are reported as underlined (cell borders hugging text) — check visually before marking "new".
+
+## Golden Waltz PDE — steps for 75% (found 2026-12-06)
+- Handbook V1 p. 68: section of 35 steps → 50% = 18, **75% = 26**, 90% = 32.
+- USFS "2026–2027 Solo Ice Dance – Jr. and Sr. PDE TI Diagrams" (M. Marvin, Nov 1, 2026; posted 2026-12-02, "for reference only"), p. 2: 10% = 4, 25% = 9, 50% = 18, **75% = 27**, 90% = 32.
+- 0.75 × 35 = 26.25, so "at least 75%" needs 27 steps. Shown on /usfs-solo-dance/senior as a "Check" note; our level table keeps the Handbook value.
+- Westminster Waltz (1WW 12 steps, 2WW 10 steps): the TI diagram matches the Handbook. Referee aids: 6.75 six-beat measures in 15 s (162 BPM); Golden Waltz 7.75 in 15 s (186 BPM), six 6-beat measures ≤ 0:11.61.
+- The Handbook rounds 75% to the nearest step on other diagrams too (e.g. Starlight Waltz Section 2: 15 steps → 11; Tea-Time Foxtrot Section 1: 31 → 23). Only the Golden Waltz has a USFS document with a different value.

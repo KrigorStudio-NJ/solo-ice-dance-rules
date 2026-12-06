@@ -50,6 +50,11 @@
  "monitor": "https://raw.githubusercontent.com/KrigorStudio-NJ/solo-ice-dance-rules/main/data/monitor/isu-docs.json",
  "changelog": [
   {
+   "date": "2026-12-06",
+   "en": "Search now covers the ISU rules and the U.S. Figure Skating Solo Dance Series 2027, with an ISU / USFS filter and a source label on every result.",
+   "ru": "Поиск теперь охватывает правила ISU и U.S. Figure Skating Solo Dance Series 2027: фильтр ISU / USFS и метка источника у каждого результата."
+  },
+  {
    "date": "2026-12-03",
    "en": "Link to the official Scale of Values 2026/27 (base values of elements). Glossary: step sequence, twizzle, One Foot Turn and Pattern Dance Element codes added.",
    "ru": "Ссылка на официальную Scale of Values 2026/27 (базовые стоимости элементов). В глоссарий добавлены коды дорожек, твизлов, One Foot Turns и Pattern Dance Element."
@@ -123,6 +128,16 @@
   "hb-novice-overview"
  ],
  "usfsChangelog": [
+  {
+   "date": "2026-12-06",
+   "en": "One search for ISU and USFS rules with a source filter; Golden Waltz PDE: the USFS TI diagram gives 27 steps for 75% (Handbook: 26) — see the Senior page.",
+   "ru": "Единый поиск по правилам ISU и USFS с фильтром источника; Golden Waltz PDE: в TI-схеме USFS для 75% указано 27 шагов (в Handbook — 26), см. страницу Senior."
+  },
+  {
+   "date": "2026-12-06",
+   "en": "Frequently asked questions on every page (78 short answers with Handbook page links).",
+   "ru": "Частые вопросы на каждой странице (78 коротких ответов со ссылками на страницы Handbook)."
+  },
   {
    "date": "2026-12-06",
    "en": "New: Skater’s Choice music tempo calculator — check BPM, tap the beat or time one sequence for any 2027 Series dance.",

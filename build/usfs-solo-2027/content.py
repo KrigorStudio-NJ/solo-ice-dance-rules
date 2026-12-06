@@ -292,7 +292,8 @@ LEVEL_PAGES.append({
         ["2WW", "Key Point 1", "A-Steps 13–14 (RFI-SwRk, LBO)"], ["2WW", "Key Point 2", "A-Steps 16–19 (CR-LBO, RBI-Pr, Wd-LBI, RBO)"], ["2WW", "Key Point 3", "A-Step 22 (RFOI-SwR)"],
       ], 67, caption="Features: correct turns, edges, foot placement and timing · one full sequence should take no more than 0:28.89"),
       lvl_table(4, (6, 9, 11, 12), page=21),
-      note("Steps needed are shown for Section 1 (12 steps). Section 2 has 10 steps: 5 / 8 / 9 / 10. (p. 67)", 67, kind="rule")),
+      note("Steps needed are shown for Section 1 (12 steps). Section 2 has 10 steps: 5 / 8 / 9 / 10. (p. 67)", 67, kind="rule"),
+      note("USFS also published [link:https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf|TI diagrams for the Junior and Senior PDEs] (reference only, dated November 1, 2026, posted December 2). For the Westminster Waltz they match the Handbook: same Key Points and the same step counts. They add a timing check: at 162 BPM, 6.75 measures of 6 beats fit into 15 seconds.", None)),
     sec("jr-fd", "Free Dance requirements", 15,
       table(["Element", "Requirement"], [
         ["Duration & music", "3:00 ± 10 s. " + FD_MUSIC + " At least one change of tempo/rhythm and expression."],
@@ -340,7 +341,9 @@ LEVEL_PAGES.append({
       table(["Level", "Requirement", "Steps needed (of 35)"], [
         ["Base", "50% completed", "18"], ["Level 1", "75% completed **and** 1 Key Point", "26 + 1 Key Point"],
         ["Level 2", "75% completed **and** 2 Key Points", "26 + 2 Key Points"], ["Level 3", "90% completed **and** 3 Key Points", "32 + 3 Key Points"],
-        ["Level 4", "100% without interruption **and** 4 Key Points", "35 + 4 Key Points"]], 21, caption="[new] Separate level chart for the Golden Waltz (4 Key Points)")),
+        ["Level 4", "100% without interruption **and** 4 Key Points", "35 + 4 Key Points"]], 21, caption="[new] Separate level chart for the Golden Waltz (4 Key Points)"),
+      note("The Handbook (p. 68) gives **26** steps for 75%, but the USFS [link:https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf|TI diagram for the Golden Waltz PDE] (reference only, November 1, 2026, posted December 2) gives **27** — 75% of 35 steps is 26.25. Plan for 27 steps until USFS confirms. (p. 68)", 68, kind="warn"),
+      note("Timing check from the same TI diagram: at 186 BPM, 7.75 measures of 6 beats fit into 15 seconds, and six measures of 6 beats take at most 0:11.61. Everything else (Key Points, 105 beats, 0:33.87 per section, start on the judges’ right side) matches the Handbook.", None)),
     sec("sr-cde", "Creative Dance Element — levels", 37,
       table(["Level", "Requirement"], [
         ["Base", "Brief stop or skid, then steps and movements around the chosen axis reaching at least half way across."],

@@ -500,3 +500,17 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-calc-v { font-size: 20px; font-weight: 800; margin: 0 0 8px; }
 .ks-rules-hub .ks-calc-v--ok { color: #145A24; }
 .ks-rules-hub .ks-calc-v--no { color: #8A1C2B; }
+
+/* v2.7: one search over ISU + USFS with a source filter */
+.ks-rules-hub .ks-rules-srcf { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.ks-rules-hub .ks-rules-srcf[hidden] { display: none; }
+.ks-rules-hub .ks-rules-srcf-b { font: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; padding: 6px 12px; min-height: 32px; border-radius: 999px; border: 1px solid var(--ks-rules-border); background: #fff; color: var(--ks-rules-text); cursor: pointer; }
+.ks-rules-hub .ks-rules-srcf-b[aria-pressed="true"] { background: #121212; border-color: #121212; color: #fff; }
+.ks-rules-hub .ks-rules-srcf-b--isu[aria-pressed="true"] { background: #0F6E6A; border-color: #0F6E6A; }
+.ks-rules-hub .ks-rules-srcf-b--usfs[aria-pressed="true"] { background: #1F3A93; border-color: #1F3A93; }
+.ks-rules-hub .ks-rules-srcf-b:focus-visible { outline: 2px solid var(--ks-rules-link); outline-offset: 2px; }
+.ks-rules-hub .ks-rules-srcf-n { font-weight: 400; opacity: .8; margin-left: 2px; }
+.ks-rules-hub .ks-rules-r-src { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .05em; border-radius: 4px; padding: 2px 6px; margin-right: 8px; vertical-align: 2px; color: #fff; user-select: none; -webkit-user-select: none; }
+.ks-rules-hub .ks-rules-r-src--isu { background: #0F6E6A; }
+.ks-rules-hub .ks-rules-r-src--usfs { background: #1F3A93; }
+@media print { .ks-rules-hub .ks-rules-srcf { display: none; } }

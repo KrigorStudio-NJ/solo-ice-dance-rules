@@ -174,7 +174,7 @@ def hub():
       '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/figure-skating">Resources</a></li><li aria-current="page">USFS Solo Dance 2027</li></ol></nav>' +
       '<header class="ks-rules-hero">%s<h1>U.S. Figure Skating Solo Dance Series 2027 — Rules</h1>' % BADGE +
       '<p class="ks-rules-lead">The 2027 Solo Dance Series Handbook of U.S. Figure Skating as a clear, mobile-friendly reference for skaters, parents and coaches: events and levels, test eligibility, required elements, pattern dance timing and deductions. Every item links to its page in the official USFS PDF.</p>%s</header>' % ALT +
-      '<div class="ks-rules-search" role="search" data-ks-index="%sdata/usfs-solo-index.json"><label class="ks-rules-search-label" for="ks-rules-q">Search the USFS Solo Dance 2027 rules</label>' % CDN +
+      '<div class="ks-rules-search" role="search" data-ks-index="%sdata/usfs-solo-index.json"><label class="ks-rules-search-label" for="ks-rules-q">Search the rules: USFS Solo Dance 2027 + ISU International</label>' % CDN +
       '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="Juvenile, Tango Fiesta, Shadow, Key Point, deductions…" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
       '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p><ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul></div>' +
       '<section class="ks-rules-block-sec" id="usfs-dates"><h2>Key dates</h2><ul class="ks-keydates">'

@@ -732,7 +732,7 @@
     if (!h1) return;
     var w = document.createElement("div"); w.className = "ks-psearch"; w.setAttribute("data-open", "false");
     var hbs = root.getAttribute("data-ks-section") === "handbooks", uss = root.getAttribute("data-ks-section") === "usfs-solo";
-    var IDX = uss ? "data/usfs-solo-index.json" : hbs ? "data/handbooks-index.json" : "data/search-index.json", LBL = uss ? "Search USFS Solo 2027" : hbs ? "Search the handbooks" : "Search all rules";
+    var IDX = uss ? "data/usfs-solo-index.json" : hbs ? "data/handbooks-index.json" : "data/search-index.json", LBL = hbs ? "Search the handbooks" : "Search ISU + USFS rules";
     w.innerHTML =
       '<button type="button" class="ks-psearch-open" aria-expanded="false" aria-controls="ks-psearch-panel">' +
         '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
@@ -740,9 +740,9 @@
       '<div class="ks-psearch-panel" id="ks-psearch-panel" hidden>' +
         '<div class="ks-rules-search ks-rules-search--page" role="search" data-ks-compact data-ks-index="' + BASE + IDX + '">' +
           '<div class="ks-psearch-bar"><label for="ks-rules-q" class="ks-rules-sr">' + LBL + '</label>' +
-          '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="' + (uss ? "Search USFS Solo 2027: Juvenile, Key Point, Shadow…" : hbs ? "Search the handbooks: GOE, Key Point, review…" : "Search all rules: elements, codes, levels…") + '" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
+          '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="' + (hbs ? "Search the handbooks: GOE, Key Point, review…" : "Search ISU + USFS: twizzle, Juvenile, ChSt, Level 4…") + '" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
           '<button type="button" class="ks-psearch-close" aria-label="Close search">×</button></div>' +
-          '<p class="ks-psearch-hint" lang="ru">Поиск — по английскому тексту ' + (uss ? "USFS" : "ISU") + ': вводите термины, например twizzle, ChSt, Level 4.</p>' +
+          '<p class="ks-psearch-hint" lang="ru">Поиск — по английскому тексту ' + (hbs ? "ISU" : "ISU и USFS") + ': вводите термины, например twizzle, ChSt, Level 4.</p>' +
           '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p>' +
           '<ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul>' +
         '</div></div>';
@@ -781,7 +781,40 @@
     var input = box.querySelector("input");
     var list = box.querySelector(".ks-rules-results");
     var status = box.querySelector(".ks-rules-status");
-    var url = box.getAttribute("data-ks-index");
+    /* Solo Ice Dance search covers both rule systems: ISU (International) and USFS (U.S. national Series).
+       The page names its own index; the other one comes from this release. Handbooks keep their own index. */
+    var sect = root.getAttribute("data-ks-section") || "isu";
+    var urls = (box.getAttribute("data-ks-index") || "").split(/\s+/).filter(Boolean);
+    if (sect !== "handbooks" && BASE) {
+      var other = sect === "usfs-solo" ? "data/search-index.json" : "data/usfs-solo-index.json";
+      if (!urls.some(function (u) { return u.indexOf(other) >= 0; })) urls.push(BASE + other);
+    }
+    var multi = urls.length > 1, home = sect === "usfs-solo" ? "usfs" : "isu";
+    var SRC = { isu: "ISU \u00b7 International", usfs: "USFS \u00b7 U.S. National" };
+    var srcF = "all";
+    try { srcF = new URL(location.href).searchParams.get("src") || localStorage.getItem("ks-rules-src") || "all"; } catch (e) { /* ignore */ }
+    if (!/^(all|isu|usfs)$/.test(srcF)) srcF = "all";
+    var chips = null;
+    if (multi && status) {
+      chips = document.createElement("div"); chips.className = "ks-rules-srcf"; chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Rules source"); chips.hidden = true;
+      ["all", "isu", "usfs"].forEach(function (k) {
+        var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-src", k);
+        b.className = "ks-rules-srcf-b ks-rules-srcf-b--" + k; b.setAttribute("aria-pressed", String(k === srcF));
+        b.innerHTML = (k === "all" ? "All" : SRC[k]) + ' <span class="ks-rules-srcf-n"></span>';
+        chips.appendChild(b);
+      });
+      status.parentNode.insertBefore(chips, status);
+      chips.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("button[data-src]") : null;
+        if (!b) return;
+        srcF = b.getAttribute("data-src"); shown = 20;
+        try { localStorage.setItem("ks-rules-src", srcF); } catch (e2) { /* private mode */ }
+        [].forEach.call(chips.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        if (!box.hasAttribute("data-ks-compact")) try { var u = new URL(location.href); if (srcF === "all") u.searchParams.delete("src"); else u.searchParams.set("src", srcF); history.replaceState(null, "", u.toString()); } catch (e3) { /* old browser */ }
+        track("select_content", { content_type: "rules_search_source", item_id: srcF, search_page: page });
+        if (index && input.value.trim()) render(input.value.trim());
+      });
+    }
     if (status && !status.hasAttribute("aria-live")) status.setAttribute("aria-live", "polite");
     var index = null, loading = null, shown = 20, active = -1, last = [];
     var page = root.getAttribute("data-page") || "hub";
@@ -791,30 +824,36 @@
       q = (q || "").trim().toLowerCase().slice(0, 100);
       if (!q || q === sentQ || !index) return;
       sentQ = q;
-      track("search", { search_term: q, results_count: last.length, search_page: page });
+      track("search", { search_term: q, results_count: last.length, search_page: page, search_source: srcF });
     }
 
-    function prep(data) {
-      index = (Array.isArray(data) ? data : []).map(function (r) {
+    function prep(data, src) {
+      return (Array.isArray(data) ? data : []).map(function (r) {
         r._t = norm(r.title || ""); r._x = norm(r.text || r.excerpt || ""); r._c = (r.codes || []).map(norm);
+        r._s = src || home; r._k = r._s + ":" + r.id;
         return r;
       });
-      return index;
     }
+    function srcOf(u) { return /usfs-solo-index/.test(u) ? "usfs" : "isu"; }
     function load() {
       if (index) return Promise.resolve(index);
       var inline = root.querySelector("script[data-ks-index-inline]");
       if (inline) {
-        try { return Promise.resolve(prep(JSON.parse(inline.textContent))); }
+        try { index = prep(JSON.parse(inline.textContent), home); return Promise.resolve(index); }
         catch (e) { warn(e); status.textContent = "Search is unavailable right now. Browse the chapters below."; return Promise.reject(e); }
       }
       if (!loading) {
         status.textContent = "Loading search…";
-        loading = fetch(url, { credentials: "omit" }).then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        }).then(function (data) {
-          prep(data);
+        /* the page's own index must load; the other system's index is a bonus (search still works without it) */
+        loading = Promise.all(urls.map(function (u, i) {
+          return fetch(u, { credentials: "omit" }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          }).then(function (data) { return prep(data, srcOf(u)); }, function (e) { if (!i) throw e; warn(e); return []; });
+        })).then(function (parts) {
+          index = [].concat.apply([], parts);
+          multi = parts.filter(function (p) { return p.length; }).length > 1;
+          if (chips && !multi) chips.remove();
           status.textContent = "";
           return index;
         }).catch(function (e) {
@@ -850,6 +889,7 @@
         else if (r._x.indexOf(phrase) >= 0) s += 12;
       }
       if (r.type === "section") s += 2;
+      if (multi && r._s === home) s += 3;
       /* category pages answer "senior", "basic novice"…: put them first when the query names the category */
       if (r.type === "category") { s += 15; if (phrase && r._t.indexOf(phrase) === 0) s += 60; }
       return s;
@@ -875,7 +915,7 @@
         i = best + len;
       }
     }
-    var TYPE = { category: "Category page", section: "Section", rule: "Rule", "level-table": "Level table", table: "Table", text: "Text", illustration: "Illustration" };
+    var TYPE = { faq: "FAQ", category: "Category page", section: "Section", rule: "Rule", "level-table": "Level table", table: "Table", text: "Text", illustration: "Illustration" };
     function render(q) {
       list.innerHTML = ""; active = -1;
       var terms = parse(q);
@@ -886,17 +926,27 @@
         .sort(function (a, b) { return b[0] - a[0] || a[1].chapterNumber - b[1].chapterNumber; })
         .map(function (x) { return x[1]; });
       /* a section is listed only when none of its own items matched */
-      var ids = last.map(function (r) { return r.id; });
+      var ids = last.map(function (r) { return r._k; });
       last = last.filter(function (r) {
         if (r.type !== "section") return true;
-        return !ids.some(function (id) { return id !== r.id && id.indexOf(r.id + "-") === 0; });
+        return !ids.some(function (id) { return id !== r._k && id.indexOf(r._k + "-") === 0; });
       });
+      if (chips) {
+        var n = { all: last.length, isu: 0, usfs: 0 };
+        last.forEach(function (r) { n[r._s]++; });
+        chips.hidden = !last.length;
+        [].forEach.call(chips.querySelectorAll("button"), function (b) { b.querySelector(".ks-rules-srcf-n").textContent = n[b.getAttribute("data-src")]; });
+        if (srcF !== "all") last = last.filter(function (r) { return r._s === srcF; });
+        if (!last.length && n.all) { status.textContent = "No " + SRC[srcF] + " results \u2014 see the other filter."; return; }
+      }
       if (!last.length) { status.textContent = "No matching rules found. Try another term."; return; }
-      status.textContent = last.length + " result" + (last.length === 1 ? "" : "s");
+      status.textContent = last.length + " result" + (last.length === 1 ? "" : "s") + (chips && srcF !== "all" ? " \u00b7 " + SRC[srcF] : "");
       last.slice(0, shown).forEach(function (r, i) {
         var li = document.createElement("li"); li.setAttribute("role", "option"); li.id = "ks-rules-opt-" + i;
-        var a = document.createElement("a"); a.href = r.url; a.setAttribute("data-ks-rid", r.id); a.setAttribute("data-ks-pos", String(i + 1));
-        var t = document.createElement("span"); t.className = "ks-rules-r-title"; highlight(t, r.title, terms);
+        var a = document.createElement("a"); a.href = r.url; a.setAttribute("data-ks-rid", r.id); a.setAttribute("data-ks-src", r._s); a.setAttribute("data-ks-pos", String(i + 1));
+        var t = document.createElement("span"); t.className = "ks-rules-r-title";
+        if (multi) { var sb = document.createElement("span"); sb.className = "ks-rules-r-src ks-rules-r-src--" + r._s; sb.textContent = r._s === "usfs" ? "USFS" : "ISU"; sb.title = SRC[r._s]; t.appendChild(sb); }
+        highlight(t, r.title, terms);
         if (r.new) { var nb = document.createElement("span"); nb.className = "ks-rules-badge-new"; nb.textContent = "New"; t.appendChild(nb); }
         var m = document.createElement("span"); m.className = "ks-rules-r-meta";
         m.textContent = (TYPE[r.type] || "Text") + " · " + r.chapter + (r.sourcePages && r.sourcePages.length ? " · p. " + r.sourcePages[0] : "");
@@ -941,7 +991,7 @@
       var a = e.target.closest ? e.target.closest("a[data-ks-rid]") : null;
       if (!a) return;
       clearTimeout(sendTimer); report(input.value);
-      track("select_content", { content_type: "rules_search_result", item_id: a.getAttribute("data-ks-rid"),
+      track("select_content", { content_type: "rules_search_result", item_id: a.getAttribute("data-ks-rid"), search_source: a.getAttribute("data-ks-src") || home,
         search_term: (input.value || "").trim().toLowerCase().slice(0, 100), result_position: Number(a.getAttribute("data-ks-pos")), search_page: page });
     });
     input.addEventListener("blur", function () { clearTimeout(sendTimer); report(input.value); });
