@@ -4,6 +4,7 @@ Usage: KS_COMMIT=<release commit> python3 build.py"""
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from content import DOC, USFS_PAGE, LEVEL_PAGES, GUIDE_PAGES, REF_PAGES, ALL_PAGES
+from faq import FAQ
 
 COMMIT = os.environ.get("KS_COMMIT", "64bee537f09cc39d6231b371b354eadf90f03390")
 CDN = "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@%s/" % COMMIT
@@ -100,14 +101,23 @@ def block(b, bid):
         tag = {"studio": '<span class="ks-studio-tag">Krigor Studio</span> ', "warn": '<strong>Check:</strong> '}.get(b["kind"], "")
         return '<p class="ks-note ks-note--%s" id="%s">%s%s</p>' % (b["kind"], bid, tag, inline(b["text"]))
 
-def ld(title, desc, url, crumbs):
-    return '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": [
+def faq_text(a):  # answer text for JSON-LD: page refs spelled out, no markup
+    return re.sub(r"\((pp?)\. ([^)]+)\)", r"(USFS 2027 Solo Dance Series Handbook, \1. \2)", plain(a))
+def faq_ld(items, url):
+    return {"@type": "FAQPage", "@id": SITE + url + "#faq", "url": SITE + url, "inLanguage": "en",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": faq_text(a)}} for q, a in items]}
+def faq_section(items, prefix):
+    rows = "".join('<div class="ks-rules-p ks-faq-item" id="%s-faq-%d"><h3 class="ks-rules-h">%s<a class="ks-rules-anchor" href="#%s-faq-%d" aria-label="Link to this question">#</a></h3>%s</div>'
+                   % (prefix, i + 1, esc(q), prefix, i + 1, rich(a)) for i, (q, a) in enumerate(items))
+    return ('<section class="ks-rules-section ks-faq" id="%s-faq"><h2 class="ks-rules-h">Frequently asked questions<a class="ks-rules-anchor" href="#%s-faq" aria-label="Link to this section">#</a></h2>%s</section>' % (prefix, prefix, rows))
+def ld(title, desc, url, crumbs, faq=None):
+    return '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": ([faq_ld(faq, url)] if faq else []) + [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]},
         {"@type": "TechArticle", "headline": title, "description": desc, "inLanguage": "en", "url": SITE + url,
          "isBasedOn": {"@type": "DigitalDocument", "name": DOC["title"], "url": DOC["url"], "datePublished": DOC["issued"],
                        "publisher": {"@type": "Organization", "name": "U.S. Figure Skating", "url": "https://www.usfigureskating.org/"}},
          "publisher": {"@type": "Organization", "name": "Krigor Studio", "url": SITE + "/"},
-         "about": ["Solo Ice Dance", "U.S. Figure Skating", "National Solo Dance Series 2027"]}]}, ensure_ascii=False)
+         "about": ["Solo Ice Dance", "U.S. Figure Skating", "National Solo Dance Series 2027"]}]}, ensure_ascii=False).replace("</", "<\\/")
 
 FOOT = ('<footer class="ks-rules-foot"><p class="ks-rules-source">Source: U.S. Figure Skating, <a href="%s" target="_blank" rel="noopener">%s</a> (%s), published on the '
         '<a href="%s" target="_blank" rel="noopener">USFS Ice Dance &amp; Solo Dance documents page</a>. This page is an unofficial structured summary with short quotes; the full text is in the USFS PDF, which always prevails. '
@@ -122,7 +132,10 @@ def pager(pg):
 def level_page(pg):
     secs = "".join('<section class="ks-rules-section" id="%s"><h%d class="ks-rules-h">%s<a class="ks-rules-anchor" href="#%s" aria-label="Link to this section">#</a></h%d>%s</section>' % (
         s["id"], s.get("level", 2), esc(s["title"]), s["id"], s.get("level", 2), "".join(block(b, "%s-b%d" % (s["id"], i + 1)) for i, b in enumerate(s["blocks"]))) for s in pg["sections"])
+    faq = FAQ.get(pg["slug"]); pre = pg["sections"][0]["id"].split("-")[0]
+    if faq: secs += faq_section(faq, pre)
     toc = "".join('<li class="ks-rules-toc-l%d"><a href="#%s">%s</a></li>' % (s.get("level", 2), s["id"], esc(s["title"])) for s in pg["sections"])
+    if faq: toc += '<li class="ks-rules-toc-l2"><a href="#%s-faq">Frequently asked questions</a></li>' % pre
     p0, p1 = pg["pages"]; url = "%s/%s" % (BASE, pg["slug"])
     return ('<div class="ks-rules-hub" data-rules-hub data-ks-section="usfs-solo" data-ks-src="usfs" data-page="usfs-%s">' % pg["slug"] +
       '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/figure-skating">Resources</a></li><li><a href="%s">USFS Solo Dance 2027</a></li><li aria-current="page">%s</li></ol></nav>' % (BASE, esc(pg["short"])) +
@@ -130,7 +143,7 @@ def level_page(pg):
       '<p class="ks-rules-head-meta">USFS PDF: <a href="%s#page=%d" target="_blank" rel="noopener">%s</a> · %s, %s</p>%s</header>' % (DOC["pdf"], p0, ("p. %d" % p0) if p0 == p1 else "pp. %d–%d" % (p0, p1), DOC["title"], DOC["asof"], ALT) +
       '<div class="ks-rules-layout"><nav class="ks-rules-toc" aria-label="On this page"><button type="button" class="ks-rules-toc-toggle" aria-expanded="false" hidden>On this page</button><p class="ks-rules-toc-title">On this page</p><ol>%s</ol></nav>' % toc +
       '<article class="ks-rules-content">%s</article></div>%s%s</div>\n' % (secs, pager(pg), FOOT) +
-      ld(pg["title"] + " — USFS 2027 Solo Dance Series", pg["lead"], url, [("Home", "/"), ("USFS Solo Dance 2027", BASE), (pg["short"], url)]))
+      ld(pg["title"] + " — USFS 2027 Solo Dance Series", pg["lead"], url, [("Home", "/"), ("USFS Solo Dance 2027", BASE), (pg["short"], url)], faq))
 
 CARDS = [  # (slug, title, facts, ready)
   ("whats-new-2027", "What’s new in 2027", "All changes marked in the Handbook, in one list", False),
@@ -171,8 +184,8 @@ def hub():
       '<section class="ks-rules-block-sec" id="usfs-more"><h2>Reference</h2><ol class="ks-rules-cards">%s</ol></section>' % "".join(card(s, t, f, chr(70 + i)) for i, (s, t, f) in enumerate(MORE)) +
       '<section class="ks-rules-block-sec" id="usfs-doc"><h2>Official document</h2><p><b>%s</b> · %s · %d pages · published by U.S. Figure Skating. Changes for 2027 are underlined in the PDF; later updates are shown in red.</p>' % (DOC["title"], DOC["asof"], DOC["pages"]) +
       '<p><a class="ks-rules-btn ks-rules-btn--ghost" href="%s" target="_blank" rel="noopener">Open the USFS PDF</a></p></section>' % DOC["url"] +
-      FOOT + '</div>\n' +
-      ld("U.S. Figure Skating Solo Dance Series 2027 — Rules", "Structured reference to the 2027 USFS Solo Dance Series Handbook.", BASE, [("Home", "/"), ("USFS Solo Dance 2027", BASE)]))
+      faq_section(FAQ["hub"], "usfs") + FOOT + '</div>\n' +
+      ld("U.S. Figure Skating Solo Dance Series 2027 — Rules", "Structured reference to the 2027 USFS Solo Dance Series Handbook.", BASE, [("Home", "/"), ("USFS Solo Dance 2027", BASE)], FAQ["hub"]))
 
 def main():
     os.makedirs(os.path.join(OUT, "body"), exist_ok=True)
@@ -214,6 +227,10 @@ def index_records():
                 elif b["k"] == "table":
                     for j, r in enumerate(b["rows"]): add(pg, "%s-r%d" % (bid, j + 1), "rule", "%s — %s" % (s["title"], r[0].split("\n")[0][:60]), " · ".join(r), b["page"])
                 elif b["k"] in ("p", "note"): add(pg, bid, "text", s["title"], b["text"], b.get("page"))
+        pre = pg["sections"][0]["id"].split("-")[0]
+        for i, (q, a) in enumerate(FAQ.get(pg["slug"], [])):
+            m = re.search(r"\(pp?\. (\d+)", a)
+            add(pg, "%s-faq-%d" % (pre, i + 1), "faq", q, a, int(m.group(1)) if m else None)
     ids = [r["id"] for r in recs]; assert len(ids) == len(set(ids))
     json.dump(recs, open(os.path.join(REPO, "data", "usfs-solo-index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     print("index records", len(recs))
