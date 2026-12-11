@@ -551,6 +551,7 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-bridge li.is-here { color: #444; }
 .ks-bridge-here { font-size: 12px; font-weight: 600; color: #121212; background: #eef2f3; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 .ks-bridge-tools { margin: 10px 0 0 !important; display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; }
+.ks-bridge:not(.ks-bridge--hub) { margin-left: 17px; margin-right: 17px; }
 .ks-bridge--hub { margin-top: 4px; }
 @media (max-width: 600px) { .ks-bridge li { grid-template-columns: minmax(0, 1fr); } }
 @media print { .ks-bridge, .ks-lite-yt-play { display: none !important; } }
