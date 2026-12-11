@@ -608,7 +608,7 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-mitf .ks-mitf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .ks-mitf .ks-mitf-col{border:1px solid var(--ks-rules-border);border-top:4px solid #0F6E6A;border-radius:8px;padding:12px 14px 6px;background:#fff}
 .ks-mitf .ks-mitf-col h3{margin:0 0 6px;font-size:19px;line-height:1.25;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.ks-mitf .ks-mitf-col h3 a{color:var(--ks-rules-navy);text-decoration:none}
+.ks-mitf .ks-mitf-col h3 a{color:var(--ks-rules-navy);text-decoration:none;border:0!important;background:none!important;box-shadow:none!important}
 .ks-mitf .ks-mitf-col h3 a:hover{text-decoration:underline}
 .ks-mitf .ks-mitf-col h3 small{font-size:13px;font-weight:400;color:var(--ks-rules-muted);white-space:nowrap}
 .ks-mitf .ks-mitf-cols .ks-mitf-moves{list-style:none;margin:0;padding:0}
@@ -715,6 +715,8 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-mitf-v-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ks-mitf-v-tip{margin:0!important;font-size:13px!important;color:#5C6366!important;text-align:center}
 .ks-mitf-viewer :focus-visible{outline:3px solid #23B3AC;outline-offset:2px}
+.ks-mitf-viewer :focus:not(:focus-visible),.ks-mitf-sheet :focus:not(:focus-visible){outline:none}
+.ks-mitf .ks-mitf-cols .ks-mitf-moves a,.ks-mitf .ks-mitf-rail a{border-bottom:0!important;background-image:none!important}
 @media (max-width:767px){
   .ks-mitf-v-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
   .ks-mitf-v-stage{padding:8px}

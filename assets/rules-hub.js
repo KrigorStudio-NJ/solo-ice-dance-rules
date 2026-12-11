@@ -1129,9 +1129,12 @@
     function go(el, how, noHash) {
       if (!el) return;
       var t = el.classList.contains("ks-mitf-move") ? (el.querySelector(".ks-mitf-fig") && window.matchMedia("(min-width: 768px)").matches ? el : el.querySelector(".ks-mitf-kicker")) : el;
-      var y = t.getBoundingClientRect().top + window.pageYOffset - headH() - 14;
+      var want = function () { return Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - headH() - 14); };
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: Math.max(0, y), behavior: how || (reduce ? "auto" : "smooth") });
+      window.scrollTo({ top: want(), behavior: how || (reduce ? "auto" : "smooth") });
+      /* diagrams above load while scrolling and move the target: correct once the scroll settles */
+      var tries = 0, fix = function () { var y = want(); if (Math.abs(window.pageYOffset - y) > 4) window.scrollTo({ top: y, behavior: "auto" }); if (++tries < 3) setTimeout(fix, 450); };
+      setTimeout(fix, how === "auto" ? 200 : 700);
       if (!noHash) try { history.replaceState(null, "", "#" + el.id); } catch (e) { /* ignore */ }
       var h = el.querySelector("h3, h2"); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
     }
