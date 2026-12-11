@@ -536,7 +536,7 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-lite-yt:focus-visible { outline: 3px solid #23B3AC; outline-offset: 2px; }
 .ks-lite-yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 12px; background: rgba(18,18,18,.82); }
 .ks-lite-yt-play::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
-.ks-lite-yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.ks-lite-yt-frame, .sqs-video-wrapper[data-ks-lite] iframe.ks-lite-yt-frame { display: block !important; position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; border: 0; }
 .sqs-video-wrapper[data-ks-lite] { padding-bottom: 0 !important; height: auto !important; }
 .ks-bridge { margin: 0 0 28px; padding: 16px 18px 14px; border: 1px solid #d9e2e4; border-left: 4px solid #121212; border-radius: 8px; background: #fff; font-size: 15px; line-height: 1.45; color: #121212; }
 .ks-bridge-t { margin: 0 0 10px !important; font-weight: 700; font-size: 16px; letter-spacing: 0; text-transform: none; }
