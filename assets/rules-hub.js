@@ -1051,7 +1051,7 @@
         b.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ks-lite-yt-play" aria-hidden="true"></span>';
         b.addEventListener("click", (function (vid, btn, t) { return function () {
           var f = document.createElement("iframe");
-          f.src = "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0"; f.title = t;
+          f.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&rel=0"; f.title = t;
           f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"; f.allowFullscreen = true; f.className = "ks-lite-yt-frame";
           btn.replaceWith(f); f.focus(); track("select_content", { content_type: "video", item_id: vid });
         }; })(id, b, title));
