@@ -32,15 +32,44 @@
       try { search(root); } catch (e) { warn(e); }
       try { i18n(root); } catch (e) { warn(e); }
       try { musicCalc(root); } catch (e) { warn(e); }
+      try { srcBadge(root); } catch (e) { warn(e); }
+      try { headLayout(root); } catch (e) { warn(e); }
     }
   }
   /* ---------- source badge: ISU pages get "ISU · International" (USFS pages carry their own badge in the HTML) */
+
+  /* ---------- v3 design layer: source badge (dot, short form on phones) + compact head meta row */
+  function srcBadge(root) {
+    var b = root.querySelector(".ks-rules-head > .ks-src, .ks-rules-hero > .ks-src"); if (!b || b.querySelector(".ks-src-full")) return;
+    var ico = b.querySelector("[aria-hidden]"); if (ico) ico.remove();
+    var full = b.textContent.replace(/\s+/g, " ").trim();
+    var short = b.getAttribute("data-short") || (b.classList.contains("ks-src--usfs") ? "USFS · 2027" : b.classList.contains("ks-src--isu") ? "ISU · 2026/27" : "");
+    b.innerHTML = '<span class="ks-src-dot" aria-hidden="true"></span><span class="ks-src-full"></span>' + (short ? '<span class="ks-src-short" aria-hidden="true"></span>' : "");
+    b.querySelector(".ks-src-full").textContent = full; if (short) b.querySelector(".ks-src-short").textContent = short;
+  }
+  function headLayout(root) {
+    var head = root.querySelector(".ks-rules-head"); if (!head || head.querySelector(".ks-headmeta")) return;
+    var h1 = head.querySelector("h1"), lead = head.querySelector(".ks-rules-lead"), meta = head.querySelector(".ks-rules-head-meta");
+    var ui = head.querySelector(".ks-i18n-ui"), ps = root.querySelector(".ks-psearch");
+    if (!h1 || (!ui && !ps)) return;
+    var row = document.createElement("div"); row.className = "ks-headmeta";
+    var tools = document.createElement("div"); tools.className = "ks-headmeta-tools";
+    if (meta) row.appendChild(meta);
+    if (ps && head.contains(ps)) tools.appendChild(ps);
+    if (ui) {
+      /* the switch goes in the row; its notes and status stay full width under it */
+      var notes = document.createElement("div"); notes.className = "ks-headmeta-notes";
+      Array.prototype.slice.call(ui.children).forEach(function (c) { if (!c.classList.contains("ks-i18n-switch")) notes.appendChild(c); });
+      tools.appendChild(ui); row.appendChild(tools); row.appendChild(notes);
+    } else row.appendChild(tools);
+    (lead || h1).insertAdjacentElement("afterend", row);
+  }
   function sourceBadge(root) {
     if (root.querySelector(".ks-src")) return;
     var head = root.querySelector(".ks-rules-head, .ks-rules-hero"); if (!head) return;
     var season = head.querySelector(".ks-rules-season");
     var b = document.createElement("span"); b.className = "ks-src ks-src--isu";
-    b.innerHTML = '<span aria-hidden="true">🌐</span> ISU · International · 2026/27';
+    b.innerHTML = '<span aria-hidden="true">🌐</span> ISU · International · 2026/27'; b.setAttribute("data-short", "ISU · 2026/27");
     if (season) season.parentNode.insertBefore(b, season); else head.insertBefore(b, head.firstChild);
     var h1 = head.querySelector("h1");
     if (h1 && !root.querySelector(".ks-src-alt")) {
@@ -959,7 +988,7 @@
         if (!last.length && n.all) { status.textContent = "No " + SRC[srcF] + " results \u2014 see the other filter."; return; }
       }
       if (!last.length) { status.textContent = "No matching rules found. Try another term."; return; }
-      status.textContent = last.length + " result" + (last.length === 1 ? "" : "s") + (chips && srcF !== "all" ? " \u00b7 " + SRC[srcF] : "");
+      status.textContent = (last.length > shown ? shown + " of " : "") + last.length + " result" + (last.length === 1 ? "" : "s") + (chips && srcF !== "all" ? " \u00b7 " + SRC[srcF] : "") + (last.length > shown ? " \u00b7 show " + Math.min(20, last.length - shown) + " more below" : "");
       last.slice(0, shown).forEach(function (r, i) {
         var li = document.createElement("li"); li.setAttribute("role", "option"); li.id = "ks-rules-opt-" + i;
         var a = document.createElement("a"); a.href = r.url; a.setAttribute("data-ks-rid", r.id); a.setAttribute("data-ks-src", r._s); a.setAttribute("data-ks-pos", String(i + 1));
@@ -974,7 +1003,7 @@
       });
       if (last.length > shown) {
         var more = document.createElement("li"); var b = document.createElement("button");
-        b.type = "button"; b.className = "ks-rules-more"; b.textContent = "Show more (" + (last.length - shown) + ")";
+        b.type = "button"; b.className = "ks-rules-more"; b.textContent = "Show " + Math.min(20, last.length - shown) + " more (" + (last.length - shown) + " left)";
         b.addEventListener("click", function () { shown += 20; render(input.value); });
         more.appendChild(b); list.appendChild(more);
       }

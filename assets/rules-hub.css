@@ -10,8 +10,8 @@
   --ks-rules-text: #1A1A1A;
   --ks-rules-muted: #5C6366;
   --ks-rules-border: #D5DCDC;
-  --ks-rules-new-bg: #FFF4CC;
-  --ks-rules-new-fg: #7A5A00;
+  --ks-rules-new-bg: #E3F4F2;
+  --ks-rules-new-fg: #0A5F59;
   --ks-rules-header-offset: 16px; /* desktop: template header is static (not sticky) */
   color: var(--ks-rules-text);
   font-family: inherit;
@@ -115,7 +115,7 @@
 
 /* new in season: underline kept + background + text badge */
 .ks-rules-hub .ks-rules-u { text-decoration: underline; text-decoration-thickness: 1px; background: var(--ks-rules-new-bg); border-radius: 2px; }
-.ks-rules-hub .ks-rules-badge-new { display: inline-block; vertical-align: middle; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ks-rules-new-fg); background: var(--ks-rules-new-bg); border: 1px solid #F0D98A; border-radius: 4px; padding: 0 6px; margin-left: 6px; line-height: 18px; }
+.ks-rules-hub .ks-rules-badge-new { display: inline-block; vertical-align: middle; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ks-rules-new-fg); background: var(--ks-rules-new-bg); border: 1px solid #BFE0DB; border-radius: 4px; padding: 0 6px; margin-left: 6px; line-height: 18px; }
 
 /* per-item meta */
 .ks-rules-hub .ks-rules-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 8px; font-size: 13px; vertical-align: baseline; }
@@ -204,15 +204,15 @@
 @media print { .ks-rules-hub .ks-ded-v { background: none; border: 1px solid #999; color: #000; } }
 
 /* cross-links between documents */
-.ks-rules-hub a.ks-xl { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px solid var(--ks-rules-border); border-radius: 12px; font-size: 12px; font-weight: 600; line-height: 1.5; color: #1A5FB4; background: #fff; text-decoration: none; white-space: nowrap; vertical-align: middle; }
-.ks-rules-hub a.ks-xl:hover, .ks-rules-hub a.ks-xl:focus-visible { background: #1A5FB4; color: #fff; border-color: #1A5FB4; }
-.ks-rules-hub .ks-xreq { margin: 14px 0 6px; padding: 10px 14px; border: 1px solid var(--ks-rules-border); border-left: 4px solid #1A5FB4; border-radius: 8px; background: var(--ks-rules-ice-2); }
+.ks-rules-hub a.ks-xl { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px solid var(--ks-rules-border); border-radius: 12px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--ks-rules-link); background: #fff; text-decoration: none; white-space: nowrap; vertical-align: middle; }
+.ks-rules-hub a.ks-xl:hover, .ks-rules-hub a.ks-xl:focus-visible { background: var(--ks-rules-link); color: #fff; border-color: var(--ks-rules-link); }
+.ks-rules-hub .ks-xreq { margin: 14px 0 6px; padding: 10px 14px; border: 1px solid var(--ks-rules-border); border-left: 4px solid var(--ks-rules-link); border-radius: 8px; background: var(--ks-rules-ice-2); }
 .ks-rules-hub .ks-xreq-h { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
 .ks-rules-hub .ks-xreq-src { font-weight: 400; color: var(--ks-rules-muted); font-size: 12px; }
 .ks-rules-hub .ks-xreq ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .ks-rules-hub .ks-xreq li { margin: 0; }
 .ks-rules-hub .ks-xreq a { display: inline-block; padding: 3px 10px; border-radius: 14px; background: #fff; border: 1px solid var(--ks-rules-border); font-size: 13px; color: inherit; text-decoration: none; }
-.ks-rules-hub .ks-xreq a:hover, .ks-rules-hub .ks-xreq a:focus-visible { border-color: #1A5FB4; color: #1A5FB4; }
+.ks-rules-hub .ks-xreq a:hover, .ks-rules-hub .ks-xreq a:focus-visible { border-color: var(--ks-rules-link); color: var(--ks-rules-link); }
 .ks-rules-hub .ks-xreq-l { color: var(--ks-rules-muted); }
 .ks-rules-hub .ks-xl .ks-i18n-t, .ks-rules-hub .ks-xreq .ks-i18n-t { display: none; }
 .ks-rules-hub[data-ks-lang="ru"] .ks-xl .ks-i18n-t, .ks-rules-hub[data-ks-lang="plain"] .ks-xl .ks-i18n-t, .ks-rules-hub[data-ks-lang="ru"] .ks-xreq .ks-i18n-t, .ks-rules-hub[data-ks-lang="plain"] .ks-xreq .ks-i18n-t { display: inline; }
@@ -222,10 +222,10 @@
 .ks-rules-hub .ks-prov { margin: 10px 0 14px; padding: 10px 14px; border-radius: 8px; background: #EEF7EE; border: 1px solid #CFE6CF; font-size: 13px; line-height: 1.5; }
 .ks-rules-hub .ks-prov p { margin: 0; }
 .ks-rules-hub .ks-prov-stamp { display: flex; gap: 8px; }
-.ks-rules-hub .ks-prov-ico { color: #1E7B34; font-weight: 700; }
+.ks-rules-hub .ks-prov-ico { color: var(--ks-rules-link); font-weight: 700; }
 .ks-rules-hub .ks-prov-mon { color: var(--ks-rules-muted); }
 .ks-rules-hub .ks-prov-act { margin-top: 6px !important; padding-left: 20px; }
-.ks-rules-hub .ks-prov a { color: #1A5FB4; }
+.ks-rules-hub .ks-prov a { color: var(--ks-rules-link); }
 .ks-rules-hub .ks-changelog { margin: 28px 0 8px; }
 .ks-rules-hub .ks-changelog-h { font-size: 20px; margin: 0 0 8px; }
 .ks-rules-hub .ks-changelog ol { list-style: none; margin: 0; padding: 0; }
@@ -239,13 +239,13 @@
 /* Krigor Studio links (marked as studio material) */
 .ks-rules-hub .ks-studio--dance { margin: -6px 0 16px; font-size: 14px; }
 .ks-rules-hub .ks-studio-tag { display: inline-block; padding: 0 7px; border-radius: 10px; background: #0F7A75; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; line-height: 1.7; vertical-align: 1px; }
-.ks-rules-hub .ks-studio a { color: #1A5FB4; }
+.ks-rules-hub .ks-studio a { color: var(--ks-rules-link); }
 .ks-rules-hub .ks-studio--cta { margin: 28px 0 8px; padding: 16px 18px; border-radius: 10px; background: #F2FBFA; border: 1px solid #BFE7E4; }
 .ks-rules-hub .ks-studio--cta p { margin: 0 0 8px; }
 .ks-rules-hub .ks-studio-h { font-weight: 700; font-size: 17px; }
 .ks-rules-hub .ks-studio-links { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .ks-rules-hub a.ks-studio-btn { display: inline-block; padding: 8px 16px; border-radius: 8px; background: #2B2B2B; color: #fff; text-decoration: none; font-weight: 600; }
-.ks-rules-hub a.ks-studio-btn:hover, .ks-rules-hub a.ks-studio-btn:focus-visible { background: #1A5FB4; }
+.ks-rules-hub a.ks-studio-btn:hover, .ks-rules-hub a.ks-studio-btn:focus-visible { background: var(--ks-rules-link); }
 .ks-rules-hub .ks-studio-note { margin: 0 !important; font-size: 12px; color: var(--ks-rules-muted); }
 .ks-rules-hub .ks-studio .ks-i18n-t { display: none; }
 .ks-rules-hub[data-ks-lang="ru"] .ks-studio .ks-i18n-o, .ks-rules-hub[data-ks-lang="plain"] .ks-studio .ks-i18n-o { display: none; }
@@ -256,7 +256,7 @@
 .ks-rules-hub .ks-rules-figure { margin: 12px 0 18px; }
 .ks-rules-hub .ks-rules-figure img { max-width: 100%; height: auto; border: 1px solid var(--ks-rules-border); border-radius: 8px; }
 .ks-rules-hub .ks-rules-figure img.ks-zoomable { cursor: zoom-in; }
-.ks-rules-hub .ks-rules-figure img.ks-zoomable:focus-visible { outline: 3px solid #1A5FB4; outline-offset: 2px; }
+.ks-rules-hub .ks-rules-figure img.ks-zoomable:focus-visible { outline: 3px solid var(--ks-rules-link); outline-offset: 2px; }
 .ks-zoom { display: none; position: fixed; inset: 0; z-index: 100000; background: rgba(20,20,20,.94); flex-direction: column; }
 .ks-zoom.is-open { display: flex; }
 .ks-zoom-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: #ddd; font: 14px/1.3 system-ui, sans-serif; }
@@ -449,13 +449,14 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
   .ks-rules-hub .ks-rules-table { font-size: 9.5pt; }
 }
 .ks-rules-hub .ks-sov { margin: 8px 0 12px; padding: 8px 12px; border-left: 4px solid #0F7A75; background: #F2FBFA; border-radius: 6px; font-size: 14px; }
-.ks-rules-hub .ks-sov a { color: #1A5FB4; font-weight: 600; }
+.ks-rules-hub .ks-sov a { color: var(--ks-rules-link); font-weight: 600; }
 .ks-rules-hub .ks-sov .ks-i18n-t { display: none; }
 .ks-rules-hub[data-ks-lang="ru"] .ks-sov .ks-i18n-o, .ks-rules-hub[data-ks-lang="plain"] .ks-sov .ks-i18n-o { display: none; }
 .ks-rules-hub[data-ks-lang="ru"] .ks-sov .ks-i18n-t, .ks-rules-hub[data-ks-lang="plain"] .ks-sov .ks-i18n-t { display: inline; }
 
 /* ---------- Source badges (ISU / USFS) and the USFS Solo Dance 2027 section (/usfs-solo-dance) */
-.ks-rules-hub[data-ks-src=usfs]{--ks-rules-gold:#B22234;--ks-rules-link:#1F3A93;--ks-rules-blue:#1F3A93;--ks-rules-ice:#EEF1FA;--ks-rules-ice-2:#F6F7FC;border-top:5px solid #1F3A93;box-shadow:inset 0 5px 0 #B22234;padding-top:14px;}
+/* v3: one interactive accent (teal) everywhere; navy only marks the USFS source (badge + 3px line) */
+.ks-rules-hub[data-ks-src=usfs]{border-top:3px solid #1F3A93;padding-top:14px;}
 .ks-rules-hub .ks-src{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;}
 .ks-rules-hub .ks-src--usfs{background:#1F3A93;color:#fff;}
 .ks-rules-hub .ks-src--isu{background:#0F6E6A;color:#fff;}
@@ -463,7 +464,7 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-new{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ks-rules-new-bg);color:var(--ks-rules-new-fg);border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:1px;}
 .ks-rules-hub .ks-note{margin:12px 0;padding:10px 14px;border-left:3px solid #1F3A93;background:var(--ks-rules-ice-2);font-size:14px;border-radius:0 8px 8px 0;}
 .ks-rules-hub .ks-note--studio{border-left-color:#0F7A75;}
-.ks-rules-hub .ks-note--warn{border-left-color:#B22234;background:#FDF2F3;}
+.ks-rules-hub .ks-note--warn{border-left-color:#C8962E;background:#FFF9EC;}
 .ks-rules-hub .ks-usfs-pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 0;font-size:15px;}
 .ks-rules-hub .ks-rules-kv th[scope=row]{width:30%;min-width:150px;background:var(--ks-rules-ice-2);color:var(--ks-rules-navy);font-weight:700;}
 .ks-rules-hub .ks-rules-table caption{caption-side:top;text-align:left;font-weight:700;padding:8px 12px;font-size:14px;}
@@ -734,3 +735,46 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
   .ks-mitf .ks-mitf-overview .ks-mitf-col{display:block!important}
   .ks-mitf .ks-mitf-move{grid-template-columns:200px minmax(0,1fr);break-inside:avoid}
 }
+
+/* ================= v3 design layer (audit 4): type scale, compact head, one accent ================= */
+/* ISU hubs: the same 3px source line, in the ISU teal */
+.ks-rules-hub:not([data-ks-src=usfs]):has(.ks-rules-head > .ks-src--isu){border-top:3px solid #0F6E6A;padding-top:14px}
+/* search hits keep a yellow marker (teal wash is for "New") */
+.ks-rules-hub .ks-rules-results mark{background:#FFF1B8}
+/* reading size: rules text 17/1.6, measure 58ch in cells */
+.ks-rules-hub .ks-rules-table{font-size:17px;line-height:1.6}
+.ks-rules-hub .ks-rules-table td :is(p,ul,ol,.ks-i18n-t,.ks-i18n-plain){max-width:58ch}
+.ks-rules-hub .ks-rules-content h2{font-size:clamp(24px,2.4vw,28px);line-height:1.2}
+.ks-rules-hub .ks-rules-content h3{font-size:20px;line-height:1.3}
+@media (max-width:640px){.ks-rules-hub .ks-rules-table{font-size:16px}}
+/* compact head: lead under H1, then one meta row (source + PDF pages · search · language) */
+.ks-rules-hub .ks-rules-head h1{margin:10px 0 10px}
+.ks-rules-hub .ks-headmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 0}
+.ks-rules-hub .ks-headmeta > .ks-rules-head-meta{flex:1 1 280px;margin:0}
+.ks-rules-hub .ks-headmeta-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-left:auto}
+.ks-rules-hub .ks-headmeta .ks-i18n-ui{margin:0}
+.ks-rules-hub .ks-headmeta .ks-i18n-ui > p{flex-basis:100%}
+.ks-rules-hub .ks-headmeta .ks-psearch{margin:0}
+.ks-rules-hub .ks-headmeta .ks-psearch-open{max-width:280px;min-height:40px}
+.ks-rules-hub .ks-headmeta .ks-i18n-switch{flex-wrap:nowrap}
+.ks-rules-hub .ks-headmeta .ks-i18n-switch button{white-space:nowrap;padding:9px 12px}
+.ks-rules-hub .ks-headmeta-notes:empty{display:none}
+.ks-rules-hub .ks-headmeta-notes{flex-basis:100%}
+@media (max-width:640px){
+  .ks-rules-hub .ks-headmeta-tools{margin-left:0;width:100%}
+  .ks-rules-hub .ks-headmeta .ks-psearch,.ks-rules-hub .ks-headmeta .ks-psearch-open{width:100%;max-width:none}
+  .ks-rules-hub .ks-headmeta .ks-i18n-ui{width:100%}
+  .ks-rules-hub .ks-headmeta .ks-i18n-switch{display:flex;width:100%}
+  .ks-rules-hub .ks-headmeta .ks-i18n-switch button{flex:1 1 0;padding:9px 6px;font-size:13px}
+}
+/* source badge: dot instead of an emoji flag; short form on phones */
+.ks-rules-hub .ks-src-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px}
+.ks-rules-hub .ks-src-short{display:none}
+@media (max-width:640px){
+  .ks-rules-hub .ks-src-short{display:inline}
+  .ks-rules-hub .ks-src-full{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+}
+/* the template's empty space above a hub: Main-content top padding + an empty Markdown block */
+.Main-content:has([data-rules-hub]){padding-top:24px!important}
+.sqs-layout:has([data-rules-hub]) .sqs-block-markdown:not(:has(a,img,h1,h2,h3,li,strong,em,code,table)){display:none}
+@media print{.ks-rules-hub .ks-headmeta-tools{display:none}}
