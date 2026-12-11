@@ -51,6 +51,11 @@
   "changelog": [
     {
       "date": "2026-12-11",
+      "en": "Design refresh of all rules pages: larger rules text (17 px), a compact header with source, search and language in one row, one link colour, a thin source line, short source badges on phones.",
+      "ru": "Обновление дизайна всех страниц правил: крупнее текст правил (17 px), компактная шапка — источник, поиск и язык в одной строке, один цвет ссылок, тонкая линия источника, короткие бейджи на телефоне."
+    },
+    {
+      "date": "2026-12-11",
       "en": "Adaptive Skating Moves in the Field rebuilt: choose your test, every diagram opens full screen with its description (previous/next, zoom, swipe), a sticky list of moves on desktop; old links still work.",
       "ru": "Adaptive Skating Moves in the Field пересобрана: выбор теста, любая схема открывается на весь экран с описанием (предыдущее/следующее, увеличение, свайп), на компьютере — закреплённый список упражнений; старые ссылки работают."
     },
