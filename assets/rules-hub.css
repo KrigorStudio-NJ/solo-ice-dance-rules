@@ -517,3 +517,14 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 
 /* v2.8: USFS Russian version — EN toggle on list items without a meta block */
 .ks-rules-hub .ks-i18n-orig-wrap { margin-left: 6px; white-space: nowrap; }
+
+/* v2.9 (audit #3): print — the Code Block sits in a half-width Squarespace column; let the rules use the full page */
+@media print {
+  body:has(.ks-rules-hub) .sqs-row:has(.ks-rules-hub) > .col, body:has(.ks-rules-hub) .sqs-block:has(.ks-rules-hub),
+  body:has(.ks-rules-hub) .sqs-block-content:has(.ks-rules-hub), body:has(.ks-rules-hub) .sqs-code-container:has(.ks-rules-hub) {
+    width: 100% !important; max-width: none !important; float: none !important; margin: 0 !important; padding: 0 !important; }
+  body:has(.ks-rules-hub) .sqs-row:has(.ks-rules-hub) .sqs-block:not(:has(.ks-rules-hub)) { display: none !important; }
+  .ks-rules-hub { width: 100% !important; }
+  .ks-rules-hub tr, .ks-rules-hub .ks-note, .ks-rules-hub .ks-rules-li, .ks-rules-hub .ks-rules-kv > div, .ks-rules-hub .ks-faq-item { break-inside: avoid; page-break-inside: avoid; }
+  .ks-rules-hub h2, .ks-rules-hub h3 { break-after: avoid; page-break-after: avoid; }
+}

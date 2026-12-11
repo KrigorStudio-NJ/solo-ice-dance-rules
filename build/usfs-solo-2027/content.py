@@ -931,6 +931,11 @@ def _calc_data():
         out.append({"id": x["slug"], "name": x["name"], "event": x["event"], "page": x["page"], "beats": beats,
                     "bpm": int(bm.group(1)), "tol": int(bm.group(2)) if bm.group(2) else None, "atLeast": x["bpm"].startswith("at least"),
                     "tmin": _secs(x["tmin"]), "tmax": _secs(x["tmax"]), "overall": _secs(x["overall"]), "seqs": seqs})
+        d = out[-1]
+        # Handbook V1: on some ±3 waltzes the Referee's time window matches ±2 BPM; Viennese Waltz diagram prints a different maximum
+        d["win2"] = bool(d["tol"] == 3 and d["tmin"] and abs(beats * 60 / (d["bpm"] + 2) - d["tmin"]) < abs(beats * 60 / (d["bpm"] + 3) - d["tmin"]))
+        m2 = _re.search(r"maximum sequence time of 0:(\d+\.\d)", x.get("note") or "")
+        if m2: d["diagMax"] = float(m2.group(1))
     return out
 CALC = _calc_data()
 
@@ -944,7 +949,8 @@ REF_PAGES.insert(3, {
       bullets(["**Tempo:** the music must be within ±2 beats per minute of the required tempo (±3 for waltzes) and in the style of the dance. (p. 8)",
                "**Sequence time:** the Referee times one sequence from beat one to beat one of the next measure and compares it with the window on the diagram; very close timing benefits the athlete. (pp. 86, 99)",
                "**Skating time:** timed from the first movement to the final stop; the maximum is on each diagram. The calculator shows how much of it is left for the introduction and ending. (p. 8)",
-               "For the Dutch, Willow, Starlight and Viennese Waltz the time windows correspond to ±2 BPM although the diagrams say ±3 — the calculator checks both and shows which one fails. (pp. 48, 59, 72, 75)"], 86),
+               "For the Dutch, Willow, Starlight and Viennese Waltz the time windows correspond to ±2 BPM although the diagrams say ±3 — the calculator checks both and shows which one fails. (pp. 48, 59, 72, 75)",
+               "All dances in one table: the [link:/usfs-solo-dance/pattern-dances#pd-timing|Skater’s Choice timing chart] (v2.0, October 30, 2026). (pp. 98–99)"], 86),
       note("A planning aid by Krigor Studio, not an official USFS tool. The Referee’s stopwatch timing at the event decides.", None)),
   ]})
 ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES + REF_PAGES

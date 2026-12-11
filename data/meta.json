@@ -129,6 +129,11 @@
  ],
  "usfsChangelog": [
   {
+   "date": "2026-12-11",
+   "en": "Music calculator: input check (40–260 BPM), clearer times (0:09.50), Handbook V1 notes for the Dutch, Willow, Starlight and Viennese Waltz shown with every result, link to the full timing chart. Printing uses the full page width.",
+   "ru": "Калькулятор музыки: проверка ввода (40–260 BPM), понятный формат времени (0:09.50), оговорки Handbook V1 для Dutch, Willow, Starlight и Viennese Waltz — у каждого результата, ссылка на полный timing chart. Печать — на всю ширину листа."
+  },
+  {
    "date": "2026-12-06",
    "en": "Russian version of every USFS page: Official (EN) · Русский · Простыми словами — unofficial Krigor Studio translation, the English Handbook prevails.",
    "ru": "Русская версия всех страниц USFS: Official (EN) · Русский · Простыми словами — неофициальный перевод Krigor Studio, приоритет у английского текста Handbook."

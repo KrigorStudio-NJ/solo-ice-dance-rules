@@ -60,6 +60,8 @@
     function cur() { for (var i = 0; i < D.length; i++) if (D[i].id === sel.value) return D[i]; return D[0]; }
     function f2(x) { return (Math.round(x * 100) / 100).toFixed(2); }
     function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+    /* seconds as m:ss.ss — "0:09.50", never "0:9.50" or "0:0.19" */
+    function sec2(s) { var m = Math.floor(s / 60), r = s - m * 60; return m + ":" + (r < 10 ? "0" : "") + f2(r); }
     function mmss(s) { s = Math.max(0, s); var m = Math.floor(s / 60), r = s - m * 60; return m + ":" + (r < 10 ? "0" : "") + f1(r); }
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function showFacts() {
@@ -68,17 +70,24 @@
         (d.atLeast ? " · section max " : " · sequence ") + (d.tmin ? "0:" + f1(d.tmin) + " – " : "") + "0:" + f2(d.tmax).replace(/0$/, "") + (d.overall ? " · " + d.seqs + " × required, max skating time " + mmss(d.overall).replace(/\.0$/, "") : "") +
         ' · <a href="' + pdf + "#page=" + d.page + '" target="_blank" rel="noopener">diagram p. ' + d.page + "</a>";
     }
-    function verdict(bpm) {
+    function verdict(bpm, bad) {
       var d = cur();
-      if (!(bpm > 0)) { out.innerHTML = ""; return; }
+      if (bpm === null || bpm === undefined || (typeof bpm === "number" && isNaN(bpm) && !bad)) { out.innerHTML = ""; return; }
+      /* validate before judging: a tempo outside 40–260 BPM is a typing or timing mistake, not music */
+      if (!(bpm >= 40 && bpm <= 260)) {
+        out.innerHTML = '<p class="ks-calc-v ks-calc-v--no">Check the number you entered</p><p class="ks-calc-hint">' +
+          (mode === "seq" ? "Enter the time of one full sequence in seconds" + (d.tmin ? " — for " + esc(d.name) + " about " + f1(d.tmin) + "–" + f1(d.tmax) + " s" : "") + "."
+                          : "Enter a tempo between 40 and 260 BPM" + (d.atLeast ? " (at least " + d.bpm + " for " + esc(d.name) + ")." : " (" + esc(d.name) + ": " + d.bpm + " ± " + d.tol + ").")) + "</p>";
+        return;
+      }
       var t = d.beats * 60 / bpm, rows = [], ok = true;
       var tempoOk = d.atLeast ? bpm >= d.bpm - 1e-9 : Math.abs(bpm - d.bpm) <= d.tol + 1e-9;
       rows.push([tempoOk, "Tempo " + f1(bpm) + " BPM", d.atLeast ? (tempoOk ? "at or above the minimum " + d.bpm : "below the minimum " + d.bpm + " BPM") :
         (tempoOk ? "within " + d.bpm + " ± " + d.tol : (bpm > d.bpm ? "too fast" : "too slow") + " — allowed " + (d.bpm - d.tol) + "–" + (d.bpm + d.tol))]);
       var lo = d.tmin, hi = d.tmax, inWin = (!lo || t >= lo - 0.005) && t <= hi + 0.005;
       var close = !inWin && ((lo && Math.abs(t - lo) <= 0.05) || Math.abs(t - hi) <= 0.05);
-      rows.push([inWin ? true : (close ? "warn" : false), "Sequence time 0:" + f2(t), inWin ? "inside the Referee’s window" + (lo ? " 0:" + f1(lo) + "–0:" + f1(hi) : " (max 0:" + f2(hi) + ")") :
-        (close ? "on the edge of the window — very close timing goes to the athlete, but leave a margin" : (t < lo ? "shorter" : "longer") + " than the window " + (lo ? "0:" + f1(lo) + "–" : "max ") + "0:" + f1(hi))]);
+      rows.push([inWin ? true : (close ? "warn" : false), "Sequence time " + sec2(t), inWin ? "inside the Referee’s window" + (lo ? " " + sec2(lo).replace(/0$/, "") + "–" + sec2(hi).replace(/0$/, "") : " (max " + sec2(hi) + ")") :
+        (close ? "on the edge of the window — very close timing goes to the athlete, but leave a margin" : (t < lo ? "shorter" : "longer") + " than the window " + (lo ? sec2(lo).replace(/0$/, "") + "–" : "max ") + sec2(hi).replace(/0$/, ""))]);
       ok = tempoOk && inWin;
       if (d.overall) {
         var skate = d.seqs * t, left = d.overall - skate;
@@ -89,14 +98,18 @@
       out.innerHTML = '<p class="ks-calc-v ks-calc-v--' + (ok ? "ok" : "no") + '">' + tl + "</p><ul>" + rows.map(function (r) {
         var c = r[0] === true ? "ok" : r[0] === "warn" ? "warn" : "no", ic = r[0] === true ? "✓" : r[0] === "warn" ? "!" : "✕";
         return '<li class="ks-calc-' + c + '"><span aria-hidden="true">' + ic + "</span> <b>" + r[1] + "</b> — " + r[2] + "</li>";
-      }).join("") + "</ul>" + (d.tol === 3 && Math.abs(bpm - d.bpm) > 2 && tempoOk && !inWin ? '<p class="ks-calc-hint">This waltz’s time window matches ±2 BPM, although its diagram says ±3. Stay within ±2 to be safe.</p>' : "");
+      }).join("") + "</ul>" +
+        /* Handbook V1 inconsistencies are shown with every verdict for these dances, not only on the pattern dances page */
+        (d.win2 ? '<p class="ks-calc-hint">Handbook V1: the diagram says ±3 BPM, but the Referee’s time window matches ±2 BPM' + (d.diagMax ? "" : " — stay within ±2 to be safe") + "." +
+          (d.diagMax ? " The diagram also prints a maximum sequence time of 0:" + f1(d.diagMax) + "; the timing chart (p. 99) gives " + sec2(d.tmax).replace(/0$/, "") + ", which is used here." : "") +
+          ' <a href="/usfs-solo-dance/pattern-dances#pd-timing">Timing chart and notes</a></p>' : "");
       var key = d.id + ":" + (ok ? 1 : 0);
       if (!sent[key]) { sent[key] = 1; track("select_content", { content_type: "music_calc", item_id: d.id, search_page: mode + (ok ? "_ok" : "_fail") }); }
     }
     function run() {
       showFacts();
-      if (mode === "bpm") verdict(parseFloat(String(bpmIn.value).replace(",", ".")));
-      else if (mode === "seq") { var s = parseFloat(String(secIn.value).replace(",", ".")); verdict(s > 0 ? cur().beats * 60 / s : NaN); }
+      if (mode === "bpm") { var v = String(bpmIn.value).trim(); verdict(v ? parseFloat(v.replace(",", ".")) : NaN, !!v); }
+      else if (mode === "seq") { var sv = String(secIn.value).trim(), s = parseFloat(sv.replace(",", ".")); verdict(sv ? (s > 0 ? cur().beats * 60 / s : -1) : NaN, !!sv); }
       else verdict(tapBpm);
     }
     function tap() {
