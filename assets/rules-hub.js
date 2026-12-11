@@ -1068,7 +1068,7 @@
   var RULES = [
     ["isu", "ISU 2026/27", "International Solo Ice Dance rules: requirements, levels, GOE, by category.", "/solo-ice-dance-rules"],
     ["usfs", "USFS 2027 Series", "U.S. Figure Skating Solo Dance Series 2027: levels, pattern dances, deductions.", "/usfs-solo-dance"],
-    ["isu", "ISU Ice Dance Handbooks", "Officials’ handbooks 2026/27: GOE, components, calling, deductions.", "/ice-dance-handbooks"]];
+    ["isu", "ISU Handbooks", "ISU Ice Dance officials’ handbooks 2026/27: GOE, components, calling, deductions.", "/ice-dance-handbooks"]];
   var BRIDGES = {
     "/pattern-dance-descriptions-charts": { t: "Which pattern dance page do you need?", rows: PD_FORK, tools: TOOLS.slice(0, 1) },
     "/usfs-solo-dance/pattern-dances": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
