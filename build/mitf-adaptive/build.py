@@ -6,7 +6,7 @@ Run: python3 build.py"""
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from data import CDN, LEVELS, SPONSOR  # noqa: E402
+from data import CDN, LEVELS  # noqa: E402
 
 SITE = "https://www.krigorstudio.com"
 PATH = "/adaptive-skating-moves-in-the-field"
@@ -98,9 +98,7 @@ def page(lv):
                      % (esc(L["name"]), m["n"], len(L["moves"]), esc(m["id"]), esc(m["name"]), desc_html(m["paras"])))
         o.append("</section>")
     o.append("</div></div>")
-    o.append('<section class="ks-mitf-sponsor" aria-labelledby="ks-mitf-sp"><h2 id="ks-mitf-sp">Our sponsor</h2>'
-             '<a href="%s" rel="sponsored noopener"><img src="%s" alt="%s" width="240" loading="lazy" decoding="async"></a></section>'
-             % (esc(SPONSOR["url"]), esc(img_url(SPONSOR["img"], 500)), esc(SPONSOR["name"])))
+    # sponsor: the site's own "Our sponsor" blocks follow the Code Block on every hub page
     o.append('<p class="ks-rules-disclaimer">Diagrams and descriptions follow the U.S. Figure Skating adaptive skating Moves in the Field tests. '
              'Krigor Studio is not affiliated with U.S. Figure Skating; the current USFS rulebook always prevails.</p></div>')
     return "".join(o)
