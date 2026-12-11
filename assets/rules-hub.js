@@ -1134,17 +1134,17 @@
     var bar = document.querySelector(".Mobile-bar--top");
     function headH() { return bar && getComputedStyle(bar).position === "fixed" ? bar.offsetHeight : 0; }
     function go(item, how) {
-      var y = item.el.getBoundingClientRect().top + window.pageYOffset - headH() - 10;
+      var y = (item.k || item.el).getBoundingClientRect().top + window.pageYOffset - headH() - 14;
       window.scrollTo({ top: Math.max(0, y), behavior: how || "smooth" });
       try { history.replaceState(null, "", "#" + encodeURIComponent(item.id)); } catch (e) { /* ignore */ }
-      if (item.h) { item.h.setAttribute("tabindex", "-1"); try { item.h.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+      if (item.h) { item.h.setAttribute("tabindex", "-1"); item.h.setAttribute("data-ks-mitf-h", ""); try { item.h.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
       track("select_content", { content_type: "mitf_nav", item_id: item.id });
     }
     var byId = {}; levels.forEach(function (l) { byId[l.id] = l; }); all.forEach(function (m) { byId[m.id] = m; });
     /* labels above each move heading + anchors that clear the fixed header */
     all.forEach(function (m) {
       var k = document.createElement("p"); k.className = "ks-mitf-kicker";
-      k.textContent = m.level.name + " · " + m.n + " of " + m.level.moves.length; m.h.parentNode.insertBefore(k, m.h);
+      k.textContent = m.level.name + " · " + m.n + " of " + m.level.moves.length; m.h.parentNode.insertBefore(k, m.h); m.k = k;
     });
     var store = "ks-mitf-" + cfg.key, saved = null; try { saved = localStorage.getItem(store); } catch (e) { /* ignore */ }
     var sel = 0; levels.forEach(function (l, i) { if (l.name === saved) sel = i; });
@@ -1188,8 +1188,10 @@
       if (ls.length && inner === ls.length) { oldToc.push(blocks[b]); blocks[b].classList.add("ks-mitf-oldtoc"); }
     }
     if (!oldToc.length) return;
-    var host = oldToc[0].closest(".sqs-row") || oldToc[0];
-    host.parentNode.insertBefore(nav, host);
+    /* right under the page title (above the bridge box), else above the old table of contents */
+    var h1 = document.querySelector(".sqs-block-html h1"), h1b = h1 && h1.closest(".sqs-block");
+    if (h1b) h1b.parentNode.insertBefore(nav, h1b.nextSibling);
+    else { var host = oldToc[0].closest(".sqs-row") || oldToc[0]; host.parentNode.insertBefore(nav, host); }
     /* 2. bottom bar + sheet (phones) */
     var bb = document.createElement("div"); bb.className = "ks-mitf-bar"; bb.hidden = true;
     bb.innerHTML = '<button type="button" class="ks-mitf-step" data-d="-1" aria-label="Previous move">‹</button>' +
@@ -1200,14 +1202,15 @@
     var sheetList = list("ks-mitf-b"); sh.querySelector(".ks-mitf-panel").appendChild(sheetList);
     document.body.appendChild(bb); document.body.appendChild(sh);
     var opener = bb.querySelector(".ks-mitf-open"), now = null;
-    function openSheet() {
+    function openSheet(kb) {
       if (now) { var li = levels.indexOf(now.level); sheetList.ksPick(li); }
       Array.prototype.forEach.call(sheetList.querySelectorAll("a[data-id]"), function (a) { if (now && a.getAttribute("data-id") === now.id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
       sh.hidden = false; document.documentElement.classList.add("ks-mitf-lock"); opener.setAttribute("aria-expanded", "true");
-      var c = sheetList.querySelector("[aria-current]") || sheetList.querySelector("[aria-selected=true]"); if (c) c.focus();
+      var c = sheetList.querySelector("[aria-current]") || sheetList.querySelector("[aria-selected=true]");
+      if (c) { if (kb) c.focus(); else { sh.querySelector(".ks-mitf-panel").setAttribute("tabindex", "-1"); sh.querySelector(".ks-mitf-panel").focus({ preventScroll: true }); c.scrollIntoView({ block: "nearest" }); } }
     }
     function closeSheet() { if (sh.hidden) return; sh.hidden = true; document.documentElement.classList.remove("ks-mitf-lock"); opener.setAttribute("aria-expanded", "false"); }
-    opener.addEventListener("click", function () { openSheet(); track("select_content", { content_type: "mitf_sheet", item_id: now ? now.id : "" }); });
+    opener.addEventListener("click", function (e) { openSheet(e.detail === 0); track("select_content", { content_type: "mitf_sheet", item_id: now ? now.id : "" }); });
     sh.querySelector(".ks-mitf-close").addEventListener("click", function () { closeSheet(); opener.focus(); });
     sh.querySelector(".ks-mitf-scrim").addEventListener("click", function () { closeSheet(); opener.focus(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sh.hidden) { closeSheet(); opener.focus(); } });
