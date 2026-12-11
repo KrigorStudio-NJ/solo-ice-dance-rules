@@ -1,177 +1,182 @@
 {
- "contact": "krigorstudio@yahoo.com",
- "documents": {
-  "levels": {
-   "title": "Technical Rules and Level Requirements",
-   "version": "5.0",
-   "issued": "2026-08-06",
-   "checked": "2026-12-03"
+  "contact": "krigorstudio@yahoo.com",
+  "documents": {
+    "levels": {
+      "title": "Technical Rules and Level Requirements",
+      "version": "5.0",
+      "issued": "2026-08-06",
+      "checked": "2026-12-03"
+    },
+    "requirements": {
+      "title": "General Rules and Requirements",
+      "version": "4.1",
+      "issued": "2026-08-05",
+      "checked": "2026-12-03"
+    },
+    "sov": {
+      "title": "International Solo Ice Dance Scale of Values 2026/27",
+      "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Fansite/Figure-Skating/2026-2027/Events/Solo-Ice-Dance/Documents/2026-27-International-Solo-Dance-SOV-Final-1783687929-4605.pdf",
+      "issued": "2026-07-07"
+    },
+    "handbook-jr": {
+      "title": "Handbook for Judges and Referees — Ice Dance 2026/27",
+      "issued": "2026-08-03",
+      "checked": "2026-12-03",
+      "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-for-Judges-and-Referees---2026-27-1785741165-3802.pdf"
+    },
+    "handbook-tp": {
+      "title": "Handbook for Ice Dance Technical Panel 2026/27",
+      "issued": "2026-08-10",
+      "checked": "2026-12-03",
+      "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-Ice-Dance-Technical-Panel-2026-27-update-10-8-26-1786538287-0359.pdf"
+    },
+    "usfs-solo-handbook": {
+      "title": "2027 Solo Dance Series Handbook",
+      "version": "V1",
+      "issued": "2026-11-04",
+      "checked": "2026-12-06",
+      "url": "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf"
+    }
   },
-  "requirements": {
-   "title": "General Rules and Requirements",
-   "version": "4.1",
-   "issued": "2026-08-05",
-   "checked": "2026-12-03"
+  "requirementsPages": [
+    "competition-requirements",
+    "novice-requirements",
+    "junior-requirements",
+    "senior-requirements",
+    "goe-program-components",
+    "deductions-symbols",
+    "pattern-dance-diagrams"
+  ],
+  "monitor": "https://raw.githubusercontent.com/KrigorStudio-NJ/solo-ice-dance-rules/main/data/monitor/isu-docs.json",
+  "changelog": [
+    {
+      "date": "2026-12-11",
+      "en": "Adaptive Skating Moves in the Field: on phones, choose your test level, then step through the moves with a bottom bar (where you are, previous/next, all moves); links land below the header.",
+      "ru": "Adaptive Skating Moves in the Field: на телефоне — выбор уровня теста и нижняя панель (где вы, предыдущее/следующее, все упражнения); ссылки больше не уходят под шапку."
+    },
+    {
+      "date": "2026-12-11",
+      "en": "Pattern dance pages show which of the three pages (USFS tests, USFS 2027 Series, ISU) you need; older Resources pages link to the 2026/27 rules and tools; YouTube videos load only when played.",
+      "ru": "На страницах о pattern dances — подсказка, какая из трёх нужна (тесты USFS, Series 2027, ISU); старые страницы Resources ведут к правилам и инструментам 2026/27; видео YouTube загружаются только при запуске."
+    },
+    {
+      "date": "2026-12-06",
+      "en": "Search now covers the ISU rules and the U.S. Figure Skating Solo Dance Series 2027, with an ISU / USFS filter and a source label on every result.",
+      "ru": "Поиск теперь охватывает правила ISU и U.S. Figure Skating Solo Dance Series 2027: фильтр ISU / USFS и метка источника у каждого результата."
+    },
+    {
+      "date": "2026-12-03",
+      "en": "Link to the official Scale of Values 2026/27 (base values of elements). Glossary: step sequence, twizzle, One Foot Turn and Pattern Dance Element codes added.",
+      "ru": "Ссылка на официальную Scale of Values 2026/27 (базовые стоимости элементов). В глоссарий добавлены коды дорожек, твизлов, One Foot Turns и Pattern Dance Element."
+    },
+    {
+      "date": "2026-12-03",
+      "en": "Category pages in search; print layout of the at-a-glance table; better contrast; page references no longer copied with rule text.",
+      "ru": "Страницы категорий в поиске; печать сводной таблицы по категориям; улучшен контраст; ссылки на страницы PDF больше не копируются вместе с текстом правила."
+    },
+    {
+      "date": "2026-12-03",
+      "en": "Category pages: Basic Novice, Intermediate Novice, Advanced Novice, Junior and Senior — everything for one category on one page. All Pattern Dance diagrams redrawn 1:1 as sharp vector graphics.",
+      "ru": "Страницы категорий: Basic Novice, Intermediate Novice, Advanced Novice, Junior и Senior — всё для одной категории на одной странице. Все схемы Pattern Dances перерисованы 1:1 в чёткую векторную графику."
+    },
+    {
+      "date": "2026-12-03",
+      "en": "Pattern Dance diagrams re-rendered from the official PDF in higher resolution, tap to zoom. Deduction chart: the value is shown next to each case. Links between Requirements and Levels. Daily automatic check of the ISU document list.",
+      "ru": "Схемы Pattern Dances заново взяты из официального PDF в высоком разрешении, увеличиваются по тапу. В таблице вычетов значение показано рядом с каждым случаем. Ссылки между Requirements и Levels. Ежедневная автоматическая проверка списка документов ISU."
+    },
+    {
+      "date": "2026-12-02",
+      "en": "Russian translation and plain-language explanations on all 19 pages. Search on every page. GOE tables as grade cards on phones.",
+      "ru": "Русский перевод и пояснения простыми словами на всех 19 страницах. Поиск на каждой странице. Таблицы GOE на телефоне — карточками по оценкам."
+    },
+    {
+      "date": "2026-12-01",
+      "en": "General Rules and Requirements v4.1 published (7 pages). 32 typo corrections in the ISU text, each listed under “Editorial corrections” on its page — not to be confused with the 42 season changes marked New in Levels v5.0.",
+      "ru": "Опубликованы General Rules and Requirements v4.1 (7 страниц). 32 исправления опечаток в тексте ISU, каждое указано в блоке «Editorial corrections» на своей странице — это не то же самое, что 42 изменения сезона, отмеченные New в Levels v5.0."
+    }
+  ],
+  "studio": {
+    "lessons": "/solo-ice-dance",
+    "lessonsAlt": "/ice-dance-lessons",
+    "dances": {},
+    "pages": [
+      "pattern-dance-diagrams",
+      "pattern-dance-elements",
+      "basic-novice",
+      "intermediate-novice",
+      "advanced-novice",
+      "junior",
+      "senior"
+    ]
   },
-  "sov": {
-   "title": "International Solo Ice Dance Scale of Values 2026/27",
-   "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Fansite/Figure-Skating/2026-2027/Events/Solo-Ice-Dance/Documents/2026-27-International-Solo-Dance-SOV-Final-1783687929-4605.pdf",
-   "issued": "2026-07-07"
-  },
-  "handbook-jr": {
-   "title": "Handbook for Judges and Referees — Ice Dance 2026/27",
-   "issued": "2026-08-03",
-   "checked": "2026-12-03",
-   "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-for-Judges-and-Referees---2026-27-1785741165-3802.pdf"
-  },
-  "handbook-tp": {
-   "title": "Handbook for Ice Dance Technical Panel 2026/27",
-   "issued": "2026-08-10",
-   "checked": "2026-12-03",
-   "url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Corporate-Site/Sports-Rules/Figure-Skating-Rules/Handbooks-Ice-Dance/Handbook-Ice-Dance-Technical-Panel-2026-27-update-10-8-26-1786538287-0359.pdf"
-  },
-  "usfs-solo-handbook": {
-   "title": "2027 Solo Dance Series Handbook",
-   "version": "V1",
-   "issued": "2026-11-04",
-   "checked": "2026-12-06",
-   "url": "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf"
-  }
- },
- "requirementsPages": [
-  "competition-requirements",
-  "novice-requirements",
-  "junior-requirements",
-  "senior-requirements",
-  "goe-program-components",
-  "deductions-symbols",
-  "pattern-dance-diagrams"
- ],
- "monitor": "https://raw.githubusercontent.com/KrigorStudio-NJ/solo-ice-dance-rules/main/data/monitor/isu-docs.json",
- "changelog": [
-  {
-   "date": "2026-12-11",
-   "en": "Pattern dance pages show which of the three pages (USFS tests, USFS 2027 Series, ISU) you need; older Resources pages link to the 2026/27 rules and tools; YouTube videos load only when played.",
-   "ru": "На страницах о pattern dances — подсказка, какая из трёх нужна (тесты USFS, Series 2027, ISU); старые страницы Resources ведут к правилам и инструментам 2026/27; видео YouTube загружаются только при запуске."
-  },
-  {
-   "date": "2026-12-06",
-   "en": "Search now covers the ISU rules and the U.S. Figure Skating Solo Dance Series 2027, with an ISU / USFS filter and a source label on every result.",
-   "ru": "Поиск теперь охватывает правила ISU и U.S. Figure Skating Solo Dance Series 2027: фильтр ISU / USFS и метка источника у каждого результата."
-  },
-  {
-   "date": "2026-12-03",
-   "en": "Link to the official Scale of Values 2026/27 (base values of elements). Glossary: step sequence, twizzle, One Foot Turn and Pattern Dance Element codes added.",
-   "ru": "Ссылка на официальную Scale of Values 2026/27 (базовые стоимости элементов). В глоссарий добавлены коды дорожек, твизлов, One Foot Turns и Pattern Dance Element."
-  },
-  {
-   "date": "2026-12-03",
-   "en": "Category pages in search; print layout of the at-a-glance table; better contrast; page references no longer copied with rule text.",
-   "ru": "Страницы категорий в поиске; печать сводной таблицы по категориям; улучшен контраст; ссылки на страницы PDF больше не копируются вместе с текстом правила."
-  },
-  {
-   "date": "2026-12-03",
-   "en": "Category pages: Basic Novice, Intermediate Novice, Advanced Novice, Junior and Senior — everything for one category on one page. All Pattern Dance diagrams redrawn 1:1 as sharp vector graphics.",
-   "ru": "Страницы категорий: Basic Novice, Intermediate Novice, Advanced Novice, Junior и Senior — всё для одной категории на одной странице. Все схемы Pattern Dances перерисованы 1:1 в чёткую векторную графику."
-  },
-  {
-   "date": "2026-12-03",
-   "en": "Pattern Dance diagrams re-rendered from the official PDF in higher resolution, tap to zoom. Deduction chart: the value is shown next to each case. Links between Requirements and Levels. Daily automatic check of the ISU document list.",
-   "ru": "Схемы Pattern Dances заново взяты из официального PDF в высоком разрешении, увеличиваются по тапу. В таблице вычетов значение показано рядом с каждым случаем. Ссылки между Requirements и Levels. Ежедневная автоматическая проверка списка документов ISU."
-  },
-  {
-   "date": "2026-12-02",
-   "en": "Russian translation and plain-language explanations on all 19 pages. Search on every page. GOE tables as grade cards on phones.",
-   "ru": "Русский перевод и пояснения простыми словами на всех 19 страницах. Поиск на каждой странице. Таблицы GOE на телефоне — карточками по оценкам."
-  },
-  {
-   "date": "2026-12-01",
-   "en": "General Rules and Requirements v4.1 published (7 pages). 32 typo corrections in the ISU text, each listed under “Editorial corrections” on its page — not to be confused with the 42 season changes marked New in Levels v5.0.",
-   "ru": "Опубликованы General Rules and Requirements v4.1 (7 страниц). 32 исправления опечаток в тексте ISU, каждое указано в блоке «Editorial corrections» на своей странице — это не то же самое, что 42 изменения сезона, отмеченные New в Levels v5.0."
-  }
- ],
- "studio": {
-  "lessons": "/solo-ice-dance",
-  "lessonsAlt": "/ice-dance-lessons",
-  "dances": {},
-  "pages": [
-   "pattern-dance-diagrams",
-   "pattern-dance-elements",
-   "basic-novice",
-   "intermediate-novice",
-   "advanced-novice",
-   "junior",
-   "senior"
+  "categoryPages": [
+    "basic-novice",
+    "intermediate-novice",
+    "advanced-novice",
+    "junior",
+    "senior"
+  ],
+  "handbooksChangelog": [
+    {
+      "date": "2026-12-03",
+      "en": "ISU Ice Dance Handbooks 2026/27 published: Handbook for Judges and Referees (7 chapters) and Handbook for the Technical Panel (4 chapters), with all pattern diagrams, search, Russian translation and plain-language notes.",
+      "ru": "Опубликованы ISU Ice Dance Handbooks 2026/27: Handbook для судей и рефери (7 разделов) и Handbook для Technical Panel (4 раздела) — со всеми схемами Pattern Dances, поиском, русским переводом и пояснениями простыми словами."
+    }
+  ],
+  "handbookPages": [
+    "hb-hub",
+    "hb-code-of-ethics",
+    "hb-goe-evaluation",
+    "hb-program-components",
+    "hb-deductions-symbols",
+    "hb-competition-quick-reference",
+    "hb-event-referee",
+    "hb-novice-pattern-dances",
+    "hb-technical-panel-code-of-ethics",
+    "hb-calling-procedures",
+    "hb-junior-senior-overview",
+    "hb-novice-overview"
+  ],
+  "usfsChangelog": [
+    {
+      "date": "2026-12-11",
+      "en": "Music calculator: input check (40–260 BPM), clearer times (0:09.50), Handbook V1 notes for the Dutch, Willow, Starlight and Viennese Waltz shown with every result, link to the full timing chart. Printing uses the full page width.",
+      "ru": "Калькулятор музыки: проверка ввода (40–260 BPM), понятный формат времени (0:09.50), оговорки Handbook V1 для Dutch, Willow, Starlight и Viennese Waltz — у каждого результата, ссылка на полный timing chart. Печать — на всю ширину листа."
+    },
+    {
+      "date": "2026-12-06",
+      "en": "Russian version of every USFS page: Official (EN) · Русский · Простыми словами — unofficial Krigor Studio translation, the English Handbook prevails.",
+      "ru": "Русская версия всех страниц USFS: Official (EN) · Русский · Простыми словами — неофициальный перевод Krigor Studio, приоритет у английского текста Handbook."
+    },
+    {
+      "date": "2026-12-06",
+      "en": "One search for ISU and USFS rules with a source filter; Golden Waltz PDE: the USFS TI diagram gives 27 steps for 75% (Handbook: 26) — see the Senior page.",
+      "ru": "Единый поиск по правилам ISU и USFS с фильтром источника; Golden Waltz PDE: в TI-схеме USFS для 75% указано 27 шагов (в Handbook — 26), см. страницу Senior."
+    },
+    {
+      "date": "2026-12-06",
+      "en": "Frequently asked questions on every page (78 short answers with Handbook page links).",
+      "ru": "Частые вопросы на каждой странице (78 коротких ответов со ссылками на страницы Handbook)."
+    },
+    {
+      "date": "2026-12-06",
+      "en": "New: Skater’s Choice music tempo calculator — check BPM, tap the beat or time one sequence for any 2027 Series dance.",
+      "ru": "Новое: калькулятор темпа музыки Skater’s Choice — проверка BPM, тап-темп или замер одной последовательности для любого танца Series 2027."
+    },
+    {
+      "date": "2026-12-06",
+      "en": "Added Technical rules & levels and Officials, GOE & deductions — all sections of the Handbook are now covered.",
+      "ru": "Добавлены «Технические правила и уровни» и «Судьи, GOE и вычеты» — теперь охвачены все разделы Handbook."
+    },
+    {
+      "date": "2026-12-06",
+      "en": "Added the pattern dance catalog with the Skater’s Choice timing chart, the ISU vs USFS comparison and the glossary.",
+      "ru": "Добавлены каталог pattern dances с Timing Chart, сравнение ISU и USFS и глоссарий."
+    },
+    {
+      "date": "2026-12-06",
+      "en": "Section launched: hub, What’s new in 2027, General information, Pattern Dance, Shadow Dance, Combined events and all six levels (Pre-Juvenile to Senior), based on the Handbook V1 of November 4, 2026.",
+      "ru": "Раздел открыт: хаб, «Что нового в 2027», общие правила, Pattern Dance, Shadow Dance, Combined events и все шесть уровней (Pre-Juvenile – Senior) по Handbook V1 от 4 ноября 2026."
+    }
   ]
- },
- "categoryPages": [
-  "basic-novice",
-  "intermediate-novice",
-  "advanced-novice",
-  "junior",
-  "senior"
- ],
- "handbooksChangelog": [
-  {
-   "date": "2026-12-03",
-   "en": "ISU Ice Dance Handbooks 2026/27 published: Handbook for Judges and Referees (7 chapters) and Handbook for the Technical Panel (4 chapters), with all pattern diagrams, search, Russian translation and plain-language notes.",
-   "ru": "Опубликованы ISU Ice Dance Handbooks 2026/27: Handbook для судей и рефери (7 разделов) и Handbook для Technical Panel (4 раздела) — со всеми схемами Pattern Dances, поиском, русским переводом и пояснениями простыми словами."
-  }
- ],
- "handbookPages": [
-  "hb-hub",
-  "hb-code-of-ethics",
-  "hb-goe-evaluation",
-  "hb-program-components",
-  "hb-deductions-symbols",
-  "hb-competition-quick-reference",
-  "hb-event-referee",
-  "hb-novice-pattern-dances",
-  "hb-technical-panel-code-of-ethics",
-  "hb-calling-procedures",
-  "hb-junior-senior-overview",
-  "hb-novice-overview"
- ],
- "usfsChangelog": [
-  {
-   "date": "2026-12-11",
-   "en": "Music calculator: input check (40–260 BPM), clearer times (0:09.50), Handbook V1 notes for the Dutch, Willow, Starlight and Viennese Waltz shown with every result, link to the full timing chart. Printing uses the full page width.",
-   "ru": "Калькулятор музыки: проверка ввода (40–260 BPM), понятный формат времени (0:09.50), оговорки Handbook V1 для Dutch, Willow, Starlight и Viennese Waltz — у каждого результата, ссылка на полный timing chart. Печать — на всю ширину листа."
-  },
-  {
-   "date": "2026-12-06",
-   "en": "Russian version of every USFS page: Official (EN) · Русский · Простыми словами — unofficial Krigor Studio translation, the English Handbook prevails.",
-   "ru": "Русская версия всех страниц USFS: Official (EN) · Русский · Простыми словами — неофициальный перевод Krigor Studio, приоритет у английского текста Handbook."
-  },
-  {
-   "date": "2026-12-06",
-   "en": "One search for ISU and USFS rules with a source filter; Golden Waltz PDE: the USFS TI diagram gives 27 steps for 75% (Handbook: 26) — see the Senior page.",
-   "ru": "Единый поиск по правилам ISU и USFS с фильтром источника; Golden Waltz PDE: в TI-схеме USFS для 75% указано 27 шагов (в Handbook — 26), см. страницу Senior."
-  },
-  {
-   "date": "2026-12-06",
-   "en": "Frequently asked questions on every page (78 short answers with Handbook page links).",
-   "ru": "Частые вопросы на каждой странице (78 коротких ответов со ссылками на страницы Handbook)."
-  },
-  {
-   "date": "2026-12-06",
-   "en": "New: Skater’s Choice music tempo calculator — check BPM, tap the beat or time one sequence for any 2027 Series dance.",
-   "ru": "Новое: калькулятор темпа музыки Skater’s Choice — проверка BPM, тап-темп или замер одной последовательности для любого танца Series 2027."
-  },
-  {
-   "date": "2026-12-06",
-   "en": "Added Technical rules & levels and Officials, GOE & deductions — all sections of the Handbook are now covered.",
-   "ru": "Добавлены «Технические правила и уровни» и «Судьи, GOE и вычеты» — теперь охвачены все разделы Handbook."
-  },
-  {
-   "date": "2026-12-06",
-   "en": "Added the pattern dance catalog with the Skater’s Choice timing chart, the ISU vs USFS comparison and the glossary.",
-   "ru": "Добавлены каталог pattern dances с Timing Chart, сравнение ISU и USFS и глоссарий."
-  },
-  {
-   "date": "2026-12-06",
-   "en": "Section launched: hub, What’s new in 2027, General information, Pattern Dance, Shadow Dance, Combined events and all six levels (Pre-Juvenile to Senior), based on the Handbook V1 of November 4, 2026.",
-   "ru": "Раздел открыт: хаб, «Что нового в 2027», общие правила, Pattern Dance, Shadow Dance, Combined events и все шесть уровней (Pre-Juvenile – Senior) по Handbook V1 от 4 ноября 2026."
-  }
- ]
 }
