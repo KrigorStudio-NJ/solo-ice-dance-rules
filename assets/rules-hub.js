@@ -43,7 +43,8 @@
     var b = root.querySelector(".ks-rules-head > .ks-src, .ks-rules-hero > .ks-src"); if (!b || b.querySelector(".ks-src-full")) return;
     var ico = b.querySelector("[aria-hidden]"); if (ico) ico.remove();
     var full = b.textContent.replace(/\s+/g, " ").trim();
-    var short = b.getAttribute("data-short") || (b.classList.contains("ks-src--usfs") ? "USFS · 2027" : b.classList.contains("ks-src--isu") ? "ISU · 2026/27" : "");
+    var inHead = !!b.closest(".ks-rules-head"); /* hub pages only: the MITF/landing heroes carry other badges */
+    var short = b.getAttribute("data-short") || (!inHead ? "" : b.classList.contains("ks-src--usfs") ? "USFS · 2027" : b.classList.contains("ks-src--isu") ? "ISU · 2026/27" : "");
     b.innerHTML = '<span class="ks-src-dot" aria-hidden="true"></span><span class="ks-src-full"></span>' + (short ? '<span class="ks-src-short" aria-hidden="true"></span>' : "");
     b.querySelector(".ks-src-full").textContent = full; if (short) b.querySelector(".ks-src-short").textContent = short;
   }
