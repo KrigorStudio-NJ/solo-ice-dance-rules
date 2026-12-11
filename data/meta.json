@@ -51,6 +51,11 @@
   "changelog": [
     {
       "date": "2026-12-11",
+      "en": "Adaptive Skating Moves in the Field rebuilt: choose your test, every diagram opens full screen with its description (previous/next, zoom, swipe), a sticky list of moves on desktop; old links still work.",
+      "ru": "Adaptive Skating Moves in the Field пересобрана: выбор теста, любая схема открывается на весь экран с описанием (предыдущее/следующее, увеличение, свайп), на компьютере — закреплённый список упражнений; старые ссылки работают."
+    },
+    {
+      "date": "2026-12-11",
       "en": "Adaptive Skating Moves in the Field: on phones, choose your test level, then step through the moves with a bottom bar (where you are, previous/next, all moves); links land below the header.",
       "ru": "Adaptive Skating Moves in the Field: на телефоне — выбор уровня теста и нижняя панель (где вы, предыдущее/следующее, все упражнения); ссылки больше не уходят под шапку."
     },
