@@ -28,6 +28,7 @@
       try { pageSearch(root); } catch (e) { warn(e); }
       try { crossLinks(root); } catch (e) { warn(e); }
       try { provenance(root); } catch (e) { warn(e); }
+      if (root.hasAttribute("data-ks-mitf")) { try { mitfHub(root); } catch (e) { warn(e); } }
       try { search(root); } catch (e) { warn(e); }
       try { i18n(root); } catch (e) { warn(e); }
       try { musicCalc(root); } catch (e) { warn(e); }
@@ -1108,6 +1109,195 @@
   }
   try { liteVideos(); } catch (e) { warn(e); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  /* ---------- MITF reference page (v2.12): /adaptive-skating-moves-in-the-field on the hub system.
+     Desktop: sticky "On this page" rail with the current move; overview = 4 level columns.
+     Phones: overview becomes level tabs; bottom bar (level · n of N, ‹ ›, all moves).
+     Everywhere: diagrams open in a viewer (big diagram + description, ‹ › and ←/→, tap to zoom, swipe);
+     old links (#Forward%20Crossovers) land on the new anchors. */
+  function mitfHub(root) {
+    var moves = Array.prototype.slice.call(root.querySelectorAll(".ks-mitf-move")), levels = Array.prototype.slice.call(root.querySelectorAll(".ks-mitf-level"));
+    if (!moves.length) return;
+    var byId = {}, old = {};
+    moves.concat(levels).forEach(function (el) { byId[el.id] = el; if (el.getAttribute("data-old-id")) old[el.getAttribute("data-old-id")] = el; });
+    var lvName = {}; levels.forEach(function (l) { lvName[l.id] = l.querySelector("h2").firstChild.textContent.trim(); });
+    function info(m) {
+      var l = m.getAttribute("data-level"), same = moves.filter(function (x) { return x.getAttribute("data-level") === l; });
+      return { level: lvName[l], n: same.indexOf(m) + 1, of: same.length, name: m.querySelector("h3").textContent };
+    }
+    var mbar = document.querySelector(".Mobile-bar--top");
+    function headH() { return mbar && getComputedStyle(mbar).position === "fixed" ? mbar.offsetHeight : 0; }
+    function go(el, how, noHash) {
+      if (!el) return;
+      var t = el.classList.contains("ks-mitf-move") ? (el.querySelector(".ks-mitf-fig") && window.matchMedia("(min-width: 768px)").matches ? el : el.querySelector(".ks-mitf-kicker")) : el;
+      var y = t.getBoundingClientRect().top + window.pageYOffset - headH() - 14;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, y), behavior: how || (reduce ? "auto" : "smooth") });
+      if (!noHash) try { history.replaceState(null, "", "#" + el.id); } catch (e) { /* ignore */ }
+      var h = el.querySelector("h3, h2"); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
+    /* in-page links (overview, rail, sheet) */
+    root.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href^='#']"); if (!a || !root.contains(a)) return;
+      var el = byId[a.getAttribute("href").slice(1)]; if (!el) return;
+      e.preventDefault(); closeSheet(); go(el); track("select_content", { content_type: "mitf_nav", item_id: el.id });
+    });
+    /* old and new hashes on arrival */
+    if (location.hash) {
+      var hv = location.hash.slice(1), dec = hv; try { dec = decodeURIComponent(hv); } catch (e) { /* ignore */ }
+      var t0 = byId[dec] || old[dec];
+      if (t0) setTimeout(function () { go(t0, "auto", !old[dec]); if (old[dec]) try { history.replaceState(null, "", "#" + t0.id); } catch (e) { /* ignore */ } }, 300);
+    }
+    /* overview → tabs on phones (all four lists stay in the HTML) */
+    var ov = root.querySelector(".ks-mitf-overview"), cols = ov ? Array.prototype.slice.call(ov.querySelectorAll(".ks-mitf-col")) : [];
+    var store = "ks-mitf-adaptive", sel = 0, saved = null; try { saved = localStorage.getItem(store); } catch (e) { /* ignore */ }
+    cols.forEach(function (c, i) { if (c.getAttribute("data-level") === saved) sel = i; });
+    function tabs(host, uid, onPick) {
+      var bar = document.createElement("div"); bar.className = "ks-mitf-levels"; bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Test level");
+      bar.innerHTML = cols.map(function (c, i) {
+        var nm = lvName[c.getAttribute("data-level")], cnt = c.querySelectorAll("li").length;
+        return '<button type="button" role="tab" id="' + uid + "-t" + i + '" data-i="' + i + '"><span>' + nm + "</span><small>" + cnt + " moves</small></button>";
+      }).join("");
+      host.insertBefore(bar, host.firstChild);
+      var bs = bar.querySelectorAll("button"), panes = host.querySelectorAll(".ks-mitf-col");
+      function pick(i, focus) {
+        for (var t = 0; t < bs.length; t++) { var on = t === i; bs[t].setAttribute("aria-selected", on); bs[t].tabIndex = on ? 0 : -1; panes[t].classList.toggle("is-on", on); }
+        if (focus) bs[i].focus();
+      }
+      for (var p = 0; p < panes.length; p++) { panes[p].setAttribute("role", "tabpanel"); panes[p].setAttribute("aria-labelledby", uid + "-t" + p); }
+      bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var i = +b.getAttribute("data-i"); pick(i); onPick(i); });
+      bar.addEventListener("keydown", function (e) {
+        var b = e.target.closest("button"); if (!b) return; var i = +b.getAttribute("data-i"), n = bs.length;
+        if (e.key === "ArrowRight") i = (i + 1) % n; else if (e.key === "ArrowLeft") i = (i - 1 + n) % n; else if (e.key === "Home") i = 0; else if (e.key === "End") i = n - 1; else return;
+        e.preventDefault(); pick(i, true); onPick(i);
+      });
+      pick(sel); return pick;
+    }
+    function remember(i) { sel = i; try { localStorage.setItem(store, cols[i].getAttribute("data-level")); } catch (e) { /* ignore */ } track("select_content", { content_type: "mitf_level", item_id: cols[i].getAttribute("data-level") }); }
+    if (ov) { ov.classList.add("ks-js"); tabs(ov.querySelector(".ks-mitf-cols"), "ks-mitf-a", remember); }
+    /* rail: current move (desktop) */
+    var rail = root.querySelector(".ks-mitf-rail"), railA = {};
+    if (rail) Array.prototype.forEach.call(rail.querySelectorAll("a"), function (a) { railA[a.getAttribute("href").slice(1)] = a; });
+    /* bottom bar + sheet (phones) */
+    var bb = document.createElement("div"); bb.className = "ks-mitf-bar"; bb.hidden = true;
+    bb.innerHTML = '<button type="button" class="ks-mitf-step" data-d="-1" aria-label="Previous move">‹</button><button type="button" class="ks-mitf-open" aria-haspopup="dialog" aria-expanded="false"><span class="ks-mitf-where"></span><span class="ks-mitf-cur"></span></button><button type="button" class="ks-mitf-step" data-d="1" aria-label="Next move">›</button>';
+    var sh = document.createElement("div"); sh.className = "ks-mitf-sheet"; sh.hidden = true;
+    sh.innerHTML = '<div class="ks-mitf-scrim"></div><div class="ks-mitf-panel" role="dialog" aria-modal="true" aria-label="All moves" tabindex="-1"><div class="ks-mitf-panel-h"><p>All moves</p><button type="button" class="ks-mitf-close">Close</button></div></div>';
+    var sheetCols = ov ? ov.querySelector(".ks-mitf-cols").cloneNode(true) : null, sheetPick = null;
+    if (sheetCols) {
+      var oldBar = sheetCols.querySelector(".ks-mitf-levels"); if (oldBar) oldBar.remove();
+      Array.prototype.forEach.call(sheetCols.querySelectorAll("[id]"), function (x) { x.removeAttribute("id"); });
+      sh.querySelector(".ks-mitf-panel").appendChild(sheetCols); sheetPick = tabs(sheetCols, "ks-mitf-b", function (i) { remember(i); });
+      sheetCols.addEventListener("click", function (e) {
+        var a = e.target.closest("a[href^='#']"); if (!a) return; e.preventDefault();
+        var el = byId[a.getAttribute("href").slice(1)]; closeSheet(); go(el); track("select_content", { content_type: "mitf_nav", item_id: el ? el.id : "" });
+      });
+    }
+    var hostEl = root.closest(".sqs-block") ? document.body : root; document.body.appendChild(bb); document.body.appendChild(sh); void hostEl;
+    var opener = bb.querySelector(".ks-mitf-open"), now = null;
+    function openSheet(kb) {
+      if (now && sheetPick) { var li = cols.map(function (c) { return c.getAttribute("data-level"); }).indexOf(now.getAttribute("data-level")); if (li >= 0) sheetPick(li); }
+      Array.prototype.forEach.call(sh.querySelectorAll("a[data-id]"), function (a) { if (now && a.getAttribute("data-id") === now.id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+      sh.hidden = false; document.documentElement.classList.add("ks-mitf-lock"); opener.setAttribute("aria-expanded", "true");
+      var c = sh.querySelector("[aria-current]") || sh.querySelector("[aria-selected=true]");
+      if (kb && c) c.focus(); else { sh.querySelector(".ks-mitf-panel").focus({ preventScroll: true }); if (c) c.scrollIntoView({ block: "nearest" }); }
+    }
+    function closeSheet() { if (sh.hidden) return; sh.hidden = true; document.documentElement.classList.remove("ks-mitf-lock"); opener.setAttribute("aria-expanded", "false"); }
+    opener.addEventListener("click", function (e) { openSheet(e.detail === 0); track("select_content", { content_type: "mitf_sheet", item_id: now ? now.id : "" }); });
+    sh.querySelector(".ks-mitf-close").addEventListener("click", function () { closeSheet(); opener.focus(); });
+    sh.querySelector(".ks-mitf-scrim").addEventListener("click", function () { closeSheet(); opener.focus(); });
+    trapFocus(sh);
+    Array.prototype.forEach.call(bb.querySelectorAll(".ks-mitf-step"), function (s) {
+      s.addEventListener("click", function () { var i = now ? moves.indexOf(now) + +s.getAttribute("data-d") : 0; if (i >= 0 && i < moves.length) { go(moves[i]); track("select_content", { content_type: "mitf_step", item_id: moves[i].id }); } });
+    });
+    var mq = window.matchMedia("(max-width: 767px)"), tick = false, mainEl = root.querySelector(".ks-mitf-main");
+    function upd() {
+      tick = false;
+      var line = headH() + window.innerHeight * 0.35, found = null;
+      for (var i = 0; i < moves.length; i++) if (moves[i].getBoundingClientRect().top <= line) found = moves[i];
+      if (found !== now) {
+        if (now && railA[now.id]) railA[now.id].removeAttribute("aria-current");
+        now = found;
+        if (now && railA[now.id]) { railA[now.id].setAttribute("aria-current", "location"); }
+        Array.prototype.forEach.call(rail ? rail.querySelectorAll(".ks-mitf-rail-l") : [], function (a) { a.classList.toggle("is-in", !!now && a.getAttribute("href").slice(1) === now.getAttribute("data-level")); });
+        var m = now || moves[0], f = info(m);
+        bb.querySelector(".ks-mitf-where").textContent = f.level + " · " + f.n + " of " + f.of;
+        bb.querySelector(".ks-mitf-cur").textContent = f.name;
+        var ix = moves.indexOf(m); bb.querySelector('[data-d="-1"]').disabled = !now || ix <= 0; bb.querySelector('[data-d="1"]').disabled = ix >= moves.length - 1;
+      }
+      var r = mainEl.getBoundingClientRect(), show = mq.matches && r.top < window.innerHeight * 0.4 && r.bottom > window.innerHeight * 0.6;
+      if (bb.hidden === show) bb.hidden = !show;
+      document.documentElement.classList.toggle("ks-mitf-has-bar", show);
+    }
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener("resize", upd); upd();
+    mitfViewer(root, moves, info);
+  }
+  function trapFocus(box) {
+    box.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var vis = Array.prototype.filter.call(box.querySelectorAll("button:not([disabled]), a[href], [tabindex='0']"), function (x) { return x.offsetParent && x.tabIndex >= 0; });
+      if (!vis.length) return; var first = vis[0], last = vis[vis.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+  function mitfViewer(root, moves, info) {
+    var v = document.createElement("div"); v.className = "ks-mitf-viewer"; v.hidden = true; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true");
+    v.innerHTML = '<div class="ks-mitf-v-top"><p class="ks-mitf-v-where"></p><button type="button" class="ks-mitf-v-close" aria-label="Close">Close ×</button></div>' +
+      '<div class="ks-mitf-v-body"><div class="ks-mitf-v-stage"><img alt=""></div><div class="ks-mitf-v-text"><h2></h2><div class="ks-mitf-v-desc"></div></div></div>' +
+      '<div class="ks-mitf-v-nav"><button type="button" data-d="-1"><span aria-hidden="true">‹</span> <span class="ks-mitf-v-lbl"></span></button><p class="ks-mitf-v-tip">Tap the diagram to zoom</p><button type="button" data-d="1"><span class="ks-mitf-v-lbl"></span> <span aria-hidden="true">›</span></button></div>';
+    document.body.appendChild(v); trapFocus(v);
+    var img = v.querySelector("img"), stage = v.querySelector(".ks-mitf-v-stage"), cur = -1, back = null;
+    function show(i) {
+      cur = i; var m = moves[i], f = info(m), a = m.querySelector(".ks-mitf-zoom");
+      v.classList.remove("is-zoom"); img.src = a.getAttribute("href"); img.alt = m.querySelector("img").alt;
+      img.width = +a.getAttribute("data-w"); img.height = +a.getAttribute("data-h");
+      v.querySelector(".ks-mitf-v-where").textContent = f.level + " · " + f.n + " of " + f.of;
+      v.querySelector("h2").textContent = f.name; v.setAttribute("aria-label", f.name);
+      v.querySelector(".ks-mitf-v-desc").innerHTML = m.querySelector(".ks-mitf-desc").innerHTML;
+      var p = v.querySelector('[data-d="-1"]'), n = v.querySelector('[data-d="1"]');
+      p.disabled = i <= 0; n.disabled = i >= moves.length - 1;
+      p.querySelector(".ks-mitf-v-lbl").textContent = i > 0 ? info(moves[i - 1]).name : "";
+      n.querySelector(".ks-mitf-v-lbl").textContent = i < moves.length - 1 ? info(moves[i + 1]).name : "";
+      stage.scrollTop = 0; stage.scrollLeft = 0; v.querySelector(".ks-mitf-v-text").scrollTop = 0;
+      track("select_content", { content_type: "diagram", item_id: m.id });
+    }
+    function open(i, from) { back = from; show(i); v.hidden = false; document.documentElement.classList.add("ks-mitf-lock"); v.querySelector(".ks-mitf-v-close").focus(); }
+    function close() {
+      if (v.hidden) return; v.hidden = true; document.documentElement.classList.remove("ks-mitf-lock");
+      var m = moves[cur]; if (m && !back) back = m.querySelector(".ks-mitf-zoom");
+      if (back && !m.contains(back)) back = m.querySelector(".ks-mitf-zoom");
+      if (m) { var r = m.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight) m.scrollIntoView({ block: "start" }); }
+      if (back) try { back.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+    root.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest(".ks-mitf-zoom"); if (!a) return;
+      e.preventDefault(); open(moves.indexOf(a.closest(".ks-mitf-move")), a);
+    });
+    v.querySelector(".ks-mitf-v-close").addEventListener("click", close);
+    Array.prototype.forEach.call(v.querySelectorAll(".ks-mitf-v-nav button"), function (b) {
+      b.addEventListener("click", function () { var i = cur + +b.getAttribute("data-d"); if (i >= 0 && i < moves.length) show(i); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (v.hidden) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.target.closest && e.target.closest("button") && (e.key === "Enter" || e.key === " ")) return;
+      if (e.key === "ArrowRight" && cur < moves.length - 1) { e.preventDefault(); show(cur + 1); }
+      else if (e.key === "ArrowLeft" && cur > 0) { e.preventDefault(); show(cur - 1); }
+    });
+    img.addEventListener("click", function (e) {
+      var on = !v.classList.contains("is-zoom"), rx = e.offsetX / img.clientWidth, ry = e.offsetY / img.clientHeight;
+      v.classList.toggle("is-zoom", on);
+      if (on) { stage.scrollLeft = rx * img.clientWidth - stage.clientWidth / 2; stage.scrollTop = ry * img.clientHeight - stage.clientHeight / 2; }
+    });
+    /* swipe between moves (not while zoomed) */
+    var sx = null, sy = null;
+    stage.addEventListener("touchstart", function (e) { if (e.touches.length === 1 && !v.classList.contains("is-zoom")) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, { passive: true });
+    stage.addEventListener("touchend", function (e) {
+      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { var i = cur + (dx < 0 ? 1 : -1); if (i >= 0 && i < moves.length) show(i); }
+    }, { passive: true });
+  }
+
   /* ---------------------------------------------------------------- MITF navigator (v2.11)
      Long one-page references of Moves in the Field (22 diagrams, ~21 000 px on a phone). On phones:
      a "choose your test" switcher replaces the long table of contents; a bottom bar shows where you are
