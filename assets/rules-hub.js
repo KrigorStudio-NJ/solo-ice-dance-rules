@@ -1108,7 +1108,150 @@
   }
   try { liteVideos(); } catch (e) { warn(e); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  function siteWide() { try { liteVideos(); } catch (e) { warn(e); } try { bridges(); } catch (e) { warn(e); } }
+  /* ---------------------------------------------------------------- MITF navigator (v2.11)
+     Long one-page references of Moves in the Field (22 diagrams, ~21 000 px on a phone). On phones:
+     a "choose your test" switcher replaces the long table of contents; a bottom bar shows where you are
+     (level · n of N), steps to the previous/next move and opens the full list. Every move heading gets a
+     "Level · n of N" label; anchors land below the fixed mobile header. Built from the page's own anchors
+     (empty <div id="…"> in Code Blocks); anything unexpected → the page is left as is. */
+  var MITF_PAGES = { "/adaptive-skating-moves-in-the-field": { levelRe: /^Adaptive Skating (.+?) Moves in the Field$/, key: "adaptive" } };
+  function mitfNav() {
+    var path = location.pathname.replace(/\/+$/, "") || "/", cfg = MITF_PAGES[path];
+    if (!cfg || document.querySelector(".ks-mitf-nav")) return;
+    var anchors = document.querySelectorAll(".sqs-block-code div[id]"), levels = [], cur = null, all = [];
+    var hs = Array.prototype.slice.call(document.querySelectorAll(".sqs-block-html h3"));
+    for (var i = 0; i < anchors.length; i++) {
+      var a = anchors[i], id = a.id, lm = id.match(cfg.levelRe);
+      if (lm) { cur = { name: lm[1], id: id, el: a, moves: [] }; levels.push(cur); continue; }
+      if (!cur) continue;
+      var h = null; for (var j = 0; j < hs.length; j++) if (hs[j].textContent.replace(/\s+/g, " ").trim() === id) { h = hs[j]; break; }
+      if (!h) continue;
+      var mv = { name: id, id: id, el: a, h: h, level: cur, n: cur.moves.length + 1 };
+      cur.moves.push(mv); all.push(mv);
+    }
+    if (levels.length < 2 || all.length < 4) return;
+    var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+    var bar = document.querySelector(".Mobile-bar--top");
+    function headH() { return bar && getComputedStyle(bar).position === "fixed" ? bar.offsetHeight : 0; }
+    function go(item, how) {
+      var y = item.el.getBoundingClientRect().top + window.pageYOffset - headH() - 10;
+      window.scrollTo({ top: Math.max(0, y), behavior: how || "smooth" });
+      try { history.replaceState(null, "", "#" + encodeURIComponent(item.id)); } catch (e) { /* ignore */ }
+      if (item.h) { item.h.setAttribute("tabindex", "-1"); try { item.h.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+      track("select_content", { content_type: "mitf_nav", item_id: item.id });
+    }
+    var byId = {}; levels.forEach(function (l) { byId[l.id] = l; }); all.forEach(function (m) { byId[m.id] = m; });
+    /* labels above each move heading + anchors that clear the fixed header */
+    all.forEach(function (m) {
+      var k = document.createElement("p"); k.className = "ks-mitf-kicker";
+      k.textContent = m.level.name + " · " + m.n + " of " + m.level.moves.length; m.h.parentNode.insertBefore(k, m.h);
+    });
+    var store = "ks-mitf-" + cfg.key, saved = null; try { saved = localStorage.getItem(store); } catch (e) { /* ignore */ }
+    var sel = 0; levels.forEach(function (l, i) { if (l.name === saved) sel = i; });
+    /* one list component, used on the page and in the sheet */
+    function list(uid) {
+      var w = document.createElement("div"); w.className = "ks-mitf-list";
+      w.innerHTML = '<div class="ks-mitf-levels" role="tablist" aria-label="Test level">' + levels.map(function (l, i) {
+        return '<button type="button" role="tab" id="' + uid + "-t" + i + '" aria-controls="' + uid + "-p" + i + '" aria-selected="' + (i === sel) + '" tabindex="' + (i === sel ? 0 : -1) + '" data-i="' + i + '"><span>' + esc(l.name) + "</span><small>" + l.moves.length + " moves</small></button>";
+      }).join("") + "</div>" + levels.map(function (l, i) {
+        return '<ol class="ks-mitf-moves" role="tabpanel" id="' + uid + "-p" + i + '" aria-labelledby="' + uid + "-t" + i + '"' + (i === sel ? "" : " hidden") + ">" + l.moves.map(function (m) {
+          return '<li><a href="#' + esc(encodeURIComponent(m.id)) + '" data-id="' + esc(m.id) + '"><span class="ks-mitf-n">' + m.n + '</span><span class="ks-mitf-name">' + esc(m.name) + "</span></a></li>";
+        }).join("") + "</ol>";
+      }).join("");
+      var tabs = w.querySelectorAll('[role="tab"]');
+      function pick(i, focus) {
+        for (var t = 0; t < tabs.length; t++) { var on = t === i; tabs[t].setAttribute("aria-selected", on); tabs[t].tabIndex = on ? 0 : -1; w.querySelector("#" + uid + "-p" + t).hidden = !on; }
+        if (focus) tabs[i].focus();
+      }
+      w.addEventListener("click", function (e) {
+        var b = e.target.closest("[role=tab]");
+        if (b) { var i = +b.getAttribute("data-i"); pick(i); sel = i; try { localStorage.setItem(store, levels[i].name); } catch (e2) { /* ignore */ } track("select_content", { content_type: "mitf_level", item_id: levels[i].name }); return; }
+        var a = e.target.closest("a[data-id]"); if (!a) return;
+        e.preventDefault(); closeSheet(); go(byId[a.getAttribute("data-id")]);
+      });
+      w.addEventListener("keydown", function (e) {
+        var b = e.target.closest("[role=tab]"); if (!b) return;
+        var i = +b.getAttribute("data-i"), n = tabs.length;
+        if (e.key === "ArrowRight") i = (i + 1) % n; else if (e.key === "ArrowLeft") i = (i - 1 + n) % n; else if (e.key === "Home") i = 0; else if (e.key === "End") i = n - 1; else return;
+        e.preventDefault(); pick(i, true); sel = i;
+      });
+      w.ksPick = pick;
+      return w;
+    }
+    /* 1. on the page: replaces the 4-column table of contents on phones */
+    var nav = document.createElement("nav"); nav.className = "ks-mitf-nav"; nav.setAttribute("aria-label", "Moves by test level");
+    nav.innerHTML = '<p class="ks-mitf-t">Choose your test</p>'; var pageList = list("ks-mitf-a"); nav.appendChild(pageList);
+    var oldToc = [], blocks = document.querySelectorAll(".sqs-block-html");
+    for (var b = 0; b < blocks.length; b++) {
+      var ls = blocks[b].querySelectorAll("a"), inner = 0;
+      for (var q = 0; q < ls.length; q++) if ((ls[q].getAttribute("href") || "").charAt(0) === "#") inner++;
+      if (ls.length && inner === ls.length) { oldToc.push(blocks[b]); blocks[b].classList.add("ks-mitf-oldtoc"); }
+    }
+    if (!oldToc.length) return;
+    var host = oldToc[0].closest(".sqs-row") || oldToc[0];
+    host.parentNode.insertBefore(nav, host);
+    /* 2. bottom bar + sheet (phones) */
+    var bb = document.createElement("div"); bb.className = "ks-mitf-bar"; bb.hidden = true;
+    bb.innerHTML = '<button type="button" class="ks-mitf-step" data-d="-1" aria-label="Previous move">‹</button>' +
+      '<button type="button" class="ks-mitf-open" aria-haspopup="dialog" aria-expanded="false"><span class="ks-mitf-where"></span><span class="ks-mitf-cur"></span></button>' +
+      '<button type="button" class="ks-mitf-step" data-d="1" aria-label="Next move">›</button>';
+    var sh = document.createElement("div"); sh.className = "ks-mitf-sheet"; sh.hidden = true;
+    sh.innerHTML = '<div class="ks-mitf-scrim"></div><div class="ks-mitf-panel" role="dialog" aria-modal="true" aria-label="All moves"><div class="ks-mitf-panel-h"><p>All moves</p><button type="button" class="ks-mitf-close">Close</button></div></div>';
+    var sheetList = list("ks-mitf-b"); sh.querySelector(".ks-mitf-panel").appendChild(sheetList);
+    document.body.appendChild(bb); document.body.appendChild(sh);
+    var opener = bb.querySelector(".ks-mitf-open"), now = null;
+    function openSheet() {
+      if (now) { var li = levels.indexOf(now.level); sheetList.ksPick(li); }
+      Array.prototype.forEach.call(sheetList.querySelectorAll("a[data-id]"), function (a) { if (now && a.getAttribute("data-id") === now.id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+      sh.hidden = false; document.documentElement.classList.add("ks-mitf-lock"); opener.setAttribute("aria-expanded", "true");
+      var c = sheetList.querySelector("[aria-current]") || sheetList.querySelector("[aria-selected=true]"); if (c) c.focus();
+    }
+    function closeSheet() { if (sh.hidden) return; sh.hidden = true; document.documentElement.classList.remove("ks-mitf-lock"); opener.setAttribute("aria-expanded", "false"); }
+    opener.addEventListener("click", function () { openSheet(); track("select_content", { content_type: "mitf_sheet", item_id: now ? now.id : "" }); });
+    sh.querySelector(".ks-mitf-close").addEventListener("click", function () { closeSheet(); opener.focus(); });
+    sh.querySelector(".ks-mitf-scrim").addEventListener("click", function () { closeSheet(); opener.focus(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sh.hidden) { closeSheet(); opener.focus(); } });
+    sh.addEventListener("keydown", function (e) { /* keep focus inside */
+      if (e.key !== "Tab") return;
+      var f = sh.querySelectorAll("button:not([tabindex='-1']), a:not([hidden])"), vis = Array.prototype.filter.call(f, function (x) { return x.offsetParent; });
+      if (!vis.length) return; var first = vis[0], last = vis[vis.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    Array.prototype.forEach.call(bb.querySelectorAll(".ks-mitf-step"), function (s) {
+      s.addEventListener("click", function () {
+        var d = +s.getAttribute("data-d"), i = now ? all.indexOf(now) + d : 0;
+        if (i >= 0 && i < all.length) go(all[i]);
+      });
+    });
+    var mq = window.matchMedia("(max-width: 767px)"), tick = false, endEl = document.querySelector("footer, .Footer");
+    function upd() {
+      tick = false;
+      if (!mq.matches) { bb.hidden = true; return; }
+      var line = headH() + window.innerHeight * 0.35, found = null;
+      for (var i = 0; i < all.length; i++) if (all[i].el.getBoundingClientRect().top <= line) found = all[i];
+      var navBottom = nav.getBoundingClientRect().bottom, end = endEl ? endEl.getBoundingClientRect().top < window.innerHeight * 0.6 : false;
+      var show = navBottom < 0 && !end;
+      if (bb.hidden === show) bb.hidden = !show;
+      document.documentElement.classList.toggle("ks-mitf-has-bar", show);
+      if (found !== now) {
+        now = found || all[0];
+        bb.querySelector(".ks-mitf-where").textContent = now.level.name + " · " + now.n + " of " + now.level.moves.length;
+        bb.querySelector(".ks-mitf-cur").textContent = now.name;
+        var ix = all.indexOf(now); bb.querySelector('[data-d="-1"]').disabled = ix <= 0; bb.querySelector('[data-d="1"]').disabled = ix >= all.length - 1;
+      }
+    }
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener("resize", upd); upd();
+    /* a shared link with #anchor: land below the fixed header */
+    if (location.hash) { var t0 = null; try { t0 = byId[decodeURIComponent(location.hash.slice(1))]; } catch (e) { /* ignore */ } if (t0) setTimeout(function () { go(t0, "auto"); }, 400); }
+    /* the old desktop table of contents also lands below the header */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest(".ks-mitf-oldtoc a[href^='#']"); if (!a) return;
+      var t = null; try { t = byId[decodeURIComponent(a.getAttribute("href").slice(1))]; } catch (e2) { /* ignore */ }
+      if (t) { e.preventDefault(); go(t); }
+    });
+  }
+  function siteWide() { try { liteVideos(); } catch (e) { warn(e); } try { bridges(); } catch (e) { warn(e); } try { mitfNav(); } catch (e) { warn(e); } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", siteWide); else siteWide();
   /* Squarespace 7.0 templates with Ajax page loading */
   window.addEventListener("mercury:load", init);
