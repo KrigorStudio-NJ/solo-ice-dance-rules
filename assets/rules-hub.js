@@ -1029,7 +1029,86 @@
     if (q0 && !box.hasAttribute("data-ks-compact")) { input.value = q0; onInput(); }
   }
 
+
+  /* ---------------------------------------------------------------- site-wide (v2.10, audit #3)
+     1. Lite YouTube: Squarespace 7.0 Video blocks keep the player in data-html and insert every iframe on load
+        (23 players = ~460 requests on /pattern-dance-descriptions-charts). Before Squarespace runs, each YouTube
+        block becomes a thumbnail button; the player loads on click. Anything unexpected → the block is left as is.
+     2. Bridges: a short "which page do you need" box on older Resources pages and on the three pattern-dance pages,
+        linking them to the 2026/27 rules hubs and tools. Content lives in BRIDGES below. */
+  function liteVideos() {
+    var ws = document.querySelectorAll(".sqs-video-wrapper[data-html]:not([data-ks-lite])");
+    for (var i = 0; i < ws.length; i++) {
+      try {
+        var w = ws[i], html = w.getAttribute("data-html") || "", dec = html;
+        try { dec = decodeURIComponent(html); } catch (e0) { /* keep raw */ }
+        var m = dec.match(/(?:youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=)|youtu\.be\/)([\w-]{11})/);
+        if (!m) continue;
+        var id = m[1], tm = html.match(/title="([^"]*)"/), title = tm ? tm[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"') : "";
+        if (!title || /embedly|youtube embed/i.test(title)) { var cap = w.closest(".sqs-block") && w.closest(".sqs-block").querySelector(".video-caption, .sqs-video-caption, p"); title = cap ? cap.textContent.trim().slice(0, 120) : "video"; }
+        w.setAttribute("data-ks-lite", "1"); w.setAttribute("data-ks-html", html); w.removeAttribute("data-html");
+        var b = document.createElement("button"); b.type = "button"; b.className = "ks-lite-yt"; b.setAttribute("aria-label", "Play video: " + title);
+        b.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="ks-lite-yt-play" aria-hidden="true"></span>';
+        b.addEventListener("click", (function (vid, btn, t) { return function () {
+          var f = document.createElement("iframe");
+          f.src = "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0"; f.title = t;
+          f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"; f.allowFullscreen = true; f.className = "ks-lite-yt-frame";
+          btn.replaceWith(f); f.focus(); track("select_content", { content_type: "video", item_id: vid });
+        }; })(id, b, title));
+        w.innerHTML = ""; w.appendChild(b);
+      } catch (e) { warn(e); }
+    }
+  }
+
+  var PD_FORK = [
+    ["test", "USFS tests", "Preparing for a USFS pattern dance test (Preliminary–Gold): descriptions and charts by test.", "/pattern-dance-descriptions-charts"],
+    ["usfs", "USFS 2027 Series", "Competing in the 2027 Solo Dance Series: tempo, sequence time, Key Points and steps for every level — all 29 dances.", "/usfs-solo-dance/pattern-dances"],
+    ["isu", "ISU 2026/27", "Competing internationally: ISU solo pattern dance elements and diagrams.", "/solo-ice-dance-rules/pattern-dance-diagrams"]];
+  var TOOLS = [["Music tempo calculator", "/usfs-solo-dance/music-calculator"], ["Test Session Finder", "https://finder.krigorstudio.com/"]];
+  var RULES = [
+    ["isu", "ISU 2026/27", "International Solo Ice Dance rules: requirements, levels, GOE, by category.", "/solo-ice-dance-rules"],
+    ["usfs", "USFS 2027 Series", "U.S. Figure Skating Solo Dance Series 2027: levels, pattern dances, deductions.", "/usfs-solo-dance"],
+    ["isu", "ISU Ice Dance Handbooks", "Officials’ handbooks 2026/27: GOE, components, calling, deductions.", "/ice-dance-handbooks"]];
+  var BRIDGES = {
+    "/pattern-dance-descriptions-charts": { t: "Which pattern dance page do you need?", rows: PD_FORK, tools: TOOLS.slice(0, 1) },
+    "/usfs-solo-dance/pattern-dances": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
+    "/solo-ice-dance-rules/pattern-dance-diagrams": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
+    "/solo-ice-dance-rules/pattern-dance-elements": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
+    "/timing-chart-for-skaters-choice": { t: "Check your Skater’s Choice music", rows: [
+      ["usfs", "Calculator", "Enter the BPM, tap the beat or time one sequence — see at once whether it fits the 2027 rules for your dance.", "/usfs-solo-dance/music-calculator"],
+      ["usfs", "2027 timing chart", "The Series 2027 chart (v2.0) with our notes on the Handbook’s inconsistencies.", "/usfs-solo-dance/pattern-dances#pd-timing"]] },
+    "/moves-in-the-field-diagrams": { t: "Testing or competing this season?", rows: [
+      ["test", "Test sessions", "Find a USFS test session near you — virtual and in person.", "https://finder.krigorstudio.com/"]].concat(RULES.slice(0, 2)) },
+    "/adaptive-skating-moves-in-the-field": { t: "Testing or competing this season?", rows: [
+      ["test", "Test sessions", "Find a USFS test session near you — virtual and in person.", "https://finder.krigorstudio.com/"]].concat(RULES.slice(0, 2)) },
+    "/introduction-to-figure-skating": { t: "Rules and tools for the 2026/27 season", rows: RULES, tools: TOOLS, after: 1 }
+  };
+  function bridges() {
+    var path = location.pathname.replace(/\/+$/, "") || "/", cfg = BRIDGES[path];
+    if (!cfg || document.querySelector(".ks-bridge")) return;
+    var box = document.createElement("aside"); box.className = "ks-bridge"; box.setAttribute("aria-label", cfg.t);
+    var LBL = { test: "ks-bridge-tag--test", usfs: "ks-bridge-tag--usfs", isu: "ks-bridge-tag--isu" };
+    box.innerHTML = '<p class="ks-bridge-t">' + cfg.t + "</p><ul>" + cfg.rows.map(function (r) {
+      var here = r[3] === path, ext = /^https?:/.test(r[3]);
+      return '<li' + (here ? ' class="is-here"' : "") + '><span class="ks-bridge-tag ' + LBL[r[0]] + '">' + r[1] + "</span> " +
+        (here ? "<span>" + r[2] + ' <b class="ks-bridge-here">You are here</b></span>' : '<a href="' + r[3] + '"' + (ext ? ' rel="noopener"' : "") + ">" + r[2] + "</a>") + "</li>";
+    }).join("") + "</ul>" + (cfg.tools ? '<p class="ks-bridge-tools">' + cfg.tools.map(function (t) { return '<a href="' + t[1] + '">' + t[0] + " →</a>"; }).join(" ") + "</p>" : "");
+    box.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (a) track("select_content", { content_type: "bridge", item_id: path + " > " + a.getAttribute("href") }); });
+    if (cfg.hub) {
+      var art = document.querySelector("[data-rules-hub] .ks-rules-content"); if (!art) return;
+      box.classList.add("ks-bridge--hub"); art.insertBefore(box, art.firstChild); return;
+    }
+    var blocks = document.querySelectorAll(".Main-content .sqs-layout > .sqs-row .sqs-block, #content .sqs-layout .sqs-block");
+    if (!blocks.length) return;
+    /* under the page title: after the first block (intro poster), or after the block with the H1 if it is near the top */
+    var ref = cfg.after ? blocks[0] : null;
+    for (var i = 0; !ref && i < Math.min(3, blocks.length); i++) if (blocks[i].querySelector("h1")) ref = blocks[i];
+    if (ref) ref.parentNode.insertBefore(box, ref.nextSibling); else blocks[0].parentNode.insertBefore(box, blocks[0]);
+  }
+  try { liteVideos(); } catch (e) { warn(e); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  function siteWide() { try { liteVideos(); } catch (e) { warn(e); } try { bridges(); } catch (e) { warn(e); } }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", siteWide); else siteWide();
   /* Squarespace 7.0 templates with Ajax page loading */
   window.addEventListener("mercury:load", init);
 })();

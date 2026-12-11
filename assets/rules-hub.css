@@ -528,3 +528,29 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
   .ks-rules-hub tr, .ks-rules-hub .ks-note, .ks-rules-hub .ks-rules-li, .ks-rules-hub .ks-rules-kv > div, .ks-rules-hub .ks-faq-item { break-inside: avoid; page-break-inside: avoid; }
   .ks-rules-hub h2, .ks-rules-hub h3 { break-after: avoid; page-break-after: avoid; }
 }
+
+/* v2.10 (audit #3): site-wide — lite YouTube facade and "which page do you need" bridges (outside .ks-rules-hub too) */
+.ks-lite-yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+.ks-lite-yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .92; transition: opacity .2s; }
+.ks-lite-yt:hover img, .ks-lite-yt:focus-visible img { opacity: 1; }
+.ks-lite-yt:focus-visible { outline: 3px solid #23B3AC; outline-offset: 2px; }
+.ks-lite-yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 12px; background: rgba(18,18,18,.82); }
+.ks-lite-yt-play::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+.ks-lite-yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.sqs-video-wrapper[data-ks-lite] { padding-bottom: 0 !important; height: auto !important; }
+.ks-bridge { margin: 0 0 28px; padding: 16px 18px 14px; border: 1px solid #d9e2e4; border-left: 4px solid #121212; border-radius: 8px; background: #fff; font-size: 15px; line-height: 1.45; color: #121212; }
+.ks-bridge-t { margin: 0 0 10px !important; font-weight: 700; font-size: 16px; letter-spacing: 0; text-transform: none; }
+.ks-bridge ul { list-style: none; margin: 0; padding: 0; }
+.ks-bridge li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid #eef2f3; margin: 0; }
+.ks-bridge li:first-child { border-top: 0; }
+.ks-bridge li::before { display: none; content: none; }
+.ks-bridge a { color: #0F6E6A; text-decoration: underline; text-underline-offset: 2px; }
+.ks-bridge a:hover { color: #121212; }
+.ks-bridge-tag { display: inline-block; justify-self: start; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; color: #fff; background: #555; white-space: nowrap; }
+.ks-bridge-tag--isu { background: #0F6E6A; } .ks-bridge-tag--usfs { background: #1F3A93; } .ks-bridge-tag--test { background: #6b4e16; }
+.ks-bridge li.is-here { color: #444; }
+.ks-bridge-here { font-size: 12px; font-weight: 600; color: #121212; background: #eef2f3; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.ks-bridge-tools { margin: 10px 0 0 !important; display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; }
+.ks-bridge--hub { margin-top: 4px; }
+@media (max-width: 600px) { .ks-bridge li { grid-template-columns: minmax(0, 1fr); } }
+@media print { .ks-bridge, .ks-lite-yt-play { display: none !important; } }
