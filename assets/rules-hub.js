@@ -1081,7 +1081,7 @@
       ["test", "Test sessions", "Find a USFS test session near you — virtual and in person.", "https://finder.krigorstudio.com/"]].concat(RULES.slice(0, 2)) },
     "/adaptive-skating-moves-in-the-field": { t: "Testing or competing this season?", rows: [
       ["test", "Test sessions", "Find a USFS test session near you — virtual and in person.", "https://finder.krigorstudio.com/"]].concat(RULES.slice(0, 2)) },
-    "/introduction-to-figure-skating": { t: "Rules and tools for the 2026/27 season", rows: RULES, tools: TOOLS, after: 1 }
+    "/introduction-to-figure-skating": { t: "Rules and tools for the 2026/27 season", rows: RULES, tools: TOOLS, after: ".image-title" }
   };
   function bridges() {
     var path = location.pathname.replace(/\/+$/, "") || "/", cfg = BRIDGES[path];
@@ -1101,7 +1101,8 @@
     var blocks = document.querySelectorAll(".Main-content .sqs-layout > .sqs-row .sqs-block, #content .sqs-layout .sqs-block");
     if (!blocks.length) return;
     /* under the page title: after the first block (intro poster), or after the block with the H1 if it is near the top */
-    var ref = cfg.after ? blocks[0] : null;
+    var ref = null;
+    if (cfg.after) { var an = document.querySelector(cfg.after); ref = an && an.closest(".sqs-block"); if (!ref) return; }
     for (var i = 0; !ref && i < Math.min(3, blocks.length); i++) if (blocks[i].querySelector("h1")) ref = blocks[i];
     if (ref) ref.parentNode.insertBefore(box, ref.nextSibling); else blocks[0].parentNode.insertBefore(box, blocks[0]);
   }
