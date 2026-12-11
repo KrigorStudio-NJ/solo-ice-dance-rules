@@ -778,3 +778,6 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .Main-content:has([data-rules-hub]){padding-top:24px!important}
 .sqs-layout:has([data-rules-hub]) .sqs-block-markdown:not(:has(a,img,h1,h2,h3,li,strong,em,code,table)){display:none}
 @media print{.ks-rules-hub .ks-headmeta-tools{display:none}}
+/* Futura PT kit has no Cyrillic at weight 600 → the Russian buttons fell back to a serif face */
+.ks-rules-hub .ks-i18n-switch button{font-weight:400}
+.ks-rules-hub .ks-i18n-switch button[aria-pressed="true"]{font-weight:700}
