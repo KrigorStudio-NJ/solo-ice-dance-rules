@@ -781,3 +781,45 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 /* Futura PT kit has no Cyrillic at weight 600 → the Russian buttons fell back to a serif face */
 .ks-rules-hub .ks-i18n-switch button{font-weight:400}
 .ks-rules-hub .ks-i18n-switch button[aria-pressed="true"]{font-weight:700}
+/* ---- Skating Skills pages (v2.14): tracks, test facts, focus, no-diagram moves, guide sections */
+.ks-mitf .ks-mitf-formerly{display:block;font-size:.55em;font-weight:400;color:var(--ks-rules-muted);letter-spacing:0;margin-top:4px}
+.ks-mitf .ks-mitf-source{max-width:70ch;margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--ks-rules-text)}
+.ks-mitf .ks-mitf-track-t{margin:18px 0 8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ks-rules-muted)}
+.ks-mitf .ks-mitf-overview-t + .ks-mitf-track-t{margin-top:0}
+.ks-mitf .ks-mitf-track-h{margin:32px 0 0;padding:0;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ks-rules-muted);border:0}
+.ks-mitf .ks-mitf-also{margin:4px 0 0;font-size:15px;color:var(--ks-rules-muted)}
+.ks-mitf .ks-mitf-facts{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:14px 0 0;padding:0;border-top:1px solid var(--ks-rules-border)}
+.ks-mitf .ks-mitf-facts > div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 16px;padding:9px 0;border-bottom:1px solid #eef2f3}
+.ks-mitf .ks-mitf-facts dt{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ks-rules-muted);padding-top:3px}
+.ks-mitf .ks-mitf-facts dd{margin:0;font-size:16px;line-height:1.5;max-width:64ch}
+.ks-mitf .ks-mitf-expect{max-width:68ch;margin:12px 0 4px;font-size:16px;line-height:1.55;color:var(--ks-rules-text)}
+.ks-mitf .ks-mitf-el{font-size:15px;color:var(--ks-rules-muted)}
+.ks-mitf .ks-mitf-focus{margin:4px 0 8px!important;padding:8px 12px;border-left:3px solid #0F6E6A;background:var(--ks-rules-ice-2);border-radius:0 6px 6px 0;font-size:16px}
+.ks-mitf .ks-mitf-src{margin:6px 0 0!important;font-size:14px;color:var(--ks-rules-muted)}
+.ks-mitf .ks-mitf-nofig{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1.93;max-width:300px;border:2px dashed var(--ks-rules-border);border-radius:22px;background:#fafbfb;padding:16px;text-align:center}
+.ks-mitf .ks-mitf-nofig p{margin:0;font-size:15px;color:var(--ks-rules-muted)}
+.ks-mitf .ks-mitf-guide{margin:40px 0 0;padding-top:24px;border-top:2px solid var(--ks-rules-navy);max-width:76ch}
+.ks-mitf .ks-mitf-guide h2{margin:0 0 12px;font-size:clamp(24px,2.4vw,28px);line-height:1.2}
+.ks-mitf .ks-mitf-guide h3{margin:24px 0 8px;font-size:20px}
+.ks-mitf .ks-mitf-guide li{margin:0 0 10px;line-height:1.6}
+.ks-mitf .ks-mitf-note{color:var(--ks-rules-muted);font-size:15px}
+.ks-mitf .ks-mitf-faq details{border-bottom:1px solid var(--ks-rules-border);padding:2px 0}
+.ks-mitf .ks-mitf-faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;padding:10px 28px 10px 0;position:relative;list-style:none}
+.ks-mitf .ks-mitf-faq summary::-webkit-details-marker{display:none}
+.ks-mitf .ks-mitf-faq summary::after{content:"+";position:absolute;right:4px;font-weight:400;font-size:20px;color:var(--ks-rules-muted)}
+.ks-mitf .ks-mitf-faq details[open] summary::after{content:"–"}
+.ks-mitf .ks-mitf-faq details p{margin:0 0 14px}
+/* rail: level names always, moves only for the level you are in */
+.ks-mitf .ks-mitf-rail-track{margin:14px 0 6px!important;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ks-rules-muted)}
+.ks-mitf .ks-mitf-rail-track:first-child{margin-top:0!important}
+.ks-mitf .ks-mitf-rail > ol > li{margin:0 0 4px}
+.ks-mitf .ks-mitf-rail > ol > li:not(.is-in) > ol{display:none}
+.ks-mitf .ks-mitf-rail-l{padding:3px 0}
+.ks-mitf-sheet .ks-mitf-sheet-track{margin:14px 0 6px!important;font-size:12px!important;font-weight:700!important;letter-spacing:.1em;text-transform:uppercase;color:#5C6366!important}
+@media (max-width:767px){
+  .ks-mitf .ks-mitf-facts > div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ks-mitf .ks-mitf-nofig{order:3;margin:0 auto 16px;width:100%;aspect-ratio:auto;min-height:120px}
+  .ks-mitf .ks-mitf-track-t{margin-top:20px}
+  .ks-mitf .ks-mitf-overview.ks-js .ks-mitf-levels{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media print{.ks-mitf .ks-mitf-rail > ol > li > ol{display:block!important}}

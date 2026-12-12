@@ -1180,33 +1180,37 @@
       var t0 = byId[dec] || old[dec];
       if (t0) setTimeout(function () { go(t0, "auto", !old[dec]); if (old[dec]) try { history.replaceState(null, "", "#" + t0.id); } catch (e) { /* ignore */ } }, 300);
     }
-    /* overview → tabs on phones (all four lists stay in the HTML) */
-    var ov = root.querySelector(".ks-mitf-overview"), cols = ov ? Array.prototype.slice.call(ov.querySelectorAll(".ks-mitf-col")) : [];
-    var store = "ks-mitf-adaptive", sel = 0, saved = null; try { saved = localStorage.getItem(store); } catch (e) { /* ignore */ }
-    cols.forEach(function (c, i) { if (c.getAttribute("data-level") === saved) sel = i; });
+    /* overview → level tabs on phones, one tab row per track (.ks-mitf-cols); all lists stay in the HTML */
+    var ov = root.querySelector(".ks-mitf-overview");
+    var store = "ks-mitf-" + (root.getAttribute("data-page") || "mitf"), saved = null; try { saved = localStorage.getItem(store); } catch (e) { /* ignore */ }
+    if (root.getAttribute("data-page") === "mitf-adaptive") try { saved = saved || localStorage.getItem("ks-mitf-adaptive"); } catch (e) { /* ignore */ }
     function tabs(host, uid, onPick) {
-      var bar = document.createElement("div"); bar.className = "ks-mitf-levels"; bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Test level");
-      bar.innerHTML = cols.map(function (c, i) {
-        var nm = lvName[c.getAttribute("data-level")], cnt = c.querySelectorAll("li").length;
+      var cs = Array.prototype.slice.call(host.querySelectorAll(".ks-mitf-col")), sel = 0;
+      cs.forEach(function (c, i) { if (c.getAttribute("data-level") === saved) sel = i; });
+      var bar = document.createElement("div"); bar.className = "ks-mitf-levels"; bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", host.getAttribute("data-track-label") || "Test level");
+      bar.innerHTML = cs.map(function (c, i) {
+        var nm = c.getAttribute("data-short") || lvName[c.getAttribute("data-level")], cnt = c.querySelectorAll("li").length;
         return '<button type="button" role="tab" id="' + uid + "-t" + i + '" data-i="' + i + '"><span>' + nm + "</span><small>" + cnt + " moves</small></button>";
       }).join("");
       host.insertBefore(bar, host.firstChild);
-      var bs = bar.querySelectorAll("button"), panes = host.querySelectorAll(".ks-mitf-col");
+      var bs = bar.querySelectorAll("button");
       function pick(i, focus) {
-        for (var t = 0; t < bs.length; t++) { var on = t === i; bs[t].setAttribute("aria-selected", on); bs[t].tabIndex = on ? 0 : -1; panes[t].classList.toggle("is-on", on); }
+        for (var t = 0; t < bs.length; t++) { var on = t === i; bs[t].setAttribute("aria-selected", on); bs[t].tabIndex = on ? 0 : -1; cs[t].classList.toggle("is-on", on); }
         if (focus) bs[i].focus();
       }
-      for (var p = 0; p < panes.length; p++) { panes[p].setAttribute("role", "tabpanel"); panes[p].setAttribute("aria-labelledby", uid + "-t" + p); }
-      bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var i = +b.getAttribute("data-i"); pick(i); onPick(i); });
+      cs.forEach(function (c, p) { c.setAttribute("role", "tabpanel"); c.setAttribute("aria-labelledby", uid + "-t" + p); });
+      bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var i = +b.getAttribute("data-i"); pick(i); onPick(cs[i].getAttribute("data-level")); });
       bar.addEventListener("keydown", function (e) {
         var b = e.target.closest("button"); if (!b) return; var i = +b.getAttribute("data-i"), n = bs.length;
         if (e.key === "ArrowRight") i = (i + 1) % n; else if (e.key === "ArrowLeft") i = (i - 1 + n) % n; else if (e.key === "Home") i = 0; else if (e.key === "End") i = n - 1; else return;
-        e.preventDefault(); pick(i, true); onPick(i);
+        e.preventDefault(); pick(i, true); onPick(cs[i].getAttribute("data-level"));
       });
-      pick(sel); return pick;
+      pick(sel);
+      return { has: function (lv) { return cs.some(function (c) { return c.getAttribute("data-level") === lv; }); },
+               pickLevel: function (lv) { cs.forEach(function (c, i) { if (c.getAttribute("data-level") === lv) pick(i); }); } };
     }
-    function remember(i) { sel = i; try { localStorage.setItem(store, cols[i].getAttribute("data-level")); } catch (e) { /* ignore */ } track("select_content", { content_type: "mitf_level", item_id: cols[i].getAttribute("data-level") }); }
-    if (ov) { ov.classList.add("ks-js"); tabs(ov.querySelector(".ks-mitf-cols"), "ks-mitf-a", remember); }
+    function remember(lv) { saved = lv; try { localStorage.setItem(store, lv); } catch (e) { /* ignore */ } track("select_content", { content_type: "mitf_level", item_id: lv }); }
+    if (ov) { ov.classList.add("ks-js"); Array.prototype.forEach.call(ov.querySelectorAll(".ks-mitf-cols"), function (g, gi) { tabs(g, "ks-mitf-a" + gi, remember); }); }
     /* rail: current move (desktop) */
     var rail = root.querySelector(".ks-mitf-rail"), railA = {};
     if (rail) Array.prototype.forEach.call(rail.querySelectorAll("a"), function (a) { railA[a.getAttribute("href").slice(1)] = a; });
@@ -1215,20 +1219,22 @@
     bb.innerHTML = '<button type="button" class="ks-mitf-step" data-d="-1" aria-label="Previous move">‹</button><button type="button" class="ks-mitf-open" aria-haspopup="dialog" aria-expanded="false"><span class="ks-mitf-where"></span><span class="ks-mitf-cur"></span></button><button type="button" class="ks-mitf-step" data-d="1" aria-label="Next move">›</button>';
     var sh = document.createElement("div"); sh.className = "ks-mitf-sheet"; sh.hidden = true;
     sh.innerHTML = '<div class="ks-mitf-scrim"></div><div class="ks-mitf-panel" role="dialog" aria-modal="true" aria-label="All moves" tabindex="-1"><div class="ks-mitf-panel-h"><p>All moves</p><button type="button" class="ks-mitf-close">Close</button></div></div>';
-    var sheetCols = ov ? ov.querySelector(".ks-mitf-cols").cloneNode(true) : null, sheetPick = null;
-    if (sheetCols) {
-      var oldBar = sheetCols.querySelector(".ks-mitf-levels"); if (oldBar) oldBar.remove();
-      Array.prototype.forEach.call(sheetCols.querySelectorAll("[id]"), function (x) { x.removeAttribute("id"); });
-      sh.querySelector(".ks-mitf-panel").appendChild(sheetCols); sheetPick = tabs(sheetCols, "ks-mitf-b", function (i) { remember(i); });
-      sheetCols.addEventListener("click", function (e) {
+    var sheetPickers = [];
+    if (ov) Array.prototype.forEach.call(ov.querySelectorAll(".ks-mitf-cols"), function (g, gi) {
+      var c = g.cloneNode(true), oldBar = c.querySelector(".ks-mitf-levels"); if (oldBar) oldBar.remove();
+      Array.prototype.forEach.call(c.querySelectorAll("[id]"), function (x) { x.removeAttribute("id"); });
+      var lbl = g.getAttribute("data-track-label");
+      if (lbl && ov.querySelectorAll(".ks-mitf-cols").length > 1) { var h = document.createElement("p"); h.className = "ks-mitf-sheet-track"; h.textContent = lbl; sh.querySelector(".ks-mitf-panel").appendChild(h); }
+      sh.querySelector(".ks-mitf-panel").appendChild(c); sheetPickers.push(tabs(c, "ks-mitf-b" + gi, remember));
+      c.addEventListener("click", function (e) {
         var a = e.target.closest("a[href^='#']"); if (!a) return; e.preventDefault();
         var el = byId[a.getAttribute("href").slice(1)]; closeSheet(); go(el); track("select_content", { content_type: "mitf_nav", item_id: el ? el.id : "" });
       });
-    }
+    });
     var hostEl = root.closest(".sqs-block") ? document.body : root; document.body.appendChild(bb); document.body.appendChild(sh); void hostEl;
     var opener = bb.querySelector(".ks-mitf-open"), now = null;
     function openSheet(kb) {
-      if (now && sheetPick) { var li = cols.map(function (c) { return c.getAttribute("data-level"); }).indexOf(now.getAttribute("data-level")); if (li >= 0) sheetPick(li); }
+      if (now) { var lv = now.getAttribute("data-level"); sheetPickers.forEach(function (sp) { if (sp.has(lv)) sp.pickLevel(lv); }); }
       Array.prototype.forEach.call(sh.querySelectorAll("a[data-id]"), function (a) { if (now && a.getAttribute("data-id") === now.id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
       sh.hidden = false; document.documentElement.classList.add("ks-mitf-lock"); opener.setAttribute("aria-expanded", "true");
       var c = sh.querySelector("[aria-current]") || sh.querySelector("[aria-selected=true]");
@@ -1251,7 +1257,7 @@
         if (now && railA[now.id]) railA[now.id].removeAttribute("aria-current");
         now = found;
         if (now && railA[now.id]) { railA[now.id].setAttribute("aria-current", "location"); }
-        Array.prototype.forEach.call(rail ? rail.querySelectorAll(".ks-mitf-rail-l") : [], function (a) { a.classList.toggle("is-in", !!now && a.getAttribute("href").slice(1) === now.getAttribute("data-level")); });
+        Array.prototype.forEach.call(rail ? rail.querySelectorAll(".ks-mitf-rail-l") : [], function (a) { var on = !!now && a.getAttribute("href").slice(1) === now.getAttribute("data-level"); a.classList.toggle("is-in", on); a.parentNode.classList.toggle("is-in", on); });
         var m = now || moves[0], f = info(m);
         bb.querySelector(".ks-mitf-where").textContent = f.level + " · " + f.n + " of " + f.of;
         bb.querySelector(".ks-mitf-cur").textContent = f.name;
@@ -1263,7 +1269,7 @@
     }
     window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     window.addEventListener("resize", upd); upd();
-    mitfViewer(root, moves, info);
+    mitfViewer(root, moves.filter(function (m) { return m.querySelector(".ks-mitf-zoom"); }), info);
   }
   function trapFocus(box) {
     box.addEventListener("keydown", function (e) {
