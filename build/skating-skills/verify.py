@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the built Skating Skills pages against the rulebook PDF itself (not against our extraction).
 
-Usage: python3 verify.py <rulebook.pdf> [season]
+Usage: python3 verify.py <rulebook.pdf | rulebook.txt> [season]
 1. Every rule text published on the pages (move descriptions, focus, test expectations, elements as listed for the test,
    prerequisites, pass/honors/distinction totals, test times) must occur in the rulebook text, word for word
    (whitespace and line-break hyphenation normalised).
@@ -15,7 +15,9 @@ from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 pdf = sys.argv[1]; season = sys.argv[2] if len(sys.argv) > 2 else "2026-27"
-raw = subprocess.run(["pdftotext", pdf, "-"], capture_output=True, text=True).stdout.replace("\f", "\n")
+# a .txt argument is a text extraction made elsewhere (e.g. on the VPS monitor, where pdftotext is not installed)
+raw = (open(pdf, encoding="utf-8").read() if pdf.endswith(".txt") else
+       subprocess.run(["pdftotext", pdf, "-"], capture_output=True, text=True).stdout).replace("\f", "\n")
 # the flipbook export carries overlay tokens ("x: 0.3914", "y: 7.125") inside page text; a footnote digit can glue to a word ("Power1and")
 raw = re.sub(r"\n\s*[xy]: [\d.]+\s*\n", "\n", raw)
 raw = re.sub(r"([a-z])\d(and)\b", r"\1 \2", raw)
