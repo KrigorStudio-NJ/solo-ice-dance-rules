@@ -50,6 +50,9 @@ def page_rows():
     for m in re.finditer(r'<tr id="sc-[^"]+" data-name="([^"]+)"[^>]*>(.*?)</tr>', s):
         cells = re.findall(r"<td\b[^>]*>(.*?)</td>", m.group(2))
         txt = html.unescape(" ".join(re.sub(r"<[^>]+>", " ", c) for c in cells))
+        # data-* attributes feed sorting and the CSV download: they must hold the same verified values
+        attrs = dict(re.findall(r'data-(seq|bpm|beats|measures|min|max-seq|max)="([^"]*)"', m.group(0)[:m.group(0).find(">") + 1]))
+        txt += " " + " ".join(attrs.values())
         out[html.unescape(m.group(1)).upper()] = re.findall(r"\d+:\d\d(?:\.\d)?|\d+", txt)
     return out
 
