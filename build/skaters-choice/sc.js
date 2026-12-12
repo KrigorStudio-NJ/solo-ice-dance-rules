@@ -108,21 +108,25 @@
     $$(".sc-chip").forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-type") === "all")); }); update();
   });
 
-  /* ---------- CSV of the visible rows: the same text as the verified table */
+  /* ---------- CSV of the visible rows: the same text as the verified table.
+     Same columns as the Excel file; one column per number of sequences keeps columns narrow, and the source and
+     version go into the file name instead of a long text row. A CSV has no page setup — the Excel file prints on one page. */
   $("#sc-csv").addEventListener("click", function () {
-    var head = ["Dance", "Sequences", "Beats per sequence", "Tempo (BPM)", "Measures per sequence", "Minimum sequence time", "Maximum sequence time", "Maximum overall time"];
-    var q = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+    var head = ["Dance", "Sequences", "Beats per sequence", "Tempo (BPM)", "Measures per sequence", "Min. sequence time", "Max. sequence time", "Max. overall 4 seq.", "Max. overall 3 seq.", "Max. overall 2 seq.", "Max. overall 1 seq."];
+    var q = function (v) { return /[",;\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v); };
     var lines = [head.map(q).join(",")];
     rows.filter(function (r) { return !r.hidden; }).forEach(function (r) {
-      var over = $$(".sc-ov dd", r).map(function (dd, i) { var dt = $$(".sc-ov dt", r)[i]; return (dt ? r.getAttribute("data-seq").split(" ")[i] + " seq: " : "") + dd.textContent.trim(); }).join("; ");
-      lines.push([r.getAttribute("data-name"), r.getAttribute("data-seq").split(" ").join(" or "), r.getAttribute("data-beats"), r.getAttribute("data-bpm"),
-        r.getAttribute("data-measures"), r.getAttribute("data-min"), r.getAttribute("data-max-seq"), over].map(q).join(","));
+      var seqs = r.getAttribute("data-seq").split(" "), times = $$(".sc-ov dd", r).map(function (dd) { return dd.textContent.trim(); });
+      var over = { "4": "", "3": "", "2": "", "1": "" };
+      seqs.forEach(function (n, i) { over[n] = times[i] || ""; });
+      lines.push([r.getAttribute("data-name"), seqs.join(" or "), r.getAttribute("data-beats"), r.getAttribute("data-bpm"),
+        r.getAttribute("data-measures"), r.getAttribute("data-min"), r.getAttribute("data-max-seq"),
+        over["4"], over["3"], over["2"], over["1"]].map(q).join(","));
     });
-    lines.push(q("Source: USFS 2026-2027 Skater's Choice Pattern Dance Timing Chart v2.0, October 30, 2026 - " + root.getAttribute("data-pdf")));
-    var blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
-    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "skaters-choice-timing-chart-2026-27.csv";
+    var blob = new Blob(["\ufeff" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "USFS Skaters Choice Timing Chart v2.0 2026-10-30.csv";
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-    track("select_content", { content_type: "sc_csv", item_id: String(lines.length - 2) });
+    track("select_content", { content_type: "sc_csv", item_id: String(lines.length - 1) });
   });
 
   /* ---------- sticky offsets under the Squarespace header */
