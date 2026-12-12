@@ -43,11 +43,13 @@ def pdf_rows():
 
 
 def page_rows():
+    """Every value cell (<td>) of the chart rows; the name comes from data-name. Row headers hold notes, not values."""
     s = open(BODY, encoding="utf-8").read()
-    s = s[s.find('id="sc-chart-b1"'):s.find("</table>", s.find('id="sc-chart-b1"'))]
+    s = s[s.find('<tbody id="sc-rows">'):s.find("</tbody>", s.find('<tbody id="sc-rows">'))]
     out = {}
-    for m in re.finditer(r'<tr id="sc-[^"]+"><th scope="row">(.*?)</th>(.*?)</tr>', s):
-        txt = html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))
+    for m in re.finditer(r'<tr id="sc-[^"]+" data-name="([^"]+)"[^>]*>(.*?)</tr>', s):
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td>", m.group(2))
+        txt = html.unescape(" ".join(re.sub(r"<[^>]+>", " ", c) for c in cells))
         out[html.unescape(m.group(1)).upper()] = re.findall(r"\d+:\d\d(?:\.\d)?|\d+", txt)
     return out
 
