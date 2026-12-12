@@ -9,7 +9,7 @@ FAQ = {}
 # ------------------------------------------------------------------ hub
 FAQ["hub"] = [
   ("What is the U.S. Figure Skating Solo Dance Series?",
-   "A national competition series for solo ice dancers run by U.S. Figure Skating. Skaters register for the Series, compete at Series competitions in their Section, and the top skaters of each Section are invited to the National Solo Dance Final. The 2027 rules are in the 2027 Solo Dance Series Handbook (V1, November 4, 2026). (p. 3)"),
+   "A national competition series for solo ice dancers run by U.S. Figure Skating. Skaters register for the Series, compete at Series competitions in their Section, and the top skaters of each Section are invited to the National Solo Dance Final. The 2027 rules are in the 2027 Solo Dance Series Handbook (V2, December 7, 2026). (p. 3)"),
   ("When is registration for the 2027 Solo Dance Series?",
    "Series registration is open from January 4 to April 1, 2027, 11:59 p.m. Mountain Time. Late entries are accepted until May 1, 2027 with a $150 late fee on top of the registration fee. (p. 3)"),
   ("How do skaters qualify for the National Solo Dance Final?",
@@ -34,8 +34,8 @@ FAQ["whats-new-2027"] = [
    "No. From 2027 touching the ice with the hands on purpose is an illegal element (−2.0), except in the Choreographic Sliding Movement, the Character Step Sequence (not for Juvenile and Intermediate) and the CDE. (pp. 5, 41)"),
   ("Does Shadow Dance have levels now?",
    "Yes. Shadow Dance is called from Base to Level 4, based on the percentage of steps, cross tracking, distance between partners and, from Pre-Gold up, a required turn skated correctly by both partners. (pp. 5, 22)"),
-  ("Are there open questions in Handbook V1?",
-   "Yes: the Senior Free Dance “Three (2)” choreographic elements, the illusions wording in the deduction chart, and the Viennese Waltz maximum sequence time (0:35.7 on the diagram, 0:23.4 in the timing chart). Check with the event Referee until USFS corrects them. (pp. 17, 41, 59, 97, 99)"),
+  ("Are there open questions in Handbook V2?",
+   "Yes: the illusions wording in the deduction chart, the illegal element deduction on p. 19 (still 1.0 for Novice categories), the Viennese Waltz maximum sequence time (0:35.7 on the diagram, 0:23.4 in the timing chart) and the Midnight Blues step range (5-15 in the step line, 5–14 in the table). Check with the event Referee until USFS corrects them. (pp. 19, 41, 59, 62, 97, 99)"),
 ]
 
 FAQ["general-information"] = [
@@ -154,7 +154,7 @@ FAQ["senior"] = [
   ("How many Twizzles are in the Senior Free Dance Solo Twizzle Series?",
    "Three, with at least four rotations each: 2–4 steps between the first and second, up to one step between the second and third. (p. 17)"),
   ("How many choreographic elements does the Senior Free Dance need?",
-   "Handbook V1 says “Three (2) Different Choreographic Elements”, so the number is ambiguous; ISU requires two. Confirm with the event or USFS before building the program. (p. 17)"),
+   "Two (2) different Choreographic Elements. Handbook V2 corrected the earlier “Three (2)”. (p. 17)"),
   ("Which tests are needed for Senior?",
    "The Gold Pattern Dance test or the Gold Free Dance test. (p. 9)"),
 ]

@@ -10,13 +10,21 @@
       "id": "handbook",
       "title": "2027 Solo Dance Series Handbook",
       "url": "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf",
-      "version": "V1",
-      "updated": "2026-11-04",
-      "pages": 99,
-      "sha256": "4f216a50eacb90154782c6f12da1a9b6a22628d9879f3c100bf4343a877397dd",
+      "version": "V2",
+      "updated": "2026-12-07",
+      "pages": 101,
+      "sha256": "4bb6e4b331ab4caa855baa10a0f8ba345096feec638432d37a00b1d72d53f93f",
       "status": "have",
       "pdf_direct": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf",
-      "note": "The /documents/ URL returns an HTML viewer page (content-type text/html); #page=N only works on pdf_direct (application/pdf, sha256 verified 2026-12-06)."
+      "note": "V2 (Last updated 12/7/2026) replaced V1 at the same URLs; pp. 1–99 keep their numbering, pp. 100–101 add Junior and Senior PDE Timing Diagrams. The /documents/ URL returns an HTML viewer page; #page=N only works on pdf_direct (application/pdf, sha256 verified 2026-12-12).",
+      "previous": [
+        {
+          "version": "V1",
+          "updated": "2026-11-04",
+          "pages": 99,
+          "sha256": "4f216a50eacb90154782c6f12da1a9b6a22628d9879f3c100bf4343a877397dd"
+        }
+      ]
     }
   ],
   "scope": "Only the 2027 Solo Dance Series Handbook (owner decision 2026-12-06). Other USFS Solo documents are out of scope; the Timing Chart used is the copy inside the Handbook (pp. 98-99)."

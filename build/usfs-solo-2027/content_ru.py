@@ -197,7 +197,7 @@ PAGES["junior"] = {
       ], 67, caption="Признаки: правильные повороты, рёбра, постановка ноги и тайминг · одна полная последовательность — не дольше 0:28.89"),
       lvl_table(4, (6, 9, 11, 12), page=21),
       note("Число шагов указано для секции 1 (12 шагов). В секции 2 — 10 шагов: 5 / 8 / 9 / 10. (p. 67)", 67, kind="rule"),
-      note("USFS также опубликовала [link:%s|TI-схемы для PDE Junior и Senior] (справочно, от 1 ноября 2026, выложены 2 декабря). По Westminster Waltz они совпадают с Handbook: те же Key Points и то же число шагов. Добавлен контроль темпа: при 162 BPM за 15 секунд проходит 6,75 такта по 6 долей." % "TIURL", None)),
+      note("USFS также опубликовала [link:%s|TI-схемы для PDE Junior и Senior] (справочно, от 1 ноября 2026, выложены 2 декабря). По Westminster Waltz они совпадают с Handbook: те же Key Points и то же число шагов. Добавлен контроль темпа: при 162 BPM за 15 секунд проходит 6,75 такта по 6 долей. В Handbook V2 эти «Junior and Senior PDE Timing Diagrams» добавлены последними страницами." % "TIURL", 100)),
     sec("jr-fd", "Требования к Free Dance", 15,
       table(["Элемент", "Требование"], [
         ["Длительность и музыка", "3:00 ± 10 с. " + FD_MUSIC + FD_TAIL],
@@ -242,10 +242,10 @@ PAGES["senior"] = {
         ["Key Point 3", "A-Step 15 (XB-LFI-Br)"], ["Key Point 4", "A-Step 20 (RFI3 / RBO3)"]], 68,
         caption="Признаки: правильные повороты, рёбра, постановка ноги и тайминг · одна секция — не дольше 0:33.87"),
       table(["Уровень", "Требование", "Нужно шагов (из 35)"], [
-        ["Base", "Выполнено 50%", "18"], ["Level 1", "Выполнено 75% **и** 1 Key Point", "26 + 1 Key Point"],
-        ["Level 2", "Выполнено 75% **и** 2 Key Points", "26 + 2 Key Points"], ["Level 3", "Выполнено 90% **и** 3 Key Points", "32 + 3 Key Points"],
+        ["Base", "Выполнено 50%", "18"], ["Level 1", "Выполнено 75% **и** 1 Key Point", "27 + 1 Key Point"],
+        ["Level 2", "Выполнено 75% **и** 2 Key Points", "27 + 2 Key Points"], ["Level 3", "Выполнено 90% **и** 3 Key Points", "32 + 3 Key Points"],
         ["Level 4", "100% без срыва **и** 4 Key Points", "35 + 4 Key Points"]], 21, caption="[new] Отдельная таблица уровней для Golden Waltz (4 Key Points)"),
-      note("В Handbook (p. 68) для 75% указано **26** шагов, а в [link:TIURL|TI-схеме USFS для PDE Golden Waltz] (справочно, 1 ноября 2026, выложена 2 декабря) — **27**: 75% от 35 шагов — это 26,25. До подтверждения USFS рассчитывайте на 27 шагов. (p. 68)", 68, kind="warn"),
+      note("[new] В Handbook V2 для 75% в Golden Waltz исправлено на **27** шагов (в V1 было 26). Теперь это совпадает с [link:TIURL|TI-схемой USFS для PDE Golden Waltz]. (p. 68)", 68, kind="rule"),
       note("Контроль темпа по той же TI-схеме: при 186 BPM за 15 секунд проходит 7,75 такта по 6 долей, а шесть тактов по 6 долей занимают не больше 0:11.61. Всё остальное (Key Points, 105 долей, 0:33.87 на секцию, старт справа от судей) совпадает с Handbook.", None)),
     sec("sr-cde", "Creative Dance Element — уровни", 37,
       table(["Уровень", "Требование"], [
@@ -263,8 +263,7 @@ PAGES["senior"] = {
         ["One Foot Turns Sequence (OFT)", "Rocker, Bracket, Counter, Twizzle (одинарный твизл: Levels 1–2, двойной: 1–4). [new] Твизл последним поворотом для уровня не учитывается."],
         ["Solo Twizzle Series (SoTw)", "[new] **Три твизла**, минимум **по четыре оборота**; между 1-м и 2-м — 2–4 шага, между 2-м и 3-м — до 1 шага. Для Levels 3–4 один из твизлов — на другой ноге; для Levels 2–4 — разные рёбра входа и два направления вращения."],
         ["Хореографические элементы", "Разные элементы из: Character Step Sequence ([new] разрешена одна retrogression или петля), Sliding, Spinning, Twizzling Movement (только после обязательных твизлов)."],
-      ], 17),
-      note("В Handbook V1 для Senior Free Dance написано «Three (2) Different Choreographic Elements» — число неоднозначно. Уточните у организаторов или USFS до постановки программы. (p. 17)", 17, kind="warn")),
+      ], 17),),
     sec("sr-ded", "Вычеты для Senior", 96, deductions("Junior / Senior", half=False)),
   ]}
 
@@ -304,13 +303,14 @@ PAGES["whats-new-2027"] = {
         "Pre-Juvenile Free Dance проводится как пилотный вид на соревнованиях Series. (p. 4)",
         "Series Officials’ Manual теперь входит в Handbook (Appendix F). (p. 5)",
       ], 5)),
-    sec("new-open", "Открытые вопросы Handbook V1", 17,
+    sec("new-open", "Открытые вопросы Handbook V2", 19,
       bullets([
-        "Senior Free Dance: «Three (2) Different Choreographic Elements» — число неоднозначно. (p. 17)",
+        "Вычет за запрещённый элемент: на p. 19 по-прежнему написано «2.0 for Junior and Senior, and 1.0 for Novice categories», а на p. 41 значение 1.0 зачёркнуто, и в таблице вычетов −2.0 за каждое нарушение. (pp. 19, 41, 97)",
         "Иллюзии: на p. 41 и p. 5 запрещены полностью, но в таблице вычетов указаны «Illusions of more than one rotation» (формулировка ISU). (pp. 41, 97)",
         "Схема Viennese Waltz: максимальное время последовательности 0:35.7; в timing chart — 0:23.4. (pp. 59, 99)",
-      ], 17),
-      note("Наши заметки по проверке Handbook V1. Пока USFS не выпустит исправленную версию, уточняйте у рефери соревнования.", None)),
+        "Midnight Blues: в строке шагов секция 1 — «Steps 5-15», а в заголовке секции 1 и таблице уровней — Steps 5–14 (10 шагов). (p. 62)",
+      ], 19),
+      note("Наши заметки по проверке Handbook V2 (7 декабря 2026). В V2 исправлено «Three (2)» на «Two (2)» хореографических элемента в Senior Free Dance. Пока USFS не выпустит исправленную версию, уточняйте у рефери соревнования.", None)),
   ]}
 
 PAGES["general-information"] = {
@@ -336,6 +336,7 @@ PAGES["general-information"] = {
         "После приглашения у фигуриста **48 часов** на регистрацию в EMS; иначе приглашают следующего в Section, у него 24 часа. (p. 4)",
         "Если в Section не осталось запасных, место может занять фигурист из другой Section (по более высокому баллу). Если отобралось меньше 6 фигуристов (3 пар), может применяться правило добора. (p. 4)",
         "Отобравшиеся фигуристы должны выступить в финале. (p. 4)",
+        "[new] Если фигурист или пара не принимает приглашение в финал, нужно как можно скорее сообщить в Skating Programs, чтобы пригласить следующих по списку. (p. 4, V2)",
       ], 3)),
     sec("gen-rules", "Костюмы, поведение и музыка", 4,
       bullets([
@@ -381,7 +382,7 @@ PD_LEVELS_RU = [
   ("Silver", "Полный тест Pre-Silver или Silver Dance", "Rocker Foxtrot (3 посл.: A, B, A)", "Tango — Variation (посл. 1 A-Steps, посл. 2 Variation)", "3"),
   ("Pre-Gold", "Полный тест Silver или Pre-Gold Dance", "Paso Doble (3 посл.: A, B, A)", "Blues — Variation (посл. 1 A-Steps, посл. 2 Variation)", "4"),
   ("Gold", "Полный тест Pre-Gold или Gold Dance", "Viennese Waltz (2 посл.: B-Steps #24–#25, затем A-Steps)", "Quickstep — Variation (посл. 1 A-Steps, посл. 2 Variation)", "4"),
-  ("International", "Полный тест Gold или International Dance", "Silver Samba (2 посл., A-Steps)", "Midnight Blues — Variation (1 посл.: секция 1 A-Steps 5–15, секция 2 Variation)", "4"),
+  ("International", "Полный тест Gold или International Dance", "Silver Samba (2 посл., A-Steps)", "Midnight Blues — Variation (1 посл.: секция 1 A-Steps 5–14, секция 2 Variation)", "4"),
 ]
 VT_RU = {
   "first forward outside 3-Turn": "первый 3-Turn вперёд-наружу",
@@ -581,7 +582,7 @@ PAGES["technical-rules"] = {
         ["A — руки", "Локти на уровне плеч или выше · непрерывное движение рук · руки сцеплены сзади на отлёте от тела · руки сцеплены впереди прямыми"],
         ["B — ноги", "Coupé (бедро раскрыто ≥45°) · захват лезвия или ботинка · свободная стопа скрещена сзади у льда · свободная нога отведена >45° · позиция сидя · волна вверх-вниз опорным коленом"],
         ["C — корпус, вход, выход", "Дополнительный твизл (≥3 оборота, другое ребро входа, до 1 шага перед ним) · вход прыжком (Jr/Sr) · два твизла на одной ноге со сменой направления (Jr/Sr) · творческий/сложный/неожиданный вход · корпус вне вертикальной оси"]], 32, caption="Группы признаков (pp. 32–33)"),
-      table(["Уровень", "Junior RD и FD", "Senior RD", "Senior FD (3 твизла)"], [
+      table(["Уровень", "Pre-Juvenile – Junior", "Senior RD", "Senior FD (3 твизла)"], [
         ["Base", "по 1 обороту", "по 1 обороту", "по 1 обороту"],
         ["Level 1", "2 оборота + 1 признак", "2 оборота + 1 признак", "2 оборота + 1 признак"],
         ["Level 2", "2 оборота + 2 признака (2 группы); разные рёбра входа и направления", "3 оборота + 2 признака; разные рёбра и направления", "2 оборота + 2 признака; разные рёбра входа, 2 направления"],
@@ -630,6 +631,7 @@ PAGES["officials"] = {
                "Варианты панели: TC + 1 или 2 Technical Specialists + Data Operator + Referee (или Referee/Judge) + судьи. Панель с одним специалистом — только для Pattern Dance и не рекомендуется для Variation Dance. (p. 83)",
                "Rhythm и Free Dance: **обязательно** Technical Controller + два Technical Specialists. Combined: большинство — судьи Dance Competition уровня Qualifying и выше. (p. 83)",
                "Судьи Dance Test и Nonqualifying могут быть только в меньшинстве; все судьи от Dance Test до Qualifying должны пройти вебинар Solo Dance Judges. Близкие родственники не могут все быть судьями. (p. 83)",
+               "[new] Technical Controller или Specialist уровня Nonqualifying и выше (Dance и/или Certified Solo Dance) может работать в любой роли — TC или TS — на всех соревнованиях Solo Dance Qualifying Series и в финале. (p. 83, V2)",
                "Действующий тренер не может быть Technical Controller; Lead Referee — рефери по танцам уровня Sectional и выше. (p. 83)"], 83)),
     sec("of-judge", "Судьи и рефери", 84,
       bullets(["Судьи ставят GOE за каждый элемент и три компонента и голосуют по вычетам за хореографию, музыку и костюм — вычет применяется, если за него большинство панели (судьи + рефери). (p. 84)",
@@ -693,7 +695,7 @@ SKATE = {
   "1 sequence of A-Steps (2 sections)": "1 последовательность A-Steps (2 секции)",
   "1 sequence of A-Steps, evaluated as 2 sections": "1 последовательность A-Steps, оценивается как 2 секции",
   "1 sequence, 2 sections: 1WW steps 1–12, 2WW steps 13–22": "1 последовательность, 2 секции: 1WW — шаги 1–12, 2WW — шаги 13–22",
-  "1 sequence: Section 1 A-Steps 5–15, Section 2 Variation": "1 последовательность: секция 1 — A-Steps 5–15, секция 2 — Variation",
+  "1 sequence: Section 1 A-Steps 5–14, Section 2 Variation": "1 последовательность: секция 1 — A-Steps 5–14, секция 2 — Variation",
   "2 sequences of A-Steps": "2 последовательности A-Steps",
   "2 sequences, all skaters the same steps": "2 последовательности, у всех одинаковые шаги",
   "3 sequences": "3 последовательности",
@@ -737,7 +739,8 @@ def kp_ru(t):
 PART = {"Sequence": "Последовательность", "Sequence 1": "Последовательность 1", "Section 1": "Секция 1", "Section 2": "Секция 2", "Seq. 1 B": "Посл. 1 B", "Seq. 2 A": "Посл. 2 A"}
 DNOTE = {"Diagram prints the maximum sequence time as “0:025.2” (typo).": "На схеме максимальное время последовательности напечатано как «0:025.2» (опечатка).",
          "The diagram prints a maximum sequence time of 0:35.7; the timing chart (p. 99) gives 0:23.4, used here.": "На схеме максимальное время последовательности — 0:35.7; в timing chart (p. 99) — 0:23.4, здесь используется оно.",
-         "Own level chart: Level 1 = 75% + 1 Key Point … Level 4 = 100% + 4 Key Points.": "Своя таблица уровней: Level 1 = 75% + 1 Key Point … Level 4 = 100% + 4 Key Points."}
+         "Own level chart: Level 1 = 75% + 1 Key Point … Level 4 = 100% + 4 Key Points.": "Своя таблица уровней: Level 1 = 75% + 1 Key Point … Level 4 = 100% + 4 Key Points.",
+         "V2: the step line on p. 62 still says “Steps 5-15”; the Section 1 heading and level table give Steps 5–14 (10 steps).": "V2: в строке шагов на p. 62 по-прежнему «Steps 5-15», а в заголовке секции 1 и таблице уровней — Steps 5–14 (10 шагов)."}
 def _dance_sec(x):
     rows = [("Вид", ev_ru(x["event"])), ("Что катают", SKATE[x["skate"]]), ("Темп", bpm_ru(x["bpm"])), ("Тактов в последовательности", meas_ru(x["meas"])),
             ("Время последовательности", "минимум %s · максимум %s" % (x["tmin"], x["tmax"]) if x["tmin"] != "—" else "максимум %s" % x["tmax"]),
@@ -804,9 +807,9 @@ PAGES["isu-vs-usfs"] = {
         ["Длительность Free Dance", "1:30 / 1:50 / 2:20 / 3:00 / 3:30", "Так же: 1:30 (Pre-Juvenile, Juvenile) / 1:50 / 2:20 / 3:00 / 3:30"],
         ["Максимальный уровень Free Dance (уровни Novice)", "Basic Novice L1 · Intermediate Novice L2 · Advanced Novice L3", "Pre-Juvenile L1 · Juvenile L2 · Intermediate L3 · Novice L4"],
         ["Rhythm Dance Junior / Senior", "«Rhythm and Waltz»; Westminster Waltz (Junior), Golden Waltz + CDE (Senior)", "Та же тема, те же Pattern Dance Elements и CDE"],
-        ["Хореографические элементы в Senior Free Dance", "**Два** разных", "В Handbook V1 — «Three (2)», скорее всего два, как у ISU; уточните у организаторов"],
+        ["Хореографические элементы в Senior Free Dance", "**Два** разных", "Так же: **два** разных (исправлено в V2) (p. 17)"],
         ["Иллюзии", "Запрещены, только если **больше одного оборота** — иллюзия в один оборот разрешена", "**Все иллюзии запрещены** (запрет США сохраняется)"],
-        ["Вычет за запрещённый элемент", "−2.0 Junior/Senior, **−1.0** категории Novice", "**−2.0 во всех категориях** (−1.0 зачёркнут)"],
+        ["Вычет за запрещённый элемент", "−2.0 Junior/Senior, **−1.0** категории Novice", "**−2.0 во всех категориях** (−1.0 зачёркнут на p. 41; на p. 19 всё ещё упомянут 1.0 для Novice)"],
         ["Остальные вычеты", "Половина для категорий Novice", "Половина для Pre-Juvenile – Novice и для Preliminary – Silver pattern, Variation и Shadow"],
         ["Названия поворотов", "Mohawk, Choctaw", "На схемах — C Step (= Mohawk), S Step (= Choctaw)"],
         ["Только в США", "—", "Виды Solo Pattern Dance Preliminary – International, Variation Dances, Shadow Dance (пары фигуристов), пилотный Pre-Juvenile Free Dance"],

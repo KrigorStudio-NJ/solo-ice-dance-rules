@@ -7,7 +7,7 @@ Markup: **bold**, "\n" = new line, "• " = bullet, [new] = marked as new for 20
 DOC = {
     "title": "2027 Solo Dance Series Handbook",
     "publisher": "U.S. Figure Skating",
-    "version": "V1", "issued": "2026-11-04", "asof": "November 4, 2026 (V1)", "pages": 99,
+    "version": "V2", "issued": "2026-12-07", "asof": "December 7, 2026 (V2)", "pages": 101,
     "url": "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf",
     # The usfigureskating.org /documents/ URL is an HTML viewer page, so "#page=N" is ignored there.
     # The file itself (same sha256) is served as application/pdf from the USFS CDN; page links use it.
@@ -89,7 +89,7 @@ LEVEL_PAGES.append({
         "Pattern Dance interruption can lower the level to Base. (p. 5)",
         "Music and theme must be age appropriate for Novice and below. (p. 4)",
       ], 11),
-      note("Changes are taken from the underlined and struck-through text in the Handbook (V1). Krigor Studio summary — the Handbook prevails.", None)),
+      note("Changes are taken from the underlined and struck-through text in the Handbook; corrections made in V2 (December 7, 2026) are printed in red. Krigor Studio summary — the Handbook prevails.", None)),
     sec("juv-ded", "Deductions for Juvenile", 96),
   ],
 })
@@ -293,7 +293,7 @@ LEVEL_PAGES.append({
       ], 67, caption="Features: correct turns, edges, foot placement and timing · one full sequence should take no more than 0:28.89"),
       lvl_table(4, (6, 9, 11, 12), page=21),
       note("Steps needed are shown for Section 1 (12 steps). Section 2 has 10 steps: 5 / 8 / 9 / 10. (p. 67)", 67, kind="rule"),
-      note("USFS also published [link:https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf|TI diagrams for the Junior and Senior PDEs] (reference only, dated November 1, 2026, posted December 2). For the Westminster Waltz they match the Handbook: same Key Points and the same step counts. They add a timing check: at 162 BPM, 6.75 measures of 6 beats fit into 15 seconds.", None)),
+      note("USFS also published [link:https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf|TI diagrams for the Junior and Senior PDEs] (reference only, dated November 1, 2026, posted December 2). For the Westminster Waltz they match the Handbook: same Key Points and the same step counts. They add a timing check: at 162 BPM, 6.75 measures of 6 beats fit into 15 seconds. Handbook V2 adds “Junior and Senior PDE Timing Diagrams” as its last pages.", 100)),
     sec("jr-fd", "Free Dance requirements", 15,
       table(["Element", "Requirement"], [
         ["Duration & music", "3:00 ± 10 s. " + FD_MUSIC + " At least one change of tempo/rhythm and expression."],
@@ -339,10 +339,10 @@ LEVEL_PAGES.append({
         ["Key Point 3", "A-Step 15 (XB-LFI-Br)"], ["Key Point 4", "A-Step 20 (RFI3 / RBO3)"]], 68,
         caption="Features: correct turns, edges, foot placement and timing · one section should take no more than 0:33.87"),
       table(["Level", "Requirement", "Steps needed (of 35)"], [
-        ["Base", "50% completed", "18"], ["Level 1", "75% completed **and** 1 Key Point", "26 + 1 Key Point"],
-        ["Level 2", "75% completed **and** 2 Key Points", "26 + 2 Key Points"], ["Level 3", "90% completed **and** 3 Key Points", "32 + 3 Key Points"],
+        ["Base", "50% completed", "18"], ["Level 1", "75% completed **and** 1 Key Point", "27 + 1 Key Point"],
+        ["Level 2", "75% completed **and** 2 Key Points", "27 + 2 Key Points"], ["Level 3", "90% completed **and** 3 Key Points", "32 + 3 Key Points"],
         ["Level 4", "100% without interruption **and** 4 Key Points", "35 + 4 Key Points"]], 21, caption="[new] Separate level chart for the Golden Waltz (4 Key Points)"),
-      note("The Handbook (p. 68) gives **26** steps for 75%, but the USFS [link:https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf|TI diagram for the Golden Waltz PDE] (reference only, November 1, 2026, posted December 2) gives **27** — 75% of 35 steps is 26.25. Plan for 27 steps until USFS confirms. (p. 68)", 68, kind="warn"),
+      note("[new] Handbook V2 corrected 75% of the Golden Waltz to **27** steps (V1 said 26). This now matches the USFS [link:https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf|TI diagram for the Golden Waltz PDE]. (p. 68)", 68, kind="rule"),
       note("Timing check from the same TI diagram: at 186 BPM, 7.75 measures of 6 beats fit into 15 seconds, and six measures of 6 beats take at most 0:11.61. Everything else (Key Points, 105 beats, 0:33.87 per section, start on the judges’ right side) matches the Handbook.", None)),
     sec("sr-cde", "Creative Dance Element — levels", 37,
       table(["Level", "Requirement"], [
@@ -359,9 +359,8 @@ LEVEL_PAGES.append({
         ["Step Sequence (Style B)", "Serpentine, Circular, Midline or Diagonal — a different pattern from the ChSt. No stops, loops or retrogressions."],
         ["One Foot Turns Sequence (OFT)", "Rocker, Bracket, Counter, Twizzle (single Twizzle: Levels 1–2, double: 1–4). [new] A Twizzle performed as the last turn is not considered for level."],
         ["Solo Twizzle Series (SoTw)", "[new] **Three Twizzles**, at least **four rotations each**; 2–4 steps between the 1st and 2nd, up to 1 step between the 2nd and 3rd. Levels 3–4 need a different skating foot on one of them; Levels 2–4 need different entry edges and two different directions of rotation."],
-        ["Choreographic Elements", "Different elements from: Character Step Sequence ([new] one retrogression or loop permitted), Sliding, Spinning, Twizzling Movement (only after the required Twizzles)."],
-      ], 17),
-      note("The Handbook V1 says “Three (2) Different Choreographic Elements” for the Senior Free Dance — the number is ambiguous. Check with the event or USFS before building the program. (p. 17)", 17, kind="warn")),
+        ["Choreographic Elements", "**Two** different elements from: Character Step Sequence ([new] one retrogression or loop permitted), Sliding, Spinning, Twizzling Movement (only after the required Twizzles)."],
+      ], 17),),
     sec("sr-ded", "Deductions for Senior", 96, deductions("Junior / Senior", half=False)),
   ]})
 
@@ -407,13 +406,14 @@ GUIDE_PAGES.append({
         "Pre-Juvenile Free Dance is offered as a pilot at Series events. (p. 4)",
         "The Series Officials’ Manual is now part of the Handbook (Appendix F). (p. 5)",
       ], 5)),
-    sec("new-open", "Open questions in Handbook V1", 17,
+    sec("new-open", "Open questions in Handbook V2", 19,
       bullets([
-        "Senior Free Dance: “Three (2) Different Choreographic Elements” — the number is ambiguous. (p. 17)",
+        "Illegal element deduction: p. 19 still reads “2.0 for Junior and Senior, and 1.0 for Novice categories”, while p. 41 strikes out the 1.0 and the deduction chart gives −2.0 per violation. (pp. 19, 41, 97)",
         "Illusions: banned outright on p. 41 and p. 5, but the deduction chart lists “Illusions of more than one rotation” (ISU wording). (pp. 41, 97)",
         "Viennese Waltz diagram: maximum sequence time 0:35.7; the timing chart gives 0:23.4. (pp. 59, 99)",
-      ], 17),
-      note("Our verification notes for Handbook V1. Until USFS publishes a corrected version, check with the event Referee.", None)),
+        "Midnight Blues: the step line says Section 1 “Steps 5-15”, but the Section 1 heading and level table give Steps 5–14 (10 steps). (p. 62)",
+      ], 19),
+      note("Our verification notes for Handbook V2 (December 7, 2026). V2 corrected the Senior Free Dance “Three (2)” to “Two (2)” choreographic elements. Until USFS publishes a corrected version, check with the event Referee.", None)),
   ]})
 
 GUIDE_PAGES.append({
@@ -440,6 +440,7 @@ GUIDE_PAGES.append({
         "After the invitation, the skater has **48 hours** to register in EMS; otherwise the next skater in the Section is invited and has 24 hours. (p. 4)",
         "With no alternates left in a Section, a skater from another Section may fill the spot (higher score first). A fill-up rule may be used when fewer than 6 skaters (3 teams) qualify. (p. 4)",
         "Skaters who qualify are expected to compete at the Final. (p. 4)",
+        "[new] Not accepting the invitation? Contact Skating Programs as soon as possible, so the next skater in line can be invited. (p. 4, V2)",
       ], 3)),
     sec("gen-rules", "Costumes, behavior and music", 4,
       bullets([
@@ -484,7 +485,7 @@ PD_LEVELS = [
   ("Silver", "Complete Pre-Silver or Silver Dance test", "Rocker Foxtrot (3 seq.: A, B, A)", "Tango — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "3"),
   ("Pre-Gold", "Complete Silver or Pre-Gold Dance test", "Paso Doble (3 seq.: A, B, A)", "Blues — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "4"),
   ("Gold", "Complete Pre-Gold or Gold Dance test", "Viennese Waltz (2 seq.: B-Steps #24–#25, then A-Steps)", "Quickstep — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "4"),
-  ("International", "Complete Gold or International Dance test", "Silver Samba (2 seq., A-Steps)", "Midnight Blues — Variation (1 seq.: Section 1 A-Steps 5–15, Section 2 Variation)", "4"),
+  ("International", "Complete Gold or International Dance test", "Silver Samba (2 seq., A-Steps)", "Midnight Blues — Variation (1 seq.: Section 1 A-Steps 5–14, Section 2 Variation)", "4"),
 ]
 VARIATION_TURNS = [
   ("Hickory Hoedown (Bronze)", "first forward outside 3-Turn"),
@@ -670,9 +671,9 @@ REF_PAGES.append({
         ["Free Dance duration", "1:30 / 1:50 / 2:20 / 3:00 / 3:30", "Same: 1:30 (Pre-Juvenile, Juvenile) / 1:50 / 2:20 / 3:00 / 3:30"],
         ["Free Dance maximum level (novice levels)", "Basic Novice L1 · Intermediate Novice L2 · Advanced Novice L3", "Pre-Juvenile L1 · Juvenile L2 · Intermediate L3 · Novice L4"],
         ["Junior / Senior Rhythm Dance", "“Rhythm and Waltz”; Westminster Waltz (Junior), Golden Waltz + CDE (Senior)", "Same theme, same Pattern Dance Elements and CDE"],
-        ["Senior Free Dance choreographic elements", "**Two** different", "Handbook V1 says “Three (2)” — most likely two, as in ISU; confirm with the event"],
+        ["Senior Free Dance choreographic elements", "**Two** different", "Same: **two** different (corrected in V2) (p. 17)"],
         ["Illusions", "Illegal only if **more than one rotation** — a single-rotation illusion is allowed", "**All illusions are illegal** (U.S. ban stays)"],
-        ["Illegal element deduction", "−2.0 Junior/Senior, **−1.0** Novice categories", "**−2.0 for every category** (the −1.0 is struck out)"],
+        ["Illegal element deduction", "−2.0 Junior/Senior, **−1.0** Novice categories", "**−2.0 for every category** (the −1.0 is struck out on p. 41; p. 19 still mentions 1.0 for Novice categories)"],
         ["Other deductions", "Half for Novice categories", "Half for Pre-Juvenile to Novice and for Preliminary–Silver pattern, Variation and Shadow events"],
         ["Turn names", "Mohawk, Choctaw", "C Step (= Mohawk), S Step (= Choctaw) on the diagrams"],
         ["Events only in the U.S.", "—", "Solo Pattern Dance events Preliminary–International, Variation Dances, Shadow Dance (pairs of skaters), Pre-Juvenile Free Dance pilot"],
@@ -807,7 +808,7 @@ REF_PAGES.insert(0, {
         ["A — arms", "Elbows at or above shoulder level · continuous arm motion · hands joined behind and away from the body · hands joined in front with straight arms"],
         ["B — legs", "Coupé (≥45° open hip) · holding the blade or boot · free foot crossed behind near the ice · free leg extended >45° · sit position · up-down wave of the skating knee"],
         ["C — upper body, entry, exit", "Additional Twizzle (≥3 rotations, different entry edge, max 1 step before) · Dance Jump entry (Jr/Sr) · two Twizzles on one foot with a change of direction (Jr/Sr) · creative/difficult/unexpected entry · body core off the vertical axis"]], 32, caption="Feature groups (pp. 32–33)"),
-      table(["Level", "Junior RD & FD", "Senior RD", "Senior FD (3 Twizzles)"], [
+      table(["Level", "Pre-Juvenile – Junior", "Senior RD", "Senior FD (3 Twizzles)"], [
         ["Base", "1 rotation each", "1 rotation each", "1 rotation each"],
         ["Level 1", "2 rotations + 1 feature", "2 rotations + 1 feature", "2 rotations + 1 feature"],
         ["Level 2", "2 rotations + 2 features (2 groups); different entry edge and direction", "3 rotations + 2 features; different edge and direction", "2 rotations + 2 features; different entry edges, 2 directions"],
@@ -857,6 +858,7 @@ REF_PAGES.insert(1, {
                "Panel options: TC + 1 or 2 Technical Specialists + Data Operator + Referee (or Referee/Judge) + judges. One-specialist panels are for Pattern Dance only and not advised for Variation Dance. (p. 83)",
                "Rhythm and Free Dance: **mandatory** Technical Controller + two Technical Specialists. Combined events: a majority of Qualifying-or-higher Dance Competition Judges. (p. 83)",
                "Dance Test and Nonqualifying judges may only be a minority; all Dance Test to Qualifying judges need the Solo Dance Judges’ webinar. Closely related persons cannot all be judges. (p. 83)",
+               "[new] A Nonqualifying-and-above Dance and/or Certified Solo Dance Technical Controller or Specialist may serve in either role, TC or TS, at all Solo Dance Qualifying Series and Final events. (p. 83, V2)",
                "Active coaches may not serve as Technical Controller; the Lead Referee must be a Sectional-or-higher Dance Referee. (p. 83)"], 83)),
     sec("of-judge", "Judges and Referee", 84,
       bullets(["Judges give a GOE for every element and the three component marks, and vote on choreographic, music and costume deductions — a deduction applies when the majority of the panel (judges + referee) votes for it. (p. 84)",

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""All 24 pattern dances of the 2027 Solo Dance Series (Handbook V1, Appendices B–D), transcribed from the diagram pages.
+"""All 24 pattern dances of the 2027 Solo Dance Series (Handbook V2, Appendices B–D), transcribed from the diagram pages.
 steps: (label, steps, count, s50, s75, s90) — steps needed for Base / 75% / 90%."""
 D = []
 def d(slug, name, event, page, skate, bpm, meas, tmin, tmax, overall, maxlv, kps, steps, note=None):
@@ -44,9 +44,10 @@ d("quickstep", "Quickstep — Variation", "Gold · 2nd dance", 60, "Seq. 1 A-Ste
 d("silver-samba", "Silver Samba", "International · 1st dance", 61, "2 sequences of A-Steps", "108 ± 2", "13 of 4 beats", "0:28.4", "0:29.4", "1:40", 4,
   ["Step 9, LFO-Sw3 — correct turn, edges, leg swing", "Step 29, XF-RBIO — correct edges, change of edge, timing", "Steps 43–47, RFI, RF-Lff, LF-Rff, RF-Lff, LF-Rff, RF-Lff-Qlf — correct timing"],
   [("Sequence", "1–49", 49, 25, 37, 44)])
-d("midnight-blues", "Midnight Blues — Variation", "International · 2nd dance", 62, "1 sequence: Section 1 A-Steps 5–15, Section 2 Variation", "88 ± 3", "18 of 4 beats", "0:48.0", "0:50.2", "1:45", 4,
+d("midnight-blues", "Midnight Blues — Variation", "International · 2nd dance", 62, "1 sequence: Section 1 A-Steps 5–14, Section 2 Variation", "88 ± 3", "18 of 4 beats", "0:48.0", "0:50.2", "1:45", 4,
   ["Step 7, RBOI3 — correct edges, change of edge, turn", "Step 11c, RBO3/RFIO/RFORk — correct edges, turns", "Steps 12–13, XF-LBI-Tw1, RBO, LFO — correct edges, turn",
-   "Variation: first forward Bracket, first forward Rocker, first triple Twizzle"], [("Section 1", "5–15", 16, 8, 12, 14)])
+   "Variation: first forward Bracket, first forward Rocker, first triple Twizzle"], [("Section 1", "5–14", 10, 5, 8, 9)],
+  note="V2: the step line on p. 62 still says “Steps 5-15”; the Section 1 heading and level table give Steps 5–14 (10 steps).")
 # ---- Appendix C: Combined events
 d("tango-fiesta", "Tango Fiesta", "Juvenile Combined", 64, "2 sequences, all skaters the same steps", "108 ± 2", "8 of 4 beats", "0:17.5", "0:18.1", "1:10", 2,
   ["Step 8, RFOI-sw — correct edges, change of edge, timing"], [("Sequence", "1–16", 16, 8, 12, 14)])
@@ -58,7 +59,7 @@ d("westminster-waltz", "Westminster Waltz (PDE)", "Junior Rhythm Dance", 67, "1 
   ["1WW: A-Step 3 (LFOI) · A-Steps 5–7 (LFI OpCSt, RBI, LBO) · A-Steps 9–10b (LFO, CR-RFO3, LBO)", "2WW: A-Steps 13–14 (RFI-SwRk, LBO) · A-Steps 16–19 (CR-LBO, RBI-Pr, Wd-LBI, RBO) · A-Step 22 (RFOI-SwR)"],
   [("Section 1", "1–12", 12, 6, 9, 11), ("Section 2", "13–22", 10, 5, 8, 9)])
 d("golden-waltz", "Golden Waltz (PDE)", "Senior Rhythm Dance", 68, "A-Steps 33 through the restart to 20", "at least 186", "—", "—", "0:33.87", "—", 4,
-  ["A-Steps 34–35 (RFI Sw OpSSt, LBO)", "A-Step 7 (CR-LBO-Tw1 / LBO-Sw)", "A-Step 15 (XB-LFI-Br)", "A-Step 20 (RFI3 / RBO3)"], [("Section 1", "33–20", 35, 18, 26, 32)],
+  ["A-Steps 34–35 (RFI Sw OpSSt, LBO)", "A-Step 7 (CR-LBO-Tw1 / LBO-Sw)", "A-Step 15 (XB-LFI-Br)", "A-Step 20 (RFI3 / RBO3)"], [("Section 1", "33–20", 35, 18, 27, 32)],
   note="Own level chart: Level 1 = 75% + 1 Key Point … Level 4 = 100% + 4 Key Points.")
 # ---- Appendix D: Shadow Dance
 for slug, name, ev, pg, sk, bpm, meas, a, b, ov, lv, ct, st in [
