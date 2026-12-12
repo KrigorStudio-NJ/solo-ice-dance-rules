@@ -54,8 +54,11 @@ class Text(HTMLParser):
 
 def page_text(path):
     h = get("https://www.krigorstudio.com" + path)
-    m = re.search(r'<main[^>]*class="[^"]*Main-content[^"]*".*?</main>', h, re.S) or re.search(r'class="Main-content".*', h, re.S)
-    p = Text(); p.feed(m.group(0) if m else h)
+    i = h.find('class="Main-content'); j = h.find("<footer", i)
+    if j < 0: j = h.find('class="Footer', i)
+    body = h[i:j] if i >= 0 and j > i else h
+    body = re.sub(r'(?s)<div[^>]*class="[^"]*sqs-block-html[^"]*"[^>]*>\s*<div[^>]*>\s*<div[^>]*>\s*<p[^>]*>\s*Our sponsor.*?</div>', " ", body)
+    p = Text(); p.feed(body)
     return re.sub(r"\s+", " ", html.unescape(" ".join(p.out)))
 
 
