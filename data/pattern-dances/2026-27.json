@@ -1,0 +1,2712 @@
+{
+ "season": "2026-27",
+ "source": "2026-27 U.S. Figure Skating Rulebook — Pattern Dance Diagrams",
+ "firstPdfPage": 329,
+ "lastPdfPage": 451,
+ "dances": [
+  {
+   "name": "Dutch Waltz",
+   "key": "DUTCH WALTZ",
+   "slug": "dutch-waltz",
+   "level": "Preliminary",
+   "page": 5,
+   "pdfPage": 333,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "46 three-beat measures per minute; 138 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "24 beats, 10.4 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :21; 2 = :42; 3 = 1:03; 4 = 1:23"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :42 Competition (with key points) 3 = 1:03 Competition (no key points) 2 = :42 Adult Competition 2 = :42"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Preliminary"
+    ]
+   ],
+   "paras": [
+    "The Dutch Waltz is skated in Kilian position, and both partners skate the same steps. The dance is skated to slow, deliberate waltz music and consists mostly of progressive sequences and long swing rolls. This is an easy dance for beginners consisting of forward edges only, and allows skaters to devote their attention to the dance steps in relation to the musical rhythm of the waltz.",
+    "Special attention should be given to the number of beats for each step in the progressive sequences in order to express the waltz rhythm of 2-1-3.",
+    "Erect, natural body position, good carriage and easy flow without too much effort are desired in the dance. The partners should strive for unison of free leg swings and for soft knee action in time with music."
+   ],
+   "figures": [
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 6,
+     "pdfPage": 334,
+     "img": "dutch-waltz-diagram1",
+     "w": 1468,
+     "h": 2545,
+     "caption": "DUTCH WALTZ — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "George Muller",
+   "firstPerformed": "Broadmoor Ice Palace, Colorado Springs, Colo., 1948"
+  },
+  {
+   "name": "Tango Canasta",
+   "key": "TANGO CANASTA",
+   "slug": "canasta-tango",
+   "level": "Preliminary",
+   "page": 7,
+   "pdfPage": 335,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Tango 4/4"
+    ],
+    [
+     "TEMPO",
+     "26 four-beat measures per minute; 104 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 18.5 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :16; 2 = :32; 3 = :48; 4 = 1:05"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :32 Competition 3 = :48 Adult Competition 2 = :32"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Preliminary"
+    ]
+   ],
+   "paras": [
+    "The Tango Canasta is skated in Reversed Kilian position, and both partners skate the same steps. It is a dance consisting of forward edges only and introduces the tango rhythm to skaters at the preliminary test level.",
+    "Particular attention should be given to the skating of the chassé at Step 4, and the two slide chassés at Steps 7 and 10. The use of appropriate knee action on the slide chassés can help in expressing the tango rhythm.",
+    "Note that Step 14 may be started, optionally, with a cross stroke. A stroking action by the left foot should be evident and a toe push is to be avoided.",
+    "Neat footwork, good edges, tango expression, extension and good carriage should be maintained throughout the dance."
+   ],
+   "figures": [
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 8,
+     "pdfPage": 336,
+     "img": "canasta-tango-diagram1",
+     "w": 1380,
+     "h": 2447,
+     "caption": "TANGO CANASTA — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "James B. Francis",
+   "firstPerformed": "The University Skating Club, Toronto, Canada, 1951"
+  },
+  {
+   "name": "Rhythm Blues",
+   "key": "RHYTHM BLUES",
+   "slug": "rhythm-blues",
+   "level": "Preliminary",
+   "page": 9,
+   "pdfPage": 337,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Blues 4/4"
+    ],
+    [
+     "TEMPO",
+     "22 four-beat measures per minute; 88 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "16 beats, 10.9 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :22; 2 = :44; 3 = 1:05; 4 = 1:27"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :44 Competition 3 = 1:05 Adult Competition 2 = :44"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Preliminary"
+    ]
+   ],
+   "paras": [
+    "The Rhythm Blues is skated in Kilian position, and both partners skate the same steps. A slow tempo and forward skating make this dance appear deceptively simple. However, correct timing, pattern and proper expression are required to make the dance pleasing to watch. Attention to depth of edges and proper curvature of lobes is essential. Care must also be taken to fully complete lobes on the correct edge. Partners must utilize knee bends and free leg extensions for blues interpretation, as well as smooth, flowing movement.",
+    "Skated in Kilian position throughout, the dance begins with a progressive sequence and outside swing roll. Timing becomes more intricate with Steps 5 to 10. Step 5 must be held for two full beats as it begins a “promenade” sequence similar to that before the S step in the pre-gold Blues. Steps 6 and 7 are each one beat, Step 8 is two beats and Steps 9 and 10 are forward inside swing rolls each beginning on beat three of the bar. These swing rolls allow for blues expression and require well-timed free leg swings. Strong progressive strokes, Steps 11 to 13, are needed to maintain speed through the cross behinds, so there is no struggle to regain speed on the repeat. The XBs, which complete the dance, must be crisp and precise, accompanied by soft knee action and a rounded end pattern. Note that the XB-LFO on Step 15 is optional. Step 15 may be skated as an open stroke.",
+    "HISTORY: Originally a roller skating dance, the Rhythm Blues was originally selected for the pre-bronze dance test in 1988 after being suggested by Bette Wilson of the Utah FSC."
+   ],
+   "figures": [
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 10,
+     "pdfPage": 338,
+     "img": "rhythm-blues-diagram1",
+     "w": 1447,
+     "h": 2595,
+     "caption": "RHYTHM BLUES — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Robert Craigin"
+  },
+  {
+   "name": "Swing Dance",
+   "key": "SWING DANCE",
+   "slug": "swing-dance",
+   "level": "Pre-Bronze",
+   "page": 11,
+   "pdfPage": 339,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Foxtrot 4/4 or Schottische 2/4"
+    ],
+    [
+     "TEMPO",
+     "24 four-beat measures per minute; 96 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "16 beats, 10 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :40; 2 = 1:20; 3 = 2:00; 4 = 2:40"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:20 Competition 2 = 1:20 Adult Competition 2 = 1:20"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Pre-bronze"
+    ]
+   ],
+   "paras": [
+    "This dance introduces beginning dancers to a fourth basic rhythm and presents a relaxed method of changing from forward to backward skating. It requires the lead partner to learn to lead and the follow partner to follow while skating backward as well as forward.",
+    "While the dance diagram shows correct curvature of edges and lobes, such depth of curvature should not be expected from a skater at this level. It does, however, present a goal toward which the skater should aim.",
+    "It should be noted that Steps 1 to 8 and 16 to 23 are similar in pattern and character and are skated in closed position. These steps are skated both forward and backward by each partner to complete a pattern of the dance.",
+    "The hand-in-hand position as specified on the dance diagram for Steps 9 to 13 and 24–28 allows the skater traveling backward to step forward easily and to proceed in a relaxed manner, right hand in partner’s left. While both partners skate forward, a separation of at least 24 inches is desirable. These steps should be skated with soft knee action and the appearance of arms during this part of the dance is left to the discretion of the skaters. Closed position is resumed in time for Step 14 or 29.",
+    "Any type of forward inside uncrossed C step is permissible as long as the balance and control are good and the execution is pleasing to watch.",
+    "Step 28 may be either an open stroke or a slide chassé."
+   ],
+   "figures": [
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 12,
+     "pdfPage": 340,
+     "img": "swing-dance-diagram1",
+     "w": 1697,
+     "h": 2720,
+     "caption": "SWING DANCE — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Hubert Sprott",
+   "firstPerformed": "Broadmoor Ice Palace, Colorado Springs, Colo., 1948"
+  },
+  {
+   "name": "Cha Cha",
+   "key": "CHA CHA",
+   "slug": "cha-cha",
+   "level": "Pre-Bronze",
+   "page": 13,
+   "pdfPage": 341,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Cha Cha 4/4"
+    ],
+    [
+     "TEMPO",
+     "25 four-beat measures per minute; 100 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 19.2 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :19; 2 = :38; 3 = :58; 4 = 1:17"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :38 Competition 3 = :58 Adult Competition 2 = :38"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Pre-bronze"
+    ]
+   ],
+   "paras": [
+    "The dance may be skated in open or Kilian position, and both partners skate the same steps. It is important that skaters reflect the unusual rhythm of this dance with free leg expression as well as appropriate upper body and head positions. Accurate timing is essential to the feeling of the dance as a whole. Maintaining the tempo while achieving some edge depth should be a priority.",
+    "The dance begins with a two-beat LFO followed by a two-beat RFI progressive (Step 2). This is, in turn, followed by a quick chassé sequence commencing on a LFI edge (Step 3). The last step of the chassé sequence is a slight wide step to the top of the lobe.",
+    "Step 6 starts with a four-beat edge with the free leg expression free but consistent with the Cha Cha rhythm. Beat four begins the two-foot slalom (Step 7) with the knees bent. The knees should rise and fall at the transitions with the hips twisting underneath (independent of the shoulders) to create the slalom motion. The power is attained on the curves by pressure, first with the RFI edge, then LFI, and finally RFI. The last RFI should be slightly deeper to allow for a good transition and push to Step 8 on beats four and one. The two foot slalom remains on two feet until the push onto the RFO edge PRIOR to Step 9. Step 8 should end parallel to the longitudinal axis. Step 9 is a half-beat just before Step 10 — a two-beat RFI.",
+    "Step 11 is a rather deep LFO swing roll. Free leg action on Steps 11 and 14 is left to the discretion of the skater. The free leg may be brought forward and extended or brought only to the skating foot and extended back again. Step 12 is an optional XF. It may be skated as an open stroke or transition. Step 13 is an XB. Step 14 is a RFI swing roll which completes the dance."
+   ],
+   "figures": [
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 14,
+     "pdfPage": 342,
+     "img": "cha-cha-diagram1",
+     "w": 1410,
+     "h": 2520,
+     "caption": "CHA CHA — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Helen Gage Moore. The dance was submitted by Sandy Lamb."
+  },
+  {
+   "name": "Tango Fiesta",
+   "key": "TANGO FIESTA",
+   "slug": "fiesta-tango",
+   "level": "Pre-Bronze",
+   "page": 15,
+   "pdfPage": 343,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Tango 4/4"
+    ],
+    [
+     "TEMPO",
+     "27 four-beat measures per minute; 108 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 17.8 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :18; 2 = :36; 3 = :53; 4 = 1:11"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :36 Competition 3 = :53 Adult Competition 2 = :36"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Pre-bronze"
+    ]
+   ],
+   "paras": [
+    "In the Tango Fiesta, both partners skate the same steps. The tempo of the Tango Fiesta is a slow tango rhythm, and partners should strive for upright carriage, soft knee action, easy flow and smooth, uniform leg swings.",
+    "The couple is in Reversed Kilian hold commencing with Step 1 through Step 10. The couple changes to Kilian hold at Step 11, and the hold is maintained until the restart of the dance.",
+    "Step 8 allows for very pleasing interpretation. It is begun with an open stroke followed by a swing at the third count of the step. For the remaining counts of the step, there are no restrictions as to the use of the free leg, and this can add a great deal to the interpretation of the tango expression. Note, however, the change of edge must be executed on the correct beat of music as shown on the dance diagram.",
+    "The sequence of steps in this dance allows for easy, rhythmic movements, and partners should be able to interpret the music and skate the steps in a very pleasing style."
+   ],
+   "figures": [
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 16,
+     "pdfPage": 344,
+     "img": "fiesta-tango-diagram1",
+     "w": 1356,
+     "h": 2444,
+     "caption": "TANGO FIESTA — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "George Muller",
+   "firstPerformed": "Broadmoor Ice Palace, Colorado Springs, Colo., 1948"
+  },
+  {
+   "name": "Hickory Hoedown",
+   "key": "HICKORY HOEDOWN",
+   "slug": "hickory-hoedown",
+   "level": "Bronze",
+   "page": 17,
+   "pdfPage": 345,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Country-Western (Hoedown) 4/4"
+    ],
+    [
+     "TEMPO",
+     "26 four-beat measures per minute; 104 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 18.5 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :23; 2 = :46; 3 = 1:09; 4 = 1:32"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :46 Competition 3 = 1:09 Adult Competition 2 = :46"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Bronze"
+    ]
+   ],
+   "paras": [
+    "The music for the Hickory Hoedown should be derived from formal square dancing and convey the feeling of country-western style. The dance should reflect enjoyment and flair throughout. The prescribed free leg action, showing good control and supple knee action, will add crispness and accent the character of this dance.",
+    "The Hickory Hoedown is a symmetrical half-rink pattern dance, where position is optional, Steps 1to 17. After Step 17, closed position is assumed. At the repeat of the dance, the skaters resume optional position.",
+    "Steps 1 to 3 and 4 to 6 are two chassés done simultaneously by both partners first toward the longitudinal axis then away but progressing generally up the ice at a fairly rapid pace. These are followed by a progressive sequence (Steps 7 to 9) that curves sharply toward center and a slide chassé begun with a RFO cross roll (Step 10), the slide (Step 11) and the exit edge (Step 12). Step 11 (and Step 16) are three beats in length.",
+    "At Step 11 (and 16) a new type of free leg expression is introduced. The free leg should extend forward on the first part of the edge, then bend at the knee, causing the foot itself to travel back to the skating knee. Additional free leg expression at this point is permitted as long as it is appropriate for the dance.",
+    "Step 12 begins the identical sequence in the opposite direction with the progressive (Steps 12 to 14), a LFO cross roll (Step 15), the slide (Step 16), and the exit LFO for the lead partner (Step 17a) with a LFO three for the follow partner executed on a fairly deep edge that curves around the corner. Step 18 is a four-beat swing of the free leg for both partners followed by a rapid three-turn for the lead partner and two more four-beat swings in the opposite direction (Step 20). Steps 21 to 22 form a quick, somewhat difficult RBO-LFO back-forward transition for the lead partner while the follow partner executes a forward chassé then progressive sequence to complete the dance in open position.",
+    "The Hickory Hoedown is a light, carefree and airy dance which must be skated with a square dance feeling. Because of identical sequences in both directions, the content of the dance is largely symmetrical. Therefore, well-controlled knee bends, deep and well controlled edges, and firm and exaggerated leg extensions are essential for appropriate expression in this dance."
+   ],
+   "figures": [
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 18,
+     "pdfPage": 346,
+     "img": "hickory-hoedown-diagram1",
+     "w": 1617,
+     "h": 2519,
+     "caption": "HICKORY HOEDOWN — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Wendy Weinstock Mlinar, Holly Genola Cole and H. Theodore Graves",
+   "firstPerformed": "Hickory Hill FSC, Harvey School Rink, Jan. 25, 1987"
+  },
+  {
+   "name": "Willow Waltz",
+   "key": "WILLOW WALTZ",
+   "slug": "willow-waltz",
+   "level": "Bronze",
+   "page": 19,
+   "pdfPage": 347,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "46 three-beat measures per minute; 138 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "24 beats, 10.4 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :23; 2 = :47; 3 = 1:10; 4 = 1:34"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :47 Competition (with key points) 3 = 1:10 Competition (no key points) 2 = :47 Adult Competition 2 = :47"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Bronze"
+    ]
+   ],
+   "paras": [
+    "The Willow Waltz presents a variety of turns, steps, and sequence of steps for skaters at the bronze test level. Correct timing and execution throughout are necessary to express the rhythm and flow of this dance. Special attention of both partners should focus on clean, distinct (not slurred), rhythmic progressive and chassé sequences executed with soft knee action and gliding movement. The timing of these sequences must be in the definite waltz rhythm of 2-1-3 counts per step, respectively.",
+    "The follow partner's Step 6 and the lead partner's Step 19 may be either open strokes with the free legs in counter-position or slide chassés with the free legs in matching position.",
+    "Erect carriage and unison should be maintained throughout. Partners should skate close together and strive for neat footwork without wide stepping. Good flow and pace are desirable and should be obtained without effort and visible pushing."
+   ],
+   "figures": [
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 20,
+     "pdfPage": 348,
+     "img": "willow-waltz-diagram1",
+     "w": 1650,
+     "h": 2590,
+     "caption": "WILLOW WALTZ — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "George Muller",
+   "firstPerformed": "Crystal Ice Palace, Willow Springs, Ill., 1953"
+  },
+  {
+   "name": "Ten-Fox",
+   "key": "TEN-FOX",
+   "slug": "tenfox",
+   "level": "Bronze",
+   "page": 21,
+   "pdfPage": 349,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Foxtrot 4/4"
+    ],
+    [
+     "TEMPO",
+     "25 four-beat measures per minute; 100 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 19.2 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :19; 2 = :38; 3 = :58; 4 = 1:17"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :38 Competition 3 = :58 Adult Competition 2 = :38"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Bronze"
+    ]
+   ],
+   "paras": [
+    "As denoted by the name, the Ten-Fox is a dance that was created by combining elements from the Foxtrot and an old social dance called the Tenstep (later replaced by the Fourteenstep).",
+    "The dance has several changes of hold and introduces the closed offset hold that is in the Fourteenstep and the similar changes of hold that are in the Foxtrot. The hold for the couples during Steps 1 to 4 are in waltz/closed position. Special attention should be given to a smooth transition at the turning point from follow partner's Step 4a (LBO-SwR) to Step 4b, and the lead partner's proper execution of the two-beat change of edge (Step 4 RFOI-SwR) to coincide with the follow partner's step forward (Step 4b). The lead partner must also synchronize the knee bend to coincide with the follow partner's step forward on Step 4b. The use and positions of the free legs during the follow partner's Step 4b and lead partner's Step 4 during the two-beat change of edge are optional but must remain in unison. At Step 5 and through Step 7, the couple changes to foxtrot position.",
+    "Commencing with Step 8 and through Step 12 the couple is back in waltz position. It must be noted that Step 8 for the follow partner requires a rising and bending knee action to coincide with the lead partner's Step 8a and 8b. Expression of dance rhythm in the timing of the body movements can do much to enhance the character of this dance.",
+    "In skating the sequence of steps across the ends of the pattern (Steps 13 to 18), it is important that the partners be in an offset closed hold with the partners’ shoulders parallel to each other and to the tracings, and that the lead partner check rotation with the shoulders after the C step, Step 14. Thus both partners’ shoulders remain approximately flat to the tracings through Step 18.",
+    "In order to interpret the rhythm correctly, the skaters must demonstrate an effortless glide attained by soft knee action."
+   ],
+   "figures": [
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 22,
+     "pdfPage": 350,
+     "img": "tenfox-diagram1",
+     "w": 1568,
+     "h": 2607,
+     "caption": "TEN-FOX — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "George Muller",
+   "firstPerformed": "Philadelphia SC & HS, 1939"
+  },
+  {
+   "name": "Fourteenstep",
+   "key": "FOURTEENSTEP",
+   "slug": "fourteenstep",
+   "level": "Pre-Silver",
+   "page": 23,
+   "pdfPage": 351,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "March 6/8 or 2/4"
+    ],
+    [
+     "TEMPO",
+     "56 two-beat measures per minute or 28 four-beat measures per minute: 112 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 17.1 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :11; 2 = :21; 3 = :32; 4 = :43"
+    ],
+    [
+     "DURATION",
+     "Test 3 = :32 Competition 4 = :43 Adult Competition 3 = :32"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Pre-silver"
+    ]
+   ],
+   "paras": [
+    "During Steps 1 to 7, the partners are in closed hold with the follow partner skating backward and the lead partner forward. The dance begins with a progressive sequence of three steps forming a lobe curving toward the midline. Step 4 is a four-beat swing roll curving toward the side barrier. It is important that the free legs match on the swing roll and that the partners remain close together. This is followed by another progressive sequence for both partners during Steps 5 to 7. Step 7 is skated slightly less deeply than Step 3, after which the follow partner steps forward on Step 8 and skates close beside the lead partner in open hold until the lead partner completes the C step.",
+    "Steps 1 to 7 should be skated along the continuous axis of the ice surface with Steps 8 to 14 curving around the ends of the pattern. After the lead partner's open inside C step on Step 9, the lead partner should check the rotation with the shoulders, and both partners’ shoulders should remain approximately parallel to the tracings around the end. During Steps 8 to 12, the partners skate in an offset closed hold with the follow partner's right hip beside the lead partner's right hip with the follow partner now skating forward and the lead partner backward. Step 9 for the follow partner is a crossed behind chassé, and Step 11 is a progressive. On Step 10 the lead partner steps close beside the skating foot, Steps 11 and 12 are a progressive sequence, and then Step 13 is crossed in front. The follow partner gradually moves ahead of the lead partner to skate an open outside C step during Steps 12 and 13. At the conclusion of Step 13, the lead partner steps forward for Step 14. On Step 14 the partners return to the original closed hold.",
+    "Soft knee action with the rhythm of the music and easy graceful flow are necessary so that the Fourteenstep will be danced rather than walked or raced. A strong lean is necessary to achieve the required edges at a good pace.",
+    "In tests and competitions the dance must be skated as specified in the rules, but for dance sessions, when many couples are on the ice at the same time, it is recommended that there be two rolls along the side if the ice surface permits."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 24,
+     "pdfPage": 352,
+     "img": "fourteenstep-chart1",
+     "w": 1746,
+     "h": 1159,
+     "caption": "FOURTEENSTEP — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 25,
+     "pdfPage": 353,
+     "img": "fourteenstep-diagram1",
+     "w": 1486,
+     "h": 2592,
+     "caption": "FOURTEENSTEP — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Franz Scholler",
+   "firstPerformed": "Vienna, Austria 1889, as the Tenstep or Scholler March"
+  },
+  {
+   "name": "European Waltz",
+   "key": "EUROPEAN WALTZ",
+   "slug": "european-waltz",
+   "level": "Pre-Silver",
+   "page": 26,
+   "pdfPage": 354,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "45 three-beat measures per minute; 135 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "24 beats, 10.7 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :24; 2 = :48; 3 = 1:12; 4 = 1:36"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :48 Competition 2 = :48 Adult Competition 2 = :48"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional (ISU: Set)"
+    ],
+    [
+     "NOTE",
+     "Where the ice surface measures less than 197 feet in length, the ISU European Waltz pattern may be shortened by deleting Steps 4 to 9, and for the pattern starting on the short axis for the European Waltz, Steps 13 to 18 may be deleted; thus, only one semicircular lobe is danced toward the longitudinal axis of the ice surface. In such instance, four sequences must be danced with a partner and, when required, three sequences must be danced solo."
+    ],
+    [
+     "NOTE 2",
+     "For pattern dance tests of the European Waltz only, the skater may begin the dance on the short axis of the rink. The first step of the dance for both partners is Step 6 as diagrammed for IJS."
+    ],
+    [
+     "TEST",
+     "Pre-silver"
+    ]
+   ],
+   "paras": [
+    "The basic steps of the European Waltz are a cross roll three-turn, a backward outside edge and a forward outside edge for the lead partner, while the follow partner skates a backward outside edge, a three-turn and another backward outside edge. Semicircular lobes of these three steps are skated along the sides of the ice surface, the first lobe starting toward the midline; the second toward the side/long barrier. Care must be taken to ensure that these lobes are full semi-circles so that each starts directly toward or away from the midline.",
+    "These lobes are connected across the ends of the pattern by larger lobes that consist of a series of three-turns and back outside edges. A normal end lobe sequence contains four three-turns for each partner, but on a wide ice surface more are permissible. (For the international judging system the sections of the dance will remain the same, regardless of the number of three-turns skated on the end pattern). This is the only pattern option permitted.",
+    "The lead partner's three-turn at the beginning of each lobe must be skated as a cross roll. The follow partner's back outside edge, however, is started as an open stroke. All threes are turned on the count of three. These types of turns are known as “European Waltz-type three-turns.” All edges are three beats in length.",
+    "The dance is skated in closed hold throughout, and the partners must remain close together. The rotation of the partners should be around the same axis, continuous and reverse its direction at the start of each new lobe. For example, in lobes aiming toward the side barrier of the ice surface, the couple rotates to the left; in lobes aiming toward the midline, the couple rotates to the right. All rotations must be well controlled, which is best accomplished with the free foot kept close to the skating foot. On all three-turns, checking is necessary to prevent over-rotation.",
+    "Erect posture, consistently powerful stroking, even free leg extension and a regular rising and falling knee action give this dance its waltz flavor."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 27,
+     "pdfPage": 355,
+     "img": "european-waltz-chart1",
+     "w": 1711,
+     "h": 1212,
+     "caption": "EUROPEAN WALTZ — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 28,
+     "pdfPage": 356,
+     "img": "european-waltz-diagram1",
+     "w": 1544,
+     "h": 2660,
+     "caption": "EUROPEAN WALTZ — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Unknown",
+   "firstPerformed": "Before 1900, but the date and location are unknown"
+  },
+  {
+   "name": "Foxtrot",
+   "key": "FOXTROT",
+   "slug": "foxtrot",
+   "level": "Pre-Silver",
+   "page": 29,
+   "pdfPage": 357,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Foxtrot 4/4"
+    ],
+    [
+     "TEMPO",
+     "25 four-beat measures per minute; 100 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 19.2 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :17; 2 = :34; 3 = :50; 4 = 1:07"
+    ],
+    [
+     "DURATION",
+     "Test 3 = :50 Competition 4 = 1:07 Adult Competition 3 = :50"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "Pre-silver"
+    ]
+   ],
+   "paras": [
+    "The dance begins with the partners in open hold with their shoulders and hips close together. Step 2 is a crossed behind chassé for both partners. Step 4a is a cross rolled three-turn for the lead partner after which the partners are in closed hold. Step 4 for the follow partner commences with a cross roll. The follow partner then extends the free leg behind for the full four counts, accentuating count three with a knee bend corresponding to the lead partner’s knee action for the change of foot. She must be careful to avoid lunging. On Steps 4b and 5 the lead partner’s free foot leaves the ice in front and is then drawn down beside the skating foot in preparation for the next step.",
+    "Step 5 is a cross roll three-turn for the follow partner while the lead partner skates a RBO edge. Step 7 is a progressive for both partners. The partners remain in closed hold until the end of Step 8. Then the lead partner should be at the side of the follow partner (almost in outside hold) with their right shoulders opposite for the lead partner's cross roll three-turn (Step 9).",
+    "The closed hold is resumed for Step 10. The lead partner skates a progressive during Step 11 while the follow partner prepares for the C step. On Step 11 the follow partner does not swing the free leg, but after extending it behind, merely brings the free foot down beside the skating heel (keeping the free foot well turned out), then performs an outside closed C step on count one. To facilitate the follow partner’s C step, good edges must be skated on Steps 10 and 11.",
+    "On Step 12, the free legs of both the partners swing up together, then are drawn down evenly so that, by the end of count four, they are at the heel of the skating foot ready for Step 13. Step 13 should be stepped close to the heel of the skating foot. Step 14 is an open stroke stepped close beside the skating foot. Steps 13 and 14 should be strong inside edges.",
+    "The Foxtrot must be danced, not stepped. There must be soft knee action and flow. The free foot must always be placed on the ice close beside the skating foot. The dance is designed to be skated on deep edges with semi-circular lobes."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 30,
+     "pdfPage": 358,
+     "img": "foxtrot-chart1",
+     "w": 1711,
+     "h": 1179,
+     "caption": "FOXTROT — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 31,
+     "pdfPage": 359,
+     "img": "foxtrot-diagram1",
+     "w": 1575,
+     "h": 2604,
+     "caption": "FOXTROT — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Eric van der Weyden and Eva Keats",
+   "firstPerformed": "Westminster Ice Rink, London, England, 1933"
+  },
+  {
+   "name": "American Waltz",
+   "key": "AMERICAN WALTZ",
+   "slug": "american-waltz",
+   "level": "Silver",
+   "page": 32,
+   "pdfPage": 360,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "66 three-beat measures per minute; 198 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "48 beats, 14.6 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :29; 2 = :58; 3 = 1:27; 4 = 1:56"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :58 Solo after partnering 2 = :58 Competition 2 = :58 Adult Competition 2 = :58"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional (ISU: Set)"
+    ],
+    [
+     "NOTE",
+     "Where the ice surface measures less than 197 feet in length, the ISU American Waltz pattern may be shortened by deleting Steps 4 to 9, and for the pattern starting on the short axis for the American Waltz, Steps 11 to 16 may be deleted; thus, only one semicircular lobe is danced toward the longitudinal axis of the ice surface. In such instance, four sequences must be danced with a partner and, when required, three sequences must be danced solo."
+    ],
+    [
+     "NOTE 2",
+     "For pattern dance tests of the American Waltz only, the skater may begin the dance on the short axis of the rink. The first step of the dance for both partners is Step 6 as diagrammed for IJS."
+    ],
+    [
+     "TEST",
+     "Silver"
+    ]
+   ],
+   "paras": [
+    "The American Waltz consists of a series of semi-circular lobes skated toward and away from the midline. These lobes are joined at the ends by six-beat outside swing rolls. The lobes nearest the end/short barrier are positioned so that their ends are closer to the midline, making it possible for a single six-beat roll to connect them. All steps should be of equal curvature so that each group of three steps forms a large semi-circle with each lobe starting directly toward or away from the midline.",
+    "The steps of each lobe are the same except that they are skated alternately left and right depending on the direction of the lobe. Although the sequence of steps is the simplest of any ice dance, because of the amount of rotation generated by the couple, it is among the most difficult to skate correctly. In order to rotate smoothly, it is necessary for the partners to keep their shoulders parallel with the center of rotation between them, rather than having one partner whip around the other on the swing three-turns. The rotation must be continuous and even, rather than sudden jerks with pauses between.",
+    "Each step of the American Waltz is held for six beats (two measures) which gives considerable length to each step. The swing of the free foot/leg must be from the hip without any bending of the free leg knee. The threes must be turned with the feet close together, but without pause in the motion of the free foot. The free foot should not pass the skating foot before the three is turned. While maintaining close waltz hold throughout, the partners must synchronize their free leg swings with each other as well as with the music, turning the swing threes on count four. These types of turns are known as “American Waltz-type three-turns.”",
+    "The transition from one foot to the other is accompanied by a bending of the skating knee. This action coincides with the major accent (count one) and serves to emphasize it. The knee action that adds lilt to the dance must be well controlled and gradual or the dance may become bouncy with the skater losing flow and balance. The dancers must stand upright using a nicely controlled body weight change when simultaneously starting a new lobe.",
+    "The expression of waltz music is characterized primarily by evenness of flow between points of major and minor emphasis. The points of major emphasis, count one, are marked by the change of feet and bending of the skating knee. Some of these points coincide with the start of a new lobe and are also emphasized by the change of direction of rotation and lean. The points of minor emphasis (count four) are marked by turns but are not otherwise emphasized."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 33,
+     "pdfPage": 361,
+     "img": "american-waltz-chart1",
+     "w": 1711,
+     "h": 1106,
+     "caption": "AMERICAN WALTZ — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 34,
+     "pdfPage": 362,
+     "img": "american-waltz-diagram1",
+     "w": 1628,
+     "h": 2585,
+     "caption": "AMERICAN WALTZ — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Unknown",
+   "firstPerformed": "Unknown"
+  },
+  {
+   "name": "Tango",
+   "key": "TANGO",
+   "slug": "tango",
+   "level": "Silver",
+   "page": 35,
+   "pdfPage": 363,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Tango 4/4 or 2/4"
+    ],
+    [
+     "TEMPO",
+     "27 four-beat measures per minute; 108 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 17.8 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :29; 2 = :58; 3 = 1:27; 4 = 1:56"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :58 Solo after partnering 2 = :58 Competition 2 = :58 Adult Competition 2 = :58"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "Silver"
+    ]
+   ],
+   "paras": [
+    "Very erect carriage must be maintained throughout this dance. The partners should skate close together. Neat footwork and good flow are essential. The pace must be maintained without obvious effort or visible pushing. The dance consists of quick crossed steps skated on shallow curves interspersed between slower rolls skated on strong curves, followed by a promenade skated in open position.",
+    "At the end of the introductory steps, the partners should be in outside hold with the follow partner to the right. The lead partner makes two quick cross steps (Steps 1 and 2), the first crossed in front, the second crossed behind (a crossed chassé sequence). The follow partner skates a similar sequence, the first crossed behind and the second in front. These quick steps are followed by a four-beat roll (Step 3*) during which the couple assumes closed hold. During or at the end of the roll, the partners return to outside position but this time the follow partner is on the left. The next lobe consists of the same sequences skated on the opposite feet.",
+    "The third lobe starts with a shallow front-crossed right outside rocker for the lead partner on Step 7 followed by two quick cross steps (Steps 8 and 9), the first crossed behind, the second in front. The follow partner crosses behind on Step 7, then steps forward for two steps, crossing on the second step. Step 10 is another roll in which the couple assumes closed hold. During or at the end of the roll, the partners return to outside hold with the follow partner on the left. The next lobe consists of another double cross step and roll sequence.",
+    "*The couple does not need to be in closed hold for the full four counts of Steps 3, 6, 10 and 13 but may change sides from outside to outside in the middle of these rolls, be in closed hold for fewer counts or even briefly. Either technique/interpretation is acceptable.",
+    "On Step 14 the follow partner skates a cross roll into a three-turn. The lead partner also skates a cross roll before stepping forward onto an RFO swing roll (Step 15) into closed hold while the follow partner skates LBO swing roll. The promenade follows with the partners in open hold, skating two quick and then two slow steps. Each partner then executes a closed swing C step (Steps 20 and 21), inside for the lead partner and outside for the follow partner, with each edge held for four beats. On Step 22 the follow partner steps forward to execute an inside three-turn after one beat, holding the exit edge for five beats. The lead partner skates a chassé sequence followed by a four-beat roll (Steps 22a, b and c). The first part of Step 22 is skated in open hold. After the follow partner’s three-turn, the partners are in closed hold, but they complete the step in outside position ready to restart the dance."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 36,
+     "pdfPage": 364,
+     "img": "tango-chart1",
+     "w": 1711,
+     "h": 1643,
+     "caption": "TANGO — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 37,
+     "pdfPage": 365,
+     "img": "tango-diagram1",
+     "w": 1583,
+     "h": 2650,
+     "caption": "TANGO — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Paul Kreckow and Trudy Harris",
+   "firstPerformed": "Hammersmith Ice Rink, London, 1932"
+  },
+  {
+   "name": "Rocker Foxtrot",
+   "key": "ROCKER FOXTROT",
+   "slug": "rocker-foxtrot",
+   "level": "Silver",
+   "page": 38,
+   "pdfPage": 366,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Foxtrot 4/4"
+    ],
+    [
+     "TEMPO",
+     "26 four-beat measures per minute; 104 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 18.5 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :16; 2 = :32; 3 = :48; 4 = 1:05"
+    ],
+    [
+     "DURATION",
+     "Test 3 = :48 Solo after partnering 2 = :32 Competition 4 = 1:05 Adult Competition 3 = :48"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Silver"
+    ]
+   ],
+   "paras": [
+    "The Rocker Foxtrot starts at the midline at one end of the ice surface and makes three lobes toward the edge and two toward the midline along each side. Thus one circuit of the ice surface requires two sequences of the dance.",
+    "Steps 1 to 4 that are the same for both partners are skated in open hold and consist of a crossed behind chassé followed by a progressive. Step 5 for the follow partner is a four-beat LFO swing rocker skated while the lead partner performs two outside edges. The swing rocker is executed with a swing of the free leg and is turned after the free leg has passed the skating foot and is extended forward. The turn should be executed on clean outside to outside edges on beat two of the step so that the follow partner’s sinking onto a softly bent knee afterward will coincide exactly with the lead partner’s knee bend for the RFO edge on beat three. After the swing rocker, the follow partner’s free leg must be swung forward to match the lead partner’s free leg. After the follow partner’s swing rocker, the pattern continues to approach the midline before curving away and care should be taken that both partners are on outside edges.",
+    "During the swing rocker, the couple changes to closed hold, which is maintained until Step 7b when the couple resumes open hold for the remainder of the dance. The lead partner must skate an open stroke for Step 6 and should be in a position exactly opposite the follow partner at the beginning of the edge to execute the LFO3.",
+    "Step 8 is a cross roll. Steps 10 and 11 are strong outside edges. Steps 11 and 12 are outside closed C steps for both partners. The free leg is first extended behind turned out and then is placed beside the heel of the skating foot, arriving exactly in time for the C step. The lead partner must be careful not to curve Step 11 too deeply since the follow partner must curve the edge at least as deeply in order to be in position beside the lead partner for the turn. To achieve the correct positions, the shoulders must be well checked entering the turn. The C step must be directed toward the side/long barrier to achieve a nicely rounded end pattern if the dance is to commence again at the midline. After the C step, the partners continue a slow clockwise rotation through Steps 12 and 13 so as to be traveling forward on Step 14 for the restart of the dance. Both partners commence Step 13 crossed in front approximately at the center line.",
+    "The Rocker Foxtrot should be skated with good knee action, change of lean and flow to enhance the character of a Foxtrot."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 39,
+     "pdfPage": 367,
+     "img": "rocker-foxtrot-chart1",
+     "w": 1711,
+     "h": 1106,
+     "caption": "ROCKER FOXTROT — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 40,
+     "pdfPage": 368,
+     "img": "rocker-foxtrot-diagram1",
+     "w": 1534,
+     "h": 2617,
+     "caption": "ROCKER FOXTROT — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Eric van der Weyden and Eva Keats",
+   "firstPerformed": "Streatham Ice Rink, London, England, 1934"
+  },
+  {
+   "name": "Kilian",
+   "key": "KILIAN",
+   "slug": "kilian",
+   "level": "Pre-Gold",
+   "page": 41,
+   "pdfPage": 369,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "March 2/4 or 4/4"
+    ],
+    [
+     "TEMPO",
+     "58 two-beat measures per minute, or 29 four-beat measures per minute; 116 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 16.5 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :08; 2 = :17; 3 = :25; 4 = :33, 5 = :41, 6 = :50"
+    ],
+    [
+     "DURATION",
+     "Test 4 = :33 Solo after partnering 2 = :17 Competition 6 = :50 Adult Competition 4 = :33"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "Pre-gold"
+    ]
+   ],
+   "paras": [
+    "The Kilian is a test of close and accurate footwork, unison of rotation and control. Upright posture is required throughout. The dance follows a counterclockwise elliptical pattern, but the start and succeeding steps may be located anywhere around the circle. Once established, however, no shift of pattern is acceptable on subsequent sequences. The clockwise rotation must be controlled.",
+    "The partners skate close together in Kilian hold throughout, and particular care should be taken to avoid any separation and coming together of the partners. The lead partner’s right hand should clasp the follow partner’s right hand and keep it firmly pressed on the follow partner's right hip to avoid separation. The lead partner’s left hand should clasp the follow partner’s left hand so that follow partner's left arm is firmly extended across the lead partner's body. There are 14 steps done to 16 beats of music — Steps 3 and 4 are the only two-beat steps. All others are one-beat steps. Steps 1 to 3 form a progressive sequence, and care must be taken not to anticipate Step 4 by changing the body weight too early on Step 3. Steps 3 and 4 both must be strong outside edges that are not changed or flattened. Correct lean on these edges is essential to the expression of the dance.",
+    "Steps 5 to 7 form another progressive sequence, and again the body weight must follow the curvature of the lobe. At the start of Step 8, the body weight shifts toward the outside of the circle, and a strong checking action from the shoulders is required to maintain this lean through Step 9. Step 8 is commenced with a cross roll, while Step 9 is tightly crossed behind. Both these steps require a strong knee action.",
+    "Steps 9 and 10 constitute a crossed in front open S step. The right free foot must be placed on the ice slightly in front of the skating foot, with both knees well turned out in a momentary open position. A strong checking action from the shoulders and hips is necessary at the start of Step 10 to counteract the turning movement. The left foot leaves the ice and, at Step 11, crosses behind the skating foot to a LBI edge.",
+    "Step 12 is taken with the feet passing close together, but Step 13 is crossed in front. Correct clockwise shoulder rotation for both partners on Steps 12 and 13 facilitates close stepping. Step 14 should be stepped close to the heel of the skating foot and not stepped wide or ahead. Care must be taken not to prolong this edge. A well-bent knee and upright posture are required on Step 14."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 42,
+     "pdfPage": 370,
+     "img": "kilian-chart1",
+     "w": 1711,
+     "h": 1042,
+     "caption": "KILIAN — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 43,
+     "pdfPage": 371,
+     "img": "kilian-diagram1",
+     "w": 1458,
+     "h": 2598,
+     "caption": "KILIAN — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Karl Schreiter",
+   "firstPerformed": "Engelmann Ice Rink, Vienna, Austria, 1909"
+  },
+  {
+   "name": "Blues",
+   "key": "BLUES",
+   "slug": "blues",
+   "level": "Pre-Gold",
+   "page": 44,
+   "pdfPage": 372,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Blues 4/4"
+    ],
+    [
+     "TEMPO",
+     "22 four-beat measures per minute; 88 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 21.8 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :25; 2 = :49; 3 = 1:14; 4 = 1:38"
+    ],
+    [
+     "DURATION",
+     "Test 3 = 1:14 Solo after partnering 2 = :49 Competition 3 = 1:14 Adult Competition 3 = 1:14"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "Pre-gold"
+    ]
+   ],
+   "paras": [
+    "The Blues should be skated with strong edges and deep knee action to achieve the desired expression. The lead partner begins the dance with a forward cross roll, the follow partner with a back cross roll moving from partial outside to closed hold. The follow partner crosses in front on Step 2 while the lead partner skates a progressive.",
+    "The lead partner’s cross rolled three-turn on Step 4 should be skated toward the side barrier. During this turn, the follow partner skates a cross roll and a cross step — the first behind and the second in front. Step 4 commences in outside hold and finishes in open hold. Step 5 is a strong four-beat backward outside edge for both partners with the free leg extended in front and brought back to the skating foot just before they step forward for Step 6. It should be noted that this step commences on the third beat of the measure. Step 7 is a deep cross roll on which the free leg swings forward then returns beside the skating foot for the next step. Steps 8 to 11 form a double progressive sequence with an unusual timing: the first and the last steps are two beats each, the others are one beat in duration — the “promenade” section. Knee action and an extended free leg are used to accentuate the timing on Step 8.",
+    "Steps 12 and 13 form a closed S step, and both edges should have the same curvature. The free leg should be held back and brought to the heel of the skating foot just in time for the turn. The S step is turned neatly with the new skating foot taking the ice directly under the center of gravity. Step 14 is a backward cross roll for both partners. The pattern may retrogress at Step 15. Steps 15 to 17 form one lobe with three steps for the follow partner and four for the lead partner. During the follow partner’s three-turn, the lead partner skates a chassé, and the partners move into closed hold for the last step of the dance. The pattern may retrogress here."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 45,
+     "pdfPage": 373,
+     "img": "blues-chart1",
+     "w": 1711,
+     "h": 1390,
+     "caption": "BLUES — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 46,
+     "pdfPage": 374,
+     "img": "blues-diagram1",
+     "w": 1626,
+     "h": 2594,
+     "caption": "BLUES — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Robert Dench and Lesley Turner",
+   "firstPerformed": "Streatham Ice Rink, London, England, 1934"
+  },
+  {
+   "name": "Paso Doble",
+   "key": "PASO DOBLE",
+   "slug": "paso-doble",
+   "level": "Pre-Gold",
+   "page": 47,
+   "pdfPage": 375,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Paso Doble 2/4"
+    ],
+    [
+     "TEMPO",
+     "56 two-beat measures per minute; 112 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 17.1 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :17; 2 = :34; 3 = :51; 4 = 1:09"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :34 Solo after partnering 2 = :34 Competition 3 = :51 Adult Competition 2 = :34"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "Pre-gold"
+    ]
+   ],
+   "paras": [
+    "The Paso Doble is a dramatic and powerful Spanish dance requiring good body control and precise footwork. It can be expressed in terms of its origins from the music of bull fighting or in Flamenco style.",
+    "Steps 1 to 15 are skated in outside hold with the follow partner to the lead partner's right. The dance starts with a progressive sequence followed by two chassé sequences. Steps 8 and 9 are most unusual slip steps (sometimes called “slide steps”) for both the follow partner (skating backward) and the lead partner (skating forward). They are skated on the flat with both blades on the ice and with the free foot sliding closely past the skating foot to full extension. There are two optional ways to perform these steps: one option is to skate with the knee(s) of the weight bearing leg(s) bent as they slide across the ice, and the other option is to skate with the knee(s) of both of the weight bearing legs straight.",
+    "On Step 10, the free foot must be lifted distinctly from the ice. The following change of edge on Step 11 should be boldly skated to produce a pronounced outward bulge of the pattern. The lead partner crosses in front on Step 12, then skates a progressive sequence leading into a cross behind open C step. The follow partner skates a series of cross steps to coordinate with the lead partner. After the lead partner's C step, the partners assume closed hold.",
+    "Step 17 is the first two-beat edge of the dance. The lead partner extends their free leg in front, and the follow partner extends their free leg behind. The lead partner then skates a backward edge, a front cross step, then a two-beat back edge before stepping forward into open hold for chassé and progressive sequences. Meanwhile, the follow partner skates a cross behind chassé followed by two chassés and a progressive sequence. The first of the follow partner's two chassés is skated while the lead partner pauses two beats on Step 20. Steps 21 to 24 are performed together. Care must be taken to ensure that the partners remain in closed hold to the end of Step 20.",
+    "Probably the most difficult portion of the dance is the cross rolling movement on Steps 26 to 28. The deeper these outside edges are the better, which necessitates very supple knee action owing to the fast tempo of the dance. On the last cross roll the free legs are swung to the front, and both partners remain on the right forward outside edge. Then, only as they bring their free legs back to the heel (for the lead partner to prepare to push, and the follow partner to execute a quick open swing C step on the “and” between counts four and one), they change to a very short RFI edge. This places the follow partner in outside hold again for the restart of the dance.",
+    "The overall pattern of the Paso Doble is approximately elliptical, distorted here and there by outward bulges. The opening progressive is on a curve, but the next few steps are rather straight. The change of edge produces an outward bulge followed by Steps 12 to 25 that form a curve. The cross rolls cause a deviation in the pattern, and there is a final bulge before the restart of the dance."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 48,
+     "pdfPage": 376,
+     "img": "paso-doble-chart1",
+     "w": 1800,
+     "h": 1854,
+     "caption": "PASO DOBLE — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 49,
+     "pdfPage": 377,
+     "img": "paso-doble-diagram1",
+     "w": 1535,
+     "h": 2532,
+     "caption": "PASO DOBLE-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 50,
+     "pdfPage": 378,
+     "img": "paso-doble-diagram2",
+     "w": 1574,
+     "h": 2598,
+     "caption": "PASO DOBLE-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Reginald J. Wilkie and Daphne B. Wallis",
+   "firstPerformed": "Westminster Ice Rink, London, England, 1938"
+  },
+  {
+   "name": "Starlight Waltz",
+   "key": "STARLIGHT WALTZ",
+   "slug": "starlight-waltz",
+   "level": "Pre-Gold",
+   "page": 51,
+   "pdfPage": 379,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "58 three-beat measures per minute; 174 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "48 beats, 16.6 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :35; 2 = 1:10; 3 = 1:45"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:10 Solo after partnering 2 = 1:10 Competition 2 = 1:10 Adult Competition 2 = 1:10"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Pre-gold"
+    ]
+   ],
+   "paras": [
+    "The character and rhythm of this dance are similar to that of the Viennese Waltz.",
+    "The dance starts in closed hold with three chassé sequences for both partners. The third step of each chassé sequence must finish on a strong outside edge. After the third chassé, both partners skate a six-beat change of edge on Step 9. The movement of the free leg during the second three beats of Step 9 may be interpreted as the skaters desire. Both partners skate a six-beat swing roll on Step 10. Continuing in closed hold during Steps 11 to 15, the lead partner skates three three-turns while the follow partner skates two. During this sequence, freedom of movement and interpretation is left to the discretion of the partners, except that they must remain in closed hold. Care should be taken that these three-turns are not whipped. After the lead partner’s final three-turn on Step 15, the lead partner skates a back progressive while the follow partner prepares for the outside closed C step (Steps 16a and16b). Both partners hold Step 17 for six beats, accenting count four with a lift of the free leg.",
+    "Step 18 is skated in open hold. The lead partner holds Step 19 for three beats while the follow partner skates an open C step. The partners then resume closed hold for the swing roll on Step 20. The follow partner then turns into open hold, and,while the lead partner does a chassé, the follow partner skates another open C step. The partners resume closed hold for another swing roll on Step 23. The “chassé/C step” sequence is reversed once more during Steps 24 and 25. During the above three C steps the follow partner may place the heel of their free foot to the inside or at the heel of the skating foot before the turn.",
+    "During Step 26, the lead partner releases the left hand and places it across the lead partner's back. The follow partner then clasps the lead partner's left hand with their right hand. The lead partner releases their right hand so that, on Step 28, the lead partner can turn the three behind the follow partner. During Steps 26 to 28, the lead partner may bring their right arm forward or place it by their side.",
+    "Steps 27, 28 and 31 are commenced by the lead partner as cross rolls and Steps 27 and 31 as cross rolls by the follow partner. Step 29b for the follow partner is a cross behind chassé after which they must be careful to step beside, not step ahead. On completion of Step 29, the partners assume Kilian hold that is retained until Step 32. On Step 32 the lead partner skates a slide chassé while the follow partner turns a swing three-turn, with a backward lift of the free leg in time with the music, into closed hold to restart the dance."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 52,
+     "pdfPage": 380,
+     "img": "starlight-waltz-chart1",
+     "w": 1711,
+     "h": 2206,
+     "caption": "STARLIGHT WALTZ — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 53,
+     "pdfPage": 381,
+     "img": "starlight-waltz-diagram1",
+     "w": 1573,
+     "h": 2666,
+     "caption": "STARLIGHT WALTZ-LEAD — SET PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 54,
+     "pdfPage": 382,
+     "img": "starlight-waltz-diagram2",
+     "w": 1710,
+     "h": 2730,
+     "caption": "STARLIGHT WALTZ-FOLLOW — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Courtney J.L. Jones and Peri V. Horne",
+   "firstPerformed": "Queens Ice Rink, London, England, 1963"
+  },
+  {
+   "name": "Viennese Waltz",
+   "key": "VIENNESE WALTZ",
+   "slug": "viennese-waltz",
+   "level": "Gold",
+   "page": 55,
+   "pdfPage": 383,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "52 three-beat measures per minute; 156 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "48 beats, 18.4 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :23; 2 = :46; 3 = 1:09; 4 = 1:32"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :46 Solo after partnering 2 = :46 Competition 3 = 1:09 Adult Competition 2 = :46"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "Gold"
+    ]
+   ],
+   "paras": [
+    "The Viennese Waltz is a light and lilting dance that must be skated with strongly curved edges. Soft knee action, neat footwork and elegant carriage are essential.",
+    "Steps 1 to 3 (also 16 to 18) form a progressive sequence. During these sequences the partners are not precisely opposite each other but slightly to one side in a partial outside hold skating an evenly round, continuous lobe. The timing of Steps 1 to 4 (and 16 to 19) is unusual for a waltz and, since it adds a pleasant and distinctive touch to the dance, must be closely followed. Steps 1 and 2 (also 16 and 17) are one-beat edges, followed by the three-beat edge Step 3 (also Step 18) and another one-beat cross roll Step 4 (also Step 19). Care should be taken to follow this timing that is a departure from the typical 1-2-3, 1-2-3 waltz rhythm pattern of the rest of the dance. Steps 4 and 19 start the new circle that curves toward the long barrier with an anticipated body weight change.",
+    "On Step 5 (also Step 20) a smoothly performed change of edge is taken with the free foot passing as closely as possible to the skating foot on deep, well-rounded, strong edges. During this change of edge, the partners change sides. After the changes of edge, Step 6 should continue the well-rounded lobe toward the side/long barrier rather than cutting prematurely toward the end/ short barrier.",
+    "Care must be taken to direct Step 8 onto a true edge with the follow partner trailing the lead partner. There must be a definite change of body weight at the end of Step 8 for Step 9 to be accomplished without difficulty. The lead partner must skate ahead on Step 9 with the follow partner following and paralleling the lead partner's tracing. During Step 9 they are momentarily in open hold with the shoulders parallel to the tracing. Steps 9 and 10 form a closed S step for the lead partner, while Steps 10 and 11 form an open C step for the follow partner that must be performed with the correct timing (2 + 1) and correct edges. On Step 12, the follow partner places the left foot to the side and slightly behind the right foot that is held forward afterward.",
+    "On Step 13, the partners change from closed to outside hold for a proper take off for Step 14. Step 14 (also Step 23) is a cross roll. Step 24 should be skated in closed hold with strong edges, a rising knee action and free leg swing to emphasize the character of the dance."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 56,
+     "pdfPage": 384,
+     "img": "viennese-waltz-chart1",
+     "w": 1746,
+     "h": 1677,
+     "caption": "VIENNESE WALTZ — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 57,
+     "pdfPage": 385,
+     "img": "viennese-waltz-diagram1",
+     "w": 1631,
+     "h": 2615,
+     "caption": "VIENNESE WALTZ-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 58,
+     "pdfPage": 386,
+     "img": "viennese-waltz-diagram2",
+     "w": 1621,
+     "h": 2679,
+     "caption": "VIENNESE WALTZ-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Eric van der Weyden and Eva Keats",
+   "firstPerformed": "Streatham Ice Rink, London, England, 1934"
+  },
+  {
+   "name": "Westminster Waltz",
+   "key": "WESTMINSTER WALTZ",
+   "slug": "westminster-waltz",
+   "level": "Gold",
+   "page": 59,
+   "pdfPage": 387,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "54 three-beat measures per minute; 162 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "48 beats, 17.8 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :29; 2 = :58; 3 = 1:27; 4 = 1:56"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :58 Solo after partnering 2 = :58 Competition 2 = :58 Adult Competition 2 = :58"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "Gold"
+    ]
+   ],
+   "paras": [
+    "The Westminster Waltz is characterized by stately carriage and elegance of line. It should be skated with strong edges and a softly flowing knee action. An upright stance without breaking at the waist is essential to its stately character.",
+    "The dance is commenced in Kilian hold that changes to Reversed Kilian hold between Steps 5 and 6. Steps 1 to 3 form a progressive sequence. Step 3, however, changes to an inside edge after two beats so that Step 4 may be directed with a lilt and quick body weight change toward the center. Steps 5 and 6 form an inside open C step. At the start, the lead partner is on the follow partner’s left but, during the turn, both rotate individually, thus the lead partner exits from the C step on the follow partner’s right. Step 7 should be highlighted by strong edges and good carriage. Step 8 should aim toward the side of the ice surface, and Step 9 should continue around the lobe.",
+    "On Step 10, which starts as a cross roll for both partners, the follow partner turns their three in front of the lead partner. After the turn, the partners join in closed hold, then almost immediately change to open hold for Steps 11 and 12, which are cross behind chassés skated on a curve. Step 13 for the follow partner is an inside forward swing rocker where the swing is held for six beats before the turn on count one of the second measure. Step 13 for the lead partner is an outside forward swing counter with the same timing. At the moment of turning, the partners must be in hip-to-hip position. Step 14 must be taken from the side of the preceding foot.",
+    "On Step 15 the lead partner follows the follow partner’s tracing as the follow partner turns an inside three on count four. Steps 16 to 20 are skated in closed hold. Step 16 is a cross roll for both partners. Step 17 has a very moderate progressive movement, and afterward both partners step wide for the start of Step 18. Step 20 begins as a cross roll for both partners.",
+    "On count three of Step 21, the follow partner turns a three aiming for the lead partner’s left shoulder. On count four, the follow partner steps onto a left backward outside edge and extends their right hand across to their partner’s right hand to assume Reversed Kilian hold. On Step 22, the lead partner assists the follow partner in shifting across in front of him into Kilian hold in preparation for the restart of the dance. Care must be taken in swinging the free legs on Step 22 during the RFO so as not to interfere with the transition of hold. A one-beat change of edge onto a RFI is skated at the end of Step 22 to assist in changing the lean for the restart of the dance."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 60,
+     "pdfPage": 388,
+     "img": "westminster-waltz-chart1",
+     "w": 1748,
+     "h": 1613,
+     "caption": "WESTMINSTER WALTZ — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 61,
+     "pdfPage": 389,
+     "img": "westminster-waltz-diagram1",
+     "w": 1548,
+     "h": 2615,
+     "caption": "WESTMINSTER WALTZ-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 62,
+     "pdfPage": 390,
+     "img": "westminster-waltz-diagram2",
+     "w": 1557,
+     "h": 2628,
+     "caption": "WESTMINSTER WALTZ-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Eric van der Weyden and Eva Keats",
+   "firstPerformed": "Westminster Ice Rink, London, England, 1938"
+  },
+  {
+   "name": "Quickstep",
+   "key": "QUICKSTEP",
+   "slug": "quickstep",
+   "level": "Gold",
+   "page": 63,
+   "pdfPage": 391,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Quickstep 2/4"
+    ],
+    [
+     "TEMPO",
+     "56 two-beat measures per minute; 112 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 17.1 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :15; 2 = :30; 3 = :45; 4 = 1:00"
+    ],
+    [
+     "DURATION",
+     "Test 3 = :45 Solo after partnering 2 = :30 Competition 4 = 1:00 Adult Competition 3 = :45"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Gold"
+    ]
+   ],
+   "paras": [
+    "This dance is skated in Kilian hold throughout with both partners skating the same steps. To ensure a really good performance, it is essential that the couple remain hip to hip — that is with the lead partner’s right hip against the follow partner’s left. The Quickstep must be danced in keeping with the music that is fast and of bright character.",
+    "For true edges to be skated, it is essential that the dance be started approximately on the midline at the end of the ice surface. The sequence of steps requires approximately the length of the ice surface, and the direction of the edges shown in the diagram must be adhered to.",
+    "Steps 1 and 2 form a chassé sequence, while Steps 3 to 5 form a progressive sequence. Step 5 is a four-beat left forward outside edge forming the first part of a closed swing S step. The exit edge from the S step is held for three beats; the free foot first remains forward, then is drawn down beside the skating foot and swung smoothly outward and backward to assist the knee action to make the change of edge, although optional positions for the free leg are permitted. The change of edge should be distinct to define the shape of the lobe. The remaining steps should be skated with vitality, and the edges of Steps 7 to 9 should be as deep as possible. Step 7 is started crossed behind, while Step 9 is crossed in front.",
+    "Step 10 is held for four beats and is a deep outside edge started with a cross behind toward the side/long barrier. The transition from Step 10 to Step 11 can be made with ease if the right backward outside edge is well controlled. Steps 13 to 18 are skated lightly but distinctly, and care must be taken to maintain the curvature of the pattern. Steps 13 to 15 form a progressive sequence. Step 16 is a cross roll, Step 17 is a crossed behind inside to outside change of edge, and Step 18 is crossed in front. On Step 17, a definite change of edge is executed with the right foot held in front, ready for Step 18."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 64,
+     "pdfPage": 392,
+     "img": "quickstep-chart1",
+     "w": 1748,
+     "h": 1273,
+     "caption": "QUICKSTEP — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 65,
+     "pdfPage": 393,
+     "img": "quickstep-diagram1",
+     "w": 1473,
+     "h": 2644,
+     "caption": "QUICKSTEP — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Reginald J. Wilkie and Daphne B. Wallis",
+   "firstPerformed": "Westminster Ice Rink, London, England, 1938"
+  },
+  {
+   "name": "Argentine Tango",
+   "key": "ARGENTINE TANGO",
+   "slug": "argentine-tango",
+   "level": "Gold",
+   "page": 66,
+   "pdfPage": 394,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Tango 4/4"
+    ],
+    [
+     "TEMPO",
+     "24 two-beat measures per minute; 96 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 20.0 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :35; 2 = 1:10; 3 = 1:45; 4 = 2:20"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:10 Solo after partnering 2 = 1:10 Competition 2 = 1:10 Adult Competition 2 = 1:10"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "Gold"
+    ]
+   ],
+   "paras": [
+    "The Argentine Tango should be skated with strong edges and considerable “élan.” Good flow and fast travel over the ice are essential and must be achieved without obvious effort or pushing.",
+    "The dance begins with partners in open hold for Steps 1 to 10. The initial progressive, chassé and progressive sequences of Steps 1 to 6 bring the partners on Step 7 to a bold LFO edge facing down the ice surface. On Step 8, both partners skate a right forward outside cross roll on count one held for one beat. On Step 9, the couple crosses behind on count two, with a change of edge on count three as their free legs are drawn past the skating legs and held for count four to be in position to start the next step, crossed behind for count one. On Step 10 the lead partner turns a counter while the follow partner executes another cross behind then change of edge. This results in the partners being in closed hold as the follow partner directs their edge behind the lead partner as the lead partner turns their counter.",
+    "Step 11 is strongly curved toward the side of the ice surface. At the end of this step the follow partner momentarily steps onto the RFI on the “and” between counts four and one before skating Step 12 that is first directed toward the side barrier. The lobe formed by Steps 13 to 15 starts with a cross roll toward the midline. The follow partner then turns a cross roll three (Step 13) toward the lead partner, then the lead partner skates a three-turn for Step 14. These steps are strong edges followed by Step 15 that is an outside edge that directs the lobe toward the side of the ice surface.",
+    "The lead partner skates a two-beat edge (Step 16) while the follow partner skates a chassé (Steps 16a and b), then the lead partner steps forward to place the couple in Kilian hold. Steps 17 to 19 form a progressive sequence that is followed by a swing cross roll (Step 20) across the end of the ice surface. Another progressive sequence leads to Step 23. This step is a left forward outside edge for both ending in a forward clockwise “twizzle-like motion” for the follow partner (“Tw1” — their body turns one full continuous rotation, the skating foot does not technically execute a full turn, followed by a step forward) and a swing open S step for the lead partner turned between count four and count one of the next measure. During the twizzle, the follow partner has their weight on the left foot but carries the right foot close beside it. While executing Steps 21 to 23, the follow partner must skate hip to hip with the lead partner, the follow partner's tracing following the lead partner's tracing. After this move is completed, the couple moves into closed hold.",
+    "On the next lobe, the follow partner skates a cross roll onto Step 25, but the lead partner does not. After the follow partner turns their three-turn aiming at the lead partner (the follow partner's Step 25), the lead partner steps forward (the lead partner's Step 26) into outside hold with the follow partner on the lead partner's right. Steps 27 to 31 are a series of five cross rolls directed down the ice surface. The first cross roll is held for two beats, while the next three cross rolls are one beat each. The partners should skate the cross rolls lightly on well-curved edges. The final step is a cross roll outside swing roll held for three beats, and at its conclusion the follow partner steps briefly onto a RFI between counts four and one, which enables the follow partner to restart the dance."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 67,
+     "pdfPage": 395,
+     "img": "argentine-tango-chart1",
+     "w": 1795,
+     "h": 2286,
+     "caption": "ARGENTINE TANGO — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 68,
+     "pdfPage": 396,
+     "img": "argentine-tango-diagram1",
+     "w": 1508,
+     "h": 2543,
+     "caption": "ARGENTINE TANGO-LEAD — SET PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 69,
+     "pdfPage": 397,
+     "img": "argentine-tango-diagram2",
+     "w": 1518,
+     "h": 2542,
+     "caption": "ARGENTINE TANGO-FOLLOW — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Reginald J. Wilkie and Daphne B. Wallis",
+   "firstPerformed": "Westminster Ice Rink, London, England, 1934"
+  },
+  {
+   "name": "Austrian Waltz",
+   "key": "AUSTRIAN WALTZ",
+   "slug": "austrian-waltz",
+   "level": "International",
+   "page": 70,
+   "pdfPage": 398,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "60 three-beat measures per minute; 180 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "48 beats, 16 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :49; 2 = 1:38; 3 = 2:27; 4 = 3:16"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:38 Competition 2 = 1:38 Adult Competition 2 = 1:38"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ],
+    [
+     "SOLO TEST",
+     "All skaters test follow steps"
+    ]
+   ],
+   "paras": [
+    "The Austrian Waltz is characterized by elegance of line combined with the typical lightness of the Viennese Waltz. It should be skated with strongly curved edges, bending of the skating knee and wide extended movements of the arms and free legs while maintaining a soft flow throughout the waltz.",
+    "The three-turns in closed hold should be skated with the feet of the couple close together. The follow partner’s twizzles should be skated well in front of the lead partner. The leading hand of the lead partner must support the follow partner during the follow partner's turns so that there are no stops in the flow. During the execution of all the follow partner's twizzles, the free foot is crossed in front of the skating foot.",
+    "The dance is commenced in Kilian hold with a touchdown three-turn on the left foot for both partners (Step 1). Bending of the skating knee for two beats and rising on count three is essential in order to turn the three easily around the same axis, to keep the flow (in Kilian hold) and to accentuate the waltz character. The very short right back outside edge is skated on the “and” after beat three of Step 1. Steps 2 and 3 are followed by a left forward inside edge held for three beats.",
+    "On Step 5, the follow partner skates an inside three on count six of the measure changing into closed hold and finishes with a swing of their free leg starting on count one with the edge held until count three. Meanwhile, the lead partner skates a crossed behind right forward outside stroke on the count of three and steps on count four on a crossed in front left forward outside edge, swinging their right free leg forward matching the follow partner’s movement for the same beats.",
+    "On Step 6, the lead partner turns a three on the right forward outside edge on count six. The follow partner’s back outside edge is an open stroke with their free leg swinging behind to be closed on count six and both partners rising.",
+    "The long Step 7 for the follow partner starts with a right forward outside three on count three, followed by a right backward inside edge with the free leg stretched behind for three beats. Still on the right foot, the follow partner changes the edge to a right backward outside edge with their free leg moving in front for the next two beats. To finish the movement the follow partner closes their free leg on the next beat to turn their counterclockwise back outside twizzle under the left arm of the lead partner. On Step 7a, the lead partner skates a left backward outside edge for the first three beats. For the next three beats (the lead partner's Step 7b) the lead partner skates a right forward outside edge with free leg stretched behind. The lead partner's sequence is finished with a left forward cross roll for two beats (the lead partner's Step 7c) and a three-turn on the last beat matching the twizzle of the follow partner.",
+    "Step 8 is an outside edge for three beats duration with the free leg extended. Step 9a for the follow partner is an inside Ravensburger- type three turned on count three with a swing of the follow partner's free leg starting on count four to be held until count six. After a short cross behind left backward outside on the “and” between counts six and one, the follow partner crosses in front to a right backward inside edge. Keeping their free foot close to the skating foot, the follow partner turns a backward inside three-turn on count three to finish with a swing of their free leg starting on count four to be held until count six (the follow partner's Step 9b). The lead partner’s Steps 9a and 9b are a swing roll of six beats and a cross roll swing of again six beats duration. It is important that both partners match their free legs on the last three beats of that section. With the second three-turn of the follow partner, they change to Kilian hold.",
+    "Step 10 for both is a touchdown three turned in Kilian hold on the third beat, followed by a short right backward outside edge skated on the “and” after beat three. Both skaters skate Step 11 for counts four to six as an open stroke with the foot extended back.",
+    "The follow partner continues on their Step 12 with a cross roll and a three-turn on count three followed by a very short left backward outside edge to help to step forward for Step 13a (a touchdown three). During Steps 12a and 13, the lead partner is slightly left of the follow partner. Step 13 is turned on the count of one (beat four of the step). The follow partner’s Step 13a is a right forward outside edge for three beats and is followed by a crossed behind left forward inside edge on count one (Step 13b) with a forward extension to match the lead partner’s free leg and finished with a “twizzle-like” motion. Both partners change to a “waltz” hold with their right arms extended in “helicopter” style after Step 13b with the lead partner skating backwards.",
+    "Steps 15 to 17 are European Waltz-type three-turns in closed hold. On Step 18 the follow partner steps their cross roll slightly to the left of the lead partner to turn their three on count six followed by a very short left backward outside (a touchdown three) to step forward to turn their simultaneous three-turns on Step 19 in crossed Foxtrot hold. (The partner’s arms are crossed at their back with the lead partner’s right hand on the follow partner’s right hip; the follow partner’s left hand on the lead partner’s left hip).",
+    "On the left backward outside edge on Step 20 both partners release their hands in front to move them close to their hips with their other arms still crossed behind their backs. Out of this hold, the follow partner starts with a right forward outside rocker briefly touching down with the left foot to skate a right backward outside edge lifting the left free arm above the head (the follow partner's Step 21a). The lead partner steps forward from a crossed behind right backward outside edge (the lead partner's Step 21a), while the follow partner turns the rocker behind the lead partner's back (the Back to Back section), to skate a left forward outside (the lead partner's Step 21b) holding the follow partner’s right hand with the lead partner's left hand and moving the lead partner's right hand above the lead partner's head matching the follow partner’s movement. (For the follow partner's Step 21a, the follow partner steps on one, turns their rocker on count two, briefly touches down to thrust themselves onto their RBO for counts three, four and five, then skates XB-LBO, the follow partner's Step 21b, on count six.)",
+    "During Step 22, both partners change back to High Kilian hold with their right hands up above shoulder level. On Step 22, the follow partner skates a cross in front backward inside three turned on count two to skate the right forward outside swing in unison with the lead partner’s forward outside swing roll started with a cross roll. Both turn a left forward inside three (the follow partner's Step 23a; the lead partner's Step 23) on count two with the free foot crossed in front. The lead partner finishes their edge still on their left foot with a back swing on counts four, five and six. The follow partner steps forward (Step 23b) and may match the lead partner’s swing on the follow partner's right forward outside edge. During the three-turn, the partners change into “closed” hold with the right arms extended in “helicopter” style. The three-turns (Steps 24 and 25) are three-turned on count three. Step 26 is a swing of six beats duration.",
+    "On Step 27 the follow partner turns a fast twizzle (1.5 rotations counterclockwise) on their right forward inside edge on count three, under the left arm of the lead partner, while the lead partner skates a left forward outside edge for six beats with their free leg extended on the last three beats to match the follow partner’s leg action as the follow partner holds their RBO edge after their turn.",
+    "Step 28 for the follow partner is a left backward outside twizzle of one rotation turning in the opposite direction (clockwise), and still under the left arm of the lead partner, finishing on a LBO with a swing matching the free leg movement of the lead partner. The first three of the “walk-around threes” (Step 29 for the lead partner; Step 30 for the follow partner) is turned on beat three of the step. The second three of this set (Step 31a for the lead partner; Step 31b for the follow partner) is turned rapidly so that the timing for the lead partner is two counts for their left forward outside edge with the three being turned on the “and” between counts two and three. The follow partner skates their right back outside edge for two counts and their left forward outside three- turn (the follow partner's Step 31b) for one count.",
+    "During these fast turns (walk-around threes) a firm waltz hold, upright position and tight footwork are very important, and the couple must remain opposite skating around the same axis. Step 33 is a left backward outside edge for the follow partner and a cross roll three-turn for the lead partner in closed hold. For the follow partner, Step 34 is a right forward outside double three, with the first three-turn being turned on count six and the right backward inside three turned on count three of the next measure. The lead partner’s Step 34a is a left backward outside edge, and the lead partner's Step 34b is a right forward outside edge changing into Kilian hold as the follow partner turns their first three-turn. Step 35 is a cross behind left forward inside edge for both skaters held for two counts, and Step 36 is a right forward inside edge in preparation for the restart."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 72,
+     "pdfPage": 400,
+     "img": "austrian-waltz-chart1",
+     "w": 1751,
+     "h": 3013,
+     "caption": "AUSTRIAN WALTZ — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 73,
+     "pdfPage": 401,
+     "img": "austrian-waltz-diagram1",
+     "w": 1595,
+     "h": 2613,
+     "caption": "AUSTRIAN WALTZ-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 74,
+     "pdfPage": 402,
+     "img": "austrian-waltz-diagram2",
+     "w": 1722,
+     "h": 2603,
+     "caption": "AUSTRIAN WALTZ-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Susi and Peter Handschmann",
+   "firstPerformed": "Vienna, Austria, 1979"
+  },
+  {
+   "name": "Cha Cha Congelado",
+   "key": "CHA CHA CONGELADO",
+   "slug": "cha-cha-congelado",
+   "level": "International",
+   "page": 75,
+   "pdfPage": 403,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Cha Cha 4/4"
+    ],
+    [
+     "TEMPO",
+     "29 four-beat measures per minute; 116 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 16.5 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :34; 2 = 1:07; 3 = 1:41; 4 = 2:14"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:07 Competition 2 = 1:07 Adult Competition 2 = 1:07"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ]
+   ],
+   "paras": [
+    "This dance is designed to introduce dancers to a Latin American rhythm at an early stage of development and help them to appreciate rhythm not only with their feet but also with their bodies. The steps are structured in places so as to portray the feeling of “1, 2 cha-cha-cha.” Individual interpretation by couples to add Cha Cha character is permitted provided that integrity of steps, free leg positions and dance holds are maintained. Retrogressions on pattern transitions are permitted.",
+    "Steps 1 and 2 are skated on a lobe toward, then away from the barrier. Steps 3 and 4 are slip steps. The lead partner skates three slip steps (Steps 3, 4 and 5) of half-beat each, but on the last one, the lead partner remains on their left foot for another half-count, and the right foot is lifted. The follow partner skates three slip steps also, but as the follow partner completes their third slip (Step 5a) the follow partner crosses the left foot behind on the second half-count for Step 5b. There is a tendency for follow partners to omit Step 5b due to the difficulty of the weight transfer onto the step. Credit should be given by the judges to those women who can perform it properly. Steps 1 to 5 are skated in outside hold and give the timing of a “1, 2 cha-cha-cha.” On Step 6 the dancers change to hand-in-hand hold (follow partner’s right hand in the lead partner’s left, follow partner’s left hand in the lead partner’s right) to skate a series of cross in front touch down steps.* On Step 7, the lead partner changes sides to the right of the follow partner’s tracing as the lead partner turns their rocker and the follow partner their three-turn. After they make their turns on Step 8, the follow partner is on the left of the lead partner’s tracing, switching to the lead partner's right side after Step 9.",
+    "On Step 10, the partners assume closed hold, and on Step 11, both partners extend the free leg to the back on the third beat (musical count one). On Step 14, the follow partner releases their left hand from the open hold and passes under the lead partner’s left arm as the follow partner does the C step.",
+    "On Step 23, the follow partner places their left hand in the lead partner’s right hand. Step 24 is a swing closed C step for both dancers but in opposite directions, so that they turn their back toward each other, releasing hands. On Step 25, the follow partner places their right hand in the lead partner’s left. (Note that Step 25 is a cross in front for both (XF-RBI for the lead partner; XF- LBO for the follow partner.))",
+    "Steps 27 to 36a are skated in Kilian hold, and Steps 27 to 36 are the same for both partners. They skate a series of touch down steps* in Kilian hold (Steps 27 to 29). Leading to the conclusion of the dance is an extremely deep left forward inside edge for both. It is permitted to retrogress on the pattern as long as this is reflected in a degree of control. The follow partner then executes an open C step (the follow partner's Steps 37a and 37b) to be in position to restart the dance.",
+    "* Note: Steps 6 to 9 and 27 to 29 should be skated with a brief but decisive weight transfer (touchdown) to the other foot on the “and” between counts returning to the original edges."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 76,
+     "pdfPage": 404,
+     "img": "cha-cha-congelado-chart1",
+     "w": 1800,
+     "h": 2113,
+     "caption": "CHA CHA CONGELADO — STEP CHART"
+    },
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 77,
+     "pdfPage": 405,
+     "img": "cha-cha-congelado-chart2",
+     "w": 1636,
+     "h": 1056,
+     "caption": ""
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 78,
+     "pdfPage": 406,
+     "img": "cha-cha-congelado-diagram1",
+     "w": 1719,
+     "h": 2645,
+     "caption": "CHA CHA CONGELADO — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Bernard Ford, Kelly Johnson, Laurie Palmer and Steven Belanger",
+   "firstPerformed": "Richmond Hill, Ontario, Canada, 1989"
+  },
+  {
+   "name": "Finnstep",
+   "key": "FINNSTEP",
+   "slug": "finnstep",
+   "level": "International",
+   "page": 79,
+   "pdfPage": 407,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Quickstep 2/4"
+    ],
+    [
+     "TEMPO",
+     "52 two-beat measures per minute; 104 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 18.5 seconds The first step of the Finnstep may be started either immediately after the introductory music of eight beats (4 bars), which occurs approximately four seconds after the music starts, or the couple can start the dance when phrasing repeats after 8+32 beats (4+16 bars), which occurs approximately 23 seconds after the music starts. If the dance is started in other places, the phrasing of the music will be incorrect."
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :38; 2 = 1:16; 3 = 1:54; 4 = 2:32"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:16 Competition 2 = 1:16 Adult Competition 2 = 1:16"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ],
+    [
+     "SOLO TEST",
+     "All skaters test the follow steps"
+    ]
+   ],
+   "paras": [
+    "The Finnstep is a fun, fast dance. The best way to describe it is that it resembles “sparkling champagne”. It is a ballroom type Quickstep, and should be danced very lightly, so to speak “over-thetop”. This dance is not serious, so it can even be performed a bit comically. Polka/Folklore character should be avoided.",
+    "It requires very crisp and tidy timing as well as footwork. The timing is the most important characteristic of the dance and lack of crisp and clean timing and character, should be penalized severely. The accent should always be at the beginning of the beat – not just on the beat. By skating the steps at the beginning of the beat, the couple achieves the required lightness. This dance measures the musicality of the couples.",
+    "The posture should be very upright, almost stiff throughout the dance. It is essential to skate the longer steps with strong, well rounded, deep edges to contrast with the crisp light steps, toe steps and hops (small jumps without rotation) found throughout the dance! Just skating the steps is not enough. It is how the steps are executed and what is “said and expressed” with the technique that is important, not the technique in itself. The technique is only a tool for expression which must be strong!",
+    "§ 1. The Promenade Section",
+    "The Promenade Section sets up the character of the dance. Accurate and crisp timing with emphasis on the upbeats as well as the “and”-beats is crucial for a successful performance here. The first part of this section is skated in open hold on a straight line across the rink, with light hops and upright style to resemble a typical ballroom Quickstep. The follow partner’s twizzle of 1½ rotations (the follow partner's Step 12) needs to be very fast. At the conclusion of the follow partner's twizzle, the couple skates Steps 13-18 in partial outside hold (like the Viennese opening steps), before moving to outside hold on step 19. Good, clean free- leg action is also to be valued throughout this part. The “hop-moves” need to be executed in complete unison using only the legs and knees, not the upper body. Holds and positions need to be elegant, upright, levelled, the upper body lifted erect and almost stiff.",
+    "§ 2. Turn, Twizzle and Stop Section",
+    "This section needs to be skated with controlled, deep, nicely flowing edges without losing the character and the rhythm of the dance. After the simultaneous twizzles (Step 21) the partners are face-to-face, clasping left hands, with their right arms extended to the side and a little higher than shoulder level. The exit edge of Step 21 (RBI for lead partner; RFO for follow partner) needs to be well controlled with the free legs stretched behind. On Step 23 the partners move into open hold. During the leg swing, in preparation for the swing closed S step (Step 32), the follow partner moves ahead under the lead partner’s left arm to hand in hand, with arms bent. On Step 33a the lead partner skates an open RBI C step, while the follow partner starts their Step 33 on an RBI followed by their change of edge in preparation for their second set of simultaneous twizzles (the lead partner's Step 33c while the follow partner continues their Step 33). The couple passes through waltz hold, then the follow partner’s left arm briefly touches the lead partner’s back. The lead partner’s left hand holds the follow partner’s right during the twizzle. After turning their twizzles (one rotation for the lead partner; 1½ for the follow partner), the couple slides into a stop in Kilian with both of their arms extended to the side and their hands clasped in a “butterfly” hold, and with their free legs extended to the side.",
+    "Steps 34-42 are performed on the spot (shown as stationary steps on the diagrams). These character toe steps should be executed with light feet and crisp timing. Good clean free leg action with the free legs held at at least 45° angles is essential. During the toe steps the couple moves into partial outside hold. The pendular movement of the free leg moves slowly from side to back. On Steps 34, 35, and 36 there is pendular movement of the free leg as it moves slowly from side to back coupée. On Step 38 the free leg is extended to the front, in back coupée on Step 39, extended to the front on Step 40, in back coupée again on Step 41. They conclude the stationary section on Step 42 on their toepicks with both feet close together.",
+    "§ 3. Crossing Paths (Changing Sides) Section",
+    "To achieve the dynamics of performing this section of the dance the couple needs to accelerate, creating a clear crescendo. The pattern is permitted to “backtrack” after the stop to enable the couple to have room to complete the pattern and achieve the correct restart The section starts on Step 43 with a hop forward landing on the left foot. Steps 46, 47, and 48 should be executed with the free leg bending back 90°, knees parallel and steps lightly hopped. In the crossing paths section it is important that Steps 52 and 58 for the follow partner, and 51b and 58 for the lead partner are skated with a good edge across ice to enable the passing by of the couple (so that the couple “zig zag”). The changing of sides on Steps 54 & 61 should be done lightly, with good, matching knee action, however Polka/folk dance character should be avoided. The lead partner hold and position changes throughout this section should be done effortlessly, with ease. The cross behind closed S step (Step 64) must be skated with clean and deep edges to enable tight, simultaneous twizzles just before the re-start. A poor execution of the S step and twizzle will lead to difficulties for the re-start and poor character of the first part of the dance.",
+    "§ Summary",
+    "Dance is a means of expression. If the execution of this dance does not evoke feelings in the audience, even if it were technically correct and clean, it would not be a successful performance. The dance must be as much fun to watch as it is to dance; otherwise, the performers should not be rewarded with good marks."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 81,
+     "pdfPage": 409,
+     "img": "finnstep-chart1",
+     "w": 1800,
+     "h": 2768,
+     "caption": "FINNSTEP — STEP CHART"
+    },
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 82,
+     "pdfPage": 410,
+     "img": "finnstep-chart2",
+     "w": 1576,
+     "h": 3019,
+     "caption": ""
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 83,
+     "pdfPage": 411,
+     "img": "finnstep-diagram1",
+     "w": 1607,
+     "h": 2586,
+     "caption": "FINNSTEP-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 84,
+     "pdfPage": 412,
+     "img": "finnstep-diagram2",
+     "w": 1599,
+     "h": 2546,
+     "caption": "FINNSTEP-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Susanna Rahkamo and Petri Kokko with Martin Skotnicky",
+   "firstPerformed": "European Championships, 1995, Dortmund, Germany"
+  },
+  {
+   "name": "Golden Waltz",
+   "key": "GOLDEN WALTZ",
+   "slug": "golden-waltz",
+   "level": "International",
+   "page": 85,
+   "pdfPage": 413,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Viennese Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "62 three-beat measures per minute; 186 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "48 beats, 15.4 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :58; 2 = 1:56; 3 = 2:54; 4 = 3:52"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:56 Competition 2 = 1:56 Adult Competition 2 = 1:56"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ],
+    [
+     "SIDE TO START",
+     "First steps started on side opposite the judge’s stand"
+    ],
+    [
+     "SOLO TEST",
+     "All skaters test the follow steps. The dip on Step 21 and the drape on Step 30b are not required."
+    ]
+   ],
+   "paras": [
+    "The Golden Waltz is a complex dance incorporating many new positions not previously used in pattern dances e.g. “spread eagle” etc.",
+    "It is danced with long edges, interspersed with three-turns and twizzles, and dancers require extra control because of the intricate nature of the steps, positions and changes of hold. The pattern of the dance, while optional, must be skated with well-rounded lobes. It is necessary to maintain consistent flow and a lilting waltz character throughout.",
+    "The dance starts in closed hold for the opening three-turns. On Steps 1 to 7, the lead partner begins by traveling backwards starting on their RBO on beat one for the “walk-around” threes with the feet of the partners offset. The feet are placed on the ice between the feet of the partner. The couple remains in closed hold until Step 7, which is executed in reverse tango hold in which the follow partner, after the cross roll, executes a twizzle of one rotation skated to one beat of music and on the swing roll they pass through Reversed Kilian hold to hand-in-hand hold.",
+    "Steps 8 to 14 are the same for both partners. Step 8 is a RBO cross roll with the free legs in a front coupée position. At Step 9, the couple changes to Kilian hold where the follow partner’s left hand is placed on the lead partner’s left shoulder with their free arms extended to skate side by side touch down threes-turns for Steps 9 to 12. On Step 13 there is a change of hold at an optional point to a “wrapped” Kilian in which the lead partner’s left and the follow partner’s right hands are clasped in front of them while the follow partner’s left hand is placed across the front of the follow partner's body to hold the lead partner's right hand to the follow partner's right hip. The lead partners right arm crosses behind the follow partners back to hold the follow partner's left hand. The free legs are raised behind, over the ice, at an angle of 40-50 degrees, while skating side-by-side double three-turns on a nine-beat long edge. On the second beat of Step 14, which begins from a cross roll, the knee of the skating leg is straightened.",
+    "Step 15 begins as a cross behind for both partners followed by a bracket for the follow partner and an open C step for the lead partner (the lead partner's Steps 15a and b). The partners remain in Kilian hold, but the left hand of the follow partner holds (or briefly touches) the lead partner’s right hand, and the follow partner’s right hand holds the lead partner’s left hand over the follow partner's head to skate these opposite turns for both partners. On Step 16, the partners assume standard Kilian hold, and the lead partner skates a wide Step 17. On Step 18, the free legs are extended, and Step 19 is a left forward outside.",
+    "On Step 20, the partners are in Kilian hold while the follow partner’s left hand rests behind the lead partner’s left shoulder (optional) and the follow partner’s right hand and the lead partner’s left hand are freely open. On the fifth beat of the follow partner's double three there is a change of hold to Reversed Kilian with the left foot in passé.",
+    "On Step 21, the free legs of both partners swing forward for three beats while the lead partner lowers the follow partner into a semi-sitting position (where the follow partner's free leg is extended forward, and the follow partner's outstretched body is nearly parallel to the ice). The partner completes the movement by lifting the follow partner so they both can skate side-by-side threes ending with front coupées.",
+    "Step 22, which is a 12-beat series of three-turns on one foot, starts in Reversed Kilian hold. The follow partner performs their first two threes by wrapping around the lead partner while both of their free legs are in attitude position with the follow partner’s first three turned under the lead partner’s right hand. On beat seven, the hold is changed so that the follow partner takes the place of the lead partner in Reversed Kilian hold. During their joint three-turns, performed on beat nine, the free legs are moved to back coupée. After these three-turns, on the last three beats, the free legs are extended and raised behind, and simultaneously the knee of the skating leg is straightened. Step 23 begins in Kilian hold with their left arm and free legs stretched out in front. On Step 24, the follow partner passes under the lead partner’s left arm with their right arms stretched in front.",
+    "On Step 26, the partners start in open hold. For the first three beats the lead partner holds the extended position described above, and then on beat four the lead partner bends their skating knee and free leg into a pivot position while the follow partner skates their Steps 26(a), 26(b) and 26c. On Step 26c, the lead partner skates a spread eagle into a rocker and then into a LBIO. The follow partner turns the first RFI3 on count two and a second RFO3 on count six, followed by a fast touch down on the left foot on the “and” between beats six and one to enable the follow partner to initiate the RFO3, which is turned on count three of the new measure. After the follow partner’s first three-turn on Step 26c, there is a change of hold to “closed” with the follow partner’s free leg stretched to the front and the lead partner’s free leg stretched behind. At the end of Step 27, the follow partner performs a one-beat clockwise twizzle of one rotation. On beat three of Step 28, the couple changes hold to Kilian. The follow partner makes a very quick XB-LBO to change feet before Step 29.",
+    "On Step 30, the left hands are raised, and on beat four the lead partner makes a shallow drag (the lead partner's Step 30a), while the follow partner skates Step 30(a). During the follow partner's Step 30(b), which is very difficult as the follow partner must skate a 15-count step all on one foot, there is a change of hold. The follow partner performs an inside three-turn on beat one and holds the back outside exit edge from the three-turn for two beats and, afterward, completes a back outside twizzle of two rotations taking three beats. During the follow partner's twizzle, the lead partner performs a RFI3 with a strongly bent knee (the lead partner's Step30c). The follow partner continues Step 30b and, after the twizzle, remains on their right skating leg, assuming a position with the free leg stretched in front and the body nearly parallel to the ice (the follow partner's layback position). In this position the follow partner executes a back outside three-turn and then, after drawing themself up on beats 13 and 14 of the step, completes a right forward inside “twizzle-like motion” on beat 15 of the step (count three of the measure), then pushes onto to their LFI (Step 31). Meanwhile, the lead partner skates a two-footed three-turn (the lead partner's Step 30d), lifts and extends their free leg on Step 30e and concludes with a series of cross steps (the lead partner's Steps 30f and g) These steps are known as the “Cascade and Dip”section.",
+    "During the lead partner’s Step 30f, there is a change of hold to tango that is retained by the lead partner until the follow partner’s Step 32, with the lead partner slightly ahead throughout their double three-turns (the lead partner's Step 32).",
+    "During the lead partner’s second three-turn, on Step 32, the hold is reversed to Kilian with the follow partner’s right hand behind and on the lead partner’s shoulder, and the lead partner’s right hand and the follow partner‘s left hand open. The free legs of both partners are stretched behind. On Step 33, after the lead partner’s second three-turn, the couple is in Kilian hold with the follow partner’s left hand behind and on the left shoulder of the lead partner, and the lead partner’s left hand and follow partner’s left hand open.",
+    "Steps 34 to 45 are the same for both partners. On Step 34, the partners move into open hold with the lead partner’s right hand on the follow partner’s waist to execute the open swing S steps. They begin with a RFI progressive for three beats with the free legs stretched behind, followed by a forward swing. Steps 34 and 35 and 40 and 41 are open swing side-by-side S steps — the first in open hold (Steps 34 and 35) and the second in Kilian hold (Steps 40 and 41). Step 44 is a wide step for both partners. Step 46 for the follow partner is an open C step, while the hold changes to closed. Step 47 is performed on both feet, the majority of the body weight for the follow partner mainly on their right foot and the lead partner on their left foot. The lead partner executes a quick three-turn after the third beat to be in position to restart the dance."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 87,
+     "pdfPage": 415,
+     "img": "golden-waltz-chart1",
+     "w": 1745,
+     "h": 2583,
+     "caption": "GOLDEN WALTZ — STEP CHART"
+    },
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 88,
+     "pdfPage": 416,
+     "img": "golden-waltz-chart2",
+     "w": 1304,
+     "h": 2047,
+     "caption": ""
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 89,
+     "pdfPage": 417,
+     "img": "golden-waltz-diagram1",
+     "w": 1643,
+     "h": 2714,
+     "caption": "GOLDEN WALTZ-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 90,
+     "pdfPage": 418,
+     "img": "golden-waltz-diagram2",
+     "w": 1595,
+     "h": 2697,
+     "caption": "GOLDEN WALTZ-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Natalia Dubova, Marina Klimova and Sergei Ponomarenko",
+   "firstPerformed": "Moscow Cup 1987, Moscow, USSR"
+  },
+  {
+   "name": "Midnight Blues",
+   "key": "MIDNIGHT BLUES",
+   "slug": "midnight-blues",
+   "level": "International",
+   "page": 91,
+   "pdfPage": 419,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Blues 4/4"
+    ],
+    [
+     "TEMPO",
+     "22 four-beat measures per minute; 88 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 21.8 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :49; 2 = 1:38; 3 = 2:27; 4 = 3:16"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:38 Competition 2 = 1:38 Adult Competition 2 = 1:38"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Set"
+    ],
+    [
+     "TEST",
+     "International"
+    ],
+    [
+     "SOLO TEST",
+     "All skaters test follow partner’s steps except Steps 23 and 24. The lead partner’s steps will be skated for Steps 23 and 24, changing back to the follow partner’s steps on Step 25. Step 23 spiral not required and free leg position optional."
+    ]
+   ],
+   "paras": [
+    "The Midnight Blues should be skated with strong edges and deep knee action to achieve the desired slow, rhythmic, relaxed and easygoing expression. Individual interpretation by the couple to add blues character is permitted, provided that the steps, free leg positions and positions/holds are maintained. The dance must be skated with the full pattern and deep lobes as described in the diagram.",
+    "§ “The Beginning Section” — Steps 1 to 4",
+    "The dance begins with the couple in an unusual open position (reverse Foxtrot hold) skating progressive Steps 1 and 2 (which mirror each other) and should be skated on an even lobe that starts toward the center of the rink. On Step 3, the follow partner skates two fast “behind cross foot” three-turns (Steps 3a and 3b), turning on the last half count of beat three and the last half count of beat four while the lead partner joins the follow partner as the lead partner skates their RFO “behind cross foot” three-turn, turning on the last half count of beat four.",
+    "On Step 4a, the lead partner passes the follow partner (to track behind the follow partner) while the couple assumes a brief “Kilian” hold (with both of the lead partner's hands on the follow partner's hips). On this step (Step 4 for the follow partner), the couple commences with the free foot remaining crossed behind and then skate with “fan” leg kicks, ending with back coupées (on count three), after which the follow partner skates a slight change of edge on count four while the lead partner steps forward on a RFI (Step 4b) on count four of the same measure.",
+    "§ “The Swing Change to the Tuck” — Steps 5 to 9",
+    "The couple skates two one-beat progressive/run steps (Steps 5 and 6) in closed hold before assuming outside hold during the swing before the change of edge for the beginning of Step 7. On Step 7, the lead partner skates a LFO while swinging the free leg forward on count four of the measure, changes edge to LFI and swings the free leg back on count one of the next measure, turns the three on count two of the next measure (while resuming closed hold), concluding with a leg lift. The follow partner matches this step with a RBO with back free leg swing, changing to RBI with forward free leg swing before the back three-turn and leg lift. On count one of the next measure, the lead partner skates a cross in front RBI (Step 8) while the follow partner performs a LFI progressive/run. The lead partner skates a wide LBI (Step 9a), then a RBO (Step 9b) concluding with a leg tuck on count four, while the follow partner steps wide onto their Step 9, turns their RFI three-turn on count two, and moves into a brief Kilian hold and concludes with a matching leg tuck.",
+    "§ “The Swoop” — Steps 10 to 12",
+    "This section of the dance begins on count one with Step 10, a cross in front LBI for the lead partner and a LFO for the follow partner in closed hold. The lead partner commences their long nine-beat Step 11 on count two, turns a RBO three-turn on count three, executes a front coupée-RFI bracket on count four, a coupée behind on count one of the next measure; the lead partner then holds the RBO edge with their free foot extended back for three more counts whereupon the lead partner skates a change of edge (after which outside hold is assumed), extends their free leg forward (placing their left ankle under the follow partner’s left ankle while the follow partner is in “attitude” position) for two beats, and concludes with a RBI rocker on the “and” at the end of count two of the next measure. The follow partner, during the lead partner’s Step 11, skates a right progressive (Step 11a), then a LFO front coupée three-turn (Step 11b) while the lead partner turns their bracket. For Step 11c, after a RBO three-turn turned under the lead partner's left arm (turned on count two of the next measure), the couple resumes closed hold. The follow partner extends their left leg backward, and as the follow partner changes edge to an outside, the couple assumes outside “hand-to-hand” hold (so the follow partner is now facing the lead partner with both hands extended) and places the follow partner's extended bent left leg behind the follow partner (across the follow partner's tracing) in the follow partner's “attitude” position (where the lead partner's left ankle touches the follow partner) for two beats (counts one and two of the next measure). The couple concludes this step with the follow partner's RFO rocker and the lead partner's RBI rocker on the “and” between counts two and three. On count three, the lead partner then thrusts strongly (in reverse outside hold) on to a LFO (Step 12) for the lead partner's LFO three on count four, while the follow partner skates a cross in front LBI and then turns their counterclockwise twizzle of one revolution, on count four as well, followed by a very short RBO on “and.”",
+    "§ “The Edge Section” — Steps 13 to 16",
+    "On Step 13, the follow partner skates a four-beat LFO. The lead partner skates a two-beat RBO (Step 13a) in closed hold and a LFO (Step 13b) for two beats in open hold. The couple skates a RFO cross roll (Step 14) as the lead partner turns their three-turn on count two and extends their free leg to match the follow partner’s four-beat swing roll. This is followed by a LFO three-turn for the follow partner turned on count two of the next measure (the follow partner's Step 15), while the lead partner skates a LFO (Step 15a), cross behind RFI (Step 15b); concluding with a two-beat outside edge for both (Step 16 — a LFO for the lead partner and a RBO for the follow partner).",
+    "§ “The Ina Bauer” — Steps 17 to 21",
+    "The lead partner commences with a cross roll onto a RFO (Step 17a) and on count two skates a cross behind LFI into an “Ina Bauer” for two counts. The follow partner skates a back cross roll LBO turning a three-turn on count two, joining the lead partner in Kilian hold to match the “Ina Bauer” (both with body weight on the LFI and the right foot in reverse position on a RBI) followed by a fast three-turn on the count of “and” (without lifting the right foot off the ice). On count one, both skate a two-beat cross in front RBI (Step 18), followed by a very fast LBI (stepped wide by both) on the “and” between counts two and three. The section concludes (on Step 19) when the lead partner skates a RBO for four counts while the follow partner steps onto a RBO and immediately turns a back twizzle of one revolution on count four, then holds the edge for two beats, extending their leg to match the lead partner. Both conclude with a progressive/run, on beats three and four (Step 20 — LFO, and Step 21 — RFI)",
+    "§ “The Layover /Layback” — Steps 22 and 23",
+    "This section begins in Kilian hold with a LFO (Step 22) for both skaters on count one. Step 23 commences on count two, then the follow partner skates a RFI rocker on count three and briefly tucks their leg, holding the back edge for count four and assuming a “layback” position on count one of the next measure. The lead partner skates their RFI change of edge at the same time as the follow partner skates their rocker on count three, changing to outside hold.",
+    "Continuing on the lead partner's right foot, on count one the lead partner assumes a “layover” position, skating on their RFO with their free leg extended backwards while supporting the follow partner in their “layback” position (on their RBI) with the their left leg extended to parallel the line of the lead partner’s free leg. The partners' body positions should also be parallel and they should both be as horizontal to the ice as possible. These positions are held for two beats and are completed when they rise up to execute matching double three-turns on counts three and four. During the three-turns, the lead partner moves the follow partner from the lead partner's right side to the lead partner's left side in preparation for the next step.",
+    "§ “The Concluding Section” — Steps 24 to 26",
+    "The dance is concluded by the lead partner skating Step 24 as cross roll LFO three-turn (outside hold) on count two, while the follow partner skates their LBI (Step 24) followed by the couple skating a RBO in Kilian position (Step 25) on count three. On count four, the follow partner skates a cross cut LBI (Step 26a) while the lead partner commences their Step 26 with a cross cut. The follow partner then skates their Step 26b with a RBO swing roll as the partners mirror each other in reverse Foxtrot hold in preparation for the restart of the dance while the lead partner matches the follow partner's leg swing.",
+    "§ Definitions:",
+    "Attitude: The free leg is bent at a 90-degree angle and brought up, out and behind. • Behind Cross-Foot Three: A three-turn skated with the free foot crossed in behind the skating foot instead of at the heel. • Coupée: The free foot is held up in contact with the skating leg from an open hip position so that the free foot is at right • angles to the skating foot. Cross Cuts: Similar to cross roll as free leg crosses skating leg above the knee but skated wide onto same (not contrasting) • curve. Fan Leg Kick: The free leg swings in an arc (45-degree angle) to the skating leg at hip height or higher. • Ina Bauer: A movement on two feet in which the weight is on the front foot with the back foot extended in the opposite • direction but behind the tracing of the leading (front) foot. Tuck: The free foot is held up in contact with the skating leg from a closed hip position (just below the knee). •"
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 93,
+     "pdfPage": 421,
+     "img": "midnight-blues-chart1",
+     "w": 1800,
+     "h": 2799,
+     "caption": "MIDNIGHT BLUES — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 94,
+     "pdfPage": 422,
+     "img": "midnight-blues-diagram1",
+     "w": 1693,
+     "h": 2616,
+     "caption": "MIDNIGHT BLUES-LEAD — SET PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 95,
+     "pdfPage": 423,
+     "img": "midnight-blues-diagram2",
+     "w": 1753,
+     "h": 2588,
+     "caption": "MIDNIGHT BLUES-FOLLOW — SET PATTERN DANCE"
+    }
+   ],
+   "inventors": "Roy Bradshaw, Sue Bradshaw, Mark Bradshaw, and Julie MacDonald",
+   "firstPerformed": "Vancouver, Canada, March 2001"
+  },
+  {
+   "name": "Ravensburger Waltz",
+   "key": "RAVENSBURGER WALTZ",
+   "slug": "ravensburger-waltz",
+   "level": "International",
+   "page": 96,
+   "pdfPage": 424,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Waltz 3/4"
+    ],
+    [
+     "TEMPO",
+     "66 three-beat measures per minute; 198 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "48 beats, 14.6 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :29; 2 = :58; 3 = 1:27; 4 = 1:56"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :58 Competition 2 = :58 Adult Competition 2 = :58"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ],
+    [
+     "SOLO TEST",
+     "All skaters test the follow steps"
+    ]
+   ],
+   "paras": [
+    "The Ravensburger Waltz should be skated with the character of a Viennese Waltz. A strong waltz feeling is achieved by a continuous, lilting knee action accenting counts one and four, and by stressing the “2 + 1” count of many of the steps.",
+    "The dance begins with Steps 1 to 3 of six beats each, in which the lead partner and the follow partner alternately execute inside three-turns on count three with the free leg being lifted, while the partner skates a six-beat swing roll. These turns are known as “Ravensburger-type” three-turns. These steps are skated in open hold for the first two beats, but in closed hold after the turn for the swing roll during beats four, five and six. On Step 4, the follow partner turns a forward inside twizzle of one revolution under the lead partner’s left arm on count two, followed by a fast C step turn onto the LBI (Step 5) for count three. The partners retain closed hold during the chassé and six-beat swing roll that follow as Steps 5 to 8.",
+    "The follow partner’s Steps 10 to 13b are also turned under the lead partner’s left arm with a transition into an open C step to change to Kilian hold on Step 13b. The follow partner may move their right hand as they wish during Steps 17 and 18. A change of edge at the end of Step 18 is skated by both partners.",
+    "Steps 20 to 27 are skated in Kilian hold, interrupted on Step 22 by the follow partner skating a twizzle of one revolution under the lead partner’s left arm on the “and” at the end of count two, followed by a RFI on count three. Steps 24 to 25 and 26 to 27 constitute a chassé and a progressive, followed by a LFI three-turn for the follow partner that is turned under the lead partner’s left arm into a closed hold on Step 28.",
+    "The follow partner’s one-rotation back outside twizzle on Step 30 followed by a step forward is turned under the lead partner’s left arm while the lead partner turns a three on count three of the measure. This leads to a chassé for both partners in open hold. Steps 32 to 36 are skated in open hold. The follow partner’s swing rocker on Step 36 is similar to that in the Rocker Foxtrot. Steps 38 to 41 are skated in closed hold.",
+    "During the follow partner’s closed S step on Steps 37 and 38, a change from open to closed hold occurs. Step 39 for the lead partner is a two-beat three-turn, and Step 40 for the follow partner is a quick one-beat three-turn in closed position. These constitute the “walk-around” threes with the fast timing for the follow partner matching the syncopation of the music."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 97,
+     "pdfPage": 425,
+     "img": "ravensburger-waltz-chart1",
+     "w": 1800,
+     "h": 2858,
+     "caption": "RAVENSBURGER WALTZ — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 98,
+     "pdfPage": 426,
+     "img": "ravensburger-waltz-diagram1",
+     "w": 1623,
+     "h": 2635,
+     "caption": "RAVENSBURGER WALTZ-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 99,
+     "pdfPage": 427,
+     "img": "ravensburger-waltz-diagram2",
+     "w": 1666,
+     "h": 2599,
+     "caption": "RAVENSBURGER WALTZ-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Angelika and Erich Buck and Betty Callaway",
+   "firstPerformed": "West German Figure Skating Championships, Krefeld, 1973"
+  },
+  {
+   "name": "Rhumba",
+   "key": "RHUMBA",
+   "slug": "rhumba",
+   "level": "International",
+   "page": 100,
+   "pdfPage": 428,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Rhumba 4/4"
+    ],
+    [
+     "TEMPO",
+     "44 two-beat measures per minute; 176 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 10.9 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :15; 2 = :30; 3 = :45; 4 = 1:00"
+    ],
+    [
+     "DURATION",
+     "Test 3 = :45 Competition 4 = 1:00 Adult Competition 3 = :45"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ]
+   ],
+   "paras": [
+    "The Rhumba is a lively but soft and subtle dance that must be skated with hidden power and control.",
+    "The Rhumba is skated in Kilian hold throughout with both partners executing the same steps. The dance starts with a chassé followed by a double change of edge on Step 3. The left forward outside edge is held for two beats while the free foot is brought to the side of the skating foot followed by a lift and a pronounced outward movement on beat three coinciding with a rise of the skating knee as the edge is changed to inside and then back to outside. Step 4, which is crossed in front, is followed by a bold outside edge on Step 5.",
+    "Step 6 is a cross roll, and Step 7 is a cross behind. The right foot is then extended wide (the lead partner’s right leg passes over the lead partner’s left) for Step 8. Step 9 is placed at the side of the right foot, and then Step 10 is crossed behind. Steps 10 to 14 are held for four beats each with each step commencing on the third beat of the measure. A further wide step is made on Step 11 with the follow partner crossing their leg in front of the lead partner’s and, on this edge, the lead partner takes the lead. Step 12 is a wide-stepped crossed in front open S step immediately followed by a back wide-stepped crossed behind closed S step on Step 13. On the latter the left foot is drawn back and placed inside the circle. The free leg must be well controlled after the turn so that it moves forward immediately to ensure that the second S step is an S step and not a mere step forward. Care must be taken to ensure that a full four-beat edge is skated after both S steps.",
+    "In order to facilitate the simultaneous three-turns on Step 14, the follow partner must move slightly ahead of the lead partner. The free leg swings in front before the turn. The free leg position after the turn is optional. Step 15 is a cross roll, and Step 16 is crossed in front in order to facilitate stepping forward to restart the dance.",
+    "Care must be taken to preserve the smoothness of the Rhumba and to prevent the dance from becoming excessively bouncy or jerky. The tendency to jump Steps 8 and 11 must be avoided. If these steps and the S steps are not stepped wide enough, the dance loses much of its strength."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 101,
+     "pdfPage": 429,
+     "img": "rhumba-chart1",
+     "w": 1711,
+     "h": 1231,
+     "caption": "RHUMBA — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "",
+     "page": 102,
+     "pdfPage": 430,
+     "img": "rhumba-diagram1",
+     "w": 1556,
+     "h": 2654,
+     "caption": "RHUMBA — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Walter Gregory",
+   "firstPerformed": "Westminster Ice Rink, London, England, 1938"
+  },
+  {
+   "name": "Silver Samba",
+   "key": "SILVER SAMBA",
+   "slug": "silver-samba",
+   "level": "International",
+   "page": 103,
+   "pdfPage": 431,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Samba 2/4"
+    ],
+    [
+     "TEMPO",
+     "54 two-beat measures per minute; 108 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 17.8 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :30; 2 = :59; 3 = 1:29; 4 = 1:58"
+    ],
+    [
+     "DURATION",
+     "Test 2 = :59 Competition 2 = :59 Adult Competition 2 = :59"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ]
+   ],
+   "paras": [
+    "The dance begins with the partners in Kilian hold as they skate two run sequences. Steps 4 and 8, after each run sequence, are skated as a “quick cross-over slip RFI.” This is a movement in which the right free foot during the third step (LFO) of the run is held at full extension, and as it takes the ice for Steps 4 and 8 (RFI cross), the left foot on becoming the free foot is quickly slipped behind and sideways across the tracing just clear of the ice, becoming fully extended and pointing downward to accentuate the rhythm.",
+    "The follow partner then skates an open swing three-turn into closed hold, with a brief lift of the free leg after the turn (Step 9) while the lead partner skates a slide chassé with the free foot passing forward (Steps 9 a and 9 b). Then the partners dance a series of chassés in the character of the Samba (Steps 10 to 17) on a curved pattern. Steps 12 and 13 and 16 and 17 are skated as slide chassés with the lead partner slipping their left free leg turned out and forward while the follow partner matches by extending their right free leg backward.",
+    "On Step 18 the partners skate a two-beat deep inside swing roll (lead partner LFI, follow partner RBI). Then they skate a series of chassés away from the center of the rink toward the barrier on an evenly curved pattern (Steps 19 to 22). Step 23 is a two-beat swing.",
+    "After both partners skate a chassé (Steps 24 and 25), the lead partner skates a three-turn into Kilian hold (Step 26), while the follow partner skates a RBO followed by a LBI cross in front to join the lead partner in skating a RBO for three beats (Step 27). The timing of the lead partner’s three (the lead partner's Step 26) is unusual in that the lead partner steps on count four and turns on count one of the measure.",
+    "Both partners then skate a cross roll LBO (Step 28) and, on Step 29, a cross-in-front right back inside and change of edge to outside with a triple swing of the free leg (forward, back, forward to coincide with the music). The rest of the dance is skated in Kilian hold, and after Steps 30 and 31 the remaining steps consist of four step-chassé-step sequences (the so-called “inside chassés” as the second and third step of each are inside edges — Steps 33 and 34, 36 and 37, 39 and 40, and 42 and 43a), five slip/ slide steps, and two inside edges with the free leg held behind, crossing the tracing. The timing of the slip steps is one, one, half, half, one (although for this last slip step — Step 47 — the foot remains on the ice for half a beat, before the half-beat leg lift). A tuck action of the foot is required on the two inside edges Steps 48 and 49.",
+    "Individual interpretation by couples to add Samba character is permitted provided that the integrity of steps, free leg positions and holds is maintained."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 104,
+     "pdfPage": 432,
+     "img": "silver-samba-chart1",
+     "w": 1800,
+     "h": 2800,
+     "caption": "SILVER SAMBA — STEP CHART"
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 105,
+     "pdfPage": 433,
+     "img": "silver-samba-diagram1",
+     "w": 1625,
+     "h": 2622,
+     "caption": "SILVER SAMBA-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 106,
+     "pdfPage": 434,
+     "img": "silver-samba-diagram2",
+     "w": 1629,
+     "h": 2635,
+     "caption": "SILVER SAMBA-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Courtney J.L. Jones and Peri V. Horne",
+   "firstPerformed": "Queen’s Ice Rink, London, England, 1963"
+  },
+  {
+   "name": "Tango Romantica",
+   "key": "TANGO ROMANTICA",
+   "slug": "tango-romantica",
+   "level": "International",
+   "page": 107,
+   "pdfPage": 435,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Tango 4/4"
+    ],
+    [
+     "TEMPO",
+     "28 four-beat measures per minute; 112 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 17.1 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :52; 2 = 1:43; 3 = 2:35; 4 = 3:27"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:43 Competition 2 = 1:43 Adult Competition 2 = 1:43"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ]
+   ],
+   "paras": [
+    "This a romantic dance which is skated in a soft, lyrical and sinuous lead partner with both a soft and strong character where appropriate; however, deep edges are necessary to convey its mood.",
+    "Steps 1 to 11 are skated in closed hold. The follow partner places their right hand on the lead partner’s left shoulder with bother partners' left arms extended. The introductory steps should finish with an open stroke to facilitate skating the first step of the dance that begins on the fourth beat of the measure. The lead partner starts on a left forward outside edge with their right foot on the ice to the side; the follow partner starts on a right backward outside edge with their left foot on the ice to the side (both partners are on two feet during one beat). Both partners execute double three-turns with a side lift of the free leg for two beats (the “Helicopter”). Step 2 is crossed widely with both feet on the ice and the right knee bent. At the end of this step, the lead partner skates a left forward inside edge and brings their feet together; the follow partner simply straightens their right knee on the first beat of the measure and brings their feet together.",
+    "On Step 5, the lead partner executes a swing “twizzle-like” motion (“Tw 1” — their body turns one full, continuous rotation, but the skating foot does not technically execute a full turn), while the follow partner does a swing three completed with an open inside S step. During the swing, the lead partner places their right hand on the follow partner’s left hip on the first beat of the measure. The follow partner covers the lead partner's hand with the follow partner's left and they join their free hands overhead. They skate in this hold for one beat. The lead partner’s “twizzle-like” motion and the follow partner’s S step are performed simultaneously on the “and” between counts two and three of the measure. On Step 7 the lead partner skates a chassé while the follow partner skates an open C step, both on the “and “ between counts four and one of the measure, followed by the one-beat LBI exit from the follow partner's C step and the lead partner's LFO.",
+    "During Step 8, the follow partner places their right hand on the lead partner’s right shoulder and places their left hand behind their back to clasp the lead partner’s right hand. Step 9 begins as a cross roll and finishes with a change of edge for both. At the end of this step, the follow partner performs a counterclockwise back inside twizzle of one rotation without releasing their left hand on “and” between counts two and three. On Step 10 the lead partner’s left hand is extended while the follow partner’s right hand rests on the lead partner's left shoulder with the follow partner's left hand and the lead partner's right hand joined on the follow partner's left hip. The free legs cross on the first beat of the measure, and then on the second beat they close their free legs and take an outside hold. A progressive sequence leads to Step 14 when the lead partner skates a closed C step and the follow partner skates a RFI three-turn in open hold.",
+    "The series of Steps 15 to 26 are skated very softly with bent knees and deep edges. Step 15 is skated in Reversed Kilian hold in syncopation with the rhythm of the music with the XF-LBI being held for two beats followed by a very short RBO on the “and” between beats four and one. Steps 16 to 19 are a series of cross steps skated in Kilian hold. Steps 20 to 22 are skated in Reversed Kilian hold and culminate in their matching crossed rocker turns. Steps 19 and 22 may be slightly wide stepped. Steps 23 to 25 are skated in Kilian hold. On Step 24 the partners execute a crossed inside three-turn together, then on Step 25 the lead partner skates an open C step while the follow partner skates another inside three-turn, but not crossed this time.",
+    "Steps 26 and 27 are performed in closed hold on deeply bent knees. Step 28 is a four-beat cross roll of which the first two beats are performed in reversed outside hold. The follow partner takes the usual outside hold on the third beat (known as the “criss-cross” movement — the follow partner using the cross rolls to change side) and raises their right knee until the skate almost touches their left knee. At the same time, the lead partner draws their free leg to their skating foot. The follow partner swings their right leg forward and crosses over the lead partner’s right leg on the fourth beat of the measure. On Step 29, the follow partner touches the ice with their right foot and the right knee bent, left leg extended, both blades on outside edges. At the same time the lead partner skates a LBO and quickly extends their right leg to skate a wide RBI. There are several acceptable options in the lead manner in which the lead partner performs this that are used for dramatic effect. Both partners skate close together on both feet for two beats. On the third beat, the follow partner turns a three-turn that places the partners in closed hold. The lead partner then turns a three on Step 30.",
+    "Steps 31 and 32 are skated in closed hold. These are followed by the rapid running Steps 33 and 34 in open hold. On Step 35, both partners skate LFO on the third beat of the measure, and then on the fourth beat, the follow partner turns a rocker (the follow partner's Step 35a). While performing the rocker, the follow partner places their left hand on the lead partner’s right shoulder, and the follow partner's right hand and the lead partner's left hand join on the follow partner's right hip. The lead partner's right hand is extended. The lead partner strikes their Step 35b in closed hold and during their swing moves to the side of the follow partner for the lead partner's swing closed S step. On the first beat of the next measure (second beat of the follow partner's LBO), the follow partner extends their right leg forward, returning it to the skating leg on the second beat of the same measure (third beat of the follow partner's edge). On the third beat of this measure the follow partner skates a RBI (the follow partner's Step 35b) and swings their free leg back while the lead partner lifts their free leg. On the fourth beat of the measure, the follow partner turns a three (the follow partner's Step 35c), waving their right hand overhead while the lead partner skates a swing closed S step.",
+    "On Step 36, the partners skate backward in open hold with the follow partner’s right hand on the lead partner’s left shoulder. They then simultaneously swing their left arms, the follow partner swings their left leg as the follow partner turns their RBO3 and the lead partner their right. On the fourth beat of the measure, the partners place their left hand on each other’s right elbows, moving their free legs first to the side, and then the follow partner crosses behind and the lead partner in front. Step 37 is a left forward inside closed S step for the follow partner and a change of edge for the lead partner. Step 38 is crossed in front.",
+    "Steps 38 to 44 are a chassé and progressive sequence skated in Reversed Kilian hold. On Step 44, which commences on the first beat of the measure, the partners extend their right arms forward parallel, then the follow partner takes the lead partner’s right hand with the follow partner's left going into open hold to skate a left forward inside closed S step.",
+    "During Step 45, the free legs are drawn to the skating legs on the second beat of the measure, and on the third beat the follow partner extends their free leg forward. The exit from the follow partner's S step is concluded by a RBO twizzle of one revolution. The lead partner skates a three-turn on Step 45b. During this step, the partners are in reverse outside hold.",
+    "Steps 46 to 49 are a chassé sequence skated in open hold. Step 49 commences as a cross roll, and then at its end there is a very quick change of edge. The follow partner then skates a three-turn to finish in closed hold ready to restart the dance. The dance concludes on beat three of the measure."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 108,
+     "pdfPage": 436,
+     "img": "tango-romantica-chart1",
+     "w": 1800,
+     "h": 1105,
+     "caption": "TANGO ROMANTICA — STEP CHART"
+    },
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 109,
+     "pdfPage": 437,
+     "img": "tango-romantica-chart2",
+     "w": 1739,
+     "h": 3010,
+     "caption": ""
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 110,
+     "pdfPage": 438,
+     "img": "tango-romantica-diagram1",
+     "w": 1776,
+     "h": 2699,
+     "caption": "TANGO ROMANTICA-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 111,
+     "pdfPage": 439,
+     "img": "tango-romantica-diagram2",
+     "w": 1707,
+     "h": 2686,
+     "caption": "TANGO ROMANTICA-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Ljudmila Pakhomova, Aleksandr Gorshkov and E. Tschaikovskaja",
+   "firstPerformed": "Moscow, Russia, 1974"
+  },
+  {
+   "name": "Tea-Time Foxtrot",
+   "key": "TEA-TIME FOXTROT",
+   "slug": "teatime-foxtrot",
+   "level": "International",
+   "page": 112,
+   "pdfPage": 440,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Slow-Fox 4/4"
+    ],
+    [
+     "TEMPO",
+     "26 four-beat measures per minute; 108 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 17.8 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :58;"
+    ],
+    [
+     "DURATION",
+     "Test 1 = :58 Competition 1 = :58 Adult Competition 1 = :58"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ]
+   ],
+   "paras": [
+    "The Tea-Time Foxtrot is an extremely smooth, progressive dance characterized by long, continuous flowing movements across the ice. The rise and fall action should be present in up and down knee actions, as well as continuity of the steps, so that if there is a full cup of tea on the head of a dancing follow partner, no drop would be spilled.",
+    "Essential to a comfortable and effective Tea-Time Foxtrot is a dance frame, correct posture, connection, and foxtrot timing. The body should be held erect without either partner leaning toward the other. While in closed hold, partners should maintain light contact in the diaphragm area. But posture is not just how you hold your own body, but also how you connect with your partner. The lead partner should present the follow partner, and the dance holds should be very elegant throughout the whole dance.",
+    "Steps are mostly choreographed in the typical foxtrot timing of “slow-quick-quick, slow-quick-quick,” using all dance holds, without any break of hold, even during the twizzles.",
+    "This dance should be performed easily, smoothly and effortlessly, as if the dancers were having a relaxing tea-time break during a long day of work.",
+    "§ Opening Section",
+    "The opening section starts in Foxtrot hold with the right forward inside three-turn (RFI3-RBO) by both partners. The lead partner turns under the follow partner’s right arm on count 2 and then continuously both partners should change hands behind the follow partner’s back to Kilian hold. They both should hold RBO for three beats. On Step 2 they both execute LBO cross-roll followed by Step 3 RBI cross in front. At the same time they change Kilian hold to Foxtrot hold while entering parallel RBI double threes on count 2. Each half a turn of those double threes should be held for one beat.",
+    "§ “Toe-Pick-Hop” Section",
+    "Still maintaining Foxtrot hold (or variation of Foxtrot and Kilian hold), both partners execute double “toe-pick-hops” (Step 4) on count 1 and 2, finishing with a RFI two-beat Ina Bauer (Step 5) on count 3 and 4. During the first beat of the Ina Bauer, the lead partner holds the follow partner with the lead partner's left hand and puts the lead partner's right hand on the follow partner's right shoulder. The follow partner then puts their left hand on their partner’s left hip. On the very end of their smooth inside Ina Bauer, the forward leg executes a “three-turn-like” motion, between beats 4 and 1 on count “and”, which means that only the right foot turns from forward to backward while the left foot is still skating backward. During this movement, the lead partner holds the follow partner’s left hand with the lead partner's left hand, so that the follow partner turns under the lead partner's left arm. At the same time, partners switch their positions so that the follow partner appears in front of the lead partner, while both of them are skating backward to Steps 6 and 7 (XF LBI and XF RBI (crossovers)) in open hold with the lead partner’s right hand on the follow partner’s right shoulder (variation of Kilian hold).",
+    "§ S Step / Twizzle Section",
+    "Step 9 (XF (crossover) RBIO) finishes with the change of edge as the entry edge to the RBO-Wd SSt. The couple still maintains open hold (variation of Kilian hold). The RBO edge of the wide S step must be executed on count 1 and is held for three beats. Step 10 (LFI), exit from S step, must be held for one beat only. On count one of the next measure the follow partner changes hold to Foxtrot hold and then executes a double twizzle under the lead partner's left arm (or they may choose a different hold/contact/ touch), while the lead partner holds RFI for two beats on count 1 and 2 (Step 11). The pattern in Tea-Time Foxtrot is optional and follow partner’s twizzle on Step 11 may be performed parallel to the long board, around the corner, or parallel to the short board.",
+    "It may result in crossing the long axis and the retrogression of the next steps is permitted within this section.",
+    "§ Slide to the Three-Turn (skidded) Section",
+    "On count 3,4,1,2, they both execute double progressive steps in combination of Kilian and Foxtrot or basic Foxtrot hold, skating into the long Step 15. On count 2, they change hold to Kilian hold with the lead partner’s right hand under the follow partner’s right shoulder. Such hold is maintained during a RFIO change of edge until count 3. During the change of edge they perform a crossed slide, which is optional for the lead partner. The crossed slide will then continuously come into the RFO three-turn (skidded) in the variation of the reverse Kilian hold, followed by a single RBI twizzle which they finish with a one-beat RBI by the lead partner (followed by the lead partner's backward crossover, Step 16/17) while the follow partner executes a three-beat RBI. They execute their single, simultaneous twizzles in a way that the lead partner rotates under both follow partner’s arms (or they may use a different hold/contact/touch). After the twizzles the partners should change hold to the variation of Kilian hold. Steps 16 and 17 are in open Kilian hold with lead partner’s right hand on follow partner’s left shoulder.",
+    "§ Mirror-Switching Joyful Hops Section",
+    "This section starts on count 1 of a new measure with Step 17 (XF (crossover) RBI). On count 2, both partners need to switch their placements by executing crossed in front followed by little hops to the opposite side. The lead partner travels from the follow partner’s left hip side to the follow partner's right hip side and back, holding the follow partner with the lead partner's left hand on the follow partner's left hip.",
+    "At the completion of Step 19, both partners finish on two feet to prepare and start Step 20. Step 20 is divided into two parts: starting with one foot on count 4. On count 1, the lead partner executes a two-footed push to the LBI three-turn while holding the follow partner’s hips. At the same time, the follow partner transfers their body weight on their left leg and executes a two-footed push to their LBI three-turn, which finishes in Kilian hold.",
+    "The couple starts their Step 21 in Kilian hold, with the follow partner a bit behind the lead partner’s right hip while performing their RFI three-turn. The lead partner executes their RFI three-turn under the follow partner’s left arm. After the three-turn, the follow partner holds the lead partner in Kilian hold. Both free legs are in a front coupé position.",
+    "Step 22a and 22b is a LFO/RBO half-rotation jump for the lead partner on count 1 and 2, while the follow partner stays on Step 22 RBO for two beats. After the lead partner’s jump, the couple is in the Foxtrot hold (or variation of Foxtrot and Kilian hold).",
+    "Steps 23 to 26 are a smooth and continuous chassé -progressive section in a very elegant Foxtrot hold, traveling to Step 27 which is a four beat cross-roll RFO swing-rocker for both partners and immediately followed by four crossed steps (Steps 28-31). The couple maintains in Foxtrot hold (or variation of Foxtrot and Kilian hold), using typical Foxtrot timing: “slow-quick-quick, slow- quick-quick”. This section finishes with a two-beat swing to the side on Step 31.",
+    "The next lobe starts with Step 32 (LFO) followed by Step 33 (XB RFI), which is the entry to RFI Ina Bauer. The couple still maintains Foxtrot hold (or variation of Foxtrot and Kilian hold), with the follow partner a little bit in front the lead partner’s right hip, so that the follow partner will be able to start their Ina Bauer inside the circle. The movement continues with the “rocker- like-motion”. During simultaneous Ina Bauer, a leading right foot executes a rocker, while the second foot stays on the ice until it brings back to the right foot and, at the very end of this movement, executes a crossed in front. Step 35 is a ‘toe-pick-hop” on count 1 directly to the side, with the landing on the “and”.",
+    "§ Three-Turn-Bracket Section",
+    "The corner section starts with Steps 37-39 in Kilian hold with a very rhythmic chassé and progressive three-turn-RBO closed C step (Steps 40-41) sequence (holds change to Foxtrot hold or variation of Foxtrot and Kilian hold).",
+    "The section continues with the funny little hop used to change the lobe to the next one into a five beats RFO bracket (Step 44). On the first beat of the entry to the bracket, the couple should change hold to reverse Kilian hold with the follow partner’s left hand on the lead partner’s right shoulder. Such hold is maintained during the long outside bracket section. On a very short Step 45, the couple changes the hold to Kilian held by the follow partner.",
+    "The next corner section starts with Step 46 (XF (crossover)-RBIO-Tw2). A change of edge is a one-beat entry to a double twizzle for the lead partner, while the follow partner executes a brief touch-down with the left foot to perform a two-beat RBO attitude. The double twizzle by the lead partner should be executed in a way that the first rotation is executed under the follow partner’s left arm (or they may choose a different hold/contact/touch), followed by the second rotation with the follow partner’s right hand around the lead partner’s waist. The twizzle section finishes with the progressive steps in an open Kilian hold with the follow partner’s right hand on the lead partner’s right shoulder, followed by a little hop and a three-turn by the lead partner.",
+    "§ “Walk-Around-Three-Turn” Section",
+    "The section starts with Step 51 in Waltz hold, slightly offset to the left. Maintaining consistent posture and frame throughout is very important. The follow partner starts their first turn from a RFO cross-roll (Step 52) while the lead partner executes their wide two-footed push on count 3 to change lobe and direction. The next series of walk-around-three-turns occurs alternately. The lead partner begins by traveling backward on Step 54 (LBO) and starting on their RFO (Step 54a) for the walk-around threes with the feet of the partners offset. The lead partner executes their last three-turn on Step 54a traveling around the follow partner while the follow partner maintains on a RBI for five beats, after the follow partner's three-turn on Step 54.",
+    "The Dance finishes with both partners skating RBI in Kilian Hold."
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 114,
+     "pdfPage": 442,
+     "img": "teatime-foxtrot-chart1",
+     "w": 1800,
+     "h": 2148,
+     "caption": "TEA-TIME FOXTROT — STEP CHART"
+    },
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 115,
+     "pdfPage": 443,
+     "img": "teatime-foxtrot-chart2",
+     "w": 1800,
+     "h": 2724,
+     "caption": ""
+    },
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 116,
+     "pdfPage": 444,
+     "img": "teatime-foxtrot-chart3",
+     "w": 1800,
+     "h": 1175,
+     "caption": ""
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 117,
+     "pdfPage": 445,
+     "img": "teatime-foxtrot-diagram1",
+     "w": 1494,
+     "h": 2653,
+     "caption": "TEA-TIME FOXTROT-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 118,
+     "pdfPage": 446,
+     "img": "teatime-foxtrot-diagram2",
+     "w": 1542,
+     "h": 2639,
+     "caption": "TEA-TIME FOXTROT-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "Sylwia Nowak-Trębacka, Natalia Kaliszek and Maksym Spodyriev",
+   "firstPerformed": "Oberstdorf, Germany, September 2016"
+  },
+  {
+   "name": "Yankee Polka",
+   "key": "YANKEE POLKA",
+   "slug": "yankee-polka",
+   "level": "International",
+   "page": 119,
+   "pdfPage": 447,
+   "fields": [
+    [
+     "MUSIC RHYTHM",
+     "Polka 2/4"
+    ],
+    [
+     "TEMPO",
+     "60 two-beat measures per minute; 120 beats per minute"
+    ],
+    [
+     "ISU MUSIC INTRODUCTION",
+     "32 beats, 16.0 seconds"
+    ],
+    [
+     "PATTERN-TIMING",
+     "1 = :32; 2 = 1:04; 3 = 1:36; 4 = 2:08"
+    ],
+    [
+     "DURATION",
+     "Test 2 = 1:04 Competition 2 = 1:04 Adult Competition 2 = 1:04"
+    ],
+    [
+     "SKATER’S CHOICE TIMING",
+     "See Skater’s Choice Pattern Dance Timing Chart on usfigureskating.org"
+    ],
+    [
+     "PATTERN",
+     "Optional"
+    ],
+    [
+     "TEST",
+     "International"
+    ]
+   ],
+   "paras": [
+    "Although the polka is a bouncy dance, the basic principle of stroking and effortless flow must be adhered to. The partners must remain close together to minimize the whipping action generated by the short precise steps and rapid turning movements.",
+    "Steps 1 and 2 are skated in open hold and constitute a chassé sequence skated almost in a straight line. Step 3 is an open inside three-turn skated by both partners on edges deep enough that they change sides with the lead partner passing in front of the follow partner after the turn. The edges must not be so deep that the partners separate greatly, since Step 4 of the lead partner adds to that separation before bringing the partners together again. A change of hold occurs during Steps 3 and 4 into a “high Kilian” hold in which the follow partner’s left arm is extended across in front of the lead partner’s chest. The right hands are clasped and held sideways and upward. The lead partner’s right arm passes behind the follow partner to grasp the follow partner's right hand extended sideways and upward. At least one pair of hands is held slightly above shoulder level with the elbows slightly bent. This hold is maintained to Step 12. The follow partner may be slightly in front of the lead partner’s right hip, rather than in tight side-by-side Kilian hold.",
+    "Step 6 is a two-beat swing for both partners and on count two the free legs are bent at the knee and raised past the horizontal. (Couples may touch the ice briefly with their toe-picks while executing the quick swing.) Care should be taken that Steps 7 to 12 are skated on very deep edges. Step 13 is a right backward outside three-turn for the lead partner and a right forward inside open stroke for the follow partner, and on count two the free feet are raised beside the skating legs close to and just below the skating knee. As these steps are executed, the partners assume arm-in-arm hold with the lead partner’s right and the follow partner’s left arms locked at the elbows. The free hands are held on the hips.",
+    "Step 16 is started on count three with a forward outside three-turn followed by a change of edge immediately after the turn on count four. Care should be taken that couples do not skate a rocker instead. The arm-in-arm hold must not be altered during these steps. Step 19 is performed with the same free leg action as on Step 6. Steps 22 and 23 form a cross behind closed toe to toe S step for both partners from a left forward inside edge. At the commencement of Step 23, the right foot is crossed behind. The free legs are extended in front during the concluding edge.",
+    "The next section (Steps 24 to 38) is skated in typical polka character, and the “closed” hold is really done in hand-to-hand lead partnerner with the arms of both partners extended to the side and their hands clasped. It starts with the follow partner backward and the lead partner forward and then reverses after Steps 32 and 33. The “closed” dance hold in only broken for Steps 32 when the partners separate. Steps 26 and 27 are slightly wide stepped by both partners. Steps 28 to 31 are very short crossed behind steps that may be used as small power strokes to maintain the flow of the dance.",
+    "On Steps 31 and 37, the free legs are carried directly to the outside of the tracing and back.",
+    "Steps 32 and 33 (RFI3; LFO-Rk for the follow partner and LFI3; RFO3 for the lead partner) are skated in opposite direction. Care should be taken that partners stay close together, “rolling on each other’s backs,” skating a nicely rounded lobe with clean footwork and no lunging.",
+    "It is preferable that the same hold be regained on beat two of Step 33 as the turns are skated. The very short step sequences before Steps 34, 35 and 36 are similar to those before Steps 28, 29 and 30. The holds for Step 13 and Step 38 are similar, except that the partners assume a semi-open hold upon completion of the lead partner’s turn. The lead partner’s left hand and follow partner’s right hand are not clasped. The hands are joined again as the follow partner skates their three-turn on Step 39, which places the partners in closed hold. The lead partner’s free leg on Step 39 and the follow partner’s free leg on Step 40 are swung through to match the partner’s free leg position after the three-turns. Steps 41 to 44 form a typical ballroom polka sequence. The partners skate clockwise while skating a basically counterclockwise curve. Steps 45 to 48 are wide-stepped chassés skated almost in a straight line, the bodies leaning to the same side as each wide step is skated. Steps 49 to 52 are similar to Steps 41 to 44. The wide-stepped chassés may be skated in either of two ways: (1) wide, closed, closed or (2) wide, closed, wide.",
+    "The character of the dance is achieved through the interesting use of one beat edges and very short steps skated on the “and” between counts. The very short steps throughout the dance are executed between the beats and not given a step number on the diagram, and on the chart the time value is indicated as “and.”"
+   ],
+   "figures": [
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 120,
+     "pdfPage": 448,
+     "img": "yankee-polka-chart1",
+     "w": 1456,
+     "h": 1940,
+     "caption": "YANKEE POLKA — STEP CHART"
+    },
+    {
+     "kind": "chart",
+     "who": "",
+     "page": 121,
+     "pdfPage": 449,
+     "img": "yankee-polka-chart2",
+     "w": 1456,
+     "h": 2391,
+     "caption": ""
+    },
+    {
+     "kind": "diagram",
+     "who": "lead",
+     "page": 122,
+     "pdfPage": 450,
+     "img": "yankee-polka-diagram1",
+     "w": 1658,
+     "h": 2696,
+     "caption": "YANKEE POLKA-LEAD — OPTIONAL PATTERN DANCE"
+    },
+    {
+     "kind": "diagram",
+     "who": "follow",
+     "page": 123,
+     "pdfPage": 451,
+     "img": "yankee-polka-diagram2",
+     "w": 1686,
+     "h": 2696,
+     "caption": "YANKEE POLKA-FOLLOW — OPTIONAL PATTERN DANCE"
+    }
+   ],
+   "inventors": "James Sladky, Judy Schwomeyer, and Ron Ludington",
+   "firstPerformed": "Skating Club of Wilmington, Wilmington, Del., 1969"
+  }
+ ]
+}
