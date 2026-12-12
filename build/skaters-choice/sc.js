@@ -129,6 +129,8 @@
     track("select_content", { content_type: "sc_csv", item_id: String(lines.length - 1) });
   });
 
+  $("#sc-xlsx").addEventListener("click", function () { track("select_content", { content_type: "sc_xlsx", item_id: "all" }); });
+
   /* ---------- sticky offsets under the Squarespace header */
   function offsets() {
     var h = document.querySelector(".Header, #header, header.Header, .header");

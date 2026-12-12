@@ -19,6 +19,9 @@ DATA = json.load(open(os.path.join(ROOT, "data", "skaters-choice", "2026-27.json
 SRC = DATA["source"]
 URL = "https://krigorstudio.com/timing-chart-for-skaters-choice"
 OUT = os.path.join(HERE, "dist")
+# commit that holds dist/skaters-choice-timing-chart-2026-27.xlsx (build xlsx.py, commit, then build this page)
+XLSX_COMMIT = os.environ.get("XLSX_COMMIT", "cc428918a9ee1025719afd2e8f1abd2e45e98735")
+XLSX = ("https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@%s/build/skaters-choice/dist/skaters-choice-timing-chart-2026-27.xlsx" % XLSX_COMMIT)
 e = html.escape
 
 NAME = {"CHA CHA": "Cha Cha", "CHA CHA CONGELADO": "Cha Cha Congelado", "TEA-TIME FOXTROT": "Tea-Time Foxtrot",
@@ -199,7 +202,7 @@ def build():
         '<th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th>'
         '</tr></thead><tbody id="sc-rows">%s</tbody></table>'
         '<p class="sc-empty" id="sc-empty" hidden>%s <button type="button" class="sc-btn" id="sc-reset">%s</button></p>'
-        '<div class="sc-foot">%s<button type="button" class="sc-btn" id="sc-csv">%s</button></div></section>') % (
+        '<div class="sc-foot">%s<span class="sc-row"><a class="sc-btn" id="sc-xlsx" href="%s" download>%s</a><button type="button" class="sc-btn" id="sc-csv">%s</button></span></div></section>') % (
         T("span", "All %d dances. Where the chart allows fewer sequences, each number has its own maximum overall time." % n,
           "Все %d танцев. Если таблица допускает меньше последовательностей, для каждого числа — своё макс. общее время." % n),
         T("span", "Dance", "Танец"), T("span", "Sequences", "Посл."), T("span", "Beats", "Доли"), T("span", "Tempo (BPM)", "Темп (BPM)"),
@@ -209,7 +212,7 @@ def build():
         T("span", "Show all", "Показать все"),
         T("span", "Times: m:ss.s (sequence) · m:ss (overall) · <a href=\"%s#page=1\" target=\"_blank\" rel=\"noopener\">PDF pp. 1–2</a>" % pdf,
           "Время: м:сс.с (последовательность) · м:сс (общее) · <a href=\"%s#page=1\" target=\"_blank\" rel=\"noopener\">PDF стр. 1–2</a>" % pdf),
-        T("span", "Download CSV", "Скачать CSV"))
+        XLSX, T("span", "Excel (all dances, 1 page)", "Excel (все танцы, 1 стр.)"), T("span", "CSV (shown rows)", "CSV (показанные строки)"))
 
     crow = "".join(
         '<tr><th scope="row">%s</th>%s<td class="sc-c-was sc-num" %s>%s</td><td class="sc-c-now sc-num" %s>%s</td></tr>' % (
