@@ -20,17 +20,18 @@ def pdf_rows():
     rows = {}
     for page in pymupdf.open(PDF):
         words = page.get_text("words")
+        foot = min([w[1] for w in words if w[4].startswith("v2.0")] or [10 ** 6])
         names = {}
-        for w in words:  # dance names: capitals left of x=190, below the header
-            if w[0] < 190 and w[1] > 120 and re.fullmatch(r"[A-Z][A-Z\-\.\(\)]*", w[4]):
+        for w in words:  # dance names: left column, between the header and the footer line "v2.0, October 30, 2026"
+            if w[0] < 190 and 120 < w[1] < foot and re.fullmatch(r"[A-Z(][A-Z\-\.\(\)]*", w[4]):
                 names.setdefault(round(w[1]), []).append(w)
         heads = sorted((y, " ".join(x[4] for x in sorted(ws))) for y, ws in names.items())
         for i, (y, nm) in enumerate(heads):
-            y_next = heads[i + 1][0] if i + 1 < len(heads) else 10 ** 6
-            cells = [w for w in words if w[0] >= 190 and y - 8 <= w[1] < y_next - 8 and w[1] < 560]
-            first = sorted([w for w in cells if abs(w[1] - y) <= 8], key=lambda w: w[0])
-            extra = sorted([w for w in cells if w[1] - y > 8], key=lambda w: (w[1], w[0]))
-            rows[nm] = {"main": [w[4] for w in first], "extra": [w[4] for w in extra]}
+            lo = (heads[i - 1][0] + y) / 2 if i else 115
+            hi = (y + heads[i + 1][0]) / 2 if i + 1 < len(heads) else foot
+            cells = sorted([w for w in words if w[0] >= 190 and lo <= w[1] < hi and re.fullmatch(r"[\d:.]+", w[4])],
+                           key=lambda w: (round(w[1]), w[0]))
+            rows[nm] = {"main": [w[4] for w in cells], "extra": []}
     return rows
 
 
