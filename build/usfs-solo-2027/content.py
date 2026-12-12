@@ -376,7 +376,7 @@ GUIDE_PAGES.append({
   "pages": (5, 5),
   "sections": [
     sec("new-how", "How changes are marked", 3,
-      p("In the Handbook, new rules for 2027 are **underlined** and removed rules are **struck through**. Text changed after the first publication will be shown in red. On our pages, new rules carry the [new] label and the PDF page. (p. 3)", 3)),
+      p("In the Handbook, new rules for 2027 are **underlined** and removed rules are **struck through**. Text changed in V2 (December 7, 2026) is printed in red. On our pages, new rules carry the [new] label and the PDF page. (p. 3)", 3)),
     sec("new-rdfd", "Rhythm Dance and Free Dance", 5,
       bullets([
         "Junior and Senior Rhythm Dance theme: **“Rhythm and Waltz”** — a waltz section in 3/4 or 6/8 plus at least one more rhythm and dance style. (p. 5)",
@@ -406,6 +406,17 @@ GUIDE_PAGES.append({
         "Pre-Juvenile Free Dance is offered as a pilot at Series events. (p. 4)",
         "The Series Officials’ Manual is now part of the Handbook (Appendix F). (p. 5)",
       ], 5)),
+    sec("new-v2", "Corrections in Handbook V2 (December 7, 2026)", 4,
+      bullets([
+        "Declining an invitation to the Final: contact Skating Programs as soon as possible, so the next skater in line can be invited. (p. 4)",
+        "Senior Free Dance: **Two (2)** different Choreographic Elements (V1 printed “Three (2)”). (p. 17)",
+        "Twizzle levels: the first chart now applies to **Pre-Juvenile – Junior** events; Senior Rhythm Dance and Senior Free Dance keep their own charts. (p. 34)",
+        "Midnight Blues: Section 1 is **Steps 5–14, 10 steps**; steps needed for 10% / 25% / 50% / 75% / 90%: 1 / 3 / 5 / 8 / 9. (p. 62)",
+        "Golden Waltz PDE: 75% is **27** steps (V1 said 26). (p. 68)",
+        "Technical panel: a qualified Technical Controller or Specialist may serve in either role, TC or TS, at all Series and Final events. (p. 83)",
+        "New last pages: Junior and Senior PDE Timing Diagrams. (p. 100)",
+      ], 4),
+      note("V2 keeps the page numbers of V1 (pp. 1–99) and prints the corrections in red. Krigor Studio summary — the Handbook prevails.", None)),
     sec("new-open", "Open questions in Handbook V2", 19,
       bullets([
         "Illegal element deduction: p. 19 still reads “2.0 for Junior and Senior, and 1.0 for Novice categories”, while p. 41 strikes out the 1.0 and the deduction chart gives −2.0 per violation. (pp. 19, 41, 97)",
