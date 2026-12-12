@@ -78,7 +78,23 @@ def pdf_text(src):
             open(fn, "wb").write(get(src, binary=True))
         src = fn
     import pymupdf
-    return "\n".join(p.get_text() for p in pymupdf.open(src))
+    out = []
+    for i, pg in enumerate(pymupdf.open(src)):
+        t = pg.get_text()
+        if os.environ.get("AUDIT_OCR") and len(t.strip()) < 600 and pg.get_images():
+            # tables and diagrams set as pictures: read them with OCR (cached per page)
+            cf = src + ".ocr%d.txt" % (i + 1)
+            if not os.path.exists(cf):
+                sys.path.insert(0, "/opt/rulebook-monitor/lib-ocr")
+                from rapidocr_onnxruntime import RapidOCR
+                global _OCR
+                _OCR = globals().get("_OCR") or RapidOCR()
+                png = pg.get_pixmap(dpi=300).tobytes("png")
+                res, _ = _OCR(png)
+                open(cf, "w").write("\n".join(r[1] for r in (res or [])))
+            t += "\n" + open(cf).read()
+        out.append(t)
+    return "\n".join(out)
 
 
 def main():
