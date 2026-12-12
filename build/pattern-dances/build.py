@@ -274,7 +274,7 @@ def hub():
     path = HUB
     n = len(DANCES); isu_n = sum(1 for d in DANCES if d["slug"] in ISU_SEC)
     items = [("Home", "/"), ("Resources", "/resources"), ("Pattern Dances", None)]
-    o = ['<div class="ks-rules-hub ks-pd ks-pd-hub" data-rules-hub data-ks-section="pd" data-page="pd-hub">', crumbs(items)]
+    o = ['<div class="ks-rules-hub ks-mitf ks-pd ks-pd-hub" data-rules-hub data-ks-section="pd" data-page="pd-hub">', crumbs(items)]
     o.append('<header class="ks-rules-hero ks-mitf-hero"><span class="ks-src ks-src--usfs" data-short="USFS · Pattern dances · %s">U.S. Figure Skating · Pattern dances · %s</span>' % (SEASON_UI, SEASON_UI))
     o.append('<h1>Pattern Dance Descriptions &amp; Charts <span class="ks-mitf-formerly">USFS %s</span></h1>' % SEASON_UI)
     o.append('<p class="ks-rules-lead">All %d pattern dances of the %s U.S. Figure Skating rulebook, from the Preliminary Dutch Waltz to the international dances: the official diagrams, '
