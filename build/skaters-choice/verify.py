@@ -26,12 +26,19 @@ def pdf_rows():
             if w[0] < 190 and 120 < w[1] < foot and re.fullmatch(r"[A-Z(][A-Z\-\.\(\)]*", w[4]):
                 names.setdefault(round(w[1]), []).append(w)
         heads = sorted((y, " ".join(x[4] for x in sorted(ws))) for y, ws in names.items())
-        for i, (y, nm) in enumerate(heads):
-            lo = (heads[i - 1][0] + y) / 2 if i else 115
-            hi = (y + heads[i + 1][0]) / 2 if i + 1 < len(heads) else foot
-            cells = sorted([w for w in words if w[0] >= 190 and lo <= w[1] < hi and re.fullmatch(r"[\d:.]+", w[4])],
-                           key=lambda w: (round(w[1]), w[0]))
+        # each line of the table starts with a number of sequences (x 200-240); a dance owns 1-3 consecutive lines and
+        # its name is printed at their vertical centre -> take, in order, the count of lines whose mean y is nearest
+        lines = sorted({round(w[1]) for w in words if 200 < w[0] < 240 and 115 < w[1] < foot and re.fullmatch(r"\d", w[4])})
+        k = 0
+        for y, nm in heads:
+            best = min((c for c in (1, 2, 3) if k + c <= len(lines)),
+                       key=lambda c: abs(sum(lines[k:k + c]) / c - y))
+            own, k = lines[k:k + best], k + best
+            cells = sorted([w for w in words if w[0] >= 190 and any(abs(w[1] - ly) <= 3 for ly in own)
+                            and re.fullmatch(r"[\d:.]+", w[4])], key=lambda w: (round(w[1]), w[0]))
             rows[nm] = {"main": [w[4] for w in cells], "extra": []}
+        if k != len(lines):
+            print("FAIL unassigned table lines on page", page.number + 1, lines[k:])
     return rows
 
 
