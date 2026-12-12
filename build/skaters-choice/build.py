@@ -21,7 +21,8 @@ URL = "https://krigorstudio.com/timing-chart-for-skaters-choice"
 OUT = os.path.join(HERE, "dist")
 # commit that holds dist/skaters-choice-timing-chart-2026-27.xlsx (build xlsx.py, commit, then build this page)
 XLSX_COMMIT = os.environ.get("XLSX_COMMIT", "cc428918a9ee1025719afd2e8f1abd2e45e98735")
-XLSX = ("https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@%s/build/skaters-choice/dist/skaters-choice-timing-chart-2026-27.xlsx" % XLSX_COMMIT)
+# jsDelivr refuses .xlsx (403), so the file is served from GitHub raw at the pinned commit (application/octet-stream -> download)
+XLSX = ("https://raw.githubusercontent.com/KrigorStudio-NJ/solo-ice-dance-rules/%s/build/skaters-choice/dist/skaters-choice-timing-chart-2026-27.xlsx" % XLSX_COMMIT)
 e = html.escape
 
 NAME = {"CHA CHA": "Cha Cha", "CHA CHA CONGELADO": "Cha Cha Congelado", "TEA-TIME FOXTROT": "Tea-Time Foxtrot",
