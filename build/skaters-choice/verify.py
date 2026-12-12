@@ -34,7 +34,7 @@ def pdf_rows():
             best = min((c for c in (1, 2, 3) if k + c <= len(lines)),
                        key=lambda c: abs(sum(lines[k:k + c]) / c - y))
             own, k = lines[k:k + best], k + best
-            cells = sorted([w for w in words if w[0] >= 190 and any(abs(w[1] - ly) <= 3 for ly in own)
+            cells = sorted([w for w in words if w[0] >= 190 and own[0] - 3 <= w[1] <= own[-1] + 3
                             and re.fullmatch(r"[\d:.]+", w[4])], key=lambda w: (round(w[1]), w[0]))
             rows[nm] = {"main": [w[4] for w in cells], "extra": []}
         if k != len(lines):
