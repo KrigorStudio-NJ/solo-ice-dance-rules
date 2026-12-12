@@ -1,0 +1,619 @@
+{
+ "source": {
+  "title": "2026 – 2027 Skater’s Choice Pattern Dance Timing Chart",
+  "publisher": "U.S. Figure Skating",
+  "version": "v2.0",
+  "date": "2026-10-30",
+  "status": "Final",
+  "pdf": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/11/3/2026_-_2027_Skater_s_Choice_PD_TIming_Chart_-_Final_-_October_30__2026.pdf",
+  "page": "https://usfigureskating.org/sports/2025/9/10/icedance-solodance-rules-resources.aspx",
+  "pages": 2,
+  "sha256": "0070919512f02646d9f25f891f5b662a8738b8af6ec22b3be3c05141e381356e",
+  "checked": "2026-12-12",
+  "note": "NOTE: for Juvenile – Novice qualifying partnered dance specifications, please refer to the referee timing marks on the domestic key point diagrams"
+ },
+ "dances": [
+  {
+   "dance": "AMERICAN WALTZ",
+   "beats_per_seq": 96,
+   "bpm": 198,
+   "measures": 16,
+   "beats_per_measure": 6,
+   "min_seq": ":28.8",
+   "max_seq": ":29.4",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:35"
+    }
+   ]
+  },
+  {
+   "dance": "ARGENTINE TANGO",
+   "beats_per_seq": 56,
+   "bpm": 96,
+   "measures": 14,
+   "beats_per_measure": 4,
+   "min_seq": ":34.3",
+   "max_seq": ":35.7",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:50"
+    }
+   ]
+  },
+  {
+   "dance": "AUSTRIAN WALTZ",
+   "beats_per_seq": 147,
+   "bpm": 180,
+   "measures": 24,
+   "beats_per_measure": 6,
+   "min_seq": ":48.2",
+   "max_seq": ":49.8",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "2:20"
+    }
+   ]
+  },
+  {
+   "dance": "BLUES",
+   "beats_per_seq": 36,
+   "bpm": 88,
+   "measures": 9,
+   "beats_per_measure": 4,
+   "min_seq": ":24.0",
+   "max_seq": ":25.2",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "2:00"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:35"
+    }
+   ]
+  },
+  {
+   "dance": "CHA CHA",
+   "beats_per_seq": 32,
+   "bpm": 100,
+   "measures": 8,
+   "beats_per_measure": 4,
+   "min_seq": ":18.8",
+   "max_seq": ":19.6",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:30"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:15"
+    }
+   ]
+  },
+  {
+   "dance": "CHA CHA CONGELADO",
+   "beats_per_seq": 64,
+   "bpm": 116,
+   "measures": 16,
+   "beats_per_measure": 4,
+   "min_seq": ":32.5",
+   "max_seq": ":33.7",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:35"
+    }
+   ]
+  },
+  {
+   "dance": "DUTCH WALTZ",
+   "beats_per_seq": 48,
+   "bpm": 138,
+   "measures": 8,
+   "beats_per_measure": 6,
+   "min_seq": ":20.6",
+   "max_seq": ":21.2",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:30"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:10"
+    }
+   ]
+  },
+  {
+   "dance": "EUROPEAN WALTZ",
+   "beats_per_seq": 54,
+   "bpm": 135,
+   "measures": 9,
+   "beats_per_measure": 6,
+   "min_seq": ":23.4",
+   "max_seq": ":24.6",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:20"
+    }
+   ]
+  },
+  {
+   "dance": "FINNSTEP",
+   "beats_per_seq": 64,
+   "bpm": 104,
+   "measures": 16,
+   "beats_per_measure": 4,
+   "min_seq": ":36.2",
+   "max_seq": ":37.6",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:45"
+    }
+   ]
+  },
+  {
+   "dance": "FOURTEENSTEP",
+   "beats_per_seq": 20,
+   "bpm": 112,
+   "measures": 5,
+   "beats_per_measure": 4,
+   "min_seq": ":10.5",
+   "max_seq": ":10.9",
+   "overall": [
+    {
+     "sequences": 4,
+     "max_overall": "1:20"
+    },
+    {
+     "sequences": 3,
+     "max_overall": "1:10"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:00"
+    }
+   ]
+  },
+  {
+   "dance": "FOXTROT",
+   "beats_per_seq": 28,
+   "bpm": 100,
+   "measures": 7,
+   "beats_per_measure": 4,
+   "min_seq": ":16.5",
+   "max_seq": ":17.1",
+   "overall": [
+    {
+     "sequences": 4,
+     "max_overall": "1:45"
+    },
+    {
+     "sequences": 3,
+     "max_overall": "1:25"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:10"
+    }
+   ]
+  },
+  {
+   "dance": "GOLDEN WALTZ",
+   "beats_per_seq": 180,
+   "bpm": 186,
+   "measures": 30,
+   "beats_per_measure": 6,
+   "min_seq": ":57.1",
+   "max_seq": ":59.0",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "2:25"
+    }
+   ]
+  },
+  {
+   "dance": "HICKORY HOEDOWN",
+   "beats_per_seq": 40,
+   "bpm": 104,
+   "measures": 10,
+   "beats_per_measure": 4,
+   "min_seq": ":22.6",
+   "max_seq": ":23.5",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:40"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:20"
+    }
+   ]
+  },
+  {
+   "dance": "KILIAN",
+   "beats_per_seq": 16,
+   "bpm": 116,
+   "measures": 4,
+   "beats_per_measure": 4,
+   "min_seq": ":08.1",
+   "max_seq": ":08.4",
+   "overall": [
+    {
+     "sequences": 4,
+     "max_overall": "1:25"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:10"
+    }
+   ]
+  },
+  {
+   "dance": "MIDNIGHT BLUES",
+   "beats_per_seq": 72,
+   "bpm": 88,
+   "measures": 18,
+   "beats_per_measure": 4,
+   "min_seq": ":48.0",
+   "max_seq": ":50.2",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "2:15"
+    },
+    {
+     "sequences": 1,
+     "max_overall": "1:45"
+    }
+   ]
+  },
+  {
+   "dance": "PASO DOBLE",
+   "beats_per_seq": 32,
+   "bpm": 112,
+   "measures": 8,
+   "beats_per_measure": 4,
+   "min_seq": ":16.8",
+   "max_seq": ":17.5",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:25"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:10"
+    }
+   ]
+  },
+  {
+   "dance": "QUICKSTEP",
+   "beats_per_seq": 28,
+   "bpm": 112,
+   "measures": 7,
+   "beats_per_measure": 4,
+   "min_seq": ":14.7",
+   "max_seq": ":15.3",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:20"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:10"
+    }
+   ]
+  },
+  {
+   "dance": "RAVENSBURGER WALTZ",
+   "beats_per_seq": 96,
+   "bpm": 198,
+   "measures": 16,
+   "beats_per_measure": 6,
+   "min_seq": ":28.7",
+   "max_seq": ":29.5",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:40"
+    }
+   ]
+  },
+  {
+   "dance": "RHUMBA",
+   "beats_per_seq": 44,
+   "bpm": 176,
+   "measures": 11,
+   "beats_per_measure": 4,
+   "min_seq": ":14.8",
+   "max_seq": ":15.2",
+   "overall": [
+    {
+     "sequences": 4,
+     "max_overall": "1:35"
+    },
+    {
+     "sequences": 3,
+     "max_overall": "1:25"
+    }
+   ]
+  },
+  {
+   "dance": "RHYTHM BLUES",
+   "beats_per_seq": 32,
+   "bpm": 88,
+   "measures": 8,
+   "beats_per_measure": 4,
+   "min_seq": ":21.3",
+   "max_seq": ":22.3",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:30"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:10"
+    }
+   ]
+  },
+  {
+   "dance": "ROCKER FOXTROT",
+   "beats_per_seq": 28,
+   "bpm": 104,
+   "measures": 7,
+   "beats_per_measure": 4,
+   "min_seq": ":15.8",
+   "max_seq": ":16.5",
+   "overall": [
+    {
+     "sequences": 4,
+     "max_overall": "1:35"
+    },
+    {
+     "sequences": 3,
+     "max_overall": "1:20"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:05"
+    }
+   ]
+  },
+  {
+   "dance": "SILVER SAMBA",
+   "beats_per_seq": 52,
+   "bpm": 108,
+   "measures": 13,
+   "beats_per_measure": 4,
+   "min_seq": ":28.4",
+   "max_seq": ":29.4",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:40"
+    }
+   ]
+  },
+  {
+   "dance": "STARLIGHT WALTZ",
+   "beats_per_seq": 102,
+   "bpm": 174,
+   "measures": 17,
+   "beats_per_measure": 6,
+   "min_seq": ":34.8",
+   "max_seq": ":35.6",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:45"
+    }
+   ]
+  },
+  {
+   "dance": "SWING DANCE",
+   "beats_per_seq": 64,
+   "bpm": 96,
+   "measures": 16,
+   "beats_per_measure": 4,
+   "min_seq": ":39.2",
+   "max_seq": ":40.9",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:45"
+    },
+    {
+     "sequences": 1,
+     "max_overall": "1:20"
+    }
+   ]
+  },
+  {
+   "dance": "TANGO",
+   "beats_per_seq": 52,
+   "bpm": 108,
+   "measures": 13,
+   "beats_per_measure": 4,
+   "min_seq": ":28.4",
+   "max_seq": ":29.4",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:35"
+    }
+   ]
+  },
+  {
+   "dance": "TANGO CANASTA",
+   "beats_per_seq": 28,
+   "bpm": 104,
+   "measures": 7,
+   "beats_per_measure": 4,
+   "min_seq": ":15.8",
+   "max_seq": ":16.5",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:25"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:05"
+    }
+   ]
+  },
+  {
+   "dance": "TANGO FIESTA",
+   "beats_per_seq": 32,
+   "bpm": 108,
+   "measures": 8,
+   "beats_per_measure": 4,
+   "min_seq": ":17.5",
+   "max_seq": ":18.1",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:30"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:10"
+    }
+   ]
+  },
+  {
+   "dance": "TANGO ROMANTICA",
+   "beats_per_seq": 96,
+   "bpm": 112,
+   "measures": 24,
+   "beats_per_measure": 4,
+   "min_seq": ":50.5",
+   "max_seq": ":52.4",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "2:20"
+    }
+   ]
+  },
+  {
+   "dance": "TEA-TIME FOXTROT",
+   "beats_per_seq": 104,
+   "bpm": 108,
+   "measures": 26,
+   "beats_per_measure": 4,
+   "min_seq": ":56.7",
+   "max_seq": ":58.9",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "2:30"
+    },
+    {
+     "sequences": 1,
+     "max_overall": "1:30"
+    }
+   ]
+  },
+  {
+   "dance": "TEN FOX",
+   "beats_per_seq": 32,
+   "bpm": 100,
+   "measures": 8,
+   "beats_per_measure": 4,
+   "min_seq": ":18.8",
+   "max_seq": ":19.6",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:40"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:20"
+    }
+   ]
+  },
+  {
+   "dance": "VIENNESE WALTZ",
+   "beats_per_seq": 60,
+   "bpm": 156,
+   "measures": 20,
+   "beats_per_measure": 3,
+   "min_seq": ":22.8",
+   "max_seq": ":23.4",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:50"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:25"
+    }
+   ]
+  },
+  {
+   "dance": "WESTMINSTER WALTZ",
+   "beats_per_seq": 78,
+   "bpm": 162,
+   "measures": 13,
+   "beats_per_measure": 6,
+   "min_seq": ":28.4",
+   "max_seq": ":29.4",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:45"
+    }
+   ]
+  },
+  {
+   "dance": "WILLOW WALTZ (U.S.)",
+   "beats_per_seq": 54,
+   "bpm": 138,
+   "measures": 9,
+   "beats_per_measure": 6,
+   "min_seq": ":23.1",
+   "max_seq": ":23.8",
+   "overall": [
+    {
+     "sequences": 3,
+     "max_overall": "1:45"
+    },
+    {
+     "sequences": 2,
+     "max_overall": "1:20"
+    }
+   ]
+  },
+  {
+   "dance": "YANKEE POLKA",
+   "beats_per_seq": 64,
+   "bpm": 120,
+   "measures": 16,
+   "beats_per_measure": 4,
+   "min_seq": ":31.5",
+   "max_seq": ":32.5",
+   "overall": [
+    {
+     "sequences": 2,
+     "max_overall": "1:30"
+    }
+   ]
+  }
+ ]
+}
