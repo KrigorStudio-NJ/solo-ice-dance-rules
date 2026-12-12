@@ -874,3 +874,7 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
   .ks-rules-hub .ks-pd-next{grid-column:2}
 }
 @media print{.ks-rules-hub .ks-pd-audio,.ks-rules-hub .ks-pd-pn,.ks-rules-hub .ks-pd-chips{display:none}}
+.ks-rules-hub .ks-pd-timing{margin:56px 0 0}
+.ks-rules-hub .ks-pd-timing h2{margin:0 0 8px}
+.ks-rules-hub .ks-pd-timing > p{max-width:72ch}
+.ks-rules-hub .ks-pd-ttable th{white-space:nowrap}

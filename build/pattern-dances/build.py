@@ -306,10 +306,10 @@ def hub():
         rows.append("<tr><th scope=\"row\"><a href=\"/%s\">%s</a></th><td>%s</td><td>%s</td><td>%s</td><td>%s</td>%s<td>%s</td></tr>"
                     % (d["slug"], esc(d["name"]), esc(d["level"]), esc(F(d, "MUSIC RHYTHM")), bpm(d), esc(F(d, "ISU MUSIC INTRODUCTION")),
                        "".join("<td>%s</td>" % esc(t.get(k, "—")) for k in "1234"), esc(("%s = %s" % (tn, td)) if tn else "—")))
-    o.append('<section class="ks-mitf-guide ks-pd-timing" id="timing" aria-labelledby="timing-h"><h2 id="timing-h">Tempo and pattern timing of all %d dances</h2>'
+    o.append('<section class="ks-pd-timing" id="timing" aria-labelledby="timing-h"><h2 id="timing-h">Tempo and pattern timing of all %d dances</h2>'
              '<p>Timing with ISU music, as printed on each dance page of the rulebook. For Skater’s Choice music, U.S. Figure Skating publishes a separate timing chart; '
              'our <a href="/usfs-solo-dance/music-calculator">music tempo calculator</a> uses it.</p>'
-             '<div class="ks-rules-table-wrap"><table class="ks-rules-table ks-pd-ttable"><tr><th scope="col">Dance</th><th scope="col">Test</th><th scope="col">Rhythm</th><th scope="col">Beats / min</th>'
+             '<div class="ks-rules-table-wrap"><table class="ks-rules-table ks-pd-ttable"><tr><th scope="col">Dance</th><th scope="col">Test</th><th scope="col">Rhythm</th><th scope="col">Tempo (bpm)</th>'
              '<th scope="col">ISU music intro</th><th scope="col">1 pattern</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">Test (patterns = time)</th></tr>%s</table></div>'
              '<p class="ks-rules-scroll-hint" aria-hidden="true">Scroll →</p></section>' % (n, "".join(rows)))
     fq = [("What is the difference between a set and an optional pattern dance?",
