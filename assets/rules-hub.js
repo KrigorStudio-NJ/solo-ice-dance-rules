@@ -1105,9 +1105,8 @@
     "/usfs-solo-dance/pattern-dances": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
     "/solo-ice-dance-rules/pattern-dance-diagrams": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
     "/solo-ice-dance-rules/pattern-dance-elements": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
-    "/timing-chart-for-skaters-choice": { t: "Check your Skater’s Choice music", rows: [
-      ["usfs", "Calculator", "Enter the BPM, tap the beat or time one sequence — see at once whether it fits the 2027 rules for your dance.", "/usfs-solo-dance/music-calculator"],
-      ["usfs", "2027 timing chart", "The Series 2027 chart (v2.0) with our notes on the Handbook’s inconsistencies.", "/usfs-solo-dance/pattern-dances#pd-timing"]] },
+    /* /timing-chart-for-skaters-choice: no bridge since v2.16 — the chart is one USFS document for Ice Dance and Solo Dance
+       (owner decision 12 Dec 2026: bridges only within a page's own discipline) */
     "/moves-in-the-field-diagrams": { t: "Testing or competing this season?", rows: [
       ["test", "Test sessions", "Find a USFS test session near you — virtual and in person.", "https://finder.krigorstudio.com/"]].concat(RULES.slice(0, 2)) },
     "/adaptive-skating-moves-in-the-field": { t: "Testing or competing this season?", rows: [
