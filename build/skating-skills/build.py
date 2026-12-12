@@ -374,7 +374,15 @@ def page(kind):
     o.append(cta())
     o.append('<p class="ks-rules-disclaimer">Krigor Studio is not affiliated with U.S. Figure Skating. Diagrams, descriptions and requirements are reproduced from %s; the current rulebook and USFS technical notifications always prevail.</p></div>' % esc(SOURCE))
     out = "".join(o) + "\n" + jsonld(path, title, desc, groups, fq)
-    return out, {"title": title, "desc": desc, "groups": groups}
+    # Squarespace SEO fields (set by hand in Page Settings > SEO; " | Krigor Studio" is appended by Squarespace).
+    # They lead with "Moves in the Field" because that is still what people search for.
+    if adaptive:
+        seo = ("Adaptive Moves in the Field Diagrams %s (Skating Skills)" % SEASON_UI,
+               "All 20 U.S. Figure Skating adaptive skating skills elements for %s (formerly Adaptive Moves in the Field), Pre-Bronze to Gold: official diagrams, descriptions and pass rules." % SEASON_UI)
+    else:
+        seo = ("Moves in the Field Diagrams %s (USFS Skating Skills)" % SEASON_UI,
+               "Moves in the field diagrams for %s, now USFS Skating Skills: every standard test from Pre-Preliminary to Gold plus adult tests, with official descriptions, focus and pass totals." % SEASON_UI)
+    return out, {"title": title, "desc": desc, "groups": groups, "seo": seo}
 
 
 if __name__ == "__main__":
@@ -383,4 +391,4 @@ if __name__ == "__main__":
         out, meta = page(kind)
         open(os.path.join(HERE, "dist", fn), "w").write(out)
         n = sum(len(L["moves"]) for _, lv in meta["groups"] for L in lv)
-        print(fn, len(out), "moves", n, "| SEO title:", meta["title"])
+        print(fn, len(out), "moves", n, "| SEO title:", meta["seo"][0], "| SEO description:", meta["seo"][1])
