@@ -796,7 +796,7 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-mitf .ks-mitf-el{font-size:15px;color:var(--ks-rules-muted)}
 .ks-mitf .ks-mitf-focus{margin:4px 0 8px!important;padding:8px 12px;border-left:3px solid #0F6E6A;background:var(--ks-rules-ice-2);border-radius:0 6px 6px 0;font-size:16px}
 .ks-mitf .ks-mitf-src{margin:6px 0 0!important;font-size:14px;color:var(--ks-rules-muted)}
-.ks-mitf .ks-mitf-nofig{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1.93;max-width:300px;border:2px dashed var(--ks-rules-border);border-radius:22px;background:#fafbfb;padding:16px;text-align:center}
+.ks-mitf .ks-mitf-nofig{display:flex;align-items:center;justify-content:center;min-height:160px;max-width:300px;border:2px dashed var(--ks-rules-border);border-radius:22px;background:#fafbfb;padding:16px;text-align:center}
 .ks-mitf .ks-mitf-nofig p{margin:0;font-size:15px;color:var(--ks-rules-muted)}
 .ks-mitf .ks-mitf-guide{margin:40px 0 0;padding-top:24px;border-top:2px solid var(--ks-rules-navy);max-width:76ch}
 .ks-mitf .ks-mitf-guide h2{margin:0 0 12px;font-size:clamp(24px,2.4vw,28px);line-height:1.2}

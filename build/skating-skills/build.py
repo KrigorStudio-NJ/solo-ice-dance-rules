@@ -340,7 +340,7 @@ def page(kind):
         nd = sum(1 for _, lv in groups for L in lv for m in L["moves"] if m["page"]); nm = sum(len(L["moves"]) for _, lv in groups for L in lv)
         lead = ("All %d elements of the four U.S. Figure Skating adaptive skating skills tests — Pre-Bronze, Bronze, Silver and Gold — with the %d official diagrams and their descriptions. "
                 "Open any diagram full screen to read the edges." % (nm, nd))
-        badge = '<span class="ks-src ks-src--usfs">U.S. Figure Skating · Adaptive skating skills · %s</span>' % SEASON_UI
+        badge = '<span class="ks-src ks-src--usfs" data-short="USFS · Adaptive · %s">U.S. Figure Skating · Adaptive skating skills · %s</span>' % (SEASON_UI, SEASON_UI)
         desc = "All U.S. Figure Skating adaptive skating skills tests %s (formerly Adaptive Moves in the Field), Pre-Bronze to Gold: every element with its official diagram and description." % SEASON_UI
     else:
         groups = [("Standard tests", model(STANDARD, "std-")), ("Adult tests", model(ADULT, "adult-"))]
@@ -349,7 +349,7 @@ def page(kind):
         nm = sum(len(L["moves"]) for _, lv in groups for L in lv)
         lead = ("Every U.S. Figure Skating skating skills test for %s — the eight standard tests from Pre-Preliminary to Gold and the four adult tests from Adult Pre-Bronze to Adult Gold: "
                 "%d diagrams with the official description and judging focus, plus marking, prerequisites and test times. Open any diagram full screen to read the edges." % (SEASON_UI, nm))
-        badge = '<span class="ks-src ks-src--usfs">U.S. Figure Skating · Skating skills · %s</span>' % SEASON_UI
+        badge = '<span class="ks-src ks-src--usfs" data-short="USFS · Skating skills · %s">U.S. Figure Skating · Skating skills · %s</span>' % (SEASON_UI, SEASON_UI)
         desc = "USFS skating skills diagrams %s (formerly Moves in the Field): all standard tests Pre-Preliminary to Gold and adult tests, each diagram with its official description, focus, pass totals and test times." % SEASON_UI
     fq_html, fq = faq(adaptive)
     o = ['<div class="ks-rules-hub ks-mitf" data-rules-hub data-ks-mitf data-ks-section="mitf" data-page="%s">' % ("mitf-adaptive" if adaptive else "mitf-skating-skills")]
