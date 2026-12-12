@@ -63,6 +63,7 @@
     }
    ],
    "inventors": "George Muller",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Broadmoor Ice Palace, Colorado Springs, Colo., 1948"
   },
   {
@@ -125,6 +126,7 @@
     }
    ],
    "inventors": "James B. Francis",
+   "inventorLabel": "Inventor",
    "firstPerformed": "The University Skating Club, Toronto, Canada, 1951"
   },
   {
@@ -185,7 +187,8 @@
      "caption": "RHYTHM BLUES — SET PATTERN DANCE"
     }
    ],
-   "inventors": "Robert Craigin"
+   "inventors": "Robert Craigin",
+   "inventorLabel": "Inventor"
   },
   {
    "name": "Swing Dance",
@@ -249,6 +252,7 @@
     }
    ],
    "inventors": "Hubert Sprott",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Broadmoor Ice Palace, Colorado Springs, Colo., 1948"
   },
   {
@@ -310,7 +314,8 @@
      "caption": "CHA CHA — SET PATTERN DANCE"
     }
    ],
-   "inventors": "Helen Gage Moore. The dance was submitted by Sandy Lamb."
+   "inventors": "Helen Gage Moore. The dance was submitted by Sandy Lamb.",
+   "inventorLabel": "Inventor"
   },
   {
    "name": "Tango Fiesta",
@@ -372,6 +377,7 @@
     }
    ],
    "inventors": "George Muller",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Broadmoor Ice Palace, Colorado Springs, Colo., 1948"
   },
   {
@@ -436,6 +442,7 @@
     }
    ],
    "inventors": "Wendy Weinstock Mlinar, Holly Genola Cole and H. Theodore Graves",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Hickory Hill FSC, Harvey School Rink, Jan. 25, 1987"
   },
   {
@@ -497,6 +504,7 @@
     }
    ],
    "inventors": "George Muller",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Crystal Ice Palace, Willow Springs, Ill., 1953"
   },
   {
@@ -560,6 +568,7 @@
     }
    ],
    "inventors": "George Muller",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Philadelphia SC & HS, 1939"
   },
   {
@@ -632,6 +641,7 @@
     }
    ],
    "inventors": "Franz Scholler",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Vienna, Austria 1889, as the Tenstep or Scholler March"
   },
   {
@@ -713,6 +723,7 @@
     }
    ],
    "inventors": "Unknown",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Before 1900, but the date and location are unknown"
   },
   {
@@ -786,6 +797,7 @@
     }
    ],
    "inventors": "Eric van der Weyden and Eva Keats",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Westminster Ice Rink, London, England, 1933"
   },
   {
@@ -867,6 +879,7 @@
     }
    ],
    "inventors": "Unknown",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Unknown"
   },
   {
@@ -940,6 +953,7 @@
     }
    ],
    "inventors": "Paul Kreckow and Trudy Harris",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Hammersmith Ice Rink, London, 1932"
   },
   {
@@ -1013,6 +1027,7 @@
     }
    ],
    "inventors": "Eric van der Weyden and Eva Keats",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Streatham Ice Rink, London, England, 1934"
   },
   {
@@ -1086,6 +1101,7 @@
     }
    ],
    "inventors": "Karl Schreiter",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Engelmann Ice Rink, Vienna, Austria, 1909"
   },
   {
@@ -1157,6 +1173,7 @@
     }
    ],
    "inventors": "Robert Dench and Lesley Turner",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Streatham Ice Rink, London, England, 1934"
   },
   {
@@ -1241,6 +1258,7 @@
     }
    ],
    "inventors": "Reginald J. Wilkie and Daphne B. Wallis",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Westminster Ice Rink, London, England, 1938"
   },
   {
@@ -1324,6 +1342,7 @@
     }
    ],
    "inventors": "Courtney J.L. Jones and Peri V. Horne",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Queens Ice Rink, London, England, 1963"
   },
   {
@@ -1407,6 +1426,7 @@
     }
    ],
    "inventors": "Eric van der Weyden and Eva Keats",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Streatham Ice Rink, London, England, 1934"
   },
   {
@@ -1490,6 +1510,7 @@
     }
    ],
    "inventors": "Eric van der Weyden and Eva Keats",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Westminster Ice Rink, London, England, 1938"
   },
   {
@@ -1562,6 +1583,7 @@
     }
    ],
    "inventors": "Reginald J. Wilkie and Daphne B. Wallis",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Westminster Ice Rink, London, England, 1938"
   },
   {
@@ -1645,6 +1667,7 @@
     }
    ],
    "inventors": "Reginald J. Wilkie and Daphne B. Wallis",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Westminster Ice Rink, London, England, 1934"
   },
   {
@@ -1742,6 +1765,7 @@
     }
    ],
    "inventors": "Susi and Peter Handschmann",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Vienna, Austria, 1979"
   },
   {
@@ -1826,6 +1850,7 @@
     }
    ],
    "inventors": "Bernard Ford, Kelly Johnson, Laurie Palmer and Steven Belanger",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Richmond Hill, Ontario, Canada, 1989"
   },
   {
@@ -1930,6 +1955,7 @@
     }
    ],
    "inventors": "Susanna Rahkamo and Petri Kokko with Martin Skotnicky",
+   "inventorLabel": "Inventors",
    "firstPerformed": "European Championships, 1995, Dortmund, Germany"
   },
   {
@@ -2039,6 +2065,7 @@
     }
    ],
    "inventors": "Natalia Dubova, Marina Klimova and Sergei Ponomarenko",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Moscow Cup 1987, Moscow, USSR"
   },
   {
@@ -2105,7 +2132,13 @@
     "§ “The Concluding Section” — Steps 24 to 26",
     "The dance is concluded by the lead partner skating Step 24 as cross roll LFO three-turn (outside hold) on count two, while the follow partner skates their LBI (Step 24) followed by the couple skating a RBO in Kilian position (Step 25) on count three. On count four, the follow partner skates a cross cut LBI (Step 26a) while the lead partner commences their Step 26 with a cross cut. The follow partner then skates their Step 26b with a RBO swing roll as the partners mirror each other in reverse Foxtrot hold in preparation for the restart of the dance while the lead partner matches the follow partner's leg swing.",
     "§ Definitions:",
-    "Attitude: The free leg is bent at a 90-degree angle and brought up, out and behind. • Behind Cross-Foot Three: A three-turn skated with the free foot crossed in behind the skating foot instead of at the heel. • Coupée: The free foot is held up in contact with the skating leg from an open hip position so that the free foot is at right • angles to the skating foot. Cross Cuts: Similar to cross roll as free leg crosses skating leg above the knee but skated wide onto same (not contrasting) • curve. Fan Leg Kick: The free leg swings in an arc (45-degree angle) to the skating leg at hip height or higher. • Ina Bauer: A movement on two feet in which the weight is on the front foot with the back foot extended in the opposite • direction but behind the tracing of the leading (front) foot. Tuck: The free foot is held up in contact with the skating leg from a closed hip position (just below the knee). •"
+    "• Attitude: The free leg is bent at a 90-degree angle and brought up, out and behind.",
+    "• Behind Cross-Foot Three: A three-turn skated with the free foot crossed in behind the skating foot instead of at the heel.",
+    "• Coupée: The free foot is held up in contact with the skating leg from an open hip position so that the free foot is at right angles to the skating foot.",
+    "• Cross Cuts: Similar to cross roll as free leg crosses skating leg above the knee but skated wide onto same (not contrasting) curve.",
+    "• Fan Leg Kick: The free leg swings in an arc (45-degree angle) to the skating leg at hip height or higher.",
+    "• Ina Bauer: A movement on two feet in which the weight is on the front foot with the back foot extended in the opposite direction but behind the tracing of the leading (front) foot.",
+    "• Tuck: The free foot is held up in contact with the skating leg from a closed hip position (just below the knee)."
    ],
    "figures": [
     {
@@ -2140,6 +2173,7 @@
     }
    ],
    "inventors": "Roy Bradshaw, Sue Bradshaw, Mark Bradshaw, and Julie MacDonald",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Vancouver, Canada, March 2001"
   },
   {
@@ -2228,6 +2262,7 @@
     }
    ],
    "inventors": "Angelika and Erich Buck and Betty Callaway",
+   "inventorLabel": "Inventors",
    "firstPerformed": "West German Figure Skating Championships, Krefeld, 1973"
   },
   {
@@ -2301,6 +2336,7 @@
     }
    ],
    "inventors": "Walter Gregory",
+   "inventorLabel": "Inventor",
    "firstPerformed": "Westminster Ice Rink, London, England, 1938"
   },
   {
@@ -2385,6 +2421,7 @@
     }
    ],
    "inventors": "Courtney J.L. Jones and Peri V. Horne",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Queen’s Ice Rink, London, England, 1963"
   },
   {
@@ -2484,6 +2521,7 @@
     }
    ],
    "inventors": "Ljudmila Pakhomova, Aleksandr Gorshkov and E. Tschaikovskaja",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Moscow, Russia, 1974"
   },
   {
@@ -2609,6 +2647,7 @@
     }
    ],
    "inventors": "Sylwia Nowak-Trębacka, Natalia Kaliszek and Maksym Spodyriev",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Oberstdorf, Germany, September 2016"
   },
   {
@@ -2706,6 +2745,7 @@
     }
    ],
    "inventors": "James Sladky, Judy Schwomeyer, and Ron Ludington",
+   "inventorLabel": "Inventors",
    "firstPerformed": "Skating Club of Wilmington, Wilmington, Del., 1969"
   }
  ]

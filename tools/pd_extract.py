@@ -58,6 +58,12 @@ def lines_of(page):
                 continue
             bold = any("Bold" in sp["font"] for sp in l["spans"] if sp["text"].strip())
             out.append({"x": l["bbox"][0], "y": l["bbox"][1], "y1": l["bbox"][3], "x1": l["bbox"][2], "t": txt, "bold": bold})
+    # bullet glyphs are separate text runs set a little above their line: glue each to the line on its right
+    bullets = [r for r in out if r["t"].strip() == "•"]
+    for b in bullets:
+        right = [r for r in out if r is not b and r["x"] > b["x"] and abs(r["y"] - b["y"]) < 5 and r["t"].strip() != "•"]
+        if right:
+            tgt = min(right, key=lambda r: r["x"]); tgt["t"] = "• " + tgt["t"].lstrip(); tgt["x"] = b["x"]; out.remove(b)
     out.sort(key=lambda r: (round(r["y"]), r["x"]))
     return [r for r in out if r["y"] < FOOT_Y]
 
@@ -118,7 +124,7 @@ def paragraphs(lines):
         if r["bold"] and len(clean(r["t"])) < 80:
             if buf: paras.append(clean(" ".join(buf))); buf = []
             paras.append("§ " + clean(r["t"])); last = r["y"]; continue
-        if last is not None and r["y"] - last > 17 and buf:
+        if (last is not None and r["y"] - last > 17 or r["t"].lstrip().startswith("•")) and buf:
             paras.append(clean(" ".join(buf))); buf = []
         buf.append(r["t"]); last = r["y"]
     if buf:
@@ -201,7 +207,10 @@ for d in dances:
     for p in d["paras"]:
         m = re.match(r"^(INVENTORS?|FIRST PERFORMED):\s*(.+)$", p)
         if m:
-            d["inventors" if m.group(1).startswith("INVENTOR") else "firstPerformed"] = m.group(2)
+            if m.group(1).startswith("INVENTOR"):
+                d["inventors"] = m.group(2); d["inventorLabel"] = m.group(1).title()     # as printed: "Inventor" or "Inventors"
+            else:
+                d["firstPerformed"] = m.group(2)
         else:
             keep.append(p)
     d["paras"] = keep
