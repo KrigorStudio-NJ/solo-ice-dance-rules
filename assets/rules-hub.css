@@ -946,3 +946,8 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 /* Krigor Studio editorial notes (not ISU/USFS text): a value kept exactly as printed in the source */
 .ks-rules-hub .ks-rules-ednote{margin:4px 0 18px;padding:10px 14px;border-left:3px solid #D9A441;background:#FFF8EA;border-radius:0 10px 10px 0;font-size:14px;line-height:1.55;color:var(--ks-rules-text,#1B2424)}
 .ks-rules-hub .ks-rules-ednote p{margin:0}
+/* Resources navigation: group labels in the Resources folder (Link items → /resources#<group>), owner decision 13 Dec 2026.
+   Desktop dropdown + mobile overlay; the labels still work as links to the group on the All Resources page. */
+.Header-nav-folder-item[href^="/resources#"]{font-size:11px!important;letter-spacing:2px!important;color:#7FD0C9!important;font-weight:600!important;margin-top:10px;padding-top:12px!important;border-top:1px solid rgba(255,255,255,.18)}
+.Header-nav-folder-item[href^="/resources#"]:hover{color:#fff!important}
+.Mobile-overlay-folder-item[href^="/resources#"]{font-size:14px!important;line-height:1.2!important;letter-spacing:2px!important;text-transform:uppercase!important;color:#7FD0C9!important;padding-bottom:18px!important;margin-top:14px}
