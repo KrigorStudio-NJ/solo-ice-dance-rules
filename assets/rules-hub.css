@@ -960,14 +960,14 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-rules-card a, .ks-rules-hub .ks-res-sys a, .ks-rules-hub .ks-pd-card a, .ks-rules-hub .ks-pd-chips a,
 .ks-rules-hub .ks-res-jump a { transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
 .ks-rules-hub .ks-rules-card a:hover, .ks-rules-hub .ks-rules-card a:focus-visible, .ks-rules-hub .ks-rules-card a:active,
-.ks-rules-hub .ks-res-sys a:hover, .ks-rules-hub .ks-res-sys a:focus-visible, .ks-rules-hub .ks-res-sys a:active,
+.ks-rules-hub .ks-res-systems .ks-res-sys a:hover, .ks-rules-hub .ks-res-systems .ks-res-sys a:focus-visible, .ks-rules-hub .ks-res-systems .ks-res-sys a:active,
 .ks-rules-hub .ks-pd-card a:hover, .ks-rules-hub .ks-pd-card a:focus-visible, .ks-rules-hub .ks-pd-card a:active,
 .ks-rules-hub .ks-pd-chips a:hover, .ks-rules-hub .ks-pd-chips a:focus-visible,
 .ks-rules-hub .ks-res-jump a:hover, .ks-rules-hub .ks-res-jump a:focus-visible {
   border-color: var(--ks-hl); background: var(--ks-hl-bg); box-shadow: 0 0 0 1px var(--ks-hl);
 }
-.ks-rules-hub .ks-res-sys a:hover, .ks-rules-hub .ks-res-sys a:focus-visible { border-top-color: var(--ks-hl); }
-.ks-rules-hub .ks-res-sys--usfs a:hover, .ks-rules-hub .ks-res-sys--usfs a:focus-visible { border-top-color: #1F3A93; }
+.ks-rules-hub .ks-res-systems .ks-res-sys a:hover, .ks-rules-hub .ks-res-systems .ks-res-sys a:focus-visible { border-top-color: #0F6E6A; }
+.ks-rules-hub .ks-res-systems .ks-res-sys--usfs a:hover, .ks-rules-hub .ks-res-systems .ks-res-sys--usfs a:focus-visible { border-top-color: #1F3A93; }
 /* link lists drawn as rows: /resources quick links, "which page do you need" bridges */
 .ks-rules-hub .ks-res-studio li, .ks-bridge li { transition: background-color .15s ease; }
 .ks-rules-hub .ks-res-studio li:hover, .ks-rules-hub .ks-res-studio li:focus-within,

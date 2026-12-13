@@ -87,7 +87,7 @@ CSS = """<style>
 .ks-rules-hub .ks-res-sys{margin:0}
 .ks-rules-hub .ks-res-sys a{display:flex;flex-direction:column;gap:8px;height:100%;padding:16px 16px 14px;border:1px solid var(--ks-rules-border,#d9e2e4);border-top:4px solid #0F6E6A;border-radius:8px;text-decoration:none;color:inherit;background:#fff}
 .ks-rules-hub .ks-res-sys--usfs a{border-top-color:#1F3A93}
-.ks-rules-hub .ks-res-sys a:hover,.ks-rules-hub .ks-res-sys a:focus-visible{border-color:#121212}
+/* hover: one rule for all cards in rules-hub.css (v2.18) */
 .ks-rules-hub .ks-res-sys .ks-src{align-self:flex-start}
 .ks-rules-hub .ks-res-sys-t{font-weight:700;font-size:19px;line-height:1.25}
 .ks-rules-hub .ks-res-sys-f{font-size:15px;line-height:1.45}
