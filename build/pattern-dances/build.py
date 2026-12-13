@@ -76,7 +76,26 @@ def facts(d):
         rows.append('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(lab), val))
     for k, lab in (("inventors", d.get("inventorLabel", "Inventor")), ("firstPerformed", "First performed")):
         if d.get(k): rows.append('<div><dt>%s</dt><dd>%s</dd></div>' % (lab, esc(d[k])))
-    return '<dl class="ks-mitf-facts ks-pd-facts">' + "".join(rows) + "</dl>"
+    return '<dl class="ks-mitf-facts ks-pd-facts">' + "".join(rows) + "</dl>" + tempo_note(d)
+
+
+NUM = {"two": 2, "three": 3, "four": 4}
+SC_BPM = {x["dance"]: x["bpm"] for x in json.load(open(os.path.join(ROOT, "data", "skaters-choice", SEASON + ".json")))["dances"]}
+
+
+def tempo_note(d):
+    """Krigor Studio note when the TEMPO line contradicts itself (measures x beats per measure != beats per minute).
+    The rulebook text stays as printed; the note only points out the arithmetic (decision 13 Dec: typos kept + marked)."""
+    t = F(d, "TEMPO"); b = bpm(d)
+    ms = [(int(n), NUM[k]) for n, k in re.findall(r"(\d+) (two|three|four)-beat measures per minute", t)]
+    if not ms or not b or any(n * k == b for n, k in ms):
+        return ""
+    calc = ", ".join("%d × %d = %d" % (n, k, n * k) for n, k in ms)
+    sc = SC_BPM.get(d["name"].upper().replace("TANGO CANASTA", "CANASTA TANGO"))
+    same = (" The %d beats per minute matches the U.S. Figure Skating Skater’s Choice timing chart %s." % (b, SEASON_UI)) if sc == b else ""
+    return ('<p class="ks-rules-ednote" role="note"><b>Krigor Studio note:</b> the tempo line is printed as in the rulebook, but its two numbers do not agree: '
+            '%s beats per minute, not %d.%s '
+            'We have not changed the rulebook text; check with your coach or the U.S. Figure Skating office if it matters for your test.</p>' % (calc, b, same))
 
 
 # ---------------------------------------------------------------- ISU (Requirements v4.1, Appendix A)
