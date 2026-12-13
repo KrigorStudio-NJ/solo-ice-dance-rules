@@ -59,11 +59,6 @@ FLAG = {"AUSTRIAN WALTZ": (
     "Проверьте: в таблице 147 долей в последовательности, но 24 такта по 6 долей — это 144. Окно 0:48.2 – 0:49.8 соответствует 147 долям при 180 BPM (0:49.0). Значения — как напечатано.")}
 
 
-# Russian text lives in data-ru attributes; the Adobe Fonts (Typekit) kit subsets glyphs from the text present at load,
-# so the Cyrillic letters are put in the page once (visually hidden) — otherwise RU text falls back to another font.
-GLYPHS = '<span class="ks-glyphs" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя«»—–№ <b>АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя«»—–№</b></span>'
-
-
 def T(tag, en, ru, attrs=""):
     """Element whose content switches EN/RU (EN is the indexed HTML, RU sits in data-ru)."""
     return '<%s%s data-ru="%s">%s</%s>' % (tag, attrs, e(ru, quote=True), en, tag)
@@ -296,7 +291,7 @@ def build():
     js = open(os.path.join(HERE, "sc.js"), encoding="utf-8").read()
     body = ('<style>%s</style>' % css +
             '<div class="ks-rules-hub ks-sc" data-rules-hub data-ks-sc data-ks-section="skaters-choice" data-page="skaters-choice" data-pdf="%s" lang="en">' % pdf
-            + head + '<div class="sc-box">' + tabs + chart + changes + howto + "</div>" + source + GLYPHS + "</div>\n"
+            + head + '<div class="sc-box">' + tabs + chart + changes + howto + "</div>" + source + "</div>\n"
             '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n"
             "<script>" + js + "</script>\n")
     os.makedirs(OUT, exist_ok=True)
