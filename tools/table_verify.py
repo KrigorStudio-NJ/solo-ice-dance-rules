@@ -107,7 +107,9 @@ def main():
                             on = n in allnums or base in allnums
                         if on: stat["ok"] += 1; continue
                         if n in allnums or base in allnums:
-                            stat["elsewhere"] += 1; issues.append(("ELSEWHERE", n, t))
+                            where = [str(k + 1) for k, pg in enumerate(pages) if n in nums(pg) or base in nums(pg)] if doc["paged"] else []
+                            stat["elsewhere"] += 1
+                            issues.append(("ELSEWHERE", n + (" @p" + ",".join(where[:6]) + ("…" if len(where) > 6 else "") if where else ""), t))
                         else:
                             stat["missing"] += 1; issues.append(("MISSING", n, t))
                     if a.words:
@@ -124,7 +126,7 @@ def main():
                 for st, n, t in issues:
                     if (st, n, t[:40]) in seen: continue
                     seen.add((st, n, t[:40]))
-                    print("     %-9s %-8s %s" % (st, n, t[:150]))
+                    print("     %-9s %-16s %s" % (st, n, t[:150]))
         print("TOTAL %s %s" % (key, dict(tot)))
         grand.update({key + ":" + k: v for k, v in tot.items()})
 
