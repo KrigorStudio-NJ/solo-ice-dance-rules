@@ -59,8 +59,22 @@ def rich(t):
         flush()
         if line.strip(): out.append("<p>%s</p>" % inline(line))
     flush(); return "".join(out)
+def pages_html(page):
+    """page: 21, or a list such as [21, 68] / [8, (10, 17)] when a table combines facts from several Handbook pages."""
+    if not isinstance(page, (list, tuple)): return pdf_a(page)
+    out = []
+    for p in page:
+        if isinstance(p, tuple):
+            out.append('<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">pp.&nbsp;%d–%d</a>' % (DOC["pdf"], p[0], p[0], p[1]))
+        else:
+            out.append(pdf_a(p))
+    return " ".join(out)
+def first_page(page):
+    if isinstance(page, (list, tuple)):
+        p = page[0]; return p[0] if isinstance(p, tuple) else p
+    return page
 def meta(page, bid):
-    return '<span class="ks-rules-meta">%s<button type="button" class="ks-rules-copy" data-ks-copy="%s" hidden aria-label="Copy link to this item">Copy link</button></span>' % (pdf_a(page), bid)
+    return '<span class="ks-rules-meta">%s<button type="button" class="ks-rules-copy" data-ks-copy="%s" hidden aria-label="Copy link to this item">Copy link</button></span>' % (pages_html(page), bid)
 
 def block(b, bid):
     k = b["k"]
@@ -212,7 +226,7 @@ def index_records():
     def add(pg, rid, typ, title, text, page):
         t = re.sub(r"\s+", " ", plain(text)).strip()
         recs.append({"id": rid, "type": typ, "title": plain(title), "chapter": "USFS 2027 · " + pg["short"],
-                     "chapterNumber": 300 + ALL_PAGES.index(pg), "sourcePages": [page or pg["pages"][0]], "new": "[new]" in text,
+                     "chapterNumber": 300 + ALL_PAGES.index(pg), "sourcePages": [first_page(page) or pg["pages"][0]], "new": "[new]" in text,
                      "url": "%s/%s#%s" % (BASE, pg["slug"], rid), "text": t[:480], "codes": sorted(set(CODES.findall(t)))})
     for pg in ALL_PAGES:
         recs.append({"id": "usfs-page-" + pg["slug"], "type": "category", "title": pg["title"], "chapter": "USFS Solo Dance 2027",

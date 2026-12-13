@@ -64,7 +64,7 @@ LEVEL_PAGES.append({
         ["Base", "50% of the Pattern Dance Element completed", "8"],
         ["Level 1", "75% completed", "12"],
         ["Level 2", "75% completed **and** the Key Point correctly executed", "12 + Key Point"],
-      ], 21, caption="How the level is called"),
+      ], [21, 64], caption="How the level is called"),
       bullets([
         "[new] An interruption can now lower the level down to Base, even if 75% of the pattern was completed: −1 level for an interruption of one measure or less (“<”), −2 levels for more than one measure (“<<”). (pp. 5, 20)",
         "A sequence with less than 50% of the steps is ignored. (p. 20)",
@@ -193,7 +193,7 @@ LEVEL_PAGES.append({
           ("Key Point 2", "Sequences 1 and 2, Steps 13–14 (**LFI, RFI**)"),
           ("Key Point features", "Correct turns, edges, foot placement and timing; additional feature: correct cross rolls"),
           ("Maximum level", "Level 3")], 65),
-      lvl_table(3, (7, 11, 13, 14)), PD_NOTES(20)),
+      lvl_table(3, (7, 11, 13, 14), page=[21, 65]), PD_NOTES(20)),
     sec("int-fd", "Free Dance requirements", 12,
       table(["Element", "Requirement"], fd_rows("1:50 ± 10 s.", [
         ["Edge Element", EDGE_SHORT], ["Dance Spin", SPIN],
@@ -241,7 +241,7 @@ LEVEL_PAGES.append({
           ("Key Point features", "Correct turns, edges, foot placement and timing"),
           ("Choreographic Exit Element", "One of: Choreographic Sliding Movement (ChSl), Spinning Movement (ChSp) or Twizzling Movement (ChTw). It must reflect the character of the Paso Doble, or its GOE is capped at −1, and it may not be repeated in the Free Dance."),
           ("Maximum level", "Level 4")], 66),
-      lvl_table(4, (14, 21, 25, 28)), PD_NOTES(20)),
+      lvl_table(4, (14, 21, 25, 28), page=[21, 66]), PD_NOTES(20)),
     sec("nov-fd", "Free Dance requirements", 13,
       table(["Element", "Requirement"], fd_rows("2:20 ± 10 s. At least one obvious change of tempo/rhythm and expression (gradual or immediate).", [
         ["Edge Element", EDGE_SHORT], ["Dance Spin", SPIN],
@@ -291,7 +291,7 @@ LEVEL_PAGES.append({
         ["1WW", "Key Point 1", "A-Step 3 (LFOI)"], ["1WW", "Key Point 2", "A-Steps 5–7 (LFI OpCSt, RBI, LBO)"], ["1WW", "Key Point 3", "A-Steps 9–10b (LFO, CR-RFO3, LBO)"],
         ["2WW", "Key Point 1", "A-Steps 13–14 (RFI-SwRk, LBO)"], ["2WW", "Key Point 2", "A-Steps 16–19 (CR-LBO, RBI-Pr, Wd-LBI, RBO)"], ["2WW", "Key Point 3", "A-Step 22 (RFOI-SwR)"],
       ], 67, caption="Features: correct turns, edges, foot placement and timing · one full sequence should take no more than 0:28.89"),
-      lvl_table(4, (6, 9, 11, 12), page=21),
+      lvl_table(4, (6, 9, 11, 12), page=[21, 67]),
       note("Steps needed are shown for Section 1 (12 steps). Section 2 has 10 steps: 5 / 8 / 9 / 10. (p. 67)", 67, kind="rule"),
       note("USFS also published [link:https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf|TI diagrams for the Junior and Senior PDEs] (reference only, dated November 1, 2026, posted December 2). For the Westminster Waltz they match the Handbook: same Key Points and the same step counts. They add a timing check: at 162 BPM, 6.75 measures of 6 beats fit into 15 seconds. Handbook V2 adds “Junior and Senior PDE Timing Diagrams” as its last pages.", 100)),
     sec("jr-fd", "Free Dance requirements", 15,
@@ -341,7 +341,7 @@ LEVEL_PAGES.append({
       table(["Level", "Requirement", "Steps needed (of 35)"], [
         ["Base", "50% completed", "18"], ["Level 1", "75% completed **and** 1 Key Point", "27 + 1 Key Point"],
         ["Level 2", "75% completed **and** 2 Key Points", "27 + 2 Key Points"], ["Level 3", "90% completed **and** 3 Key Points", "32 + 3 Key Points"],
-        ["Level 4", "100% without interruption **and** 4 Key Points", "35 + 4 Key Points"]], 21, caption="[new] Separate level chart for the Golden Waltz (4 Key Points)"),
+        ["Level 4", "100% without interruption **and** 4 Key Points", "35 + 4 Key Points"]], [21, 68], caption="[new] Separate level chart for the Golden Waltz (4 Key Points)"),
       note("[new] Handbook V2 corrected 75% of the Golden Waltz to **27** steps (V1 said 26). This now matches the USFS [link:https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/12/2/2026_-_2027_Solo_Ice_Dance_-_Jr._and_Sr._PDE_TI_Diagrams.pdf|TI diagram for the Golden Waltz PDE]. (p. 68)", 68, kind="rule"),
       note("Timing check from the same TI diagram: at 186 BPM, 7.75 measures of 6 beats fit into 15 seconds, and six measures of 6 beats take at most 0:11.61. Everything else (Key Points, 105 beats, 0:33.87 per section, start on the judges’ right side) matches the Handbook.", None)),
     sec("sr-cde", "Creative Dance Element — levels", 37,
@@ -602,7 +602,7 @@ GUIDE_PAGES.append({
       table(["Level", "First segment", "Free Dance"], [
         ["Pre-Juvenile (pilot)", "—", "1:30"], ["Juvenile", "Pattern Dance: Tango Fiesta", "1:30"], ["Intermediate", "Pattern Dance: Foxtrot", "1:50"],
         ["Novice", "Pattern Dance: Paso Doble + choreographic exit", "2:20"], ["Junior", "Rhythm Dance 2:50 (Westminster Waltz PDE)", "3:00"],
-        ["Senior", "Rhythm Dance 2:50 (Golden Waltz PDE, CDE)", "3:30"]], 8, caption="All durations ± 10 seconds")),
+        ["Senior", "Rhythm Dance 2:50 (Golden Waltz PDE, CDE)", "3:30"]], [8, (10, 17)], caption="All durations ± 10 seconds")),
     sec("cmb-tests", "Test qualifications", 9,
       table(["Event", "Must have passed (either)", "Must NOT have passed: Pattern Dance", "… Free Dance", "… Skating Skills"], [
         ["Pre-Juvenile", "No test requirement", "Pre-Silver or higher", "Above Bronze", "Silver or higher"],
