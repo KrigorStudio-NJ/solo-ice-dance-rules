@@ -918,6 +918,18 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
   .ks-rules-hub .ks-t-pair .ks-c-title{font-size:16px;font-weight:600;grid-column:1}
   .ks-rules-hub .ks-t-pair td.ks-c-s{grid-column:2;text-align:right;font-weight:700}
   .ks-rules-hub .ks-t-pair td.ks-c-s::before{display:none!important}
+  /* v2.17 merged-cell tables: rows that share a merged first cell, and note rows, form one card */
+  .ks-rules-hub .ks-rules-table--cards .ks-c-empty{display:none!important}
+  .ks-rules-hub .ks-rules-table--cards tr.ks-g-first{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0;border-bottom-style:dashed}
+  .ks-rules-hub .ks-rules-table--cards tr.ks-g-mid{border-radius:0;margin-bottom:0;border-top:0;border-bottom-style:dashed}
+  .ks-rules-hub .ks-rules-table--cards tr.ks-g-last{border-top-left-radius:0;border-top-right-radius:0;border-top:0}
+  .ks-rules-hub .ks-rules-table--cards tr.ks-t-note{padding-top:10px;padding-bottom:12px}
+  .ks-rules-hub .ks-rules-table--cards .ks-c-note{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--ks-rules-muted)}
+  .ks-rules-hub .ks-rules-table--cards .ks-c-note::before{display:none!important}
+  .ks-rules-hub .ks-rules-table--cards th.ks-c-title{text-align:left}
+  .ks-rules-hub .ks-rules-table--cards td[data-label=""]::before{display:none!important}
+  .ks-rules-hub .ks-rules-table--cards .ks-c-tag{grid-column:auto;justify-self:start;font-size:14px;font-weight:600;color:var(--ks-rules-navy);background:var(--ks-rules-ice,#E3F4F3)!important;border-radius:999px!important;padding:4px 10px!important;margin-top:-4px}
+  .ks-rules-hub .ks-t-m th:not(.ks-c-title){font-weight:inherit;text-align:left;color:inherit!important}
   /* key / value tables: label above the value, light separators instead of boxes */
   .ks-rules-hub .ks-rules-kv{border:0}
   .ks-rules-hub .ks-rules-table-wrap:has(> .ks-rules-kv){border:0;background:none}

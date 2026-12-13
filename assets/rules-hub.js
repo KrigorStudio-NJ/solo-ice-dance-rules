@@ -74,6 +74,97 @@
       table.classList.add("ks-rules-table--cards", "ks-t-auto");
       autos.push({ head: head, body: body });
     });
+    /* v2.17 — tables the simple pass leaves out: merged cells (rowspan/colspan), row headers without a header row,
+       grade grids. The script maps every cell to its grid column(s) and labels it from the header row; a cell that
+       spans several columns is labelled with the range ("-5 … -1"); rows that share a merged first cell, and full-width
+       note rows, are drawn as one card. As above, no value is moved or rewritten. */
+    var mats = [];
+    root.querySelectorAll("table.ks-rules-table:not(.ks-rules-table--cards):not(.ks-rules-kv):not(.ks-rules-table--single)").forEach(function (table) {
+      if (table.closest(".ks-tview, .ks-sc")) return;
+      var rows = Array.prototype.slice.call(table.rows); if (rows.length < 2) return;
+      var occ = [];
+      rows.forEach(function (r, ri) {
+        var ci = 0; occ[ri] = occ[ri] || [];
+        Array.prototype.forEach.call(r.cells, function (cell) {
+          while (occ[ri][ci]) ci++;
+          var rs = Math.min(cell.rowSpan || 1, rows.length - ri), cs = cell.colSpan || 1;
+          for (var a = 0; a < rs; a++) { occ[ri + a] = occ[ri + a] || []; for (var b = 0; b < cs; b++) occ[ri + a][ci + b] = cell; }
+          cell._ksPos = { r: ri, c: ci, rs: rs, cs: cs }; ci += cs;
+        });
+      });
+      var cols = Math.max.apply(null, occ.map(function (o) { return o.length; }));
+      var first = rows[0];
+      var hasHead = first.parentNode.tagName === "THEAD" || first.classList.contains("ks-rules-thead-row") ||
+        (first.cells.length > 1 && Array.prototype.every.call(first.cells, function (c) { return c.tagName === "TH"; }));
+      if (!hasHead && cols !== 2) return;
+      var body = hasHead ? rows.slice(1) : rows;
+      if (!body.length) return;
+      var m = { table: table, head: hasHead ? first : null, body: body, occ: occ, cols: cols, off: hasHead ? 1 : 0, cells: [] };
+      /* a header with empty cells next to filled ones (e.g. "Negative features | (GOE) | Positive features | (GOE)") has
+         no row-title column: every cell gets a label, values under an empty header become small tags */
+      m.titled = !hasHead || Array.prototype.every.call(first.cells, function (c, i) { return i === 0 || c.textContent.trim(); });
+      if (hasHead) first.classList.add("ks-rules-thead-row");
+      table.classList.add("ks-rules-table--cards", "ks-t-auto", "ks-t-m");
+      if (!hasHead) table.classList.add("ks-t-pair");
+      /* group id of each row = the row where its first-column cell starts */
+      var gid = body.map(function (r, i) { var c0 = occ[i + m.off][0]; return c0 ? c0._ksPos.r : i + m.off; });
+      var groups = [], cur = null;
+      body.forEach(function (r, i) {
+        r.classList.add("ks-t-row");
+        var ri = i + m.off, c0 = occ[ri][0];
+        var note = c0 && c0._ksPos.r === ri && c0._ksPos.cs === cols;
+        /* empty first cell + one cell over all other columns = a note on the row above */
+        var lead = occ[ri][1];
+        if (!note && c0 && c0._ksPos.r === ri && !c0.textContent.trim() && lead && lead._ksPos.r === ri && lead._ksPos.c === 1 && lead._ksPos.cs === cols - 1) {
+          note = true; c0.classList.add("ks-c-empty"); lead.classList.add("ks-c-note");
+        }
+        var cont = c0 && c0._ksPos.r < ri;
+        if (note) { r.classList.add("ks-t-note"); if (c0._ksPos.cs === cols) c0.classList.add("ks-c-note"); }
+        if (cont) r.classList.add("ks-t-cont");
+        if (!cur || !(note || cont)) { cur = [r]; groups.push(cur); } else cur.push(r);
+        Array.prototype.forEach.call(r.cells, function (cell) {
+          var p = cell._ksPos;
+          if (cell.classList.contains("ks-c-note") || cell.classList.contains("ks-c-empty") && p.c === 0) return;
+          if (p.c === 0 && m.titled) { cell.classList.add("ks-c-title"); return; }
+          var info = { cell: cell, from: p.c, to: p.c + p.cs - 1, key: null };
+          /* a merged cell that runs across several row groups: name the rows it covers, from a column without merges */
+          if (p.rs > 1 && gid[p.r - m.off] !== gid[p.r - m.off + p.rs - 1]) {
+            for (var k = 1; k < cols && !info.key; k++) {
+              if (k >= p.c && k <= info.to) continue;
+              var ok = true;
+              for (var a = p.r; a < p.r + p.rs; a++) { var x = occ[a][k]; if (!x || x._ksPos.r !== a || x._ksPos.rs !== 1) { ok = false; break; } }
+              if (ok) info.key = [occ[p.r][k], occ[p.r + p.rs - 1][k]];
+            }
+          }
+          m.cells.push(info);
+        });
+      });
+      groups.forEach(function (g) {
+        if (g.length < 2) return;
+        g.forEach(function (r, i) { r.classList.add(i === 0 ? "ks-g-first" : i === g.length - 1 ? "ks-g-last" : "ks-g-mid"); r._ksGroup = g; });
+      });
+      table._ksM = m;
+      mats.push(m);
+    });
+    function matLabels() {
+      mats.forEach(function (m) {
+        var hl = function (c) { var h = m.head && m.occ[0][c]; return h ? visText(h) : ""; };
+        m.cells.forEach(function (info) {
+          var cell = info.cell, lab = "";
+          if (m.head) {
+            var a = hl(info.from), b = hl(info.to);
+            lab = info.to > info.from && b && b !== a ? a + " … " + b : a;
+            if (info.key) lab += (lab ? " · " : "") + visText(info.key[0]) + " … " + visText(info.key[1]);
+            else if (!lab && info.from > 0 && !m.titled) cell.classList.add("ks-c-tag");
+            if (!m.titled && info.from === 0 && !lab) lab = "";
+          }
+          cell.setAttribute("data-label", lab);
+          var vt = visText(cell);
+          cell.classList.toggle("ks-c-empty", !vt);
+        });
+      });
+    }
+    matLabels();
     function autoLabels() {
       autos.forEach(function (t) {
         t.body.forEach(function (r) {
@@ -106,7 +197,7 @@
       });
     }
     autoLabels(); handLabels();
-    new MutationObserver(function () { setTimeout(function () { autoLabels(); handLabels(); }, 0); }).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
+    new MutationObserver(function () { setTimeout(function () { autoLabels(); handLabels(); matLabels(); }, 0); }).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
     root.querySelectorAll("table.ks-rules-table--cards").forEach(function (table, ti) {
       if (table.hasAttribute("data-ks-cards")) return;
       table.setAttribute("data-ks-cards", "1");
@@ -114,38 +205,49 @@
         return !r.classList.contains("ks-rules-thead-row") && r.parentNode.tagName !== "THEAD";
       });
       if (!rows.length) return;
-      var cols = Math.max.apply(null, rows.map(function (r) { return r.cells.length; }));
+      var M = table._ksM;
+      var cols = M ? M.cols : Math.max.apply(null, rows.map(function (r) { return r.cells.length; }));
       if (cols === 2) table.classList.add("ks-t-pair");
+      /* value cells with their grid column (merged-cell tables: from the cell map; others: the cell index) */
+      var vals = function (r) {
+        var out = [];
+        Array.prototype.forEach.call(r.cells, function (cell, i) {
+          if (cell.classList.contains("ks-c-title") || cell.classList.contains("ks-c-note") || cell.classList.contains("ks-c-tag")) return;
+          var c = M ? cell._ksPos.c : i;
+          if (c > 0 || (M && !M.titled)) out.push({ cell: cell, c: c });
+        });
+        return out;
+      };
       /* a column is "short" when nearly all its values are short: those sit two (or three) per line, the same way in
          every card; text, lists and notes take the full width */
       var isShort = function (cell) {
         return visText(cell).length <= 26 && !cell.querySelector("ul,ol,p + p,.ks-rules-list");
       };
-      rows.forEach(function (r) { r.classList.add("ks-t-row"); if (r.cells[0]) r.cells[0].classList.add("ks-c-title"); });
+      if (!M) rows.forEach(function (r) { r.classList.add("ks-t-row"); if (r.cells[0]) r.cells[0].classList.add("ks-c-title"); });
       /* the short/dense layout depends on the text, so it is re-measured when the page language switches
          (Russian values are often longer than the English ones they replace) */
       function shortPass() {
         table.classList.remove("ks-t-dense");
         var shortCol = [];
-        for (var c0 = 1; c0 < cols; c0++) {
-          var n = 0, k = 0;
-          rows.forEach(function (r) { var cell = r.cells[c0]; if (cell && (cell.colSpan || 1) === 1 && cell.textContent.trim()) { n++; if (isShort(cell)) k++; } });
-          shortCol[c0] = n > 0 && k / n >= 0.8;
-        }
+        var n = [], k = [];
         rows.forEach(function (r) {
-          for (var c = 1; c < r.cells.length; c++) {
-            var cell = r.cells[c];
+          vals(r).forEach(function (v) {
+            if ((v.cell.colSpan || 1) !== 1 || !v.cell.textContent.trim()) return;
+            n[v.c] = (n[v.c] || 0) + 1; if (isShort(v.cell)) k[v.c] = (k[v.c] || 0) + 1;
+          });
+        });
+        for (var c0 = 0; c0 < cols; c0++) shortCol[c0] = n[c0] > 0 && (k[c0] || 0) / n[c0] >= 0.8;
+        var cells = 0, short = 0;
+        rows.forEach(function (r) {
+          vals(r).forEach(function (v) {
+            var cell = v.cell; cells++;
             cell.classList.remove("ks-c-s");
-            if ((cell.colSpan || 1) > 1 || !cell.hasAttribute("data-label")) { cell.classList.add("ks-c-wide"); continue; }
-            if (shortCol[c] && isShort(cell)) cell.classList.add("ks-c-s");
-          }
+            if ((cell.colSpan || 1) > 1 || !cell.hasAttribute("data-label")) { cell.classList.add("ks-c-wide"); return; }
+            if (shortCol[v.c] && isShort(cell)) { cell.classList.add("ks-c-s"); short++; }
+          });
         });
         /* many short values per row (timing charts): three per line keeps long tables compact */
-        if (cols >= 6) {
-          var cells = 0, short = 0;
-          rows.forEach(function (r) { for (var c = 1; c < r.cells.length; c++) { cells++; if (r.cells[c].classList.contains("ks-c-s")) short++; } });
-          if (cells && short / cells >= 0.9) table.classList.add("ks-t-dense");
-        }
+        if (cols >= 6 && cells && short / cells >= 0.9) table.classList.add("ks-t-dense");
       }
       shortPass();
       new MutationObserver(function () { setTimeout(shortPass, 0); }).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
@@ -165,14 +267,18 @@
       }
       function apply() {
         var q = norm(input.value), toks = q ? q.split(" ") : [], shown = 0;
+        /* rows drawn as one card (merged first cell, notes) are matched and shown together */
+        var seen = [];
         rows.forEach(function (r) {
-          var hay = r._ksHay || (r._ksHay = norm(r.textContent));
+          var g = r._ksGroup || [r];
+          if (seen.indexOf(g) > -1) return; seen.push(g);
+          var hay = g._ksHay || (g._ksHay = norm(g.map(function (x) { return x.textContent; }).join(" ")));
           var ok = toks.every(function (t) { return hay.indexOf(t) > -1; });
-          r.hidden = !ok; if (ok) shown++;
+          g.forEach(function (x) { x.hidden = !ok; }); if (ok) shown++;
         });
-        count.textContent = q ? (lang() === "ru" ? shown + " из " + rows.length : shown + " of " + rows.length) : "";
+        count.textContent = q ? (lang() === "ru" ? shown + " из " + seen.length : shown + " of " + seen.length) : "";
       }
-      input.addEventListener("input", function () { rows.forEach(function (r) { r._ksHay = null; }); apply(); });
+      input.addEventListener("input", function () { rows.forEach(function (r) { r._ksHay = null; if (r._ksGroup) r._ksGroup._ksHay = null; }); apply(); });
       texts(); block.insertBefore(box, block.firstChild);
       new MutationObserver(texts).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
     });
