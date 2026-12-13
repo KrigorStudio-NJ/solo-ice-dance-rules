@@ -87,8 +87,26 @@
         });
       });
     }
-    autoLabels();
-    if (autos.length) new MutationObserver(function () { setTimeout(autoLabels, 0); }).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
+    /* hand-built card tables carry English data-labels in the HTML; when the page shows Russian, the card labels
+       follow the translated column header (same column index, header without colspans), and go back on English */
+    function handLabels() {
+      root.querySelectorAll("table.ks-rules-table--cards:not(.ks-t-auto)").forEach(function (table) {
+        var head = table.querySelector("thead tr, tr.ks-rules-thead-row"); if (!head) return;
+        var ru = lang() === "ru";
+        Array.prototype.forEach.call(table.rows, function (r) {
+          if (r === head || r.parentNode.tagName === "THEAD" || r.cells.length !== head.cells.length) return;
+          for (var c = 0; c < r.cells.length; c++) {
+            var cell = r.cells[c], h = head.cells[c];
+            if (!cell.hasAttribute("data-label") || (h.colSpan || 1) > 1) continue;
+            if (!cell.hasAttribute("data-ks-label0")) cell.setAttribute("data-ks-label0", cell.getAttribute("data-label"));
+            var tr = ru && h.querySelector(".ks-i18n-t") ? visText(h) : "";
+            cell.setAttribute("data-label", tr || cell.getAttribute("data-ks-label0"));
+          }
+        });
+      });
+    }
+    autoLabels(); handLabels();
+    new MutationObserver(function () { setTimeout(function () { autoLabels(); handLabels(); }, 0); }).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
     root.querySelectorAll("table.ks-rules-table--cards").forEach(function (table, ti) {
       if (table.hasAttribute("data-ks-cards")) return;
       table.setAttribute("data-ks-cards", "1");
