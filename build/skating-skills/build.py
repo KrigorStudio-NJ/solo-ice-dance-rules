@@ -209,8 +209,10 @@ LEGEND = ('<p class="ks-mitf-legend"><b>Diagram labels:</b> R/L — right/left f
 def bridge(isu_tests=True):
     return ('<aside class="ks-bridge ks-bridge--hub" aria-label="Testing or competing this season?"><p class="ks-bridge-t">Testing or competing this season?</p><ul>'
             '<li><span class="ks-bridge-tag ks-bridge-tag--test">Test sessions</span> <a href="https://finder.krigorstudio.com/" rel="noopener">Find a USFS test session near you — virtual and in person.</a></li>'
-            '<li><span class="ks-bridge-tag ks-bridge-tag--usfs">USFS 2027 Series</span> <a href="/usfs-solo-dance">U.S. Figure Skating Solo Dance Series 2027: levels, pattern dances, deductions.</a></li>'
-            '<li><span class="ks-bridge-tag ks-bridge-tag--isu">ISU 2026/27</span> <a href="/solo-ice-dance-rules">International Solo Ice Dance rules: requirements, levels, GOE, by category.</a></li></ul></aside>')
+            '<li><span class="ks-bridge-tag ks-bridge-tag--isu">ISU · Solo Ice Dance</span> <a href="/solo-ice-dance-rules">International Solo Ice Dance rules: requirements, levels, GOE, by category.</a></li>'
+            '<li><span class="ks-bridge-tag ks-bridge-tag--usfs">USFS · Solo Dance Series 2027</span> <a href="/usfs-solo-dance">U.S. Figure Skating Solo Dance Series 2027: levels, pattern dances, deductions.</a></li>'
+            '<li><span class="ks-bridge-tag ks-bridge-tag--isu">ISU · Ice Dance</span> <a href="/ice-dance-handbooks">ISU Ice Dance (couples) officials’ handbooks 2026/27: GOE, components, calling, deductions.</a></li>'
+            '<li><span class="ks-bridge-tag ks-bridge-tag--test">USFS · Ice Dance tests</span> <a href="/pattern-dance-descriptions-charts">USFS pattern dance tests: descriptions and charts by test.</a></li></ul></aside>')
 
 
 def crumbs(name):

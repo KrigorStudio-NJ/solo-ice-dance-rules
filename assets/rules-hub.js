@@ -1417,7 +1417,10 @@
   };
   function bridges() {
     var path = pagePath(), cfg = BRIDGES[path];
-    if (!cfg || document.querySelector(".ks-bridge")) return;
+    if (!cfg) return;
+    /* a bridge already in the page HTML (Skating Skills, Adaptive) is redrawn from this config — one source of truth */
+    var old = document.querySelector(".ks-bridge");
+    if (old && old.getAttribute("data-ks-bridge")) return;
     var box = document.createElement("aside"); box.className = "ks-bridge"; box.setAttribute("aria-label", cfg.t);
     var LBL = { test: "ks-bridge-tag--test", usfs: "ks-bridge-tag--usfs", isu: "ks-bridge-tag--isu" };
     box.innerHTML = '<p class="ks-bridge-t">' + cfg.t + "</p><ul>" + cfg.rows.map(function (r) {
@@ -1426,6 +1429,8 @@
         (here ? "<span>" + r[2] + ' <b class="ks-bridge-here">You are here</b></span>' : '<a href="' + r[3] + '"' + (ext ? ' rel="noopener"' : "") + ">" + r[2] + "</a>") + "</li>";
     }).join("") + "</ul>" + (cfg.tools ? '<p class="ks-bridge-tools">' + cfg.tools.map(function (t) { return '<a href="' + t[1] + '">' + t[0] + " →</a>"; }).join(" ") + "</p>" : "");
     box.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (a) track("select_content", { content_type: "bridge", item_id: path + " > " + a.getAttribute("href") }); });
+    box.setAttribute("data-ks-bridge", "1");
+    if (old) { if (old.classList.contains("ks-bridge--hub")) box.classList.add("ks-bridge--hub"); old.replaceWith(box); return; }
     if (cfg.hub) {
       var art = document.querySelector("[data-rules-hub] .ks-rules-content"); if (!art) return;
       box.classList.add("ks-bridge--hub"); art.insertBefore(box, art.firstChild); return;
