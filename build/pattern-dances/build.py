@@ -252,12 +252,12 @@ def dance_page(d, i):
 # ---------------------------------------------------------------- hub
 def cta(short=False):
     o = ['<section class="ks-mitf-guide" id="coaching"><h2>Pattern dance coaching</h2>'
-         '<p>Krigor Studio prepares solo and partnered dancers for USFS pattern dance tests and solo dance competitions — private lessons and online video review. '
+         '<p>Krigor Studio prepares skaters for USFS pattern dance tests, solo or with a partner — private lessons and online video review. '
          'Coached by 2-time Olympian Igor Lukanin and World Championship performer Kristina Fraser.</p><p><a class="ks-rules-btn" href="/contact">Ask about lessons</a></p>']
     if not short:
-        o.append('<h3>Related on Krigor Studio</h3><ul><li><a href="/usfs-solo-dance/pattern-dances">USFS Solo Dance Series 2027 — pattern dances, Key Points, steps per level</a></li>'
-                 '<li><a href="/solo-ice-dance-rules/pattern-dance-diagrams">ISU Solo Ice Dance 2026/27 — pattern dance diagrams</a></li>'
-                 '<li><a href="/usfs-solo-dance/music-calculator">Pattern dance music tempo calculator</a></li>'
+        o.append('<h3>Related on Krigor Studio</h3><ul><li><a href="/timing-chart-for-skaters-choice">Skater’s Choice pattern dance timing chart %s</a></li>'
+                 '<li><a href="/skaters-choice-music-calculator">Music tempo calculator — Ice Dance competitions and tests</a></li>'
+                 '<li><a href="/ice-dance-handbooks/novice-pattern-dances">ISU Ice Dance 2026/27 — Novice pattern dances</a></li>' % SEASON_UI +
                  '<li><a href="https://finder.krigorstudio.com/" rel="noopener">USFS Test Session Finder</a></li>'
                  '<li><a href="/resources">All figure skating resources</a></li></ul>')
     o.append("</section>")
@@ -272,18 +272,19 @@ def disclaimer(isu=False):
 
 def hub():
     path = HUB
-    n = len(DANCES); isu_n = sum(1 for d in DANCES if d["slug"] in ISU_SEC)
+    n = len(DANCES)
     items = [("Home", "/"), ("Resources", "/resources"), ("Pattern Dances", None)]
     o = ['<div class="ks-rules-hub ks-mitf ks-pd ks-pd-hub" data-rules-hub data-ks-section="pd" data-page="pd-hub">', crumbs(items)]
-    o.append('<header class="ks-rules-hero ks-mitf-hero"><span class="ks-src ks-src--usfs" data-short="USFS · Pattern dances · %s">U.S. Figure Skating · Pattern dances · %s</span>' % (SEASON_UI, SEASON_UI))
+    o.append('<header class="ks-rules-hero ks-mitf-hero"><span class="ks-src ks-src--usfs" data-short="USFS · Ice Dance tests">USFS · Ice Dance tests · Pattern dances %s</span>' % SEASON_UI)
     o.append('<h1>Pattern Dance Descriptions &amp; Charts <span class="ks-mitf-formerly">USFS %s</span></h1>' % SEASON_UI)
-    o.append('<p class="ks-rules-lead">All %d pattern dances of the %s U.S. Figure Skating rulebook, from the Preliminary Dutch Waltz to the international dances: the official diagrams, '
-             'step charts, tempo, pattern timing and descriptions — and, for the %d dances used in ISU Solo Ice Dance, the international requirements next to the USFS ones.</p>' % (n, SEASON_UI, isu_n))
-    o.append('<p class="ks-mitf-source"><b>Source:</b> <a href="%s" rel="noopener">%s</a> — Pattern Dance Diagrams, pages Dance-1 to Dance-%d. Diagrams and descriptions © U.S. Figure Skating; ISU diagrams © ISU.</p></header>'
+    o.append('<p class="ks-rules-lead">All %d pattern dances of the %s U.S. Figure Skating rulebook, from the Preliminary Dutch Waltz to the international dances: '
+             'the official diagrams, step charts, tempo, pattern timing and descriptions for pattern dance tests.</p>' % (n, SEASON_UI))
+    o.append('<p class="ks-mitf-source"><b>Source:</b> <a href="%s" rel="noopener">%s</a> — Pattern Dance Diagrams, pages Dance-1 to Dance-%d. Diagrams and descriptions © U.S. Figure Skating.</p></header>'
              % (RULEBOOK_URL, esc(SOURCE), max(max(f["page"] for f in d["figures"]) for d in DANCES)))
-    # level jump
-    o.append('<nav class="ks-pd-chips" aria-label="Test levels">%s<a href="#timing">Tempo &amp; timing table</a></nav>'
-             % "".join('<a href="#%s">%s</a>' % (lv.lower().replace(" ", "-"), esc(lv)) for lv in LEVELS))
+    toc = "".join('<li><a href="#%s">%s</a></li>' % (lv.lower().replace(" ", "-"), esc(lv)) for lv in LEVELS)
+    toc += '<li><a href="#timing">Tempo &amp; timing table</a></li><li><a href="#faq">FAQ</a></li><li><a href="#coaching">Coaching</a></li>'
+    o.append('<div class="ks-rules-layout"><nav class="ks-rules-toc" aria-label="On this page"><button type="button" class="ks-rules-toc-toggle" aria-expanded="false" hidden>On this page</button>'
+             '<p class="ks-rules-toc-title">On this page</p><ol>%s</ol></nav><article class="ks-rules-content">' % toc)
     for lv in LEVELS:
         ds = [d for d in DANCES if d["level"] == lv]
         lid = lv.lower().replace(" ", "-")
@@ -292,12 +293,10 @@ def hub():
         for d in ds:
             f0 = next(f for f in d["figures"] if f["kind"] == "diagram")
             tn, td = test_duration(d)
-            isu = ISU_SEC.get(d["slug"])
             o.append('<article class="ks-pd-card"><a href="/%s"><img src="%s" width="%d" height="%d" alt="%s pattern diagram" loading="lazy" decoding="async">'
-                     '<h3>%s</h3><p>%s · %d bpm · %s%s</p>%s</a></article>'
+                     '<h3>%s</h3><p>%s · %d bpm · %s%s</p></a></article>'
                      % (d["slug"], esc(IMG + f0["img"] + "-800.webp"), 800, round(f0["h"] * 800 / f0["w"]), esc(d["name"]), esc(d["name"]),
-                        esc(F(d, "MUSIC RHYTHM")), bpm(d), esc(kind_of_pattern(d).lower()), (" · test %s patterns, %s" % (tn, td)) if tn else "",
-                        ('<span class="ks-pd-tag">ISU %s</span>' % esc(ISU_CAT[isu["cats"]])) if isu else ""))
+                        esc(F(d, "MUSIC RHYTHM")), bpm(d), esc(kind_of_pattern(d).lower()), (" · test %s patterns, %s" % (tn, td)) if tn else ""))
         o.append("</div></section>")
     # timing table
     rows = []
@@ -307,8 +306,8 @@ def hub():
                     % (d["slug"], esc(d["name"]), esc(d["level"]), esc(F(d, "MUSIC RHYTHM")), bpm(d), esc(F(d, "ISU MUSIC INTRODUCTION")),
                        "".join("<td>%s</td>" % esc(t.get(k, "—")) for k in "1234"), esc(("%s = %s" % (tn, td)) if tn else "—")))
     o.append('<section class="ks-pd-timing" id="timing" aria-labelledby="timing-h"><h2 id="timing-h">Tempo and pattern timing of all %d dances</h2>'
-             '<p>Timing with ISU music, as printed on each dance page of the rulebook. For Skater’s Choice music, U.S. Figure Skating publishes a separate timing chart; '
-             'our <a href="/usfs-solo-dance/music-calculator">music tempo calculator</a> uses it.</p>'
+             '<p>Timing with ISU music, as printed on each dance page of the rulebook. For Skater’s Choice music, U.S. Figure Skating publishes a separate '
+             '<a href="/timing-chart-for-skaters-choice">timing chart</a>; our <a href="/skaters-choice-music-calculator">music tempo calculator</a> uses it.</p>'
              '<div class="ks-rules-table-wrap"><table class="ks-rules-table ks-pd-ttable"><tr><th scope="col">Dance</th><th scope="col">Test</th><th scope="col">Rhythm</th><th scope="col">Tempo (bpm)</th>'
              '<th scope="col">ISU music intro</th><th scope="col">1 pattern</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">Test (patterns = time)</th></tr>%s</table></div>'
              '<p class="ks-rules-scroll-hint" aria-hidden="true">Scroll →</p></section>' % (n, "".join(rows)))
@@ -318,15 +317,15 @@ def hub():
            "Yes. U.S. Figure Skating pattern dance tests can be taken solo or with a partner. Where the rulebook says which steps a solo skater tests, the dance page shows it under “Solo test”."),
           ("Why do some dances have a lead and a follow diagram?",
            "When the partners skate different steps, the rulebook prints one pattern diagram for the lead partner and one for the follow partner; the step chart lists both side by side."),
-          ("Are these the same dances as in ISU Solo Ice Dance?",
-           "Some are. ISU Solo Ice Dance 2026/27 uses %d of these dances as pattern dances or pattern dance elements; their pages add the ISU tempo, pattern time, Key Points and step percentages, and flag where the ISU tempo differs from the USFS rulebook." % isu_n),
+          ("Are these the rules for Solo Dance Series competitions?",
+           "No. This page follows the pattern dance diagrams and descriptions of the U.S. Figure Skating rulebook (Ice Dance tests). The Solo Dance Series has its own handbook, Key Points and timing — see our USFS Solo Dance Series 2027 section."),
           ("How current is this page?",
            "It follows the %s U.S. Figure Skating rulebook, including the corrections published through October 15, 2026 (Golden Waltz timing). We check the rulebook every week for new editions and corrections." % SEASON_UI)]
     o.append('<section class="ks-mitf-guide ks-mitf-faq" id="faq"><h2>Frequently asked questions</h2>%s</section>'
              % "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in fq))
-    o.append(cta()); o.append(disclaimer(True)); o.append("</div>")
+    o.append(cta()); o.append("</article></div>"); o.append(disclaimer(False)); o.append("</div>")
     title = "Pattern Dance Descriptions & Charts — USFS %s" % SEASON_UI
-    desc = ("All %d USFS pattern dances for %s with official diagrams, step charts, tempo, pattern timing and descriptions, Preliminary to International — plus ISU Solo Ice Dance requirements." % (n, SEASON_UI))
+    desc = ("All %d USFS pattern dances for %s with official diagrams, step charts, tempo, pattern timing and descriptions, Preliminary to International, for U.S. Figure Skating pattern dance tests." % (n, SEASON_UI))
     itemlist = [{"@type": "ListItem", "position": i + 1, "url": SITE + "/" + d["slug"], "name": d["name"]} for i, d in enumerate(DANCES)]
     g = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": SITE + path + "#page", "url": SITE + path, "name": title, "inLanguage": "en", "description": desc,
