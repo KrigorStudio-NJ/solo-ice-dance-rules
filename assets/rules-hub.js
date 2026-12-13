@@ -135,8 +135,6 @@
           if (cell.classList.contains("ks-c-note") || cell.classList.contains("ks-c-empty") && p.c === 0) return;
           if (p.c === 0 && m.titled) {
             cell.classList.add("ks-c-title");
-            /* a long description in the first column (deductions) reads as text, not as a bold heading */
-            if (cell.textContent.replace(/\s+/g, " ").trim().length > 90 || cell.querySelector("ul,ol,p + p")) cell.classList.add("ks-c-lead");
             return;
           }
           if (p.c === 1 && subCol) { cell.classList.add("ks-c-sub"); return; }
@@ -163,6 +161,10 @@
         if (g.length < 2) return;
         g.forEach(function (r, i) { r.classList.add(i === 0 ? "ks-g-first" : i === g.length - 1 ? "ks-g-last" : "ks-g-mid"); r._ksGroup = g; });
       });
+      /* long descriptions in the first column (deductions) read as text, not as bold headings — decided per table */
+      var tts = table.querySelectorAll(".ks-c-title"), longT = 0;
+      tts.forEach(function (c) { if (c.textContent.replace(/\s+/g, " ").trim().length > 90 || c.querySelector("ul,ol,p + p")) longT++; });
+      if (tts.length && longT / tts.length >= 0.3) tts.forEach(function (c) { c.classList.add("ks-c-lead"); });
       table._ksM = m;
       mats.push(m);
     });
