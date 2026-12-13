@@ -950,4 +950,4 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
    Desktop dropdown + mobile overlay; the labels still work as links to the group on the All Resources page. */
 .Header-nav-folder-item[href^="/resources#"]{font-size:11px!important;letter-spacing:2px!important;color:#7FD0C9!important;font-weight:600!important;margin-top:10px;padding-top:12px!important;border-top:1px solid rgba(255,255,255,.18)}
 .Header-nav-folder-item[href^="/resources#"]:hover{color:#fff!important}
-.Mobile-overlay-folder-item[href^="/resources#"]{font-size:14px!important;line-height:1.2!important;letter-spacing:2px!important;text-transform:uppercase!important;color:#7FD0C9!important;padding-bottom:18px!important;margin-top:14px}
+.Mobile-overlay-folder-item[href^="/resources#"]{font-size:14px!important;line-height:1.2!important;letter-spacing:2px!important;text-transform:uppercase!important;color:#0B4744!important;opacity:.85;padding-bottom:18px!important;margin-top:14px}
