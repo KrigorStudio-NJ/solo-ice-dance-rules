@@ -923,6 +923,7 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
   .ks-rules-hub .ks-rules-table--cards tr.ks-g-first{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0;border-bottom-style:dashed}
   .ks-rules-hub .ks-rules-table--cards tr.ks-g-mid{border-radius:0;margin-bottom:0;border-top:0;border-bottom-style:dashed}
   .ks-rules-hub .ks-rules-table--cards tr.ks-g-last{border-top-left-radius:0;border-top-right-radius:0;border-top:0}
+  .ks-rules-hub .ks-t-m tr{grid-auto-flow:row dense}
   .ks-rules-hub .ks-rules-table--cards tr.ks-t-note{padding-top:10px;padding-bottom:12px}
   .ks-rules-hub .ks-rules-table--cards .ks-c-note{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--ks-rules-muted)}
   .ks-rules-hub .ks-rules-table--cards .ks-c-note::before{display:none!important}
