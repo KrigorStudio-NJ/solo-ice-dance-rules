@@ -89,27 +89,34 @@
       var isShort = function (cell) {
         return cell.textContent.replace(/\s+/g, " ").trim().length <= 26 && !cell.querySelector("ul,ol,p + p,.ks-rules-list");
       };
-      var shortCol = [];
-      for (var c0 = 1; c0 < cols; c0++) {
-        var n = 0, k = 0;
-        rows.forEach(function (r) { var cell = r.cells[c0]; if (cell && (cell.colSpan || 1) === 1 && cell.textContent.trim()) { n++; if (isShort(cell)) k++; } });
-        shortCol[c0] = n > 0 && k / n >= 0.8;
-      }
-      rows.forEach(function (r) {
-        r.classList.add("ks-t-row");
-        var first = r.cells[0]; if (first) first.classList.add("ks-c-title");
-        for (var c = 1; c < r.cells.length; c++) {
-          var cell = r.cells[c];
-          if ((cell.colSpan || 1) > 1 || !cell.hasAttribute("data-label")) { cell.classList.add("ks-c-wide"); continue; }
-          if (shortCol[c] && isShort(cell)) cell.classList.add("ks-c-s");
+      rows.forEach(function (r) { r.classList.add("ks-t-row"); if (r.cells[0]) r.cells[0].classList.add("ks-c-title"); });
+      /* the short/dense layout depends on the text, so it is re-measured when the page language switches
+         (Russian values are often longer than the English ones they replace) */
+      function shortPass() {
+        table.classList.remove("ks-t-dense");
+        var shortCol = [];
+        for (var c0 = 1; c0 < cols; c0++) {
+          var n = 0, k = 0;
+          rows.forEach(function (r) { var cell = r.cells[c0]; if (cell && (cell.colSpan || 1) === 1 && cell.textContent.trim()) { n++; if (isShort(cell)) k++; } });
+          shortCol[c0] = n > 0 && k / n >= 0.8;
         }
-      });
-      /* many short values per row (timing charts): three per line keeps long tables compact */
-      if (cols >= 6) {
-        var cells = 0, short = 0;
-        rows.forEach(function (r) { for (var c = 1; c < r.cells.length; c++) { cells++; if (r.cells[c].classList.contains("ks-c-s")) short++; } });
-        if (cells && short / cells >= 0.9) table.classList.add("ks-t-dense");
+        rows.forEach(function (r) {
+          for (var c = 1; c < r.cells.length; c++) {
+            var cell = r.cells[c];
+            cell.classList.remove("ks-c-s");
+            if ((cell.colSpan || 1) > 1 || !cell.hasAttribute("data-label")) { cell.classList.add("ks-c-wide"); continue; }
+            if (shortCol[c] && isShort(cell)) cell.classList.add("ks-c-s");
+          }
+        });
+        /* many short values per row (timing charts): three per line keeps long tables compact */
+        if (cols >= 6) {
+          var cells = 0, short = 0;
+          rows.forEach(function (r) { for (var c = 1; c < r.cells.length; c++) { cells++; if (r.cells[c].classList.contains("ks-c-s")) short++; } });
+          if (cells && short / cells >= 0.9) table.classList.add("ks-t-dense");
+        }
       }
+      shortPass();
+      new MutationObserver(function () { setTimeout(shortPass, 0); }).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
       /* a filter for long tables (10+ rows) */
       if (rows.length < 10) return;
       var block = table.closest(".ks-rules-table-block") || table.parentNode;
