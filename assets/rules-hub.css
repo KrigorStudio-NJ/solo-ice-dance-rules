@@ -67,9 +67,10 @@
 /* layout + toc */
 .ks-rules-hub .ks-rules-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 @media (min-width: 1024px) {
-  .ks-rules-hub .ks-rules-layout { grid-template-columns: minmax(0, 1fr) 240px; }
+  /* v2.18: "On this page" on the left on every hub page, like the Skating Skills rail (owner decision 13 Dec 2026) */
+  .ks-rules-hub .ks-rules-layout { grid-template-columns: 240px minmax(0, 1fr); gap: 40px; }
   .ks-rules-hub .ks-rules-toc-toggle { display: none !important; }
-  .ks-rules-hub .ks-rules-toc { order: 2; position: sticky; top: var(--ks-rules-header-offset); align-self: start; max-height: calc(100vh - var(--ks-rules-header-offset) - 16px); overflow: auto; }
+  .ks-rules-hub .ks-rules-toc { order: -1; position: sticky; top: var(--ks-rules-header-offset); align-self: start; max-height: calc(100vh - var(--ks-rules-header-offset) - 16px); overflow: auto; }
 }
 .ks-rules-hub .ks-rules-toc { font-size: 14px; line-height: 1.35; border-left: 2px solid var(--ks-rules-border); padding-left: 14px; }
 .ks-rules-hub .ks-rules-toc-title { font-weight: 700; color: var(--ks-rules-navy); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; margin-bottom: 8px; }
@@ -542,7 +543,7 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-bridge { margin: 0 0 28px; padding: 16px 18px 14px; border: 1px solid #d9e2e4; border-left: 4px solid #121212; border-radius: 8px; background: #fff; font-size: 15px; line-height: 1.45; color: #121212; }
 .ks-bridge-t { margin: 0 0 10px !important; font-weight: 700; font-size: 16px; letter-spacing: 0; text-transform: none; }
 .ks-bridge ul { list-style: none; margin: 0; padding: 0; }
-.ks-bridge li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid #eef2f3; margin: 0; }
+.ks-bridge li { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid #eef2f3; margin: 0; }
 .ks-bridge li:first-child { border-top: 0; }
 .ks-bridge li::before { display: none; content: none; }
 .ks-bridge a { color: #0F6E6A; text-decoration: underline; text-underline-offset: 2px; }
@@ -951,3 +952,44 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .Header-nav-folder-item[href^="/resources#"]{font-size:11px!important;letter-spacing:2px!important;color:#7FD0C9!important;font-weight:600!important;margin-top:10px;padding-top:12px!important;border-top:1px solid rgba(255,255,255,.18)}
 .Header-nav-folder-item[href^="/resources#"]:hover{color:#fff!important}
 .Mobile-overlay-folder-item[href^="/resources#"]{font-size:14px!important;line-height:1.2!important;letter-spacing:2px!important;text-transform:uppercase!important;color:#0B4744!important;opacity:.85;padding-bottom:18px!important;margin-top:14px}
+
+/* v2.18 — one hover rule for every card and table row (owner decision 13 Dec 2026): Krigor Studio teal border + light teal
+   fill, as on the /solo-ice-dance-rules cards; the same on keyboard focus and on tap (:active). Fixed brand colours —
+   not the per-section theme (USFS pages use navy for links, the highlight stays teal). */
+.ks-rules-hub, .ks-bridge, .ks-sc { --ks-hl: #0F6E6A; --ks-hl-bg: #F3FAF9; }
+.ks-rules-hub .ks-rules-card a, .ks-rules-hub .ks-res-sys a, .ks-rules-hub .ks-pd-card a, .ks-rules-hub .ks-pd-chips a,
+.ks-rules-hub .ks-res-jump a { transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+.ks-rules-hub .ks-rules-card a:hover, .ks-rules-hub .ks-rules-card a:focus-visible, .ks-rules-hub .ks-rules-card a:active,
+.ks-rules-hub .ks-res-sys a:hover, .ks-rules-hub .ks-res-sys a:focus-visible, .ks-rules-hub .ks-res-sys a:active,
+.ks-rules-hub .ks-pd-card a:hover, .ks-rules-hub .ks-pd-card a:focus-visible, .ks-rules-hub .ks-pd-card a:active,
+.ks-rules-hub .ks-pd-chips a:hover, .ks-rules-hub .ks-pd-chips a:focus-visible,
+.ks-rules-hub .ks-res-jump a:hover, .ks-rules-hub .ks-res-jump a:focus-visible {
+  border-color: var(--ks-hl); background: var(--ks-hl-bg); box-shadow: 0 0 0 1px var(--ks-hl);
+}
+.ks-rules-hub .ks-res-sys a:hover, .ks-rules-hub .ks-res-sys a:focus-visible { border-top-color: var(--ks-hl); }
+.ks-rules-hub .ks-res-sys--usfs a:hover, .ks-rules-hub .ks-res-sys--usfs a:focus-visible { border-top-color: #1F3A93; }
+/* link lists drawn as rows: /resources quick links, "which page do you need" bridges */
+.ks-rules-hub .ks-res-studio li, .ks-bridge li { transition: background-color .15s ease; }
+.ks-rules-hub .ks-res-studio li:hover, .ks-rules-hub .ks-res-studio li:focus-within,
+.ks-bridge li:not(.is-here):hover, .ks-bridge li:not(.is-here):focus-within { background: var(--ks-hl-bg); box-shadow: inset 3px 0 0 var(--ks-hl); }
+/* table rows on computers */
+.ks-rules-hub .ks-rules-table tbody tr:not(.ks-rules-thead-row) > *, .ks-rules-hub .ks-rules-table > tr:not(.ks-rules-thead-row) > * { transition: background-color .12s ease; }
+@media (min-width: 768px) {
+  .ks-rules-hub .ks-rules-table tr:not(.ks-rules-thead-row):hover > td, .ks-rules-hub .ks-rules-table tr:not(.ks-rules-thead-row):hover > th:not([scope=col]),
+  .ks-rules-hub .ks-rules-table tr.ks-hl > td, .ks-rules-hub .ks-rules-table tr.ks-hl > th:not([scope=col]) { background-color: var(--ks-hl-bg) !important; }
+  .ks-rules-hub .ks-rules-table tr:not(.ks-rules-thead-row):hover > :first-child, .ks-rules-hub .ks-rules-table tr.ks-hl > :first-child { box-shadow: inset 3px 0 0 var(--ks-hl); }
+}
+/* table rows as cards on phones (v2.16/v2.17): the card lights up; rows of one card light up together (JS adds .ks-hl) */
+@media (max-width: 767px) {
+  .ks-rules-hub .ks-rules-table--cards tr.ks-t-row { transition: border-color .15s ease, background-color .15s ease; }
+  .ks-rules-hub .ks-rules-table--cards tr.ks-t-row:hover, .ks-rules-hub .ks-rules-table--cards tr.ks-t-row:active,
+  .ks-rules-hub .ks-rules-table--cards tr.ks-t-row.ks-hl { border-color: var(--ks-hl) !important; background-color: var(--ks-hl-bg) !important; }
+}
+/* Skater’s Choice chart (its own component): same highlight */
+.ks-sc .sc-table tbody tr:hover > * { background-color: var(--ks-hl-bg); }
+.ks-sc .sc-table tbody tr:hover > :first-child { box-shadow: inset 3px 0 0 var(--ks-hl); }
+@media (max-width: 760px) {
+  .ks-sc .sc-table tbody tr:hover, .ks-sc .sc-table tbody tr:active { border-color: var(--ks-hl); background: var(--ks-hl-bg); }
+  .ks-sc .sc-table tbody tr:hover > *, .ks-sc .sc-table tbody tr:active > * { background-color: transparent; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ks-rules-hub *, .ks-bridge li { transition: none !important; } }

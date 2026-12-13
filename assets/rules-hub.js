@@ -160,6 +160,11 @@
       groups.forEach(function (g) {
         if (g.length < 2) return;
         g.forEach(function (r, i) { r.classList.add(i === 0 ? "ks-g-first" : i === g.length - 1 ? "ks-g-last" : "ks-g-mid"); r._ksGroup = g; });
+        /* v2.18: rows drawn as one card light up together */
+        g.forEach(function (r) {
+          r.addEventListener("pointerenter", function () { g.forEach(function (x) { x.classList.add("ks-hl"); }); });
+          r.addEventListener("pointerleave", function () { g.forEach(function (x) { x.classList.remove("ks-hl"); }); });
+        });
       });
       /* long descriptions in the first column (deductions) read as text, not as bold headings — decided per table */
       var tts = table.querySelectorAll(".ks-c-title"), longT = 0;
@@ -309,13 +314,27 @@
   }
   /* ---------- source badge: ISU pages get "ISU · International" (USFS pages carry their own badge in the HTML) */
 
+  /* ---------- v2.18 discipline in every source badge (owner decision 2, 12 Dec 2026): "ISU · Ice Dance", "ISU · Solo Ice Dance",
+     "USFS · Ice Dance tests", "USFS · Solo Dance Series 2027". Ice Dance and Solo Ice Dance are different disciplines. */
+  function discipline(root) {
+    var sec = root.getAttribute("data-ks-section") || "", p = location.pathname;
+    if (sec === "handbooks" || /^\/ice-dance-handbooks/.test(p)) return { cls: "isu", full: "ISU · Ice Dance · Officials’ handbooks 2026/27", short: "ISU · Ice Dance" };
+    if (sec === "usfs-solo" || /^\/usfs-solo-dance/.test(p)) return { cls: "usfs", full: "USFS · Solo Dance Series 2027 · National", short: "USFS · Solo Dance Series 2027" };
+    if (sec === "pd") return { cls: "usfs", prefix: "USFS · Ice Dance tests", short: "USFS · Ice Dance tests" };
+    if (sec === "isu" || /^\/solo-ice-dance-rules/.test(p)) return { cls: "isu", full: "ISU · Solo Ice Dance · International · 2026/27", short: "ISU · Solo Ice Dance", alt: 1 };
+    return null;
+  }
   /* ---------- v3 design layer: source badge (dot, short form on phones) + compact head meta row */
   function srcBadge(root) {
     var b = root.querySelector(".ks-rules-head > .ks-src, .ks-rules-hero > .ks-src"); if (!b || b.querySelector(".ks-src-full")) return;
     var ico = b.querySelector("[aria-hidden]"); if (ico) ico.remove();
     var full = b.textContent.replace(/\s+/g, " ").trim();
     var inHead = !!b.closest(".ks-rules-head"); /* hub pages only: the MITF/landing heroes carry other badges */
-    var short = b.getAttribute("data-short") || (!inHead ? "" : b.classList.contains("ks-src--usfs") ? "USFS · 2027" : b.classList.contains("ks-src--isu") ? "ISU · 2026/27" : "");
+    var D = discipline(root), short = "";
+    if (D && b.classList.contains("ks-src--" + D.cls)) {
+      if (D.full) full = D.full; else if (D.prefix) full = full.replace(/^U\.S\. Figure Skating/, D.prefix);
+      short = D.short;
+    } else short = b.getAttribute("data-short") || (!inHead ? "" : b.classList.contains("ks-src--usfs") ? "USFS · 2027" : b.classList.contains("ks-src--isu") ? "ISU · 2026/27" : "");
     b.innerHTML = '<span class="ks-src-dot" aria-hidden="true"></span><span class="ks-src-full"></span>' + (short ? '<span class="ks-src-short" aria-hidden="true"></span>' : "");
     b.querySelector(".ks-src-full").textContent = full; if (short) b.querySelector(".ks-src-short").textContent = short;
   }
@@ -339,14 +358,16 @@
   function sourceBadge(root) {
     if (root.querySelector(".ks-src")) return;
     var head = root.querySelector(".ks-rules-head, .ks-rules-hero"); if (!head) return;
+    var D = discipline(root) || { cls: "isu", full: "ISU · International · 2026/27", short: "ISU · 2026/27" };
     var season = head.querySelector(".ks-rules-season");
-    var b = document.createElement("span"); b.className = "ks-src ks-src--isu";
-    b.innerHTML = '<span aria-hidden="true">🌐</span> ISU · International · 2026/27'; b.setAttribute("data-short", "ISU · 2026/27");
+    var b = document.createElement("span"); b.className = "ks-src ks-src--" + D.cls;
+    b.textContent = D.full; b.setAttribute("data-short", D.short);
     if (season) season.parentNode.insertBefore(b, season); else head.insertBefore(b, head.firstChild);
+    /* the "other rules" line stays within Solo Ice Dance (ISU ↔ USFS Solo); Ice Dance pages get none */
     var h1 = head.querySelector("h1");
-    if (h1 && !root.querySelector(".ks-src-alt")) {
+    if (D.alt && h1 && !root.querySelector(".ks-src-alt")) {
       var a = document.createElement("p"); a.className = "ks-src-alt";
-      a.innerHTML = 'These are the <b>ISU international</b> rules. For U.S. Figure Skating national events see the <a href="/usfs-solo-dance">USFS Solo Dance Series 2027 rules</a>.';
+      a.innerHTML = 'These are the <b>ISU international</b> Solo Ice Dance rules. For U.S. Figure Skating national events see the <a href="/usfs-solo-dance">USFS Solo Dance Series 2027 rules</a>.';
       var lead = head.querySelector(".ks-rules-lead"); (lead || h1).insertAdjacentElement("afterend", a);
     }
   }
@@ -1362,26 +1383,30 @@
     }
   }
 
-  var PD_FORK = [
-    ["test", "USFS tests", "Preparing for a USFS pattern dance test (Preliminary–Gold): descriptions and charts by test.", "/pattern-dance-descriptions-charts"],
-    ["usfs", "USFS 2027 Series", "Competing in the 2027 Solo Dance Series: tempo, sequence time, Key Points and steps for every level — all 29 dances.", "/usfs-solo-dance/pattern-dances"],
-    ["isu", "ISU 2026/27", "Competing internationally: ISU solo pattern dance elements and diagrams.", "/solo-ice-dance-rules/pattern-dance-diagrams"]];
+  /* v2.18 bridges — only links of the page's own discipline (owner decision 1, 12 Dec 2026); general pages (Skating Skills,
+     Introduction) list both disciplines, each row labelled with its discipline (decision 2). */
+  var PD_SOLO = [
+    ["usfs", "USFS · Solo Dance Series 2027", "Competing in the 2027 Solo Dance Series: tempo, sequence time, Key Points and steps for every level — all 29 dances.", "/usfs-solo-dance/pattern-dances"],
+    ["isu", "ISU · Solo Ice Dance", "Competing internationally: ISU solo pattern dance elements and diagrams.", "/solo-ice-dance-rules/pattern-dance-diagrams"]];
+  var PD_ICE = [
+    ["test", "USFS · Ice Dance tests", "Preparing for a USFS pattern dance test (Preliminary–Gold): descriptions and charts by test.", "/pattern-dance-descriptions-charts"],
+    ["isu", "ISU · Ice Dance", "Competing internationally in ice dance (couples): ISU Novice pattern dances 2026/27 — tempo, steps 10–90%, diagrams.", "/ice-dance-handbooks/novice-pattern-dances"]];
   var TOOLS = [["Music tempo calculator", "/usfs-solo-dance/music-calculator"], ["Test Session Finder", "https://finder.krigorstudio.com/"]];
   var RULES = [
-    ["isu", "ISU 2026/27", "International Solo Ice Dance rules: requirements, levels, GOE, by category.", "/solo-ice-dance-rules"],
-    ["usfs", "USFS 2027 Series", "U.S. Figure Skating Solo Dance Series 2027: levels, pattern dances, deductions.", "/usfs-solo-dance"],
-    ["isu", "ISU Handbooks", "ISU Ice Dance officials’ handbooks 2026/27: GOE, components, calling, deductions.", "/ice-dance-handbooks"]];
+    ["isu", "ISU · Solo Ice Dance", "International Solo Ice Dance rules: requirements, levels, GOE, by category.", "/solo-ice-dance-rules"],
+    ["usfs", "USFS · Solo Dance Series 2027", "U.S. Figure Skating Solo Dance Series 2027: levels, pattern dances, deductions.", "/usfs-solo-dance"],
+    ["isu", "ISU · Ice Dance", "ISU Ice Dance (couples) officials’ handbooks 2026/27: GOE, components, calling, deductions.", "/ice-dance-handbooks"],
+    ["test", "USFS · Ice Dance tests", "USFS pattern dance tests: descriptions and charts by test.", "/pattern-dance-descriptions-charts"]];
+  var TEST_SESSIONS = ["test", "Test sessions", "Find a USFS test session near you — virtual and in person.", "https://finder.krigorstudio.com/"];
   var BRIDGES = {
-    "/pattern-dance-descriptions-charts": { t: "Which pattern dance page do you need?", rows: PD_FORK, tools: TOOLS.slice(0, 1) },
-    "/usfs-solo-dance/pattern-dances": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
-    "/solo-ice-dance-rules/pattern-dance-diagrams": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
-    "/solo-ice-dance-rules/pattern-dance-elements": { t: "Which pattern dance page do you need?", rows: PD_FORK, hub: 1 },
-    /* /timing-chart-for-skaters-choice: no bridge since v2.16 — the chart is one USFS document for Ice Dance and Solo Dance
-       (owner decision 12 Dec 2026: bridges only within a page's own discipline) */
-    "/moves-in-the-field-diagrams": { t: "Testing or competing this season?", rows: [
-      ["test", "Test sessions", "Find a USFS test session near you — virtual and in person.", "https://finder.krigorstudio.com/"]].concat(RULES.slice(0, 2)) },
-    "/adaptive-skating-moves-in-the-field": { t: "Testing or competing this season?", rows: [
-      ["test", "Test sessions", "Find a USFS test session near you — virtual and in person.", "https://finder.krigorstudio.com/"]].concat(RULES.slice(0, 2)) },
+    "/pattern-dance-descriptions-charts": { t: "Ice Dance: which pattern dance page do you need?", rows: PD_ICE, tools: [["Timing Chart for Skater’s Choice", "/timing-chart-for-skaters-choice"]] },
+    "/ice-dance-handbooks/novice-pattern-dances": { t: "Ice Dance: which pattern dance page do you need?", rows: PD_ICE, hub: 1 },
+    "/usfs-solo-dance/pattern-dances": { t: "Solo Ice Dance: which pattern dance page do you need?", rows: PD_SOLO, hub: 1 },
+    "/solo-ice-dance-rules/pattern-dance-diagrams": { t: "Solo Ice Dance: which pattern dance page do you need?", rows: PD_SOLO, hub: 1 },
+    "/solo-ice-dance-rules/pattern-dance-elements": { t: "Solo Ice Dance: which pattern dance page do you need?", rows: PD_SOLO, hub: 1 },
+    /* /timing-chart-for-skaters-choice: no bridge since v2.16 — the chart is one USFS document for Ice Dance and Solo Dance */
+    "/moves-in-the-field-diagrams": { t: "Testing or competing this season?", rows: [TEST_SESSIONS].concat(RULES) },
+    "/adaptive-skating-moves-in-the-field": { t: "Testing or competing this season?", rows: [TEST_SESSIONS].concat(RULES) },
     "/introduction-to-figure-skating": { t: "Rules and tools for the 2026/27 season", rows: RULES, tools: TOOLS, after: ".image-title" }
   };
   function bridges() {
