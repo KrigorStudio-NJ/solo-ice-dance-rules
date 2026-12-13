@@ -236,7 +236,9 @@
       /* a column is "short" when nearly all its values are short: those sit two (or three) per line, the same way in
          every card; text, lists and notes take the full width */
       var isShort = function (cell) {
-        return visText(cell).length <= 26 && !cell.querySelector("ul,ol,p + p,.ks-rules-list");
+        var t = visText(cell);
+        /* short = at most 26 characters and no word too long for half a card (Russian compounds) */
+        return t.length <= 26 && !/\S{15,}/.test(t) && !cell.querySelector("ul,ol,p + p,.ks-rules-list");
       };
       if (!M) rows.forEach(function (r) { r.classList.add("ks-t-row"); if (r.cells[0]) r.cells[0].classList.add("ks-c-title"); });
       /* the short/dense layout depends on the text, so it is re-measured when the page language switches
