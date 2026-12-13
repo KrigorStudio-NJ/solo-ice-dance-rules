@@ -285,6 +285,8 @@ def hub():
     toc += '<li><a href="#timing">Tempo &amp; timing table</a></li><li><a href="#faq">FAQ</a></li><li><a href="#coaching">Coaching</a></li>'
     o.append('<div class="ks-rules-layout"><nav class="ks-rules-toc" aria-label="On this page"><button type="button" class="ks-rules-toc-toggle" aria-expanded="false" hidden>On this page</button>'
              '<p class="ks-rules-toc-title">On this page</p><ol>%s</ol></nav><article class="ks-rules-content">' % toc)
+    # placeholder: rules-hub.js redraws it from BRIDGES["/pattern-dance-descriptions-charts"] at the top of the content column
+    o.append('<aside class="ks-bridge ks-bridge--hub" aria-label="Ice Dance: which pattern dance page do you need?"></aside>')
     for lv in LEVELS:
         ds = [d for d in DANCES if d["level"] == lv]
         lid = lv.lower().replace(" ", "-")
