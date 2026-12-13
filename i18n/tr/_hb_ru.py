@@ -551,6 +551,7 @@ RU = {
 703: "ISU Communication 2804 — Scale of Values",
 704: "ISU Communication 2702 — ISU Code of Ethics 2025",
 705: "Официальные лица должны проявлять особую осторожность в социальных сетях.",
+706: "**Примечание Krigor Studio:** длительность Paso Doble Plus напечатана в Handbook ISU как «16..8-17.5» (стр. 19). Мы приводим значение точно так, как в документе, и не угадываем, какое имелось в виду, — сверяйтесь с официальным PDF и Q&A ISU.",
 }
 
 # Plain-language notes per section id (shown in «Простыми словами»), keyed "<page>": {section_id: text}

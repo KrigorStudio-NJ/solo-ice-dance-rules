@@ -115,7 +115,7 @@ def render_kv(b, sid, pg, sec_title):
 def render_section(s, pg):
     sid = s["id"]; tag = "h%d" % s["level"]
     parts = ['<%s class="ks-rules-h">%s<a class="ks-rules-anchor" href="#%s" aria-label="Link to this section">#</a></%s>' % (tag, inline(s["title"]), sid, tag)]
-    np = nl = nt = 0; sec_text = []
+    np = nl = nt = nn = 0; sec_text = []
     for b in s["blocks"]:
         k = b["k"]
         if k == "p":
@@ -137,6 +137,9 @@ def render_section(s, pg):
             nt += 1; parts.append(render_table(b, "%s-t%d" % (sid, nt), pg, plain(s["title"])))
         elif k == "kv":
             parts.append(render_kv(b, sid, pg, plain(s["title"])))
+        elif k == "ednote":
+            nn += 1; bid = "%s-n%d" % (sid, nn)
+            parts.append('<div class="ks-rules-p ks-rules-ednote" id="%s" role="note">%s</div>' % (bid, rich(b["text"])))
         elif k == "fig":
             w, hgt = SIZES[b["img"]]; d = DOCS[pg["doc"]]; fid = sid + "-fig"
             parts.append('<figure class="ks-rules-figure" id="%s"><img src="%sassets/handbooks/%s.webp" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"><figcaption>%s. Diagram © ISU, reproduced from the official %s, page %d — <a href="%s#page=%d" target="_blank" rel="noopener">view in PDF</a>.</figcaption></figure>' % (

@@ -400,7 +400,9 @@ PAGES.append({
  "pages": (19, 29), "sections": [
   sec("pd-chart", "Chapter 8 — Pattern Dance Chart", 2, 19,
     p("**All Novice categories:** All Pattern Dances will be skated in the order listed and must be performed with the first sequence executed in front of the judges’ stand. If not, the Referee will stop the couple and instruct them to restart on the correct side without deduction. The First Step of the dance must be on beat 1 of a measure. Couples shall provide their own music for all Pattern Dances. Tunes 1-5 of the ISU Ice Dance music may also be chosen.\nEach team’s music for the official practice will be played for both Pattern Dances (Each couple skate the first Pattern Dance to their own music and then each couple skates the second dance to their own music).\nWarm-up 3 minutes, max 6 couples. The first 30 seconds are without music, followed by 2 minutes and 30 seconds of the 6th tune of the ISU Ice Dance music to be played", 19),
-    PD_CHART, PD_STEPS),
+    PD_CHART, PD_STEPS,
+    # Krigor Studio note, not ISU text: a value printed with a typo that cannot be corrected with certainty
+    {"k": "ednote", "page": 19, "text": "**Krigor Studio note:** the Paso Doble Plus duration is printed in the ISU Handbook as “16..8-17.5” (p. 19). We reproduce it exactly as printed and do not guess the intended value — check the official PDF and the ISU Q&A."}),
   sec("pd-qa", "Chapter 9 — Q&A for the Season 2026/2027", 2, 20,
     p("The Q&A document provides official clarifications and answers to frequently asked questions regarding the application of ISU Communications No. 2794, 2795, 2797 and 2798. It serves as a practical reference for the Ice Dance Community (skaters, Coaches, Officials) to ensure consistent interpretation of technical specifications, GOE evaluation, deductions, and responsibilities.", 20),
     p("**Practical information for Judges and Referees**", 20),

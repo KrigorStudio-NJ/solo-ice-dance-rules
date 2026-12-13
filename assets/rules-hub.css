@@ -943,3 +943,6 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
   .ks-rules-hub .ks-rules-kv th[scope=row]{background:none!important;border:0!important;padding:0 0 2px!important;font-size:13px;font-weight:600;color:var(--ks-rules-muted)!important;text-transform:none;letter-spacing:0}
   .ks-rules-hub .ks-rules-kv td{border:0!important;padding:0!important;font-size:16px}
 }
+/* Krigor Studio editorial notes (not ISU/USFS text): a value kept exactly as printed in the source */
+.ks-rules-hub .ks-rules-ednote{margin:4px 0 18px;padding:10px 14px;border-left:3px solid #D9A441;background:#FFF8EA;border-radius:0 10px 10px 0;font-size:14px;line-height:1.55;color:var(--ks-rules-text,#1B2424)}
+.ks-rules-hub .ks-rules-ednote p{margin:0}
