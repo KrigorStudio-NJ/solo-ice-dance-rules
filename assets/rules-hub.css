@@ -977,7 +977,8 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 @media (min-width: 768px) {
   .ks-rules-hub .ks-rules-table tr:not(.ks-rules-thead-row):hover > td, .ks-rules-hub .ks-rules-table tr:not(.ks-rules-thead-row):hover > th:not([scope=col]),
   .ks-rules-hub .ks-rules-table tr.ks-hl > td, .ks-rules-hub .ks-rules-table tr.ks-hl > th:not([scope=col]) { background-color: var(--ks-hl-bg) !important; }
-  .ks-rules-hub .ks-rules-table tr:not(.ks-rules-thead-row):hover > :first-child, .ks-rules-hub .ks-rules-table tr.ks-hl > :first-child { box-shadow: inset 3px 0 0 var(--ks-hl); }
+  /* teal bar on the row's first column; a row under a merged first cell has none of its own (the merged cell carries it) */
+  .ks-rules-hub .ks-rules-table tr:not(.ks-rules-thead-row):not(.ks-t-cont):hover > :first-child, .ks-rules-hub .ks-rules-table tr.ks-hl:not(.ks-t-cont) > :first-child { box-shadow: inset 3px 0 0 var(--ks-hl); }
 }
 /* table rows as cards on phones (v2.16/v2.17): the card lights up; rows of one card light up together (JS adds .ks-hl) */
 @media (max-width: 767px) {
