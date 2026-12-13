@@ -6,7 +6,9 @@ General page (Resources > General, owner decision 4, 12 Dec 2026): the USFS Skat
 maximum overall time) comes from it only: data/skaters-choice/2026-27.json, verified cell by cell against the PDF
 (build/skaters-choice/verify.py). The TEMPO TOLERANCE is different per discipline and is never carried from one to the other:
   * Ice Dance competitions  — USFS Rulebook 2026-27, rule 8031 B: +/- 2 BPM (no waltz exception in the rule).
-  * Solo Dance Series 2027  — Solo Dance Series Handbook V2, p. 8: + or - two (three if waltz) BPM.
+  * Solo Dance Series 2027  — not here (owner decision 13 Dec 2026): the Solo calculator /usfs-solo-dance/music-calculator
+                              uses the Solo Handbook V2 rules and diagrams (incl. Shadow Dance, Novice Paso Doble, PDE sections);
+                              this page links to it.
   * Pattern dance tests     — Rulebook rule 8224: music must conform with the tempo in the dance description; the
                               judge-in-charge checks it (rule 4513). The Rulebook gives no BPM tolerance for tests,
                               so the calculator shows the difference and gives no verdict.
@@ -58,9 +60,6 @@ EVENTS = [  # id, label en, label ru, tolerance (None = no tolerance in the rule
     ("ice", "Ice Dance (couples) — competition", "Ice Dance (пары) — соревнования", "2",
      'USFS Rulebook 2026–27, <a href="%s#page=191" target="_blank" rel="noopener">rule 8031 B</a>: music may be ±2 beats per minute from the tempo in the dance description.' % RULEBOOK_PDF,
      'Рулбук USFS 2026–27, <a href="%s#page=191" target="_blank" rel="noopener">правило 8031 B</a>: музыка может отличаться от темпа в описании танца на ±2 удара в минуту.' % RULEBOOK_PDF),
-    ("solo", "Solo Dance Series 2027", "Solo Dance Series 2027", "2/3",
-     '2027 Solo Dance Series Handbook V2, <a href="%s#page=8" target="_blank" rel="noopener">p. 8</a>: within ± two (three if waltz) beats per minute of the required tempo.' % HANDBOOK_PDF,
-     '2027 Solo Dance Series Handbook V2, <a href="%s#page=8" target="_blank" rel="noopener">стр. 8</a>: в пределах ± двух (трёх для вальсов) ударов в минуту от требуемого темпа.' % HANDBOOK_PDF),
     ("test", "Pattern dance test", "Тест по pattern dance", None,
      'USFS Rulebook 2026–27, <a href="%s#page=208" target="_blank" rel="noopener">rule 8224</a>: music must conform with the rhythm and tempo in the dance description; the judge-in-charge checks the tempo (<a href="%s#page=141" target="_blank" rel="noopener">rule 4513</a>). The Rulebook gives no BPM tolerance for tests.' % (RULEBOOK_PDF, RULEBOOK_PDF),
      'Рулбук USFS 2026–27, <a href="%s#page=208" target="_blank" rel="noopener">правило 8224</a>: музыка должна соответствовать ритму и темпу из описания танца; темп проверяет judge-in-charge (<a href="%s#page=141" target="_blank" rel="noopener">правило 4513</a>). Допуск в BPM для тестов в рулбуке не указан.' % (RULEBOOK_PDF, RULEBOOK_PDF)),
@@ -175,7 +174,7 @@ JS = r"""<script>
     root.setAttribute("lang", lang); store.set("ks-sc-lang", lang); run();
   }
   $$(".ks-mc-lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
-  var q = (location.search.match(/[?&]event=(ice|solo|test)/) || [])[1]; evSel.value = q || store.get("ks-mc-event") || "ice";
+  var q = (location.search.match(/[?&]event=(ice|test)/) || [])[1], sv = store.get("ks-mc-event"); evSel.value = q || (sv === "test" ? "test" : "ice");
   fillSeqs(); setLang(store.get("ks-sc-lang") || "en");
 })();
 </script>"""
@@ -191,9 +190,9 @@ def build():
     o.append('<header class="ks-rules-head"><span class="ks-src ks-src--usfs" data-short="USFS · Skater’s Choice">USFS · Skater’s Choice timing chart 2026–27</span>'
              + T("h1", "Skater’s Choice Music Tempo Calculator 2026–27", "Калькулятор темпа музыки Skater’s Choice 2026–27")
              + T("p", "Check Skater’s Choice pattern dance music before an event or a test: enter the BPM, tap the beat or time one sequence. "
-                 "Dance data from the USFS timing chart; the tempo rule of your discipline is applied — Ice Dance and Solo Dance have different rules.",
+                 "For Ice Dance (couples) competitions and pattern dance tests; dance data from the USFS timing chart. Solo Dance Series 2027 has its own rules — use the <a href=\"/usfs-solo-dance/music-calculator\">Solo calculator</a>.",
                  "Проверьте музыку Skater’s Choice для pattern dance до соревнования или теста: введите BPM, отстучите доли или засеките одну последовательность. "
-                 "Данные танцев — из таблицы USFS; применяется правило темпа вашей дисциплины — у Ice Dance и Solo Dance правила разные.", ' class="ks-rules-lead"')
+                 "Для соревнований Ice Dance (пары) и тестов по pattern dance; данные танцев — из таблицы USFS. У Solo Dance Series 2027 свои правила — для них <a href=\"/usfs-solo-dance/music-calculator\">калькулятор Solo</a>.", ' class="ks-rules-lead"')
              + '<p class="ks-rules-head-meta">Source: <a href="%s" target="_blank" rel="noopener">%s</a>, %s, %s · %d dances'
                '<span class="ks-mc-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button>'
                '<button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button></span></p></header>'
@@ -203,7 +202,9 @@ def build():
              '<script type="application/json" class="ks-mc-data">%s</script><script type="application/json" class="ks-mc-events">%s</script>'
              % (json.dumps(d, ensure_ascii=False).replace("</", "<\\/"), json.dumps(ev, ensure_ascii=False).replace("</", "<\\/")))
     o.append('<div class="ks-mc-grid"><div>' + T("label", "Your event", "Ваш старт", ' for="ks-mc-event"') + '<select id="ks-mc-event">'
-             + "".join('<option value="%s" data-ru-text="%s">%s</option>' % (i, e(ru), e(en)) for i, en, ru, _, _, _ in EVENTS) + "</select></div>"
+             + "".join('<option value="%s" data-ru-text="%s">%s</option>' % (i, e(ru), e(en)) for i, en, ru, _, _, _ in EVENTS) + "</select>"
+             + T("p", 'Solo Dance Series 2027? Use the <a href="/usfs-solo-dance/music-calculator">Solo calculator</a> — Handbook V2 rules, incl. Shadow Dance and PDE.',
+                 'Solo Dance Series 2027? Вам нужен <a href="/usfs-solo-dance/music-calculator">калькулятор Solo</a> — по правилам Handbook V2, включая Shadow Dance и PDE.', ' class="ks-calc-hint"') + "</div>"
              '<div>' + T("label", "Dance", "Танец", ' for="ks-mc-dance"') + '<select id="ks-mc-dance">'
              + "".join('<option value="%s">%s</option>' % (x["id"], e(x["name"])) for x in d) + "</select></div>"
              '<div>' + T("label", "Sequences · max overall time", "Последовательности · макс. общее время", ' for="ks-mc-seqs"') + '<select id="ks-mc-seqs"></select></div></div>')
@@ -225,9 +226,12 @@ def build():
     o.append('<section class="ks-rules-block-sec" id="mc-rules">' + T("h2", "Which tempo rule applies", "Какое правило темпа применяется")
              + T("p", "The dance data is the same for every event; the allowed tempo difference is set by the rules of each discipline. We do not carry a rule from one discipline to the other.",
                  "Данные танцев одинаковы для всех стартов; допустимое отклонение темпа задают правила каждой дисциплины. Правило одной дисциплины на другую мы не переносим.", ' class="ks-res-intro"')
-             + '<ul class="ks-mc-rules">' + "".join("<li>%s%s</li>" % (T("b", e(en), ru), T("span", en_r, ru_r)) for _, en, ru, _, en_r, ru_r in EVENTS) + "</ul>"
-             + T("p", "Waltzes: the Solo Handbook allows ±3 BPM, the Rulebook rule for Ice Dance gives ±2 with no waltz exception. The sequence-time windows in the chart are printed per dance and are checked as printed.",
-                 "Вальсы: Handbook Solo допускает ±3 BPM, правило рулбука для Ice Dance даёт ±2 без исключения для вальсов. Окна времени последовательности в таблице напечатаны для каждого танца и проверяются как напечатано.", ' class="ks-calc-hint"')
+             + '<ul class="ks-mc-rules">' + "".join("<li>%s%s</li>" % (T("b", e(en), ru), T("span", en_r, ru_r)) for _, en, ru, _, en_r, ru_r in EVENTS)
+             + "<li>%s%s</li>" % (T("b", "Solo Dance Series 2027", "Solo Dance Series 2027"),
+                                  T("span", 'Its own Handbook rules (±2 BPM, ±3 for waltzes, p. 8) and diagrams — see the <a href="/usfs-solo-dance/music-calculator">Solo calculator</a>.',
+                                    'Свои правила Handbook (±2 BPM, ±3 для вальсов, стр. 8) и схемы — см. <a href="/usfs-solo-dance/music-calculator">калькулятор Solo</a>.')) + "</ul>"
+             + T("p", "The sequence-time windows in the chart are printed per dance and are checked as printed; tempo and sequence time are checked separately.",
+                 "Окна времени последовательности в таблице напечатаны для каждого танца и проверяются как напечатано; темп и время последовательности проверяются отдельно.", ' class="ks-calc-hint"')
              + "</section>")
     steps = [
         ("Find the window", "Найдите окно", "Take the measures per sequence and the allowed sequence-time window from the chart or the Key Point diagram.",
@@ -257,11 +261,11 @@ def build():
         {"@type": "WebApplication", "@id": URL + "#app", "name": "Skater’s Choice Music Tempo Calculator 2026–27", "url": URL, "applicationCategory": "UtilitiesApplication",
          "operatingSystem": "Any (web browser)", "isAccessibleForFree": True, "inLanguage": ["en", "ru"],
          "description": "Checks Skater’s Choice pattern dance music against the USFS Skater’s Choice Pattern Dance Timing Chart 2026–27 (v2.0, Final, October 30, 2026) "
-                        "with the tempo rule of the event: Ice Dance competitions (Rulebook rule 8031 B, ±2 BPM), Solo Dance Series 2027 (Handbook p. 8, ±2, waltzes ±3), pattern dance tests (rule 8224, no BPM tolerance stated).",
+                        "with the tempo rule of the event: Ice Dance (couples) competitions (Rulebook rule 8031 B, ±2 BPM) and pattern dance tests (rule 8224, no BPM tolerance stated).",
          "publisher": {"@type": "Organization", "name": "Krigor Studio", "url": "https://www.krigorstudio.com"},
          "isBasedOn": [{"@type": "CreativeWork", "name": SRC["title"] + " " + SRC["version"], "url": pdf},
                        {"@type": "CreativeWork", "name": "2026-27 U.S. Figure Skating Rulebook", "url": RULEBOOK_PDF},
-                       {"@type": "CreativeWork", "name": "2027 Solo Dance Series Handbook V2", "url": HANDBOOK_PDF}]},
+                       ]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.krigorstudio.com/"},
                                                         {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://www.krigorstudio.com/resources"},
                                                         {"@type": "ListItem", "position": 3, "name": "Music tempo calculator", "item": URL}]}]}
@@ -270,10 +274,10 @@ def build():
     os.makedirs(OUT, exist_ok=True)
     body = "\n".join(o)
     open(os.path.join(OUT, "body.html"), "w", encoding="utf-8").write(body)
-    seo = {"page_title": "Skater’s Choice Music Tempo Calculator 2026–27 — Ice Dance & Solo Dance",
+    seo = {"page_title": "Skater’s Choice Music Tempo Calculator 2026–27 — Ice Dance & Tests",
            "slug": "skaters-choice-music-calculator",
-           "seo_title": "Skater’s Choice Music Tempo Calculator 2026–27 (BPM) | Krigor Studio",
-           "seo_description": "Check Skater’s Choice pattern dance music: BPM, tap tempo or one-sequence timing for 34 dances from the USFS 2026–27 timing chart, with the tempo rule for Ice Dance, Solo Dance Series 2027 or tests."}
+           "seo_title": "Skater’s Choice Music Tempo Calculator 2026–27 — Ice Dance & Tests | Krigor Studio",
+           "seo_description": "Check Skater’s Choice pattern dance music: BPM, tap tempo or one-sequence timing for 34 dances from the USFS 2026–27 timing chart, with the tempo rule for Ice Dance competitions or pattern dance tests."}
     json.dump(seo, open(os.path.join(OUT, "seo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("dist/body.html", len(body), "dances", len(d))
 

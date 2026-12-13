@@ -428,8 +428,8 @@
         var c = r[0] === true ? "ok" : r[0] === "warn" ? "warn" : "no", ic = r[0] === true ? "✓" : r[0] === "warn" ? "!" : "✕";
         return '<li class="ks-calc-' + c + '"><span aria-hidden="true">' + ic + "</span> <b>" + r[1] + "</b> — " + r[2] + "</li>";
       }).join("") + "</ul>" +
-        /* Handbook V1 inconsistencies are shown with every verdict for these dances, not only on the pattern dances page */
-        (d.win2 ? '<p class="ks-calc-hint">Handbook V1: the diagram says ±3 BPM, but the Referee’s time window matches ±2 BPM' + (d.diagMax ? "" : " — stay within ±2 to be safe") + "." +
+        /* Handbook inconsistencies are shown with every verdict for these dances, not only on the pattern dances page */
+        (d.win2 ? '<p class="ks-calc-hint">Handbook V2: the diagram says ±3 BPM, but the Referee’s time window matches ±2 BPM' + (d.diagMax ? "" : " — stay within ±2 to be safe") + "." +
           (d.diagMax ? " The diagram also prints a maximum sequence time of 0:" + f1(d.diagMax) + "; the timing chart (p. 99) gives " + sec2(d.tmax).replace(/0$/, "") + ", which is used here." : "") +
           ' <a href="/usfs-solo-dance/pattern-dances#pd-timing">Timing chart and notes</a></p>' : "");
       var key = d.id + ":" + (ok ? 1 : 0);
@@ -1397,7 +1397,7 @@
   var PD_ICE = [
     ["test", "USFS · Ice Dance tests", "Preparing for a USFS pattern dance test (Preliminary–Gold): descriptions and charts by test.", "/pattern-dance-descriptions-charts"],
     ["isu", "ISU · Ice Dance", "Competing internationally in ice dance (couples): ISU Novice pattern dances 2026/27 — tempo, steps 10–90%, diagrams.", "/ice-dance-handbooks/novice-pattern-dances"]];
-  var TOOLS = [["Music tempo calculator", "/usfs-solo-dance/music-calculator"], ["Test Session Finder", "https://finder.krigorstudio.com/"]];
+  var TOOLS = [["Music tempo calculator", "/skaters-choice-music-calculator"], ["Test Session Finder", "https://finder.krigorstudio.com/"]];
   var RULES = [
     ["isu", "ISU · Solo Ice Dance", "International Solo Ice Dance rules: requirements, levels, GOE, by category.", "/solo-ice-dance-rules"],
     ["usfs", "USFS · Solo Dance Series 2027", "U.S. Figure Skating Solo Dance Series 2027: levels, pattern dances, deductions.", "/usfs-solo-dance"],

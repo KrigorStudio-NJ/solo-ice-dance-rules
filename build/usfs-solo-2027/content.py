@@ -953,11 +953,13 @@ def _calc_data():
 CALC = _calc_data()
 
 REF_PAGES.insert(3, {
-  "slug": "music-calculator", "title": "Skater’s Choice music tempo calculator", "short": "Music calculator",
+  "slug": "music-calculator", "title": "Skater’s Choice music tempo calculator — Solo Dance Series 2027", "short": "Music calculator",
   "lead": "Check Skater’s Choice music before you upload it: enter the BPM, tap the beat or time one sequence like the Referee does — and see whether the tempo and sequence time fit the 2027 Series rules for your dance.",
   "pages": (8, 99),
   "sections": [
-    sec("calc-tool", "Check your music", 8, {"k": "calc", "data": CALC, "page": 8}),
+    sec("calc-tool", "Check your music", 8,
+      note("**Solo Dance Series 2027 only.** This calculator uses the rules and pattern dance diagrams of the 2027 Solo Dance Series Handbook V2 (tempo ± 2 BPM, ± 3 for waltzes, p. 8), including the Shadow Dance, the Novice Paso Doble and the Junior/Senior PDE sections. For Ice Dance (couples) competitions and pattern dance tests use the [link:/skaters-choice-music-calculator|Skater’s Choice music tempo calculator for Ice Dance and tests].", 8),
+      {"k": "calc", "data": CALC, "page": 8}),
     sec("calc-how", "How the check works", 86,
       bullets(["**Tempo:** the music must be within ±2 beats per minute of the required tempo (±3 for waltzes) and in the style of the dance. (p. 8)",
                "**Sequence time:** the Referee times one sequence from beat one to beat one of the next measure and compares it with the window on the diagram; very close timing benefits the athlete. (pp. 86, 99)",
