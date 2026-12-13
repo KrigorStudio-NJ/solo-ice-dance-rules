@@ -281,7 +281,7 @@ def hub():
          '.ks-pd-hub .ks-pd-ttable th,.ks-pd-hub .ks-pd-ttable th[scope=row]{white-space:normal}.ks-pd-hub .ks-pd-ttable th[scope=row]{min-width:6.5em}'
          '.ks-pd-hub .ks-pd-ttable td:nth-of-type(2),.ks-pd-hub .ks-pd-ttable td:nth-of-type(4){min-width:7.5em}'
          # "2 patterns" in full for screen readers and the phone cards; on the desktop table the word is clipped to keep the columns narrow
-         '@media (min-width:768px){.ks-pd-hub .ks-pd-ttable .ks-pd-u{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}</style>',
+         '@media (min-width:768px){.ks-pd-hub .ks-pd-ttable .ks-pd-u{font-size:0}}</style>',
          '<div class="ks-rules-hub ks-mitf ks-pd ks-pd-hub" data-rules-hub data-ks-section="pd" data-page="pd-hub">', crumbs(items)]
     o.append('<header class="ks-rules-hero ks-mitf-hero"><span class="ks-src ks-src--usfs" data-short="USFS · Ice Dance tests">USFS · Ice Dance tests · Pattern dances %s</span>' % SEASON_UI)
     o.append('<h1>Pattern Dance Descriptions &amp; Charts <span class="ks-mitf-formerly">USFS %s</span></h1>' % SEASON_UI)
