@@ -879,3 +879,49 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-pd-timing > p{max-width:72ch}
 .ks-rules-hub .ks-pd-ttable th{white-space:nowrap}
 .ks-mitf .ks-mitf-move--wide .ks-mitf-fig{max-width:760px}
+
+
+/* ===== v2.16 tables on phones (owner, 12 Dec 2026): cards with a title and a label/value grid, compact name → value
+   lists for 2-column tables, softer key/value tables, a row filter on long tables. Desktop tables are unchanged. */
+.ks-rules-hub .ks-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ks-rules-hub .ks-t-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}
+.ks-rules-hub .ks-t-filter-in{flex:1 1 260px;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:1px solid #C9D2D2;border-radius:12px;background:#F4F7F7}
+.ks-rules-hub .ks-t-filter-in:focus-within{border-color:var(--ks-rules-accent,#0F6E6A);background:#fff;box-shadow:0 0 0 3px rgba(15,110,106,.12)}
+.ks-rules-hub .ks-t-filter-in svg{flex:none;width:20px;height:20px;fill:none;stroke:#0F6E6A;stroke-width:2;stroke-linecap:round}
+.ks-rules-hub .ks-t-filter-in input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;min-height:46px;outline:none;padding:0;color:inherit}
+.ks-rules-hub .ks-t-filter-n{font-size:14px;color:var(--ks-rules-muted)}
+.ks-rules-hub .ks-rules-table tr[hidden]{display:none!important}
+@media (max-width: 767px) {
+  .ks-rules-hub .ks-rules-table-wrap:has(> .ks-rules-table--cards){border:0;background:none;overflow:visible;border-radius:0}
+  .ks-rules-hub .ks-rules-table--cards caption{padding:0 0 8px;text-align:left;font-size:15px}
+  .ks-rules-hub .ks-rules-table--cards tr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;border:1px solid var(--ks-rules-border);border-radius:14px;padding:14px;margin:0 0 10px;background:#fff;width:auto!important}
+  .ks-rules-hub .ks-rules-table--cards tr.ks-rules-thead-row{display:none!important}
+  .ks-rules-hub .ks-rules-table--cards tr > *{display:block!important;width:auto!important;border:0!important;padding:0!important;background:none!important;min-width:0}
+  .ks-rules-hub .ks-rules-table--cards tr > *{grid-column:1/-1;box-shadow:none!important;position:static!important}
+  .ks-rules-hub .ks-rules-table--cards tr > .ks-c-s{grid-column:auto}
+  .ks-rules-hub .ks-rules-table--cards .ks-c-title{font-size:17px;font-weight:700;line-height:1.3;color:var(--ks-rules-text)}
+  .ks-rules-hub .ks-rules-table--cards .ks-c-title::before{display:none!important}
+  .ks-rules-hub .ks-rules-table--cards td[data-label]::before{content:attr(data-label);display:block;font-size:13px;font-weight:600;color:var(--ks-rules-muted);text-transform:none;letter-spacing:0;margin:0 0 2px;line-height:1.3}
+  .ks-rules-hub .ks-rules-table--cards td.ks-c-s{font-size:16px;font-weight:600}
+  .ks-rules-hub .ks-rules-table--cards td.ks-c-empty{display:none!important}
+  .ks-rules-hub .ks-rules-table--cards td.ks-c-check{display:inline-flex!important;align-items:center;gap:6px;grid-column:auto;font-size:15px;font-weight:600;color:var(--ks-rules-navy);background:var(--ks-rules-ice,#E3F4F3)!important;border-radius:999px!important;padding:6px 12px!important;justify-self:start}
+  .ks-rules-hub .ks-rules-table--cards td.ks-c-check::before{display:inline!important;margin:0!important;font-size:14px!important;color:var(--ks-rules-navy)!important;order:2}
+  .ks-rules-hub .ks-t-dense tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:12px}
+  .ks-rules-hub .ks-t-dense td.ks-c-s{font-size:15px}
+  /* 2 columns: name on the left, value on the right, one line per row */
+  .ks-rules-hub .ks-t-pair tr{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;border-radius:0;border-width:0 0 1px 0;padding:12px 2px;margin:0}
+  .ks-rules-hub .ks-rules-table--cards.ks-t-pair tr.ks-rules-thead-row{display:grid!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;border:0;padding:0 2px 6px;margin:0}
+  .ks-rules-hub .ks-t-pair tr.ks-rules-thead-row > th{position:static;font-size:13px;font-weight:600;color:var(--ks-rules-muted)!important;background:none!important}
+  .ks-rules-hub .ks-t-pair tr.ks-rules-thead-row > th:first-child{grid-column:1}
+  .ks-rules-hub .ks-t-pair tr.ks-rules-thead-row > th + th{grid-column:2;text-align:right}
+  .ks-rules-hub .ks-t-pair tr:first-of-type:not(.ks-rules-thead-row), .ks-rules-hub .ks-t-pair .ks-rules-thead-row + tr{border-top:1px solid var(--ks-rules-border)}
+  .ks-rules-hub .ks-t-pair .ks-c-title{font-size:16px;font-weight:600;grid-column:1}
+  .ks-rules-hub .ks-t-pair td.ks-c-s{grid-column:2;text-align:right;font-weight:700}
+  .ks-rules-hub .ks-t-pair td.ks-c-s::before{display:none!important}
+  /* key / value tables: label above the value, light separators instead of boxes */
+  .ks-rules-hub .ks-rules-kv{border:0}
+  .ks-rules-hub .ks-rules-table-wrap:has(> .ks-rules-kv){border:0;background:none}
+  .ks-rules-hub .ks-rules-kv tr{border-bottom:1px solid var(--ks-rules-border);padding:10px 0}
+  .ks-rules-hub .ks-rules-kv th[scope=row]{background:none!important;border:0!important;padding:0 0 2px!important;font-size:13px;font-weight:600;color:var(--ks-rules-muted)!important;text-transform:none;letter-spacing:0}
+  .ks-rules-hub .ks-rules-kv td{border:0!important;padding:0!important;font-size:16px}
+}

@@ -23,6 +23,7 @@
       try { filters(root); } catch (e) { warn(e); }
       try { tableViews(root); } catch (e) { warn(e); }
       try { pairPenalties(root); } catch (e) { warn(e); }
+      try { tableCards(root); } catch (e) { warn(e); }
       try { scrollHints(root); } catch (e) { warn(e); }
       try { zoomFigures(root); } catch (e) { warn(e); }
       try { pageSearch(root); } catch (e) { warn(e); }
@@ -35,6 +36,107 @@
       try { srcBadge(root); } catch (e) { warn(e); }
       try { headLayout(root); } catch (e) { warn(e); }
     }
+  }
+  /* ---------- v2.16 tables on phones: one card per row (title + label/value grid), 2-column tables as compact
+     name → value lists, a row filter on long tables. Values are never moved or rewritten: the script only adds classes
+     and a filter box, so the verified HTML stays the single source (also for SEO, AI crawlers and print). */
+  function tableCards(root) {
+    var lang = function () { var m = root.getAttribute("data-ks-lang") || "en"; return m === "en" ? "en" : "ru"; };
+    /* plain tables with a header row (e.g. who acts on each deduction) get the same cards: the label of each value is
+       its column header, copied at run time (and again after a language switch) */
+    var autos = [];
+    root.querySelectorAll("table.ks-rules-table:not(.ks-rules-table--cards):not(.ks-rules-goe):not(.ks-rules-kv):not(.ks-rules-table--single)").forEach(function (table) {
+      if (table.closest(".ks-tview")) return;
+      var all = Array.prototype.slice.call(table.rows);
+      var head = all.filter(function (r) { return r.classList.contains("ks-rules-thead-row") || r.parentNode.tagName === "THEAD"; })[0];
+      if (!head && all[0] && Array.prototype.every.call(all[0].cells, function (c) { return c.tagName === "TH"; })) head = all[0];
+      if (!head || head.cells.length < 2) return;
+      if (Array.prototype.some.call(head.cells, function (c) { return (c.colSpan || 1) > 1; })) return;
+      var body = all.filter(function (r) { return r !== head; });
+      var regular = body.every(function (r) {
+        return Array.prototype.every.call(r.cells, function (c) { return (c.rowSpan || 1) === 1 && (c.colSpan || 1) === 1; }) && r.cells.length === head.cells.length;
+      });
+      if (!regular || !body.length) return;
+      head.classList.add("ks-rules-thead-row");
+      table.classList.add("ks-rules-table--cards", "ks-t-auto");
+      autos.push({ head: head, body: body });
+    });
+    function autoLabels() {
+      autos.forEach(function (t) {
+        t.body.forEach(function (r) {
+          for (var c = 1; c < r.cells.length; c++) {
+            var lab = t.head.cells[c].textContent.replace(/\s+/g, " ").trim();
+            r.cells[c].setAttribute("data-label", lab);
+            if (!r.cells[c].textContent.replace(/\s+/g, "")) r.cells[c].classList.add("ks-c-empty");
+            if (/^[✔✓✗✘×]$/.test(r.cells[c].textContent.trim())) r.cells[c].classList.add("ks-c-check");
+          }
+        });
+      });
+    }
+    autoLabels();
+    if (autos.length) new MutationObserver(autoLabels).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
+    root.querySelectorAll("table.ks-rules-table--cards").forEach(function (table, ti) {
+      if (table.hasAttribute("data-ks-cards")) return;
+      table.setAttribute("data-ks-cards", "1");
+      var rows = Array.prototype.filter.call(table.rows, function (r) {
+        return !r.classList.contains("ks-rules-thead-row") && r.parentNode.tagName !== "THEAD";
+      });
+      if (!rows.length) return;
+      var cols = Math.max.apply(null, rows.map(function (r) { return r.cells.length; }));
+      if (cols === 2) table.classList.add("ks-t-pair");
+      /* a column is "short" when nearly all its values are short: those sit two (or three) per line, the same way in
+         every card; text, lists and notes take the full width */
+      var isShort = function (cell) {
+        return cell.textContent.replace(/\s+/g, " ").trim().length <= 26 && !cell.querySelector("ul,ol,p + p,.ks-rules-list");
+      };
+      var shortCol = [];
+      for (var c0 = 1; c0 < cols; c0++) {
+        var n = 0, k = 0;
+        rows.forEach(function (r) { var cell = r.cells[c0]; if (cell && (cell.colSpan || 1) === 1 && cell.textContent.trim()) { n++; if (isShort(cell)) k++; } });
+        shortCol[c0] = n > 0 && k / n >= 0.8;
+      }
+      rows.forEach(function (r) {
+        r.classList.add("ks-t-row");
+        var first = r.cells[0]; if (first) first.classList.add("ks-c-title");
+        for (var c = 1; c < r.cells.length; c++) {
+          var cell = r.cells[c];
+          if ((cell.colSpan || 1) > 1 || !cell.hasAttribute("data-label")) { cell.classList.add("ks-c-wide"); continue; }
+          if (shortCol[c] && isShort(cell)) cell.classList.add("ks-c-s");
+        }
+      });
+      /* many short values per row (timing charts): three per line keeps long tables compact */
+      if (cols >= 6) {
+        var cells = 0, short = 0;
+        rows.forEach(function (r) { for (var c = 1; c < r.cells.length; c++) { cells++; if (r.cells[c].classList.contains("ks-c-s")) short++; } });
+        if (cells && short / cells >= 0.9) table.classList.add("ks-t-dense");
+      }
+      /* a filter for long tables (10+ rows) */
+      if (rows.length < 10) return;
+      var block = table.closest(".ks-rules-table-block") || table.parentNode;
+      if (!block || block.querySelector(".ks-t-filter")) return;
+      var id = "ks-tf-" + (block.id || ti);
+      var box = document.createElement("div"); box.className = "ks-t-filter";
+      box.innerHTML = '<label class="ks-t-filter-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>' +
+        '<span class="ks-sr">Filter rows</span><input type="search" id="' + id + '" autocomplete="off" spellcheck="false"></label>' +
+        '<span class="ks-t-filter-n" role="status" aria-live="polite"></span>';
+      var input = box.querySelector("input"), count = box.querySelector(".ks-t-filter-n");
+      var norm = function (x) { return String(x).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[‐-―−-]/g, " ").replace(/\s+/g, " ").trim(); };
+      function texts() {
+        input.placeholder = lang() === "ru" ? "Фильтр по таблице — например, Tango или 1:30" : "Filter this table — e.g. Tango or 1:30";
+      }
+      function apply() {
+        var q = norm(input.value), toks = q ? q.split(" ") : [], shown = 0;
+        rows.forEach(function (r) {
+          var hay = r._ksHay || (r._ksHay = norm(r.textContent));
+          var ok = toks.every(function (t) { return hay.indexOf(t) > -1; });
+          r.hidden = !ok; if (ok) shown++;
+        });
+        count.textContent = q ? (lang() === "ru" ? shown + " из " + rows.length : shown + " of " + rows.length) : "";
+      }
+      input.addEventListener("input", function () { rows.forEach(function (r) { r._ksHay = null; }); apply(); });
+      texts(); block.insertBefore(box, block.firstChild);
+      new MutationObserver(texts).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
+    });
   }
   /* ---------- source badge: ISU pages get "ISU · International" (USFS pages carry their own badge in the HTML) */
 
