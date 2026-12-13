@@ -136,8 +136,14 @@
           if (p.c === 0 && m.titled) { cell.classList.add("ks-c-title"); return; }
           if (p.c === 1 && subCol) { cell.classList.add("ks-c-sub"); return; }
           var info = { cell: cell, from: p.c, to: p.c + p.cs - 1, key: null };
-          /* a merged cell that runs across several row groups: name the rows it covers, from a column without merges */
-          if (p.rs > 1 && gid[p.r - m.off] !== gid[p.r - m.off + p.rs - 1]) {
+          /* a merged cell over exactly the rows of its group belongs to the whole card: it is shown under the card title;
+             any other merged cell names the rows it covers, from a column without merges */
+          if (p.rs > 1) {
+            var g0 = gid[p.r - m.off], gl = 0;
+            gid.forEach(function (g) { if (g === g0) gl++; });
+            if (g0 === p.r && gl === p.rs && grouped) { cell.classList.add("ks-c-grp"); p.rs = 1; }
+          }
+          if (p.rs > 1) {
             for (var k = 1; k < cols && !info.key; k++) {
               if (k >= p.c && k <= info.to) continue;
               var ok = true;
