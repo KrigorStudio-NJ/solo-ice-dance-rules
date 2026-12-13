@@ -108,6 +108,14 @@
       if (!hasHead) table.classList.add("ks-t-pair");
       /* group id of each row = the row where its first-column cell starts */
       var gid = body.map(function (r, i) { var c0 = occ[i + m.off][0]; return c0 ? c0._ksPos.r : i + m.off; });
+      /* rows grouped under a merged first cell: the second column names each row of the group (dance, segment,
+         mark range), so it is shown as the row's sub-title */
+      var grouped = m.titled && body.some(function (r, i) { var c0 = occ[i + m.off][0]; return c0 && c0._ksPos.r < i + m.off; });
+      var subCol = grouped && cols > 2 && body.every(function (r, i) {
+        var ri = i + m.off, c0 = occ[ri][0], c1 = occ[ri][1];
+        if (c0 && c0._ksPos.cs === cols) return true;
+        return c1 && c1._ksPos.r === ri && c1._ksPos.rs === 1 && c1._ksPos.cs === 1;
+      });
       var groups = [], cur = null;
       body.forEach(function (r, i) {
         r.classList.add("ks-t-row");
@@ -126,6 +134,7 @@
           var p = cell._ksPos;
           if (cell.classList.contains("ks-c-note") || cell.classList.contains("ks-c-empty") && p.c === 0) return;
           if (p.c === 0 && m.titled) { cell.classList.add("ks-c-title"); return; }
+          if (p.c === 1 && subCol) { cell.classList.add("ks-c-sub"); return; }
           var info = { cell: cell, from: p.c, to: p.c + p.cs - 1, key: null };
           /* a merged cell that runs across several row groups: name the rows it covers, from a column without merges */
           if (p.rs > 1 && gid[p.r - m.off] !== gid[p.r - m.off + p.rs - 1]) {
@@ -212,7 +221,7 @@
       var vals = function (r) {
         var out = [];
         Array.prototype.forEach.call(r.cells, function (cell, i) {
-          if (cell.classList.contains("ks-c-title") || cell.classList.contains("ks-c-note") || cell.classList.contains("ks-c-tag")) return;
+          if (cell.classList.contains("ks-c-title") || cell.classList.contains("ks-c-sub") || cell.classList.contains("ks-c-note") || cell.classList.contains("ks-c-tag")) return;
           var c = M ? cell._ksPos.c : i;
           if (c > 0 || (M && !M.titled)) out.push({ cell: cell, c: c });
         });
