@@ -275,7 +275,11 @@ def hub():
     n = len(DANCES)
     items = [("Home", "/"), ("Resources", "/resources"), ("Pattern Dances", None)]
     o = ['<style>.ks-pd-hub .ks-pd-tnote{font-size:14px;line-height:1.5;color:#3B4244;margin:10px 0 0;max-width:75ch}'
-         '.ks-pd-hub .ks-pd-fn{text-decoration:none;font-weight:700;padding:0 2px}</style>',
+         '.ks-pd-hub .ks-pd-fn{text-decoration:none;font-weight:700;padding:0 2px}'
+         # the table sits in the content column next to "On this page": let text columns wrap so all 10 columns fit at desktop width
+         '.ks-pd-hub .ks-pd-ttable td:nth-of-type(2),.ks-pd-hub .ks-pd-ttable td:nth-of-type(4),.ks-pd-hub .ks-pd-ttable td:last-child,'
+         '.ks-pd-hub .ks-pd-ttable th,.ks-pd-hub .ks-pd-ttable th[scope=row]{white-space:normal}.ks-pd-hub .ks-pd-ttable th[scope=row]{min-width:6.5em}'
+         '.ks-pd-hub .ks-pd-ttable td:nth-of-type(2),.ks-pd-hub .ks-pd-ttable td:nth-of-type(4){min-width:7.5em}</style>',
          '<div class="ks-rules-hub ks-mitf ks-pd ks-pd-hub" data-rules-hub data-ks-section="pd" data-page="pd-hub">', crumbs(items)]
     o.append('<header class="ks-rules-hero ks-mitf-hero"><span class="ks-src ks-src--usfs" data-short="USFS · Ice Dance tests">USFS · Ice Dance tests · Pattern dances %s</span>' % SEASON_UI)
     o.append('<h1>Pattern Dance Descriptions &amp; Charts <span class="ks-mitf-formerly">USFS %s</span></h1>' % SEASON_UI)
