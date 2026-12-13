@@ -323,7 +323,7 @@ def hub():
              '<p>Timing with ISU music, as printed on each dance page of the rulebook. For Skater’s Choice music, U.S. Figure Skating publishes a separate '
              '<a href="/timing-chart-for-skaters-choice">timing chart</a>; our <a href="/skaters-choice-music-calculator">music tempo calculator</a> uses it.</p>'
              '<div class="ks-rules-table-wrap"><table class="ks-rules-table ks-pd-ttable"><tr><th scope="col">Dance</th><th scope="col">Test</th><th scope="col">Rhythm</th><th scope="col">Tempo (bpm)</th>'
-             '<th scope="col">ISU music intro</th><th scope="col">1 pattern</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">Test (patterns = time)</th></tr>%s</table></div>'
+             '<th scope="col">ISU music intro</th><th scope="col">1 pattern</th><th scope="col">2 patterns</th><th scope="col">3 patterns</th><th scope="col">4 patterns</th><th scope="col">Test (patterns = time)</th></tr>%s</table></div>'
              '<p class="ks-rules-scroll-hint" aria-hidden="true">Scroll →</p>%s</section>' % (n, "".join(rows),
              "".join('<p class="ks-pd-tnote" id="timing-note-%s"><b>* %s, ISU music introduction:</b> %s</p>' % (d["slug"], esc(d["name"]), esc(x)) for d, x in notes)))
     fq = [("What is the difference between a set and an optional pattern dance?",
