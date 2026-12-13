@@ -279,7 +279,9 @@ def hub():
          # the table sits in the content column next to "On this page": let text columns wrap so all 10 columns fit at desktop width
          '.ks-pd-hub .ks-pd-ttable td:nth-of-type(2),.ks-pd-hub .ks-pd-ttable td:nth-of-type(4),.ks-pd-hub .ks-pd-ttable td:last-child,'
          '.ks-pd-hub .ks-pd-ttable th,.ks-pd-hub .ks-pd-ttable th[scope=row]{white-space:normal}.ks-pd-hub .ks-pd-ttable th[scope=row]{min-width:6.5em}'
-         '.ks-pd-hub .ks-pd-ttable td:nth-of-type(2),.ks-pd-hub .ks-pd-ttable td:nth-of-type(4){min-width:7.5em}</style>',
+         '.ks-pd-hub .ks-pd-ttable td:nth-of-type(2),.ks-pd-hub .ks-pd-ttable td:nth-of-type(4){min-width:7.5em}'
+         # "2 patterns" in full for screen readers and the phone cards; on the desktop table the word is clipped to keep the columns narrow
+         '@media (min-width:768px){.ks-pd-hub .ks-pd-ttable .ks-pd-u{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}</style>',
          '<div class="ks-rules-hub ks-mitf ks-pd ks-pd-hub" data-rules-hub data-ks-section="pd" data-page="pd-hub">', crumbs(items)]
     o.append('<header class="ks-rules-hero ks-mitf-hero"><span class="ks-src ks-src--usfs" data-short="USFS · Ice Dance tests">USFS · Ice Dance tests · Pattern dances %s</span>' % SEASON_UI)
     o.append('<h1>Pattern Dance Descriptions &amp; Charts <span class="ks-mitf-formerly">USFS %s</span></h1>' % SEASON_UI)
@@ -323,7 +325,7 @@ def hub():
              '<p>Timing with ISU music, as printed on each dance page of the rulebook. For Skater’s Choice music, U.S. Figure Skating publishes a separate '
              '<a href="/timing-chart-for-skaters-choice">timing chart</a>; our <a href="/skaters-choice-music-calculator">music tempo calculator</a> uses it.</p>'
              '<div class="ks-rules-table-wrap"><table class="ks-rules-table ks-pd-ttable"><tr><th scope="col">Dance</th><th scope="col">Test</th><th scope="col">Rhythm</th><th scope="col">Tempo (bpm)</th>'
-             '<th scope="col">ISU music intro</th><th scope="col">1 pattern</th><th scope="col">2 patterns</th><th scope="col">3 patterns</th><th scope="col">4 patterns</th><th scope="col">Test (patterns = time)</th></tr>%s</table></div>'
+             '<th scope="col">ISU music intro</th><th scope="col">1 pattern</th><th scope="col">2<span class="ks-pd-u"> patterns</span></th><th scope="col">3<span class="ks-pd-u"> patterns</span></th><th scope="col">4<span class="ks-pd-u"> patterns</span></th><th scope="col">Test (patterns = time)</th></tr>%s</table></div>'
              '<p class="ks-rules-scroll-hint" aria-hidden="true">Scroll →</p>%s</section>' % (n, "".join(rows),
              "".join('<p class="ks-pd-tnote" id="timing-note-%s"><b>* %s, ISU music introduction:</b> %s</p>' % (d["slug"], esc(d["name"]), esc(x)) for d, x in notes)))
     fq = [("What is the difference between a set and an optional pattern dance?",
