@@ -97,6 +97,10 @@ for m in re.finditer(r'<tr><th scope="row"><a href="/([a-z-]+)">[^<]*</a></th>(.
     d = by_slug[slug]; F = dict(d["fields"])
     lvl, rhythm, bpm, intro, t1, t2, t3, t4, test = cells
     checked += 1
+    fn = re.search(r'\s*<a class="ks-pd-fn" href="#timing-note-([a-z-]+)"[^>]*>\*</a>$', intro)
+    if fn:   # long introduction rule printed under the table: cell + note must give the header word for word
+        nm = re.search(r'<p class="ks-pd-tnote" id="timing-note-%s"><b>[^<]*</b> (.*?)</p>' % fn.group(1), hub, re.S)
+        intro = intro[:fn.start()] + " " + (html.unescape(nm.group(1)) if nm and fn.group(1) == slug else "<missing note>")
     ok = (lvl == d["level"] and rhythm == F["MUSIC RHYTHM"] and (bpm + " beats per minute") in F["TEMPO"] and intro == F["ISU MUSIC INTRODUCTION"])
     for k, v in zip("1234", (t1, t2, t3, t4)):
         if v != "—" and not re.search(r"\b%s = %s\b" % (k, re.escape(v)), F["PATTERN-TIMING"]): ok = False

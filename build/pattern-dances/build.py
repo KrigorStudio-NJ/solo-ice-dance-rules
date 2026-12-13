@@ -274,7 +274,9 @@ def hub():
     path = HUB
     n = len(DANCES)
     items = [("Home", "/"), ("Resources", "/resources"), ("Pattern Dances", None)]
-    o = ['<div class="ks-rules-hub ks-mitf ks-pd ks-pd-hub" data-rules-hub data-ks-section="pd" data-page="pd-hub">', crumbs(items)]
+    o = ['<style>.ks-pd-hub .ks-pd-tnote{font-size:14px;line-height:1.5;color:#3B4244;margin:10px 0 0;max-width:75ch}'
+         '.ks-pd-hub .ks-pd-fn{text-decoration:none;font-weight:700;padding:0 2px}</style>',
+         '<div class="ks-rules-hub ks-mitf ks-pd ks-pd-hub" data-rules-hub data-ks-section="pd" data-page="pd-hub">', crumbs(items)]
     o.append('<header class="ks-rules-hero ks-mitf-hero"><span class="ks-src ks-src--usfs" data-short="USFS · Ice Dance tests">USFS · Ice Dance tests · Pattern dances %s</span>' % SEASON_UI)
     o.append('<h1>Pattern Dance Descriptions &amp; Charts <span class="ks-mitf-formerly">USFS %s</span></h1>' % SEASON_UI)
     o.append('<p class="ks-rules-lead">All %d pattern dances of the %s U.S. Figure Skating rulebook, from the Preliminary Dutch Waltz to the international dances: '
@@ -301,18 +303,25 @@ def hub():
                         esc(F(d, "MUSIC RHYTHM")), bpm(d), esc(kind_of_pattern(d).lower()), (" · test %s patterns, %s" % (tn, td)) if tn else ""))
         o.append("</div></section>")
     # timing table
-    rows = []
+    rows, notes = [], []
     for d in DANCES:
         t = timing(d); tn, td = test_duration(d)
+        # a long rule after "N beats, X seconds" (Finnstep) goes under the table, word for word, so the column stays narrow
+        mi = re.match(r"(\d+ beats, [\d.]+ seconds)\s+(\S.*)$", F(d, "ISU MUSIC INTRODUCTION"), re.S)
+        intro = esc(F(d, "ISU MUSIC INTRODUCTION"))
+        if mi:
+            notes.append((d, mi.group(2)))
+            intro = esc(mi.group(1)) + ' <a class="ks-pd-fn" href="#timing-note-%s" aria-label="Note">*</a>' % d["slug"]
         rows.append("<tr><th scope=\"row\"><a href=\"/%s\">%s</a></th><td>%s</td><td>%s</td><td>%s</td><td>%s</td>%s<td>%s</td></tr>"
-                    % (d["slug"], esc(d["name"]), esc(d["level"]), esc(F(d, "MUSIC RHYTHM")), bpm(d), esc(F(d, "ISU MUSIC INTRODUCTION")),
+                    % (d["slug"], esc(d["name"]), esc(d["level"]), esc(F(d, "MUSIC RHYTHM")), bpm(d), intro,
                        "".join("<td>%s</td>" % esc(t.get(k, "—")) for k in "1234"), esc(("%s = %s" % (tn, td)) if tn else "—")))
     o.append('<section class="ks-pd-timing" id="timing" aria-labelledby="timing-h"><h2 id="timing-h">Tempo and pattern timing of all %d dances</h2>'
              '<p>Timing with ISU music, as printed on each dance page of the rulebook. For Skater’s Choice music, U.S. Figure Skating publishes a separate '
              '<a href="/timing-chart-for-skaters-choice">timing chart</a>; our <a href="/skaters-choice-music-calculator">music tempo calculator</a> uses it.</p>'
              '<div class="ks-rules-table-wrap"><table class="ks-rules-table ks-pd-ttable"><tr><th scope="col">Dance</th><th scope="col">Test</th><th scope="col">Rhythm</th><th scope="col">Tempo (bpm)</th>'
              '<th scope="col">ISU music intro</th><th scope="col">1 pattern</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">Test (patterns = time)</th></tr>%s</table></div>'
-             '<p class="ks-rules-scroll-hint" aria-hidden="true">Scroll →</p></section>' % (n, "".join(rows)))
+             '<p class="ks-rules-scroll-hint" aria-hidden="true">Scroll →</p>%s</section>' % (n, "".join(rows),
+             "".join('<p class="ks-pd-tnote" id="timing-note-%s"><b>* %s, ISU music introduction:</b> %s</p>' % (d["slug"], esc(d["name"]), esc(x)) for d, x in notes)))
     fq = [("What is the difference between a set and an optional pattern dance?",
            "In a set pattern dance the steps follow a fixed pattern on the ice, as drawn in the rulebook diagram. In an optional pattern dance the skaters choose where on the ice to place the pattern, within the rules for that dance. Each dance page shows which it is, as printed in the rulebook."),
           ("Can pattern dance tests be skated solo?",
