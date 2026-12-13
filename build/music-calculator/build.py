@@ -65,6 +65,10 @@ EVENTS = [  # id, label en, label ru, tolerance (None = no tolerance in the rule
      'Рулбук USFS 2026–27, <a href="%s#page=208" target="_blank" rel="noopener">правило 8224</a>: музыка должна соответствовать ритму и темпу из описания танца; темп проверяет judge-in-charge (<a href="%s#page=141" target="_blank" rel="noopener">правило 4513</a>). Допуск в BPM для тестов в рулбуке не указан.' % (RULEBOOK_PDF, RULEBOOK_PDF)),
 ]
 
+# Russian text lives in data-ru attributes; the Adobe Fonts (Typekit) kit subsets glyphs from the text present at load,
+# so the Cyrillic letters are put in the page once (visually hidden) — otherwise RU text falls back to another font.
+GLYPHS = '<span class="ks-glyphs" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя«»—–№ <b>АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя«»—–№</b></span>'
+
 CSS = """<style>
 .ks-mc .ks-mc-lang{display:inline-flex;border:1px solid var(--ks-rules-border,#d9e2e4);border-radius:999px;overflow:hidden;margin-left:8px;vertical-align:middle}
 .ks-mc .ks-mc-lang button{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#3B4244}
@@ -256,7 +260,7 @@ def build():
                "Krigor Studio is not affiliated with U.S. Figure Skating; the official documents always prevail.",
                "Вспомогательный инструмент Krigor Studio, не официальный инструмент USFS. Решает хронометраж рефери (или judge-in-charge) на месте. "
                "Krigor Studio не связана с U.S. Figure Skating; приоритет всегда у официальных документов.", ' class="ks-rules-disclaimer"'))
-    o.append("</div>")
+    o.append(GLYPHS + "</div>")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebApplication", "@id": URL + "#app", "name": "Skater’s Choice Music Tempo Calculator 2026–27", "url": URL, "applicationCategory": "UtilitiesApplication",
          "operatingSystem": "Any (web browser)", "isAccessibleForFree": True, "inLanguage": ["en", "ru"],
