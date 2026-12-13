@@ -151,6 +151,31 @@ def isu_block(d):
     return "".join(o), {"cat": cat, "isu_bpm": ib}
 
 
+# ---------------------------------------------------------------- ISU Ice Dance: one line + link (decision 13 Dec)
+# Owner: do not copy ISU tables onto USFS pages — one line naming the ISU Ice Dance category and a link to our ISU page.
+# Source: ISU Ice Dance Handbooks 2026/27, Novice pattern dances (build/handbooks-2026-27, page /ice-dance-handbooks/novice-pattern-dances).
+ISU_ICE_PAGE = "/ice-dance-handbooks/novice-pattern-dances"
+ISU_ICE = {"willow-waltz": ("Basic Novice", "Willow Waltz", "pd-willow-waltz"),
+           "hickory-hoedown": ("Basic Novice", "Hickory Hoedown", "pd-hickory-hoedown"),
+           "fiesta-tango": ("Basic Novice", "Tango Fiesta", "pd-tango-fiesta"),
+           "fourteenstep": ("Intermediate Novice", "Fourteen Step", "pd-fourteenstep"),
+           "foxtrot": ("Intermediate Novice", "Foxtrot", "pd-foxtrot"),
+           "american-waltz": ("Intermediate Novice", "American Waltz", "pd-american-waltz"),
+           "paso-doble": ("Advanced Novice", "Paso Doble", "pd-paso-doble"),
+           "blues": ("Advanced Novice", "Blues", "pd-blues")}
+
+
+def isu_ice_line(d):
+    x = ISU_ICE.get(d["slug"])
+    if not x:
+        return "", None
+    cat, name, anchor = x
+    return ('<p class="ks-pd-isu-line" id="isu"><span class="ks-src ks-src--isu">ISU · Ice Dance 2026/27</span> '
+            '%s is an ISU pattern dance for <b>%s</b> couples. ISU requirements, tempo and steps are on our '
+            '<a href="%s#%s">ISU Novice pattern dances</a> page (ISU Ice Dance Handbooks 2026/27).</p>'
+            % (esc(name), esc(cat), ISU_ICE_PAGE, anchor)), {"cat": cat}
+
+
 # ---------------------------------------------------------------- dance page
 def fig_title(f, d, nth):
     if f["kind"] == "chart":
@@ -210,7 +235,7 @@ def dance_page(d, i):
     path = "/" + d["slug"]
     lvl = level_label(d)
     prev_d, next_d = (DANCES[i - 1] if i > 0 else None), (DANCES[i + 1] if i + 1 < len(DANCES) else None)
-    isu_html, isu = isu_block(d)
+    isu_html, isu = isu_ice_line(d)
     figs_html, figs = figures_html(d)
     tn, td = test_duration(d)
     pages = sorted({d["page"]} | {f["page"] for f in d["figures"]})
@@ -248,13 +273,13 @@ def dance_page(d, i):
     if next_d: nav.append('<a class="ks-pd-next" href="/%s"><small>Next</small>%s</a>' % (next_d["slug"], esc(next_d["name"])))
     o.append('<nav class="ks-pd-pn" aria-label="More pattern dances">%s</nav>' % "".join(nav))
     o.append(cta(short=True))
-    o.append(disclaimer(isu is not None))
+    o.append(disclaimer(False))
     o.append("</div>")
     desc = ("%s, %s pattern dance: %s, %s beats per minute, %s pattern. Official diagram%s%s, pattern timing and test duration (%s) from the %s USFS rulebook%s."
             % (d["name"], "international" if lvl == "International" else "USFS " + lvl, F(d, "MUSIC RHYTHM"), bpm(d), kind_of_pattern(d).lower(),
                "s" if sum(1 for f in figs if f["kind"] == "diagram") > 1 else "", ", step chart" if any(f["kind"] == "chart" for f in figs) else "",
                ("%s patterns, %s" % (tn, td)) if tn else "", SEASON_UI,
-               (", plus ISU Solo Ice Dance %s requirements" % isu["cat"]) if isu else ""))
+               ("; also an ISU Ice Dance %s pattern dance" % isu["cat"]) if isu else ""))
     desc = desc.replace(" (, ", " (").replace(" ()", "")
     g = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": SITE + path + "#page", "url": SITE + path, "name": title, "inLanguage": "en", "description": desc,

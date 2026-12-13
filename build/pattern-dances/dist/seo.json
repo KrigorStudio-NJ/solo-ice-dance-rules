@@ -25,15 +25,15 @@
  ],
  "/fiesta-tango": [
   "Tango Fiesta — USFS Pre-Bronze Pattern Dance: Diagram, Steps & Timing",
-  "Tango Fiesta, USFS Pre-Bronze pattern dance: Tango 4/4, 108 beats per minute, set pattern. Official diagram, pattern timing and test duration (2 patterns, :36) from the 2026–27 USFS rulebook, plus ISU Solo Ice Dance Basic Novice requirements."
+  "Tango Fiesta, USFS Pre-Bronze pattern dance: Tango 4/4, 108 beats per minute, set pattern. Official diagram, pattern timing and test duration (2 patterns, :36) from the 2026–27 USFS rulebook; also an ISU Ice Dance Basic Novice pattern dance."
  ],
  "/hickory-hoedown": [
   "Hickory Hoedown — USFS Bronze Pattern Dance: Diagram, Steps & Timing",
-  "Hickory Hoedown, USFS Bronze pattern dance: Country-Western (Hoedown) 4/4, 104 beats per minute, set pattern. Official diagram, pattern timing and test duration (2 patterns, :46) from the 2026–27 USFS rulebook."
+  "Hickory Hoedown, USFS Bronze pattern dance: Country-Western (Hoedown) 4/4, 104 beats per minute, set pattern. Official diagram, pattern timing and test duration (2 patterns, :46) from the 2026–27 USFS rulebook; also an ISU Ice Dance Basic Novice pattern dance."
  ],
  "/willow-waltz": [
   "Willow Waltz — USFS Bronze Pattern Dance: Diagram, Steps & Timing",
-  "Willow Waltz, USFS Bronze pattern dance: Waltz 3/4, 138 beats per minute, set pattern. Official diagram, pattern timing and test duration (2 patterns, :47) from the 2026–27 USFS rulebook, plus ISU Solo Ice Dance Basic Novice requirements."
+  "Willow Waltz, USFS Bronze pattern dance: Waltz 3/4, 138 beats per minute, set pattern. Official diagram, pattern timing and test duration (2 patterns, :47) from the 2026–27 USFS rulebook; also an ISU Ice Dance Basic Novice pattern dance."
  ],
  "/tenfox": [
   "Ten-Fox — USFS Bronze Pattern Dance: Diagram, Steps & Timing",
@@ -41,7 +41,7 @@
  ],
  "/fourteenstep": [
   "Fourteenstep — USFS Pre-Silver Pattern Dance: Diagram, Steps & Timing",
-  "Fourteenstep, USFS Pre-Silver pattern dance: March 6/8 or 2/4, 112 beats per minute, set pattern. Official diagram, step chart, pattern timing and test duration (3 patterns, :32) from the 2026–27 USFS rulebook."
+  "Fourteenstep, USFS Pre-Silver pattern dance: March 6/8 or 2/4, 112 beats per minute, set pattern. Official diagram, step chart, pattern timing and test duration (3 patterns, :32) from the 2026–27 USFS rulebook; also an ISU Ice Dance Intermediate Novice pattern dance."
  ],
  "/european-waltz": [
   "European Waltz — USFS Pre-Silver Pattern Dance: Diagram, Steps & Timing",
@@ -49,11 +49,11 @@
  ],
  "/foxtrot": [
   "Foxtrot — USFS Pre-Silver Pattern Dance: Diagram, Steps & Timing",
-  "Foxtrot, USFS Pre-Silver pattern dance: Foxtrot 4/4, 100 beats per minute, optional pattern. Official diagram, step chart, pattern timing and test duration (3 patterns, :50) from the 2026–27 USFS rulebook, plus ISU Solo Ice Dance Intermediate Novice requirements."
+  "Foxtrot, USFS Pre-Silver pattern dance: Foxtrot 4/4, 100 beats per minute, optional pattern. Official diagram, step chart, pattern timing and test duration (3 patterns, :50) from the 2026–27 USFS rulebook; also an ISU Ice Dance Intermediate Novice pattern dance."
  ],
  "/american-waltz": [
   "American Waltz — USFS Silver Pattern Dance: Diagram, Steps & Timing",
-  "American Waltz, USFS Silver pattern dance: Waltz 3/4, 198 beats per minute, optional pattern. Official diagram, step chart, pattern timing and test duration (2 patterns, :58) from the 2026–27 USFS rulebook, plus ISU Solo Ice Dance Intermediate Novice requirements."
+  "American Waltz, USFS Silver pattern dance: Waltz 3/4, 198 beats per minute, optional pattern. Official diagram, step chart, pattern timing and test duration (2 patterns, :58) from the 2026–27 USFS rulebook; also an ISU Ice Dance Intermediate Novice pattern dance."
  ],
  "/tango": [
   "Tango — USFS Silver Pattern Dance: Diagram, Steps & Timing",
@@ -69,11 +69,11 @@
  ],
  "/blues": [
   "Blues — USFS Pre-Gold Pattern Dance: Diagram, Steps & Timing",
-  "Blues, USFS Pre-Gold pattern dance: Blues 4/4, 88 beats per minute, optional pattern. Official diagram, step chart, pattern timing and test duration (3 patterns, 1:14) from the 2026–27 USFS rulebook, plus ISU Solo Ice Dance Advanced Novice requirements."
+  "Blues, USFS Pre-Gold pattern dance: Blues 4/4, 88 beats per minute, optional pattern. Official diagram, step chart, pattern timing and test duration (3 patterns, 1:14) from the 2026–27 USFS rulebook; also an ISU Ice Dance Advanced Novice pattern dance."
  ],
  "/paso-doble": [
   "Paso Doble — USFS Pre-Gold Pattern Dance: Diagram, Steps & Timing",
-  "Paso Doble, USFS Pre-Gold pattern dance: Paso Doble 2/4, 112 beats per minute, optional pattern. Official diagrams, step chart, pattern timing and test duration (2 patterns, :34) from the 2026–27 USFS rulebook, plus ISU Solo Ice Dance Advanced Novice requirements."
+  "Paso Doble, USFS Pre-Gold pattern dance: Paso Doble 2/4, 112 beats per minute, optional pattern. Official diagrams, step chart, pattern timing and test duration (2 patterns, :34) from the 2026–27 USFS rulebook; also an ISU Ice Dance Advanced Novice pattern dance."
  ],
  "/starlight-waltz": [
   "Starlight Waltz — USFS Pre-Gold Pattern Dance: Diagram, Steps & Timing",
@@ -85,7 +85,7 @@
  ],
  "/westminster-waltz": [
   "Westminster Waltz — USFS Gold Pattern Dance: Diagram, Steps & Timing",
-  "Westminster Waltz, USFS Gold pattern dance: Waltz 3/4, 162 beats per minute, optional pattern. Official diagrams, step chart, pattern timing and test duration (2 patterns, :58) from the 2026–27 USFS rulebook, plus ISU Solo Ice Dance Junior requirements."
+  "Westminster Waltz, USFS Gold pattern dance: Waltz 3/4, 162 beats per minute, optional pattern. Official diagrams, step chart, pattern timing and test duration (2 patterns, :58) from the 2026–27 USFS rulebook."
  ],
  "/quickstep": [
   "Quickstep — USFS Gold Pattern Dance: Diagram, Steps & Timing",
@@ -109,7 +109,7 @@
  ],
  "/golden-waltz": [
   "Golden Waltz — International Pattern Dance: Diagram, Steps & Timing",
-  "Golden Waltz, international pattern dance: Viennese Waltz 3/4, 186 beats per minute, optional pattern. Official diagrams, step chart, pattern timing and test duration (2 patterns, 1:56) from the 2026–27 USFS rulebook, plus ISU Solo Ice Dance Senior requirements."
+  "Golden Waltz, international pattern dance: Viennese Waltz 3/4, 186 beats per minute, optional pattern. Official diagrams, step chart, pattern timing and test duration (2 patterns, 1:56) from the 2026–27 USFS rulebook."
  ],
  "/midnight-blues": [
   "Midnight Blues — International Pattern Dance: Diagram, Steps & Timing",
