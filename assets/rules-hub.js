@@ -42,6 +42,19 @@
      and a filter box, so the verified HTML stays the single source (also for SEO, AI crawlers and print). */
   function tableCards(root) {
     var lang = function () { var m = root.getAttribute("data-ks-lang") || "en"; return m === "en" ? "en" : "ru"; };
+    /* translated cells hold both versions (.ks-i18n-o original + .ks-i18n-t Russian); labels and the short/long
+       measure use only the version on screen */
+    var visText = function (el) {
+      var ru = lang() === "ru", x = el.cloneNode(true);
+      if (x.querySelector(".ks-i18n-o, .ks-i18n-t")) {
+        x.querySelectorAll(ru ? ".ks-i18n-o" : ".ks-i18n-t").forEach(function (n) {
+          /* keep the original where no translation sits next to it */
+          if (ru && !(n.nextElementSibling && n.nextElementSibling.classList.contains("ks-i18n-t"))) return;
+          n.remove();
+        });
+      }
+      return x.textContent.replace(/\s+/g, " ").trim();
+    };
     /* plain tables with a header row (e.g. who acts on each deduction) get the same cards: the label of each value is
        its column header, copied at run time (and again after a language switch) */
     var autos = [];
@@ -65,16 +78,17 @@
       autos.forEach(function (t) {
         t.body.forEach(function (r) {
           for (var c = 1; c < r.cells.length; c++) {
-            var lab = t.head.cells[c].textContent.replace(/\s+/g, " ").trim();
+            var lab = visText(t.head.cells[c]);
             r.cells[c].setAttribute("data-label", lab);
-            if (!r.cells[c].textContent.replace(/\s+/g, "")) r.cells[c].classList.add("ks-c-empty");
-            if (/^[✔✓✗✘×]$/.test(r.cells[c].textContent.trim())) r.cells[c].classList.add("ks-c-check");
+            var vt = visText(r.cells[c]);
+            r.cells[c].classList.toggle("ks-c-empty", !vt);
+            if (/^[✔✓✗✘×]$/.test(vt)) r.cells[c].classList.add("ks-c-check");
           }
         });
       });
     }
     autoLabels();
-    if (autos.length) new MutationObserver(autoLabels).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
+    if (autos.length) new MutationObserver(function () { setTimeout(autoLabels, 0); }).observe(root, { attributes: true, attributeFilter: ["data-ks-lang"] });
     root.querySelectorAll("table.ks-rules-table--cards").forEach(function (table, ti) {
       if (table.hasAttribute("data-ks-cards")) return;
       table.setAttribute("data-ks-cards", "1");
@@ -87,7 +101,7 @@
       /* a column is "short" when nearly all its values are short: those sit two (or three) per line, the same way in
          every card; text, lists and notes take the full width */
       var isShort = function (cell) {
-        return cell.textContent.replace(/\s+/g, " ").trim().length <= 26 && !cell.querySelector("ul,ol,p + p,.ks-rules-list");
+        return visText(cell).length <= 26 && !cell.querySelector("ul,ol,p + p,.ks-rules-list");
       };
       rows.forEach(function (r) { r.classList.add("ks-t-row"); if (r.cells[0]) r.cells[0].classList.add("ks-c-title"); });
       /* the short/dense layout depends on the text, so it is re-measured when the page language switches
