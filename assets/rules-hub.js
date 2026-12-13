@@ -133,7 +133,12 @@
         Array.prototype.forEach.call(r.cells, function (cell) {
           var p = cell._ksPos;
           if (cell.classList.contains("ks-c-note") || cell.classList.contains("ks-c-empty") && p.c === 0) return;
-          if (p.c === 0 && m.titled) { cell.classList.add("ks-c-title"); return; }
+          if (p.c === 0 && m.titled) {
+            cell.classList.add("ks-c-title");
+            /* a long description in the first column (deductions) reads as text, not as a bold heading */
+            if (cell.textContent.replace(/\s+/g, " ").trim().length > 90 || cell.querySelector("ul,ol,p + p")) cell.classList.add("ks-c-lead");
+            return;
+          }
           if (p.c === 1 && subCol) { cell.classList.add("ks-c-sub"); return; }
           var info = { cell: cell, from: p.c, to: p.c + p.cs - 1, key: null };
           /* a merged cell over exactly the rows of its group belongs to the whole card: it is shown under the card title;
