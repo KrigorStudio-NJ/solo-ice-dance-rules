@@ -541,7 +541,7 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-lite-yt-frame, .sqs-video-wrapper[data-ks-lite] iframe.ks-lite-yt-frame { display: block !important; position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; border: 0; }
 .sqs-video-wrapper[data-ks-lite] { padding-bottom: 0 !important; height: auto !important; }
 .ks-bridge { margin: 0 0 28px; padding: 16px 18px 14px; border: 1px solid #d9e2e4; border-left: 4px solid #121212; border-radius: 8px; background: #fff; font-size: 15px; line-height: 1.45; color: #121212; }
-.ks-bridge-t { margin: 0 0 10px !important; font-weight: 700; font-size: 16px; letter-spacing: 0; text-transform: none; }
+.ks-bridge-t { margin: 0 0 10px !important; font-weight: 700 !important; font-size: 16px; letter-spacing: 0; text-transform: none; }
 .ks-bridge ul { list-style: none; margin: 0; padding: 0; }
 .ks-bridge li { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 2px 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid #eef2f3; margin: 0; }
 .ks-bridge li:first-child { border-top: 0; }
