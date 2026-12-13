@@ -316,8 +316,14 @@
 
   /* ---------- v2.18 discipline in every source badge (owner decision 2, 12 Dec 2026): "ISU · Ice Dance", "ISU · Solo Ice Dance",
      "USFS · Ice Dance tests", "USFS · Solo Dance Series 2027". Ice Dance and Solo Ice Dance are different disciplines. */
+  /* page path: the canonical URL when there is one (same page under www./no-www, ?query, or a preview copy), else location */
+  function pagePath() {
+    var c = document.querySelector('link[rel="canonical"]'), p = location.pathname;
+    try { if (c && c.href) p = new URL(c.href, location.href).pathname; } catch (e) { /* keep location */ }
+    return p.replace(/\/+$/, "") || "/";
+  }
   function discipline(root) {
-    var sec = root.getAttribute("data-ks-section") || "", p = location.pathname;
+    var sec = root.getAttribute("data-ks-section") || "", p = pagePath();
     if (sec === "handbooks" || /^\/ice-dance-handbooks/.test(p)) return { cls: "isu", full: "ISU · Ice Dance · Officials’ handbooks 2026/27", short: "ISU · Ice Dance" };
     if (sec === "usfs-solo" || /^\/usfs-solo-dance/.test(p)) return { cls: "usfs", full: "USFS · Solo Dance Series 2027 · National", short: "USFS · Solo Dance Series 2027" };
     if (sec === "pd") return { cls: "usfs", prefix: "USFS · Ice Dance tests", short: "USFS · Ice Dance tests" };
@@ -1410,7 +1416,7 @@
     "/introduction-to-figure-skating": { t: "Rules and tools for the 2026/27 season", rows: RULES, tools: TOOLS, after: ".image-title" }
   };
   function bridges() {
-    var path = location.pathname.replace(/\/+$/, "") || "/", cfg = BRIDGES[path];
+    var path = pagePath(), cfg = BRIDGES[path];
     if (!cfg || document.querySelector(".ks-bridge")) return;
     var box = document.createElement("aside"); box.className = "ks-bridge"; box.setAttribute("aria-label", cfg.t);
     var LBL = { test: "ks-bridge-tag--test", usfs: "ks-bridge-tag--usfs", isu: "ks-bridge-tag--isu" };
