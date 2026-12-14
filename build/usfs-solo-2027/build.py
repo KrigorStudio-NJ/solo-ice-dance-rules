@@ -45,11 +45,20 @@ def inline(s):
     s = re.sub(r"\(pp?\. ([\d,– ]+)\)", lambda m: "(" + ", ".join(pdf_rng(x.strip()) for x in m.group(1).split(",")) + ")", s)
     return s
 def plain(s): return re.sub(r"\[link:[^|\]]+\|([^\]]+)\]", r"\1", re.sub(r"\*\*|\[new\] ", "", s))
+# Handbook pp. 98–99 are the Skater's Choice timing chart printed as an image (no text in the PDF): next to a link to
+# them goes a link to the same chart as text on our catalog page (audit v5). Not on the catalog page itself.
+CUR = {"slug": None, "lang": "en"}
+CHART_PAGES, CHART_TEXT = (98, 99), BASE + "/pattern-dances#pd-timing"
+def chart_alt(a, b):
+    if CUR["slug"] == "pattern-dances" or a < CHART_PAGES[0] or b > CHART_PAGES[1]: return ""  # only refs to the chart pages themselves
+    t = ("та же таблица текстом", "Таблица Skater’s Choice со страниц 98–99 Handbook (в PDF это изображение) — текстом на нашем сайте") if CUR["lang"] == "ru" else \
+        ("as text", "The Skater’s Choice timing chart on Handbook pp. 98–99 is an image in the PDF — the same chart as text on this site")
+    return ' · <a class="ks-rules-page ks-rules-page--text" href="%s" title="%s">%s</a>' % (CHART_TEXT, t[1], t[0])
 def pdf_rng(x):
     if "–" in x:
-        a, b = x.split("–"); return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">pp.&nbsp;%s–%s</a>' % (DOC["pdf"], int(a), a, b)
+        a, b = x.split("–"); return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">pp.&nbsp;%s–%s</a>' % (DOC["pdf"], int(a), a, b) + chart_alt(int(a), int(b))
     return pdf_a(int(x))
-def pdf_a(n): return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">p.&nbsp;%d</a>' % (DOC["pdf"], n, n)
+def pdf_a(n): return '<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">p.&nbsp;%d</a>' % (DOC["pdf"], n, n) + chart_alt(n, n)
 def rich(t):
     out, bl = [], []
     def flush():
@@ -65,7 +74,7 @@ def pages_html(page):
     out = []
     for p in page:
         if isinstance(p, tuple):
-            out.append('<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">pp.&nbsp;%d–%d</a>' % (DOC["pdf"], p[0], p[0], p[1]))
+            out.append('<a class="ks-rules-page" href="%s#page=%d" target="_blank" rel="noopener">pp.&nbsp;%d–%d</a>' % (DOC["pdf"], p[0], p[0], p[1]) + chart_alt(p[0], p[1]))
         else:
             out.append(pdf_a(p))
     return " ".join(out)
@@ -207,9 +216,9 @@ def hub():
 
 def main():
     os.makedirs(os.path.join(OUT, "body"), exist_ok=True)
-    h = hub(); open(os.path.join(OUT, "hub.html"), "w").write(h); bodies = [("Hub", h)]
+    CUR["slug"] = None; h = hub(); open(os.path.join(OUT, "hub.html"), "w").write(h); bodies = [("Hub", h)]
     for pg in ALL_PAGES:
-        b = level_page(pg); open(os.path.join(OUT, "body", pg["slug"] + ".html"), "w").write(b); bodies.append((pg["short"], b))
+        CUR["slug"] = pg["slug"]; b = level_page(pg); open(os.path.join(OUT, "body", pg["slug"] + ".html"), "w").write(b); bodies.append((pg["short"], b))
     # review preview: both pages on one page, shared CSS/JS from the current release
     pv = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>USFS Solo Dance 2027 — preview</title>'
           '<link rel="stylesheet" href="%sassets/rules-hub.min.css"><style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;}'
@@ -262,7 +271,9 @@ def ru_html(t):
     return ('<span class="ks-studio-tag">Krigor Studio</span> ' if studio else "") + (rich(t) if "\n" in t else inline(t))
 def i18n_files():
     REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+    CUR["lang"] = "ru"
     for slug, d in RU.items():
+        CUR["slug"] = slug
         page = open(os.path.join(OUT, "body", slug + ".html")).read()
         ids = set(re.findall(r'id="([^"]+)"', page))
         bad = [k for k in list(d["items"]) + list(d["headings"]) + list(d.get("plainSections", {})) if k not in ids]
