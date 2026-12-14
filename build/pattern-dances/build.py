@@ -16,7 +16,12 @@ SEASON_UI = SEASON.replace("-", "–")
 ASSET_COMMIT = "464dd1529943d685fe71a20494b5417a7035c848"     # commit holding assets/pd/<season>/ and assets/diagrams/
 CDN = "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@%s/assets/" % ASSET_COMMIT
 IMG = CDN + "pd/%s/" % SEASON
-RULEBOOK_URL = "https://usfigureskating.org/sports/2025/8/9/rulebook-bylaws.aspx"
+RULEBOOK_URL = "https://usfigureskating.org/sports/2025/8/9/rulebook-bylaws.aspx"   # USFS page that lists the rulebook
+# The rulebook PDF itself (USFS CDN; the file usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf serves;
+# MD5 b96859e683906c219f2aa5129a73673f = the corrected edition of 15 Oct 2026). Links open the exact page via #page=.
+RULEBOOK_PDF = "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/8/13/2026-27_Rulebook.pdf"
+RULEBOOK_PDF_SIZE = "9.9 MB"
+def rb_page(pdf_page): return "%s#page=%d" % (RULEBOOK_PDF, int(pdf_page))
 SITE = "https://www.krigorstudio.com"
 HUB = "/pattern-dance-descriptions-charts"
 SOURCE = "The %s Official U.S. Figure Skating Rulebook" % SEASON
@@ -206,7 +211,7 @@ def figures_html(d):
         o.append('<div class="ks-mitf-text"><p class="ks-mitf-kicker">%s · %d of %d</p><h3 id="%s-h">%s</h3><div class="ks-mitf-desc">'
                  % (esc(d["name"]), i + 1, len(figs), fid, esc(t)))
         if f["caption"]: o.append('<p class="ks-pd-cap">%s</p>' % esc(f["caption"]))
-        o.append('<p class="ks-mitf-src">Rulebook page <a href="%s" rel="noopener">Dance-%d</a></p></div></div></article>' % (RULEBOOK_URL, f["page"]))
+        o.append('<p class="ks-mitf-src">Rulebook page <a href="%s" target="_blank" rel="noopener">Dance-%d</a> <span class="ks-pdf-size">(PDF, %s)</span></p></div></div></article>' % (rb_page(f["pdfPage"]), f["page"], RULEBOOK_PDF_SIZE))
     return "".join(o), figs
 
 
@@ -276,8 +281,8 @@ def dance_page(d, i):
     o.append('<div class="ks-mitf-main"><section class="ks-mitf-level ks-pd-figs" id="figures" aria-labelledby="figures-h"><h2 id="figures-h">%s</h2>%s</section></div>'
              % ("Pattern diagrams and step chart" if len(figs) > 1 else "Pattern diagram", figs_html))
     o.append('<section class="ks-mitf-guide ks-pd-desc" id="description" aria-labelledby="description-h"><h2 id="description-h">Description</h2>%s'
-             '<p class="ks-mitf-src">Rulebook pages Dance-%d%s · %s</p></section>'
-             % (desc_html(d), d["page"], "" if len(pages) < 2 else "–Dance-%d" % pages[-1], esc(SOURCE)))
+             '<p class="ks-mitf-src">Rulebook pages <a href="%s" target="_blank" rel="noopener">Dance-%d%s</a> · %s <span class="ks-pdf-size">(PDF, %s)</span></p></section>'
+             % (desc_html(d), rb_page(d["pdfPage"]), d["page"], "" if len(pages) < 2 else "–Dance-%d" % pages[-1], esc(SOURCE), RULEBOOK_PDF_SIZE))
     o.append(isu_html)
     nav = []
     if prev_d: nav.append('<a class="ks-pd-prev" href="/%s"><small>Previous</small>%s</a>' % (prev_d["slug"], esc(prev_d["name"])))
@@ -295,7 +300,7 @@ def dance_page(d, i):
     desc = desc.replace(" (, ", " (").replace(" ()", "")
     g = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": SITE + path + "#page", "url": SITE + path, "name": title, "inLanguage": "en", "description": desc,
-         "isBasedOn": {"@type": "CreativeWork", "name": SOURCE, "url": RULEBOOK_URL, "publisher": {"@type": "Organization", "name": "U.S. Figure Skating"}},
+         "isBasedOn": {"@type": "CreativeWork", "name": SOURCE, "url": RULEBOOK_PDF, "publisher": {"@type": "Organization", "name": "U.S. Figure Skating"}},
          "publisher": {"@type": "Organization", "name": "Krigor Studio", "url": SITE}, "breadcrumb": {"@id": SITE + path + "#crumbs"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": IMG + figs[0]["img"] + ".webp", "caption": "%s pattern diagram" % d["name"]},
          "about": {"@type": "Thing", "name": "%s (ice dance pattern dance)" % d["name"]}},
@@ -343,8 +348,9 @@ def hub():
     o.append('<h1>Pattern Dance Descriptions &amp; Charts <span class="ks-mitf-formerly">USFS %s</span></h1>' % SEASON_UI)
     o.append('<p class="ks-rules-lead">All %d pattern dances of the %s U.S. Figure Skating rulebook, from the Preliminary Dutch Waltz to the international dances: '
              'the official diagrams, step charts, tempo, pattern timing and descriptions for pattern dance tests.</p>' % (n, SEASON_UI))
-    o.append('<p class="ks-mitf-source"><b>Source:</b> <a href="%s" rel="noopener">%s</a> — Pattern Dance Diagrams, pages Dance-1 to Dance-%d. Diagrams and descriptions © U.S. Figure Skating.</p></header>'
-             % (RULEBOOK_URL, esc(SOURCE), max(max(f["page"] for f in d["figures"]) for d in DANCES)))
+    o.append('<p class="ks-mitf-source"><b>Source:</b> <a href="%s" target="_blank" rel="noopener">%s</a> — Pattern Dance Diagrams, pages Dance-1 to Dance-%d <span class="ks-pdf-size">(PDF, %s)</span>. '
+             'Diagrams and descriptions © U.S. Figure Skating. <a href="%s" target="_blank" rel="noopener">Rulebook page on usfigureskating.org</a></p></header>'
+             % (rb_page(D["firstPdfPage"]), esc(SOURCE), max(max(f["page"] for f in d["figures"]) for d in DANCES), RULEBOOK_PDF_SIZE, RULEBOOK_URL))
     toc = "".join('<li><a href="#%s">%s</a></li>' % (lv.lower().replace(" ", "-"), esc(lv)) for lv in LEVELS)
     toc += '<li><a href="#timing">Tempo &amp; timing table</a></li><li><a href="#faq">FAQ</a></li><li><a href="#coaching">Coaching</a></li>'
     o.append('<div class="ks-rules-layout"><nav class="ks-rules-toc" aria-label="On this page"><button type="button" class="ks-rules-toc-toggle" aria-expanded="false" hidden>On this page</button>'
@@ -402,7 +408,7 @@ def hub():
     itemlist = [{"@type": "ListItem", "position": i + 1, "url": SITE + "/" + d["slug"], "name": d["name"]} for i, d in enumerate(DANCES)]
     g = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": SITE + path + "#page", "url": SITE + path, "name": title, "inLanguage": "en", "description": desc,
-         "isBasedOn": {"@type": "CreativeWork", "name": SOURCE, "url": RULEBOOK_URL}, "publisher": {"@type": "Organization", "name": "Krigor Studio", "url": SITE},
+         "isBasedOn": {"@type": "CreativeWork", "name": SOURCE, "url": RULEBOOK_PDF}, "publisher": {"@type": "Organization", "name": "Krigor Studio", "url": SITE},
          "breadcrumb": {"@id": SITE + path + "#crumbs"}, "mainEntity": {"@type": "ItemList", "numberOfItems": n, "itemListElement": itemlist}},
         crumbs_ld(path, items),
         {"@type": "FAQPage", "@id": SITE + path + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq]}]}
