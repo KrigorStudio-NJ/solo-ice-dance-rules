@@ -58,7 +58,7 @@
   var state = { q: "", type: "all", seq: "all", sort: "name" };
   var norm = function (s) { return String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[‐-―-]/g, " ").replace(/\s+/g, " ").trim(); };
   var secs = function (t) { var p = String(t).split(":"); return Number(p[0]) * 60 + Number(p[1]); };
-  rows.forEach(function (r) { r._hay = norm(r.getAttribute("data-search") + " " + r.textContent); });
+  rows.forEach(function (r) { var lk = r.querySelector(".sc-links"); r._hay = norm(r.getAttribute("data-search") + " " + r.textContent.replace(lk ? lk.textContent : "", "")); });
   function match(r) {
     if (state.type !== "all" && r.getAttribute("data-type") !== state.type) return false;
     if (state.seq !== "all" && (" " + r.getAttribute("data-seq") + " ").indexOf(" " + state.seq + " ") < 0) return false;

@@ -107,6 +107,10 @@ def tempo_note(d):
 # ---------------------------------------------------------------- ISU (Requirements v4.1, Appendix A)
 sys.path.insert(0, os.path.join(ROOT, "build", "requirements-v4.1"))
 import content as ISU  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "build"))
+import pdlinks  # noqa: E402
+# each dance -> its row in the Skater's Choice timing chart and the calculator with the dance preselected (Ice Dance only)
+SC = pdlinks.test_links([x["dance"] for x in json.load(open(os.path.join(ROOT, "data", "skaters-choice", "2026-27.json"), encoding="utf-8"))["dances"]])
 ISU_DOC = ISU.DOC
 ISU_FIG_DANCE = {"p26": "willow-waltz", "p27": "fiesta-tango", "p28": "foxtrot", "p29": "american-waltz",
                  "p30": "paso-doble", "p31": "blues", "p32": "westminster-waltz", "p33": "golden-waltz"}
@@ -284,6 +288,12 @@ def dance_page(d, i):
              '<p class="ks-mitf-src">Rulebook pages <a href="%s" target="_blank" rel="noopener">Dance-%d%s</a> · %s <span class="ks-pdf-size">(PDF, %s)</span></p></section>'
              % (desc_html(d), rb_page(d["pdfPage"]), d["page"], "" if len(pages) < 2 else "–Dance-%d" % pages[-1], esc(SOURCE), RULEBOOK_PDF_SIZE))
     o.append(isu_html)
+    sc = SC[d["slug"]]
+    o.append('<section class="ks-mitf-guide ks-pd-related" id="related" aria-labelledby="related-h"><h2 id="related-h">Related</h2><ul>'
+             '<li><a href="%s">Skater’s Choice timing for the %s</a> — tempo, sequence time and maximum overall time in the USFS timing chart %s</li>'
+             '<li><a href="%s">Check your %s music tempo</a> — Skater’s Choice music tempo calculator, pattern dance test</li>'
+             '<li><a href="%s#timing">Tempo and pattern timing of all %d pattern dances</a></li></ul></section>'
+             % (esc(sc["row"]), esc(d["name"]), SEASON_UI, esc(sc["calc"]), esc(d["name"]), HUB, len(DANCES)))
     nav = []
     if prev_d: nav.append('<a class="ks-pd-prev" href="/%s"><small>Previous</small>%s</a>' % (prev_d["slug"], esc(prev_d["name"])))
     nav.append('<a class="ks-pd-all" href="%s"><small>All</small>Pattern dances</a>' % HUB)

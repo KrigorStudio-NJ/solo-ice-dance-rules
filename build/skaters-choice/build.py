@@ -5,17 +5,23 @@ Design: one HTML table — a table on wide screens, cards on phones (CSS only), 
 Search, type chips, sequence filter, sort, tabs, CSV and the EN/RU switch are progressive enhancement (sc.js);
 without JavaScript every value and every section is still on the page (SEO, AI crawlers, print).
 CSS (sc.css) and JS (sc.js) are inlined and scoped to .ks-sc. The chart is one USFS document for Ice Dance and
-Solo Dance, so the page links only to the official source — no bridges to discipline-specific tools.
+Solo Dance, so there is no discipline bridge; each row links to the dance's own pages, each link labelled with its
+discipline (Ice Dance test page; Solo Dance 2027 where the Solo Handbook has the dance) — links only, no data from
+those pages here (build/pdlinks.py).
 Usage: python3 build/skaters-choice/build.py
 """
 import html
 import json
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 DATA = json.load(open(os.path.join(ROOT, "data", "skaters-choice", "2026-27.json"), encoding="utf-8"))
+sys.path.insert(0, os.path.join(ROOT, "build"))
+import pdlinks  # noqa: E402
+LINKS = pdlinks.chart_links([x["dance"] for x in DATA["dances"]])
 SRC = DATA["source"]
 URL = "https://krigorstudio.com/timing-chart-for-skaters-choice"
 OUT = os.path.join(HERE, "dist")
@@ -102,6 +108,10 @@ def chart_rows(changed):
         if d in FLAG:
             marks += T("span", "Check", "Проверьте", ' class="sc-warn"')
         flag = T("p", e(FLAG[d][0]), FLAG[d][1], ' class="sc-flag"') if d in FLAG else ""
+        lk = LINKS[d]
+        flag += ('<span class="sc-links">%s%s</span>' % (
+            '<a href="%s" aria-label="%s — USFS Ice Dance test page: diagram and description">%s</a>' % (lk["test"], e(lk["name"]), T("span", "Ice Dance test page", "Страница теста Ice Dance")),
+            ('<a href="%s" aria-label="%s — USFS Solo Dance Series 2027">%s</a>' % (lk["solo"], e(name(d)), T("span", "Solo Dance 2027", "Solo Dance 2027"))) if lk["solo"] else ""))
         if len(ov) == 1:
             over = '<dl class="sc-ov"><dd class="sc-num">%s</dd></dl>' % e(ov[0]["max_overall"])
         else:

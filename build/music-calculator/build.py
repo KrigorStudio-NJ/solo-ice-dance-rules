@@ -14,12 +14,15 @@ maximum overall time) comes from it only: data/skaters-choice/2026-27.json, veri
                               so the calculator shows the difference and gives no verdict.
 The sequence-time window and the maximum overall time are printed in the chart and checked as printed.
 EN is the indexed HTML; RU sits in data-ru (switch on the page, same as the timing chart page).
+?event=ice|test and ?dance=<id> preselect the event and the dance (links from the pattern dance pages, build/pdlinks.py);
+the facts line links to the dance's Ice Dance test page (diagram and description) — the only discipline on this page.
 Usage: python3 build/music-calculator/build.py
 """
 import html
 import json
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -29,6 +32,9 @@ URL = "https://krigorstudio.com/skaters-choice-music-calculator"
 RULEBOOK_PDF = "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/8/13/2026-27_Rulebook.pdf"
 HANDBOOK_PDF = "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf"
 OUT = os.path.join(HERE, "dist")
+sys.path.insert(0, os.path.join(ROOT, "build"))
+import pdlinks  # noqa: E402
+LINKS = pdlinks.chart_links([x["dance"] for x in DATA["dances"]])
 e = html.escape
 NAME = {"CHA CHA": "Cha Cha", "CHA CHA CONGELADO": "Cha Cha Congelado", "TEA-TIME FOXTROT": "Tea-Time Foxtrot",
         "WILLOW WALTZ (U.S.)": "Willow Waltz (U.S.)"}
@@ -52,7 +58,7 @@ def data():
         out.append({"id": re.sub(r"[^a-z0-9]+", "-", d.lower()).strip("-"), "name": NAME.get(d, d.title()), "bpm": r["bpm"],
                     "beats": r["beats_per_seq"], "meas": "%d × %d" % (r["measures"], r["beats_per_measure"]),
                     "tmin": secs(r["min_seq"]), "tmax": secs(r["max_seq"]), "waltz": "WALTZ" in d,
-                    "ov": [[o["sequences"], secs(o["max_overall"])] for o in r["overall"]]})
+                    "ov": [[o["sequences"], secs(o["max_overall"])] for o in r["overall"]], "page": LINKS[d]["test"]})
     return out
 
 
@@ -123,7 +129,8 @@ JS = r"""<script>
   function showFacts() {
     var d = cur(), e = ev(), tl = tol(d, e);
     facts.innerHTML = "<b>" + esc(d.name) + "</b> · " + d.bpm + (tl !== null ? " ± " + tl : "") + " " + t().bpm + " · " + d.beats + " " + t().beats + " (" + d.meas + ") · " + t().seq + " " +
-      (d.tmin ? sec(d.tmin) + " – " : "") + sec(d.tmax) + " · " + t().ov + " " + d.ov.map(function (o) { return o[0] + "× " + mm(o[1]); }).join(", ");
+      (d.tmin ? sec(d.tmin) + " – " : "") + sec(d.tmax) + " · " + t().ov + " " + d.ov.map(function (o) { return o[0] + "× " + mm(o[1]); }).join(", ") +
+      ' · <a href="' + d.page + '">' + (lang === "ru" ? "Схема и описание танца" : "Pattern diagram &amp; description") + "</a>";
     rule.innerHTML = e[lang === "ru" ? "ru" : "en"];
   }
   function verdict(bpm, typed) {
@@ -177,6 +184,8 @@ JS = r"""<script>
   }
   $$(".ks-mc-lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
   var q = (location.search.match(/[?&]event=(ice|test)/) || [])[1], sv = store.get("ks-mc-event"); evSel.value = q || (sv === "test" ? "test" : "ice");
+  var qd = (location.search.match(/[?&]dance=([a-z0-9-]+)/) || [])[1];
+  if (qd && D.some(function (x) { return x.id === qd; })) dSel.value = qd;
   fillSeqs(); setLang(store.get("ks-sc-lang") || "en");
 })();
 </script>"""
