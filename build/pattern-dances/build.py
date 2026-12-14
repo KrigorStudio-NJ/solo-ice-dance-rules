@@ -171,7 +171,7 @@ def isu_ice_line(d):
     if not x:
         return "", None
     cat, name, anchor = x
-    return ('<p class="ks-pd-isu-line" id="isu"><span class="ks-src ks-src--isu">ISU · Ice Dance 2026/27</span> '
+    return ('<p class="ks-pd-isu-line" id="isu" style="margin:24px 0 8px;padding:12px 16px;border-left:3px solid #0F6E6A;background:#F3FAF9;border-radius:0 8px 8px 0;font-size:15px;line-height:1.55;max-width:75ch"><span class="ks-src ks-src--isu">ISU · Ice Dance 2026/27</span> '
             '%s is an ISU pattern dance for <b>%s</b> couples. ISU requirements, tempo and steps are on our '
             '<a href="%s#%s">ISU Novice pattern dances</a> page (ISU Ice Dance Handbooks 2026/27).</p>'
             % (esc(name), esc(cat), ISU_ICE_PAGE, anchor)), {"cat": cat}
