@@ -260,13 +260,16 @@ def dance_page(d, i):
     if isu: chips.append('<a href="#isu">ISU %s</a>' % esc(isu["cat"]))
     o.append('<nav class="ks-pd-chips" aria-label="On this page">%s</nav></header>' % "".join(chips))
     o.append('<section class="ks-pd-top" aria-label="Music and timing">%s' % facts(d))
+    media = []
     if AUDIO.get(d["slug"]):
-        o.append('<figure class="ks-pd-audio"><figcaption>Practice music — %s</figcaption><audio controls preload="none" src="%s"></audio></figure>' % (esc(d["name"]), esc(AUDIO[d["slug"]])))
+        media.append('<figure class="ks-pd-audio"><figcaption>Practice music — %s</figcaption><audio controls preload="none" src="%s"></audio></figure>' % (esc(d["name"]), esc(AUDIO[d["slug"]])))
     if VIDEO.get(d["slug"]):
         # a Squarespace-style wrapper: rules-hub.js liteVideos() turns it into a light thumbnail button; the player loads on click only
         ifr = '<iframe src="https://www.youtube.com/embed/%s" title="%s — pattern dance video"></iframe>' % (VIDEO[d["slug"]], esc(d["name"]))
-        o.append('<figure class="ks-pd-video" id="video"><figcaption>Video — %s</figcaption><div class="sqs-video-wrapper" data-html="%s"></div></figure>'
+        media.append('<figure class="ks-pd-video" id="video" style="margin:16px 0 0"><figcaption style="font-size:14px;margin:0 0 6px;color:#555">Video — %s</figcaption><div class="sqs-video-wrapper" data-html="%s"></div></figure>'
                  % (esc(d["name"]), esc(ifr)))
+    if media:   # one grid cell: music above the video, next to the facts table on desktop
+        o.append('<div class="ks-pd-media">%s</div>' % "".join(media))
     o.append("</section>")
     o.append('<div class="ks-mitf-main"><section class="ks-mitf-level ks-pd-figs" id="figures" aria-labelledby="figures-h"><h2 id="figures-h">%s</h2>%s</section></div>'
              % ("Pattern diagrams and step chart" if len(figs) > 1 else "Pattern diagram", figs_html))
