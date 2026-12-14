@@ -43,6 +43,8 @@ def inline(s):
     s = re.sub(r"\[link:([^|\]]+)\|([^\]]+)\]", r'<a href="\1">\2</a>', s)
     s = s.replace("[new] ", '<span class="ks-new" title="New for 2027 (underlined in the Handbook)">New 2027</span>')
     s = re.sub(r"\(pp?\. ([\d,– ]+)\)", lambda m: "(" + ", ".join(pdf_rng(x.strip()) for x in m.group(1).split(",")) + ")", s)
+    if s.count('href="%s"' % CHART_TEXT) > 1:  # the sentence already links the chart as text
+        s = re.sub(r' · <a class="ks-rules-page ks-rules-page--text"[^>]*>[^<]*</a>', "", s)
     return s
 def plain(s): return re.sub(r"\[link:[^|\]]+\|([^\]]+)\]", r"\1", re.sub(r"\*\*|\[new\] ", "", s))
 # Handbook pp. 98–99 are the Skater's Choice timing chart printed as an image (no text in the PDF): next to a link to
