@@ -2,6 +2,7 @@
 """Krigor Studio — /resources landing page (Resources section entry point), on the ks-rules-hub system.
 Output: dist/resources.html (Code Block HTML: page + small <style> + JSON-LD). Run: python3 build.py"""
 import html, json, os
+import pages_index
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://www.krigorstudio.com"
 ISU_INDEX = "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@e7095390cd7943e916ce706ddc032750b9e2a6d0/data/search-index.json"
@@ -52,8 +53,13 @@ def page():
              '<p class="ks-rules-lead">Rules, diagrams and tools for skaters, parents and coaches, grouped by discipline: Ice Dance (couples), '
              'Solo Ice Dance and general tools. Kept current by Krigor Studio.</p>'
              '<nav class="ks-res-jump" aria-label="Groups"><a href="#ice-dance">Ice Dance</a><a href="#solo-ice-dance">Solo Ice Dance</a><a href="#general">General</a></nav></header>')
-    o.append('<div class="ks-rules-search" role="search" data-ks-index="%s"><label class="ks-rules-search-label" for="ks-rules-q">Search the Solo Ice Dance rules: ISU + USFS Solo Dance Series 2027</label>'
-             '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="Juvenile, twizzle, Key Point, GOE, deductions…" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">'
+    # one box, two labelled result groups: pages of the whole Resources section (every discipline, each page labelled),
+    # then the Solo Ice Dance rules text (ISU + USFS, the shared search from rules-hub.js, unchanged)
+    o.append('<div class="ks-rules-search" role="search" data-ks-index="%s"><label class="ks-rules-search-label" for="ks-rules-q">Search Resources: pages for every discipline, and the Solo Ice Dance rules text (ISU + USFS Solo Dance Series 2027)</label>'
+             '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="Skating skills, Ten-Fox, tempo calculator, twizzle, GOE…" aria-controls="ks-rules-results" aria-describedby="ks-res-pstatus ks-rules-status">'
+             '<div class="ks-res-pages" hidden><h3 class="ks-res-rh">Pages</h3><p id="ks-res-pstatus" class="ks-rules-status" aria-live="polite"></p>'
+             '<ul id="ks-res-plist" class="ks-rules-results ks-res-plist"></ul><button type="button" class="ks-res-pmore" hidden></button></div>'
+             '<h3 class="ks-res-rh ks-res-rh--rules" hidden>Solo Ice Dance rules text <span>ISU + USFS Solo Dance Series 2027</span></h3>'
              '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p><ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul></div>' % ISU_INDEX)
     for gid, title, intro, cards, links in GROUPS:
         o.append('<section class="ks-rules-block-sec ks-res-group ks-res-group--%s" id="%s"><h2>%s</h2><p class="ks-res-intro">%s</p>' % (gid, gid, esc(title), esc(intro)))
@@ -68,7 +74,9 @@ def page():
             ext = url.startswith("http")
             o.append('<li><a href="%s"%s>%s</a><span>%s</span></li>' % (esc(url), ' rel="noopener"' if ext else "", esc(label), esc(note)))
         o.append('</ul></section>')
-    o.append('<p class="ks-rules-disclaimer">Krigor Studio is not affiliated with the International Skating Union or U.S. Figure Skating. The official documents always prevail.</p></div>')
+    o.append('<p class="ks-rules-disclaimer">Krigor Studio is not affiliated with the International Skating Union or U.S. Figure Skating. The official documents always prevail.</p>')
+    o.append(pages_index.html_block(GROUPS))
+    o.append('</div>')
     return "".join(o)
 
 CSS = """<style>
@@ -108,6 +116,7 @@ CSS = """<style>
 @media (max-width:860px){.ks-rules-hub .ks-res-systems{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.ks-rules-hub .ks-res-studio li{grid-template-columns:minmax(0,1fr)}}
 @media print{.ks-rules-hub .ks-res-sys a{border-top-width:2px}}
+""" + pages_index.CSS + """
 </style>"""
 
 def jsonld():
