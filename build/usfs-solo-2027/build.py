@@ -7,7 +7,7 @@ from content import DOC, USFS_PAGE, LEVEL_PAGES, GUIDE_PAGES, REF_PAGES, ALL_PAG
 from faq import FAQ
 from i18n_ru import RU
 
-COMMIT = os.environ.get("KS_COMMIT", "64bee537f09cc39d6231b371b354eadf90f03390")
+COMMIT = os.environ.get("KS_COMMIT", "43bc45e96edbfdbb6f5b165383a324c0feb90952")
 CDN = "https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@%s/" % COMMIT
 BASE, SITE = "/usfs-solo-dance", "https://krigorstudio.com"
 OUT = os.path.join(HERE, "dist")
