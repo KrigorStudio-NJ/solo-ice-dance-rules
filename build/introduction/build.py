@@ -167,7 +167,10 @@ def build():
            ".ks-intro .ks-intro-rule{white-space:nowrap}"
            ".ks-intro .ks-intro-links{padding-left:1.2em}.ks-intro .ks-intro-links li{margin:4px 0}"
            ".ks-intro .ks-intro-ladder th,.ks-intro .ks-intro-ladder td{white-space:normal}"
-           ".ks-intro .ks-intro-ladder td:nth-of-type(1){min-width:14em}</style>")
+           ".ks-intro .ks-intro-ladder td:nth-of-type(1){min-width:14em}"
+           # sections full column width so the ladder table fits; prose keeps a readable measure
+           ".ks-intro .ks-mitf-guide{max-width:none}.ks-intro .ks-mitf-guide>p,.ks-intro .ks-mitf-guide>ul,"
+           ".ks-intro .ks-mitf-guide>h2,.ks-intro .ks-mitf-guide>details{max-width:75ch}</style>")
     toc = "".join('<li><a href="#%s">%s</a></li>' % (sid, esc(t)) for sid, t, _ in SECTIONS)
     toc += '<li><a href="#faq">FAQ</a></li><li><a href="#coaching">Lessons</a></li>'
     o = [css, '<div class="ks-rules-hub ks-mitf ks-intro" data-rules-hub data-ks-section="intro" data-page="intro">', crumbs]
