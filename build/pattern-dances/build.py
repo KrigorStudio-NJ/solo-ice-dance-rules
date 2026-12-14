@@ -248,6 +248,8 @@ def dance_page(d, i):
     title = "%s — %s Pattern Dance (%s)" % (d["name"], "International" if lvl == "International" else "USFS " + lvl, SEASON_UI)
     items = [("Home", "/"), ("Resources", "/resources"), ("Pattern Dances", HUB), (d["name"], None)]
     o = ['<div class="ks-rules-hub ks-mitf ks-pd" data-rules-hub data-ks-mitf data-ks-section="pd" data-page="pd-%s">' % esc(d["slug"])]
+    if len(figs) < 2:   # the phone figure bar (‹ name ›) has nothing to step through on a one-diagram page
+        o.insert(0, "<style>.ks-mitf-bar{display:none!important}</style>")
     o.append(crumbs(items))
     o.append('<header class="ks-rules-hero ks-mitf-hero"><span class="ks-src ks-src--usfs" data-short="USFS · %s · %s">U.S. Figure Skating · %s pattern dance · %s</span>'
              % (esc(lvl), SEASON_UI, esc(lvl), SEASON_UI))
