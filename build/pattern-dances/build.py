@@ -309,7 +309,7 @@ def dance_page(d, i):
 def cta(short=False):
     o = ['<section class="ks-mitf-guide" id="coaching"><h2>Pattern dance coaching</h2>'
          '<p>Krigor Studio prepares skaters for USFS pattern dance tests, solo or with a partner — private lessons and online video review. '
-         'Coached by 2-time Olympian Igor Lukanin and World Championship performer Kristina Fraser.</p><p><a class="ks-rules-btn" href="/contact">Ask about lessons</a></p>']
+         'Coached by 2-time Olympian Igor Lukanin and World Championship performer Kristina Fraser.</p><p><a class="ks-rules-btn" href="/contact-us">Ask about lessons</a></p>']
     if not short:
         o.append('<h3>Related on Krigor Studio</h3><ul><li><a href="/timing-chart-for-skaters-choice">Skater’s Choice pattern dance timing chart %s</a></li>'
                  '<li><a href="/skaters-choice-music-calculator">Music tempo calculator — Ice Dance competitions and tests</a></li>'
