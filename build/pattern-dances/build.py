@@ -23,6 +23,7 @@ SOURCE = "The %s Official U.S. Figure Skating Rulebook" % SEASON
 
 D = json.load(open(os.path.join(ROOT, "data", "pattern-dances", SEASON + ".json")))
 AUDIO = json.load(open(os.path.join(ROOT, "data", "pattern-dances", "audio.json")))["audio"]
+VIDEO = json.load(open(os.path.join(ROOT, "data", "pattern-dances", "video.json")))["video"]   # YouTube ids from the archived hub (owner decision 13 Dec)
 DANCES = D["dances"]
 LEVELS = []
 for d in DANCES:
@@ -255,11 +256,17 @@ def dance_page(d, i):
     chips = ['<a href="#diagram-lead">Diagrams</a>' if any(f["who"] for f in figs) else '<a href="#diagram">Diagram</a>']
     if any(f["kind"] == "chart" for f in figs): chips.append('<a href="#step-chart">Step chart</a>')
     chips.append('<a href="#description">Description</a>')
+    if VIDEO.get(d["slug"]): chips.append('<a href="#video">Video</a>')
     if isu: chips.append('<a href="#isu">ISU %s</a>' % esc(isu["cat"]))
     o.append('<nav class="ks-pd-chips" aria-label="On this page">%s</nav></header>' % "".join(chips))
     o.append('<section class="ks-pd-top" aria-label="Music and timing">%s' % facts(d))
     if AUDIO.get(d["slug"]):
         o.append('<figure class="ks-pd-audio"><figcaption>Practice music — %s</figcaption><audio controls preload="none" src="%s"></audio></figure>' % (esc(d["name"]), esc(AUDIO[d["slug"]])))
+    if VIDEO.get(d["slug"]):
+        # a Squarespace-style wrapper: rules-hub.js liteVideos() turns it into a light thumbnail button; the player loads on click only
+        ifr = '<iframe src="https://www.youtube.com/embed/%s" title="%s — pattern dance video"></iframe>' % (VIDEO[d["slug"]], esc(d["name"]))
+        o.append('<figure class="ks-pd-video" id="video"><figcaption>Video — %s</figcaption><div class="sqs-video-wrapper" data-html="%s"></div></figure>'
+                 % (esc(d["name"]), esc(ifr)))
     o.append("</section>")
     o.append('<div class="ks-mitf-main"><section class="ks-mitf-level ks-pd-figs" id="figures" aria-labelledby="figures-h"><h2 id="figures-h">%s</h2>%s</section></div>'
              % ("Pattern diagrams and step chart" if len(figs) > 1 else "Pattern diagram", figs_html))
