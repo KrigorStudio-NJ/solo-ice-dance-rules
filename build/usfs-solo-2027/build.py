@@ -129,14 +129,16 @@ def ld(title, desc, url, crumbs, faq=None):
     return '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": ([faq_ld(faq, url)] if faq else []) + [
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]},
         {"@type": "TechArticle", "headline": title, "description": desc, "inLanguage": "en", "url": SITE + url,
-         "isBasedOn": {"@type": "DigitalDocument", "name": DOC["title"], "url": DOC["url"], "datePublished": DOC["issued"],
+         "isBasedOn": {"@type": "DigitalDocument", "name": DOC["title"], "url": DOC["pdf"], "datePublished": DOC["issued"],
                        "publisher": {"@type": "Organization", "name": "U.S. Figure Skating", "url": "https://www.usfigureskating.org/"}},
          "publisher": {"@type": "Organization", "name": "Krigor Studio", "url": SITE + "/"},
          "about": ["Solo Ice Dance", "U.S. Figure Skating", "National Solo Dance Series 2027"]}]}, ensure_ascii=False).replace("</", "<\\/")
 
-FOOT = ('<footer class="ks-rules-foot"><p class="ks-rules-source">Source: U.S. Figure Skating, <a href="%s" target="_blank" rel="noopener">%s</a> (%s), published on the '
+# links go to the official file itself (the USFS CDN copy that usfigureskating.org serves; same file, verified by MD5),
+# so "#page=N" works; the usfigureskating.org /documents/ address is an HTML viewer page (audit v5, P0-1)
+FOOT = ('<footer class="ks-rules-foot"><p class="ks-rules-source">Source: U.S. Figure Skating, <a href="%s" target="_blank" rel="noopener">%s</a> (%s; PDF, 27.5 MB), published on the '
         '<a href="%s" target="_blank" rel="noopener">USFS Ice Dance &amp; Solo Dance documents page</a>. This page is an unofficial structured summary with short quotes; the full text is in the USFS PDF, which always prevails. '
-        'Krigor Studio is not affiliated with or endorsed by U.S. Figure Skating.</p></footer>') % (DOC["url"], DOC["title"], DOC["asof"], USFS_PAGE)
+        'Krigor Studio is not affiliated with or endorsed by U.S. Figure Skating.</p></footer>') % (DOC["pdf"], DOC["title"], DOC["asof"], USFS_PAGE)
 ALT = '<p class="ks-src-alt">These are the <b>U.S. national</b> rules for the 2027 Solo Dance Series. Competing internationally? See the <a href="/solo-ice-dance-rules">ISU International Solo Ice Dance Rules 2026/27</a>.</p>'
 
 def pager(pg):
@@ -198,7 +200,8 @@ def hub():
       '<section class="ks-rules-block-sec" id="usfs-start"><h2>Start here</h2><ol class="ks-rules-cards">%s</ol></section>' % "".join(card(s, t, f, chr(65 + i)) for i, (s, t, f, _) in enumerate(CARDS)) +
       '<section class="ks-rules-block-sec" id="usfs-more"><h2>Reference</h2><ol class="ks-rules-cards">%s</ol></section>' % "".join(card(s, t, f, chr(70 + i)) for i, (s, t, f) in enumerate(MORE)) +
       '<section class="ks-rules-block-sec" id="usfs-doc"><h2>Official document</h2><p><b>%s</b> · %s · %d pages · published by U.S. Figure Skating. Changes for 2027 are underlined in the PDF; later updates are shown in red.</p>' % (DOC["title"], DOC["asof"], DOC["pages"]) +
-      '<p><a class="ks-rules-btn ks-rules-btn--ghost" href="%s" target="_blank" rel="noopener">Open the USFS PDF</a></p></section>' % DOC["url"] +
+      '<p><a class="ks-rules-btn ks-rules-btn--ghost" href="%s" target="_blank" rel="noopener">Open the USFS PDF <span class="ks-pdf-size">· 27.5 MB</span></a> '
+      '<a href="%s" target="_blank" rel="noopener">Document page on usfigureskating.org</a></p></section>' % (DOC["pdf"], DOC["url"]) +
       faq_section(FAQ["hub"], "usfs") + FOOT + '</div>\n' +
       ld("U.S. Figure Skating Solo Dance Series 2027 — Rules", "Structured reference to the 2027 USFS Solo Dance Series Handbook.", BASE, [("Home", "/"), ("USFS Solo Dance 2027", BASE)], FAQ["hub"]))
 
