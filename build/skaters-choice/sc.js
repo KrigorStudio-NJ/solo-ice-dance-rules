@@ -143,4 +143,12 @@
 
   $$(".sc-lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); track("rules_language", { language: lang, page: "skaters-choice" }); }); });
   setLang(store.get("ks-sc-lang") || "en");
+
+  /* ---------- a link to one dance row (#sc-<dance>, from the pattern dance pages): bring it below the sticky
+     search bar and table header, which the browser's own jump does not know about */
+  function toRow() {
+    var r = location.hash && document.getElementById(location.hash.slice(1));
+    if (r && r.tagName === "TR" && !r.hidden) setTimeout(function () { offsets(); r.scrollIntoView({ block: "start" }); }, 250);
+  }
+  toRow(); window.addEventListener("hashchange", toRow);
 })();
