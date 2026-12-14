@@ -201,7 +201,7 @@ def hub():
       '<section class="ks-rules-block-sec" id="usfs-more"><h2>Reference</h2><ol class="ks-rules-cards">%s</ol></section>' % "".join(card(s, t, f, chr(70 + i)) for i, (s, t, f) in enumerate(MORE)) +
       '<section class="ks-rules-block-sec" id="usfs-doc"><h2>Official document</h2><p><b>%s</b> · %s · %d pages · published by U.S. Figure Skating. Changes for 2027 are underlined in the PDF; later updates are shown in red.</p>' % (DOC["title"], DOC["asof"], DOC["pages"]) +
       '<p><a class="ks-rules-btn ks-rules-btn--ghost" href="%s" target="_blank" rel="noopener">Open the USFS PDF <span class="ks-pdf-size">· 27.5 MB</span></a> '
-      '<a href="%s" target="_blank" rel="noopener">Document page on usfigureskating.org</a></p></section>' % (DOC["pdf"], DOC["url"]) +
+      '<a href="%s" target="_blank" rel="noopener" style="margin-left:14px;display:inline-block;padding:8px 0">Document page on usfigureskating.org</a></p></section>' % (DOC["pdf"], DOC["url"]) +
       faq_section(FAQ["hub"], "usfs") + FOOT + '</div>\n' +
       ld("U.S. Figure Skating Solo Dance Series 2027 — Rules", "Structured reference to the 2027 USFS Solo Dance Series Handbook.", BASE, [("Home", "/"), ("USFS Solo Dance 2027", BASE)], FAQ["hub"]))
 
