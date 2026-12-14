@@ -57,8 +57,8 @@ def page():
     # then the Solo Ice Dance rules text (ISU + USFS, the shared search from rules-hub.js, unchanged)
     o.append('<div class="ks-rules-search" role="search" data-ks-index="%s"><label class="ks-rules-search-label" for="ks-rules-q">Search Resources: pages for every discipline, and the Solo Ice Dance rules text (ISU + USFS Solo Dance Series 2027)</label>'
              '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="Skating skills, Ten-Fox, tempo calculator, twizzle, GOE…" aria-controls="ks-rules-results" aria-describedby="ks-res-pstatus ks-rules-status">'
-             '<div class="ks-res-pages" hidden><h3 class="ks-res-rh">Pages</h3><p id="ks-res-pstatus" class="ks-rules-status" aria-live="polite"></p>'
-             '<ul id="ks-res-plist" class="ks-rules-results ks-res-plist"></ul><button type="button" class="ks-res-pmore" hidden></button></div>'
+             '<div class="ks-res-pages" hidden><h3 class="ks-res-rh">Pages</h3><p id="ks-res-pstatus" class="ks-res-pstatus" aria-live="polite"></p>'
+             '<ul id="ks-res-plist" class="ks-res-plist"></ul><button type="button" class="ks-res-pmore" hidden></button></div>'
              '<h3 class="ks-res-rh ks-res-rh--rules" hidden>Solo Ice Dance rules text <span>ISU + USFS Solo Dance Series 2027</span></h3>'
              '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p><ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul></div>' % ISU_INDEX)
     for gid, title, intro, cards, links in GROUPS:

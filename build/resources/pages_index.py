@@ -171,6 +171,13 @@ CSS = (".ks-rules-hub .ks-res-rh{font-size:15px;font-weight:700;margin:16px 0 4p
        ".ks-rules-hub .ks-res-rh span{font-weight:400;color:#555;margin-left:6px}"
        ".ks-rules-hub .ks-res-pb{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:5px;padding:2px 6px;margin-right:8px;vertical-align:2px;color:#fff;background:#0F6E6A}"
        ".ks-rules-hub .ks-res-pb--usfs{background:#1F3A93}.ks-rules-hub .ks-res-pb--gen{background:#5C6670}"
+       # own classes, styled like the rules results: rules-hub.js renders into the first .ks-rules-results/.ks-rules-status of the box
+       ".ks-rules-hub .ks-res-pstatus{margin:4px 0 0;font-size:14px;color:var(--ks-rules-muted,#555)}"
+       ".ks-rules-hub .ks-res-plist{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--ks-rules-border,#d9e2e4);border-radius:10px;overflow:hidden}"
+       ".ks-rules-hub .ks-res-plist:empty{display:none}.ks-rules-hub .ks-res-plist li{margin:0}.ks-rules-hub .ks-res-plist li::before{content:none;display:none}"
+       ".ks-rules-hub .ks-res-plist li+li{border-top:1px solid var(--ks-rules-border,#d9e2e4)}"
+       ".ks-rules-hub .ks-res-plist a{display:block;padding:12px 16px;text-decoration:none;color:var(--ks-rules-text,#1a1a1a)}"
+       ".ks-rules-hub .ks-res-plist a:hover,.ks-rules-hub .ks-res-plist a:focus-visible{background:var(--ks-rules-ice,#F3FAF9)}"
        ".ks-rules-hub .ks-res-pmore{margin-top:8px;font:inherit;font-size:14px;font-weight:600;color:#0F6E6A;background:none;border:1px solid #d9e2e4;border-radius:999px;padding:8px 14px;cursor:pointer}")
 
 
