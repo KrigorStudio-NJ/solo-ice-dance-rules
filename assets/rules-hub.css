@@ -361,6 +361,7 @@ html.ks-zoom-lock, html.ks-zoom-lock body { overflow: hidden; }
    the compact head-row pill and its panel are gone. */
 .ks-rules-hub .ks-rules-search-hint { display: none; font-size: 13px; color: var(--ks-rules-muted); margin: 6px 2px 0; }
 .ks-rules-hub[data-ks-lang="ru"] .ks-rules-search-hint, .ks-rules-hub[data-ks-lang="plain"] .ks-rules-search-hint { display: block; }
+.ks-rules-hub .ks-rules-head > .ks-rules-search { margin: 24px 0 24px; }   /* ISU chapters: inside the head, before the filter */
 @media print { .ks-rules-hub .ks-rules-search { display: none !important; } }
 
 /* ---------- EN / RU / plain-language switch ---------- */
