@@ -1009,9 +1009,9 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
    any component rule — cards, buttons and chips keep their own display and padding */
 :where(.ks-rules-hub) :where(th, td) > a, :where(.ks-rules-hub) li > a:only-child, :where(.ks-rules-hub .ks-mitf-guide) li > a,
 :where(.ks-bridge-tools) a { padding-top: 3px; padding-bottom: 3px; }
-.ks-rules-hub .ks-mitf-src a { display: inline-flex; align-items: center; min-height: 24px; }
 .ks-rules-hub .ks-rules-page { min-width: 24px; justify-content: center; }
-.ks-rules-hub .ks-rules-head-meta a, .ks-rules-hub .ks-src-alt a, .ks-rules-hub .ks-rules-source a, .ks-rules-hub .ks-prov-act a { display: inline-flex; align-items: center; min-height: 24px; }
+/* links that hold other elements (language spans) stay inline — padding only, so no flex item swallows a space */
+.ks-rules-hub .ks-rules-head-meta a, .ks-rules-hub .ks-src-alt a, .ks-rules-hub .ks-rules-source a, .ks-rules-hub .ks-prov-act a, .ks-rules-hub .ks-mitf-src a { padding-top: 4px; padding-bottom: 4px; }
 /* text for screen readers only */
 .ks-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* site-wide: visible focus in the template's phone menu (audit v5 #9: its buttons had outline:none) */
