@@ -1005,7 +1005,10 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-rules-anchor { min-width: 24px; justify-content: center; }
 .ks-rules-hub .ks-rules-toc a { padding-top: 4px; padding-bottom: 4px; }
 /* links that are a whole table row header, a list line or a bridge tool: 2px more above and below = 24px */
-.ks-rules-hub th > a, .ks-rules-hub td > a, .ks-rules-hub li > a:only-child, .ks-rules-hub .ks-mitf-guide li > a, .ks-bridge-tools a { display: inline-block; padding-top: 3px; padding-bottom: 3px; }
+/* padding only (an inline link's box grows, the line does not move) and :where() so that the selector weighs less than
+   any component rule — cards, buttons and chips keep their own display and padding */
+:where(.ks-rules-hub) :where(th, td) > a, :where(.ks-rules-hub) li > a:only-child, :where(.ks-rules-hub .ks-mitf-guide) li > a,
+:where(.ks-bridge-tools) a { padding-top: 3px; padding-bottom: 3px; }
 .ks-rules-hub .ks-mitf-src a { display: inline-flex; align-items: center; min-height: 24px; }
 .ks-rules-hub .ks-rules-page { min-width: 24px; justify-content: center; }
 .ks-rules-hub .ks-rules-head-meta a, .ks-rules-hub .ks-src-alt a, .ks-rules-hub .ks-rules-source a, .ks-rules-hub .ks-prov-act a { display: inline-flex; align-items: center; min-height: 24px; }
