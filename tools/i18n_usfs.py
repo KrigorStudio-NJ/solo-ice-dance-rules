@@ -33,12 +33,14 @@ async def main():
         for slug, ru in PAGES.items():
             en_pg = en_pages[slug]
             ru_pg = dict(copy.deepcopy(en_pg), title=ru["title"], lead=ru["lead"], sections=ru["sections"])
+            build.CUR.update(slug=slug, lang="en")   # build helpers depend on the page and language (e.g. chart_alt)
             en = await grab(build.level_page(en_pg))
             saved = build.FAQ
             build.FAQ = dict(saved); build.FAQ[slug] = FAQ_RU[slug]
             assert len(FAQ_RU[slug]) == len(saved[slug]), (slug, "faq count")
             pager = build.pager; build.pager = lambda pg: ""   # the pager is not translated
-            r = await grab(build.level_page(ru_pg)); build.FAQ = saved; build.pager = pager
+            build.CUR["lang"] = "ru"
+            r = await grab(build.level_page(ru_pg)); build.FAQ = saved; build.pager = pager; build.CUR["lang"] = "en"
             assert set(en["items"]) == set(r["items"]), (slug, "items", set(en["items"]) ^ set(r["items"]))
             assert set(en["heads"]) == set(r["heads"]), (slug, "headings")
             assert len(en["cells"]) == len(r["cells"]), (slug, "cells", len(en["cells"]), len(r["cells"]))
