@@ -28,7 +28,7 @@ GROUPS = [  # (id, title, intro, cards [(src, badge, title, url, facts, document
      "General Rules and Requirements v4.1 · Technical Rules and Level Requirements v5.0"),
     ("usfs", "USFS · Solo Dance Series 2027", "USFS Solo Dance Series 2027", "/usfs-solo-dance",
      "The U.S. Series by level: test eligibility, pattern dances, Free Dance, Shadow Dance, deductions.",
-     "2027 Solo Dance Series Handbook V2 (December 7, 2026)")],
+     "2027 Solo Dance Series Handbook V2 (last updated December 14, 2026)")],
    [("Rules for my ISU category (Basic Novice to Senior)", "/solo-ice-dance-rules/competition-requirements", "ISU · Solo Ice Dance"),
     ("Rules for my U.S. level (Pre-Juvenile to Senior)", "/usfs-solo-dance", "USFS · Solo Dance Series 2027"),
     ("Pattern dance catalog 2027: tempo, Key Points, steps per level", "/usfs-solo-dance/pattern-dances", "USFS · Solo Dance Series 2027"),
@@ -43,7 +43,8 @@ GROUPS = [  # (id, title, intro, cards [(src, badge, title, url, facts, document
     ("USFS Test Session Finder", "https://finder.krigorstudio.com/", "Test sessions, virtual and in person, filtered by level and distance"),
     ("Skating Skills Diagrams", "/moves-in-the-field-diagrams", "USFS Skating Skills (formerly Moves in the Field), Pre-Preliminary to Senior and adult tracks"),
     ("Adaptive Skating Moves in the Field", "/adaptive-skating-moves-in-the-field", "Moves in the Field for the adaptive skating tests"),
-    ("Introduction to Figure Skating", "/introduction-to-figure-skating", "The disciplines of figure skating — ice dance, freestyle, pairs, synchro — for families starting out")]),
+    ("Introduction to Figure Skating", "/introduction-to-figure-skating", "The disciplines of figure skating — ice dance, freestyle, pairs, synchro — for families starting out"),
+    ("Official rule documents 2026–27", "/official-documents", "All 9 ISU and U.S. Figure Skating PDFs our pages use — version, date, pages, file size, direct links")]),
 ]
 
 def page():

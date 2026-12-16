@@ -23,6 +23,7 @@ ISU_SOLO, USFS_SOLO = ("isu", "ISU · Solo Ice Dance"), ("usfs", "USFS · Solo D
 ISU_ICE, USFS_ICE, GEN = ("isu", "ISU · Ice Dance"), ("usfs", "USFS · Ice Dance tests"), ("gen", "General")
 
 KEYWORDS = {
+    "/official-documents": "pdf documents library handbook rulebook official files download version",
     "/moves-in-the-field-diagrams": "moves in the field mitf mif skating skills tests patterns diagrams pre-preliminary preliminary pre-juvenile juvenile intermediate novice junior senior adult",
     "/adaptive-skating-moves-in-the-field": "adaptive moves in the field adaptive mitf adaptive skating skills special",
     "/timing-chart-for-skaters-choice": "skater's choice skaters choice timing chart tempo bpm beats sequence time maximum overall time music",

@@ -1092,6 +1092,7 @@
     input.insertAdjacentElement("afterend", h);
   }
   function pageSearch(root) {
+    if (root.getAttribute("data-ks-search") === "off") return;   /* e.g. the documents library: no rules text to search */
     var sect = root.getAttribute("data-ks-section") || "isu", cfg = SEARCH_BOX[sect] || SEARCH_BOX.isu;
     var have = root.querySelector(".ks-rules-search");
     if (have) { searchHint(have, cfg.ru); return; }            /* hubs: the box is in the HTML */
