@@ -14,7 +14,9 @@ def minify(css: str) -> str:
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)   # comments
     css = re.sub(r"\s+", " ", css)                     # collapse whitespace
     css = re.sub(r"\s*([{};,>])\s*", r"\1", css)        # around punctuation
-    css = re.sub(r"\s*:\s*", ":", css)
+    # Only the space AFTER a colon is safe to drop. A space BEFORE a colon can be a
+    # descendant combinator (".a :where(th)", ".b :not(.c)"); removing it changes the selector.
+    css = re.sub(r":\s+", ":", css)
     return css.strip()
 
 

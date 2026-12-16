@@ -745,7 +745,8 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-rules-results mark{background:#FFF1B8}
 /* reading size: rules text 17/1.6, measure 58ch in cells */
 .ks-rules-hub .ks-rules-table{font-size:17px;line-height:1.6}
-.ks-rules-hub .ks-rules-table td :is(p,ul,ol,.ks-i18n-t,.ks-i18n-plain){max-width:58ch}
+/* DISABLED 2026-12-16: never active live (old minifier glued "td :is" into "td:is"); enabling it narrows table cells — preview first.
+.ks-rules-hub .ks-rules-table td :is(p,ul,ol,.ks-i18n-t,.ks-i18n-plain){max-width:58ch} */
 .ks-rules-hub .ks-rules-content h2{font-size:var(--ks-fs-h2);line-height:1.2}
 .ks-rules-hub .ks-rules-content h3{font-size:20px;line-height:1.3}
 @media (max-width:640px){.ks-rules-hub .ks-rules-table{font-size:16px}}
