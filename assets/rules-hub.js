@@ -1106,7 +1106,10 @@
       '<ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul>';
     w.querySelector("label").textContent = cfg.label; w.querySelector("input").placeholder = cfg.ph;
     searchHint(w, cfg.ru);
-    head.parentNode.insertBefore(w, head.nextSibling);
+    /* same place as on the hubs: after the intro (title, lead, source line), before the page's own tools —
+       the category filter of the ISU chapters stays with the content it filters */
+    var tools = head.querySelector(".ks-rules-filters");
+    if (tools) tools.parentNode.insertBefore(w, tools); else head.parentNode.insertBefore(w, head.nextSibling);
     /* "/" jumps to the box, as before */
     document.addEventListener("keydown", function (e) {
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
