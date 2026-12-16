@@ -347,7 +347,7 @@
   function headLayout(root) {
     var head = root.querySelector(".ks-rules-head"); if (!head || head.querySelector(".ks-headmeta")) return;
     var h1 = head.querySelector("h1"), lead = head.querySelector(".ks-rules-lead"), meta = head.querySelector(".ks-rules-head-meta");
-    var ui = head.querySelector(".ks-i18n-ui"), ps = root.querySelector(".ks-psearch");
+    var ui = head.querySelector(".ks-i18n-ui"), ps = null;  /* v2.20: no compact search in the head row */
     if (!h1 || (!ui && !ps)) return;
     var row = document.createElement("div"); row.className = "ks-headmeta";
     var tools = document.createElement("div"); tools.className = "ks-headmeta-tools";
@@ -970,7 +970,7 @@
         });
         box.innerHTML = html + "</ul>";
         box.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) track("select_content", { content_type: "xlink_requirements", item_id: page }); });
-        var after = root.querySelector(".ks-psearch") || head.querySelector(".ks-rules-lead") || head.lastChild;
+        var after = head.querySelector(".ks-rules-lead") || head.lastChild;
         after.parentNode.insertBefore(box, after.nextSibling);
       }
     }).catch(function (e) { warn(e); });
@@ -1072,52 +1072,48 @@
     foot.parentNode.insertBefore(box, foot);
   }
 
-  /* ---------- compact "Search all rules" on chapter pages (the hub has its own full search box) */
+  /* ---------- the same search box as on the hubs, on every page of the section (v2.20):
+     full width, labelled, right under the page header and above the contents. Hubs carry it in their HTML. */
+  var SEARCH_BOX = {
+    "usfs-solo": { idx: "data/usfs-solo-index.json", label: "Search the rules: USFS Solo Dance 2027 + ISU International",
+                   ph: "Juvenile, Tango Fiesta, Shadow, Key Point, deductions\u2026", ru: "ISU и USFS" },
+    "handbooks": { idx: "data/handbooks-index.json", label: "Search the handbooks",
+                   ph: "GOE, Key Point, review process, Paso Doble, Referee\u2026", ru: "ISU" },
+    "music-calc": { idx: "data/search-index.json", label: "Search the Solo Ice Dance rules: ISU International + USFS Solo Dance 2027",
+                   ph: "Skater\u2019s Choice, tempo, Key Point, twizzle\u2026", ru: "ISU и USFS" },
+    "isu":       { idx: "data/search-index.json", label: "Search the rules: ISU International + USFS Solo Dance 2027",
+                   ph: "Search elements, codes, features, levels or terms\u2026", ru: "ISU и USFS" }
+  };
+  function searchHint(box, ru) {
+    if (box.querySelector(".ks-rules-search-hint")) return;
+    var input = box.querySelector("input"); if (!input) return;
+    var h = document.createElement("p"); h.className = "ks-rules-search-hint"; h.setAttribute("lang", "ru");
+    h.textContent = "\u041f\u043e\u0438\u0441\u043a \u2014 \u043f\u043e \u0430\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u043e\u043c\u0443 \u0442\u0435\u043a\u0441\u0442\u0443 " + ru + ": \u0432\u0432\u043e\u0434\u0438\u0442\u0435 \u0442\u0435\u0440\u043c\u0438\u043d\u044b, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 twizzle, ChSt, Level 4.";
+    input.insertAdjacentElement("afterend", h);
+  }
   function pageSearch(root) {
-    if (root.querySelector(".ks-rules-search") || !BASE) return;
-    var head = root.querySelector(".ks-rules-head"); var h1 = head && head.querySelector("h1");
-    if (!h1) return;
-    var w = document.createElement("div"); w.className = "ks-psearch"; w.setAttribute("data-open", "false");
-    var hbs = root.getAttribute("data-ks-section") === "handbooks", uss = root.getAttribute("data-ks-section") === "usfs-solo";
-    var IDX = uss ? "data/usfs-solo-index.json" : hbs ? "data/handbooks-index.json" : "data/search-index.json", LBL = hbs ? "Search the handbooks" : "Search ISU + USFS rules";
-    w.innerHTML =
-      '<button type="button" class="ks-psearch-open" aria-expanded="false" aria-controls="ks-psearch-panel">' +
-        '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-        '<span>' + LBL + '</span><kbd aria-hidden="true">/</kbd></button>' +
-      '<div class="ks-psearch-panel" id="ks-psearch-panel" hidden>' +
-        '<div class="ks-rules-search ks-rules-search--page" role="search" data-ks-compact data-ks-index="' + BASE + IDX + '">' +
-          '<div class="ks-psearch-bar"><label for="ks-rules-q" class="ks-rules-sr">' + LBL + '</label>' +
-          '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" placeholder="' + (hbs ? "Search the handbooks: GOE, Key Point, review…" : "Search ISU + USFS: twizzle, Juvenile, ChSt, Level 4…") + '" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
-          '<button type="button" class="ks-psearch-close" aria-label="Close search">×</button></div>' +
-          '<p class="ks-psearch-hint" lang="ru">Поиск — по английскому тексту ' + (hbs ? "ISU" : "ISU и USFS") + ': вводите термины, например twizzle, ChSt, Level 4.</p>' +
-          '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p>' +
-          '<ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul>' +
-        '</div></div>';
-    h1.parentNode.insertBefore(w, h1.nextSibling);
-    var btn = w.querySelector(".ks-psearch-open"), panel = w.querySelector(".ks-psearch-panel");
-    var input = w.querySelector("input"), list = w.querySelector(".ks-rules-results");
-    function open() {
-      if (w.getAttribute("data-open") === "true") { input.focus(); return; }
-      panel.hidden = false; w.setAttribute("data-open", "true"); btn.setAttribute("aria-expanded", "true");
-      root.classList.add("ks-psearch-active"); document.documentElement.classList.add("ks-psearch-lock");
-      input.focus(); input.select();
-    }
-    function close(restore) {
-      if (w.getAttribute("data-open") !== "true") return;
-      panel.hidden = true; w.setAttribute("data-open", "false"); btn.setAttribute("aria-expanded", "false");
-      root.classList.remove("ks-psearch-active"); document.documentElement.classList.remove("ks-psearch-lock");
-      if (restore) btn.focus();
-    }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); open(); });
-    w.querySelector(".ks-psearch-close").addEventListener("click", function () { close(true); });
-    input.addEventListener("keydown", function (e) { if (e.key === "Escape") { setTimeout(function () { close(true); }, 0); } });
-    list.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a")) setTimeout(function () { close(false); }, 0); });
-    document.addEventListener("click", function (e) { if (w.getAttribute("data-open") === "true" && !w.contains(e.target)) close(false); });
+    var sect = root.getAttribute("data-ks-section") || "isu", cfg = SEARCH_BOX[sect] || SEARCH_BOX.isu;
+    var have = root.querySelector(".ks-rules-search");
+    if (have) { searchHint(have, cfg.ru); return; }            /* hubs: the box is in the HTML */
+    if (!BASE) return;
+    var head = root.querySelector(".ks-rules-head"); if (!head || !head.querySelector("h1")) return;
+    var w = document.createElement("div");
+    w.className = "ks-rules-search ks-rules-search--page"; w.setAttribute("role", "search");
+    w.setAttribute("data-ks-compact", ""); w.setAttribute("data-ks-index", BASE + cfg.idx);
+    w.innerHTML = '<label class="ks-rules-search-label" for="ks-rules-q"></label>' +
+      '<input id="ks-rules-q" type="search" autocomplete="off" spellcheck="false" aria-controls="ks-rules-results" aria-describedby="ks-rules-status">' +
+      '<p id="ks-rules-status" class="ks-rules-status" aria-live="polite"></p>' +
+      '<ul id="ks-rules-results" class="ks-rules-results" role="listbox" aria-label="Search results"></ul>';
+    w.querySelector("label").textContent = cfg.label; w.querySelector("input").placeholder = cfg.ph;
+    searchHint(w, cfg.ru);
+    head.parentNode.insertBefore(w, head.nextSibling);
+    /* "/" jumps to the box, as before */
     document.addEventListener("keydown", function (e) {
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
       var t = e.target, tag = t && t.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
-      e.preventDefault(); open();
+      e.preventDefault(); var i = w.querySelector("input"); i.focus(); i.select();
+      try { w.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e2) { w.scrollIntoView(); }
     });
   }
 

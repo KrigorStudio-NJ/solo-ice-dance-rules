@@ -357,32 +357,11 @@ html.ks-zoom-lock, html.ks-zoom-lock body { overflow: hidden; }
 @media print { .ks-rules-hub .ks-tview-switch, .ks-rules-hub .ks-goe-grades, .ks-rules-hub .ks-goe-notes, .ks-rules-hub .ks-feat-lists { display: none !important; } .ks-rules-hub .ks-tview .ks-rules-table-wrap { display: block !important; } }
 
 /* ---------- compact search on chapter pages ---------- */
-.ks-rules-hub .ks-psearch { position: relative; margin: 12px 0 0; max-width: 800px; }
-.ks-rules-hub .ks-psearch-open { display: inline-flex; align-items: center; gap: 8px; width: 100%; max-width: 420px; min-height: 44px; padding: 0 12px 0 14px; font: inherit; font-size: 15px; color: var(--ks-rules-muted); text-align: left; background: #fff; border: 1px solid var(--ks-rules-border); border-radius: 999px; cursor: pointer; }
-.ks-rules-hub .ks-psearch-open:hover { border-color: var(--ks-rules-gold); color: var(--ks-rules-navy); }
-.ks-rules-hub .ks-psearch-open span { flex: 1; }
-.ks-rules-hub .ks-psearch-open kbd { font: inherit; font-size: 12px; line-height: 1; padding: 3px 7px; border: 1px solid var(--ks-rules-border); border-radius: 4px; color: var(--ks-rules-muted); background: var(--ks-rules-ice-2); }
-@media (hover: none) { .ks-rules-hub .ks-psearch-open kbd { display: none; } }
-.ks-rules-hub .ks-psearch[data-open="true"] .ks-psearch-open { visibility: hidden; }
-.ks-rules-hub .ks-psearch-panel { position: absolute; top: 0; left: 0; right: 0; z-index: 60; padding: 10px; background: #fff; border: 1px solid var(--ks-rules-border); border-radius: 12px; box-shadow: 0 12px 32px rgba(18,18,18,.16); }
-.ks-rules-hub .ks-psearch-panel[hidden] { display: none; }
-.ks-rules-hub .ks-rules-search--page { margin: 0; }
-.ks-rules-hub .ks-psearch-bar { display: flex; gap: 8px; align-items: center; }
-.ks-rules-hub .ks-psearch-bar input { flex: 1; min-height: 48px; font-size: 16px; }
-.ks-rules-hub .ks-psearch-close { flex: none; width: 44px; height: 44px; font: inherit; font-size: 26px; line-height: 1; color: var(--ks-rules-muted); background: none; border: 0; border-radius: 8px; cursor: pointer; }
-.ks-rules-hub .ks-psearch-close:hover { background: var(--ks-rules-ice-2); color: var(--ks-rules-navy); }
-.ks-rules-hub .ks-psearch-hint { display: none; font-size: 13px; color: var(--ks-rules-muted); margin: 6px 2px 0; }
-.ks-rules-hub[data-ks-lang="ru"] .ks-psearch-hint, .ks-rules-hub[data-ks-lang="plain"] .ks-psearch-hint { display: block; }
-.ks-rules-hub .ks-rules-search--page .ks-rules-status:empty { display: none; }
-.ks-rules-hub .ks-rules-search--page .ks-rules-results { max-height: min(60vh, 560px); overflow: auto; }
-/* phones: full-screen sheet above the template's fixed mobile bar (the hub's centring transform would trap position:fixed) */
-@media (max-width: 640px) {
-  .ks-rules-hub.ks-psearch-active { transform: none; left: 0; }
-  .ks-rules-hub .ks-psearch-panel { position: fixed; inset: 0; z-index: 10001; border: 0; border-radius: 0; box-shadow: none; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); overflow: auto; -webkit-overflow-scrolling: touch; }
-  .ks-rules-hub .ks-rules-search--page .ks-rules-results { max-height: none; }
-  html.ks-psearch-lock, html.ks-psearch-lock body { overflow: hidden; }
-}
-@media print { .ks-rules-hub .ks-psearch { display: none !important; } }
+/* v2.20: one search box for the whole section — the hub box (label, full-width field, results under it) on every page;
+   the compact head-row pill and its panel are gone. */
+.ks-rules-hub .ks-rules-search-hint { display: none; font-size: 13px; color: var(--ks-rules-muted); margin: 6px 2px 0; }
+.ks-rules-hub[data-ks-lang="ru"] .ks-rules-search-hint, .ks-rules-hub[data-ks-lang="plain"] .ks-rules-search-hint { display: block; }
+@media print { .ks-rules-hub .ks-rules-search { display: none !important; } }
 
 /* ---------- EN / RU / plain-language switch ---------- */
 /* the site font (Typekit futura-pt) has no Cyrillic: give Russian text a sans-serif fallback instead of the browser serif */
@@ -757,15 +736,12 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-headmeta-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-left:auto}
 .ks-rules-hub .ks-headmeta .ks-i18n-ui{margin:0}
 .ks-rules-hub .ks-headmeta .ks-i18n-ui > p{flex-basis:100%}
-.ks-rules-hub .ks-headmeta .ks-psearch{margin:0}
-.ks-rules-hub .ks-headmeta .ks-psearch-open{max-width:280px;min-height:40px}
 .ks-rules-hub .ks-headmeta .ks-i18n-switch{flex-wrap:nowrap}
 .ks-rules-hub .ks-headmeta .ks-i18n-switch button{white-space:nowrap;padding:9px 12px}
 .ks-rules-hub .ks-headmeta-notes:empty{display:none}
 .ks-rules-hub .ks-headmeta-notes{flex-basis:100%}
 @media (max-width:640px){
   .ks-rules-hub .ks-headmeta-tools{margin-left:0;width:100%}
-  .ks-rules-hub .ks-headmeta .ks-psearch,.ks-rules-hub .ks-headmeta .ks-psearch-open{width:100%;max-width:none}
   .ks-rules-hub .ks-headmeta .ks-i18n-ui{width:100%}
   .ks-rules-hub .ks-headmeta .ks-i18n-switch{display:flex;width:100%}
   .ks-rules-hub .ks-headmeta .ks-i18n-switch button{flex:1 1 0;padding:9px 6px;font-size:13px}
