@@ -131,3 +131,5 @@
 
 /* The Adobe Fonts futura-pt kit has no Cyrillic: in RU use the hub font stack so Russian falls back to a sans face, not serif. */
 .ks-rules-hub.ks-sc:lang(ru),.ks-rules-hub.ks-sc:lang(ru) *{font-family:futura-pt,"Futura PT","Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+/* v2.19: 24px targets (WCAG 2.2) — breadcrumbs and the PDF link in the meta line (text-only links) */
+.ks-sc .sc-crumbs a,.ks-sc .sc-meta a{display:inline-flex;align-items:center;min-height:24px}
