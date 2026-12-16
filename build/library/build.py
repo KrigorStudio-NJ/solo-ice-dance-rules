@@ -62,6 +62,7 @@ def jsonld():
 
 
 CSS = """<style>
+.ks-rules-hub .ks-src--lib{background:#2F3A45;color:#fff}
 .ks-rules-hub .ks-lib-group{margin:0 0 40px}
 .ks-rules-hub .ks-lib-group>p{margin:0 0 16px;color:var(--ks-rules-muted,#5C6366);max-width:68ch}
 .ks-rules-hub .ks-lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
@@ -99,6 +100,7 @@ def body():
         '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/resources">Resources</a></li>'
         '<li aria-current="page">Official documents</li></ol></nav>'
         '<header class="ks-rules-head">'
+        '<span class="ks-src ks-src--lib" data-short="ISU + USFS · 2026–27">ISU + U.S. Figure Skating · Official documents · 2026–27</span>'
         '<h1>Official Rule Documents 2026–27: ISU and U.S. Figure Skating</h1>'
         '<p class="ks-rules-lead">The %d official PDFs our rules pages are built on. For each: the version and date printed in the document, '
         'the number of pages and the file size, a direct link to the PDF and to the page where the federation publishes it, and our pages based on it.</p>'
