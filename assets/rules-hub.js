@@ -1522,7 +1522,7 @@
     if (rail) Array.prototype.forEach.call(rail.querySelectorAll("a"), function (a) { railA[a.getAttribute("href").slice(1)] = a; });
     /* bottom bar + sheet (phones) */
     var bb = document.createElement("div"); bb.className = "ks-mitf-bar"; bb.hidden = true;
-    bb.innerHTML = '<button type="button" class="ks-mitf-step" data-d="-1" aria-label="Previous move">‹</button><button type="button" class="ks-mitf-open" aria-haspopup="dialog" aria-expanded="false"><span class="ks-mitf-where"></span><span class="ks-mitf-cur"></span></button><button type="button" class="ks-mitf-step" data-d="1" aria-label="Next move">›</button>';
+    bb.innerHTML = '<button type="button" class="ks-mitf-step" data-d="-1" aria-label="Previous move">‹</button><button type="button" class="ks-mitf-open" aria-haspopup="dialog" aria-expanded="false"><span class="ks-sr">Open the list: </span><span class="ks-mitf-where"></span><span class="ks-mitf-cur"></span></button><button type="button" class="ks-mitf-step" data-d="1" aria-label="Next move">›</button>';
     var sh = document.createElement("div"); sh.className = "ks-mitf-sheet"; sh.hidden = true;
     sh.innerHTML = '<div class="ks-mitf-scrim"></div><div class="ks-mitf-panel" role="dialog" aria-modal="true" aria-label="All moves" tabindex="-1"><div class="ks-mitf-panel-h"><p>All moves</p><button type="button" class="ks-mitf-close">Close</button></div></div>';
     var sheetPickers = [];
@@ -1730,7 +1730,7 @@
     /* 2. bottom bar + sheet (phones) */
     var bb = document.createElement("div"); bb.className = "ks-mitf-bar"; bb.hidden = true;
     bb.innerHTML = '<button type="button" class="ks-mitf-step" data-d="-1" aria-label="Previous move">‹</button>' +
-      '<button type="button" class="ks-mitf-open" aria-haspopup="dialog" aria-expanded="false"><span class="ks-mitf-where"></span><span class="ks-mitf-cur"></span></button>' +
+      '<button type="button" class="ks-mitf-open" aria-haspopup="dialog" aria-expanded="false"><span class="ks-sr">Open the list: </span><span class="ks-mitf-where"></span><span class="ks-mitf-cur"></span></button>' +
       '<button type="button" class="ks-mitf-step" data-d="1" aria-label="Next move">›</button>';
     var sh = document.createElement("div"); sh.className = "ks-mitf-sheet"; sh.hidden = true;
     sh.innerHTML = '<div class="ks-mitf-scrim"></div><div class="ks-mitf-panel" role="dialog" aria-modal="true" aria-label="All moves"><div class="ks-mitf-panel-h"><p>All moves</p><button type="button" class="ks-mitf-close">Close</button></div></div>';
