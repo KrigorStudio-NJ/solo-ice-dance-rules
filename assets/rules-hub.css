@@ -1005,7 +1005,9 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .ks-rules-hub .ks-rules-anchor { min-width: 24px; justify-content: center; }
 .ks-rules-hub .ks-rules-toc a { padding-top: 3px; padding-bottom: 3px; }
 /* links that are a whole table row header, a list line or a bridge tool: 2px more above and below = 24px */
-.ks-rules-hub th > a, .ks-rules-hub .ks-mitf-guide li > a, .ks-bridge-tools a { display: inline-block; padding-top: 2px; padding-bottom: 2px; }
+.ks-rules-hub th > a, .ks-rules-hub td > a, .ks-rules-hub li > a:only-child, .ks-rules-hub .ks-mitf-guide li > a, .ks-bridge-tools a { display: inline-block; padding-top: 2px; padding-bottom: 2px; }
+.ks-rules-hub .ks-mitf-src a { display: inline-flex; align-items: center; min-height: 24px; }
+.ks-rules-hub .ks-rules-page { min-width: 24px; justify-content: center; }
 .ks-rules-hub .ks-rules-head-meta a, .ks-rules-hub .ks-src-alt a, .ks-rules-hub .ks-rules-source a, .ks-rules-hub .ks-prov-act a { display: inline-flex; align-items: center; min-height: 24px; }
 /* text for screen readers only */
 .ks-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
