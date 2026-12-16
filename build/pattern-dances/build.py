@@ -60,6 +60,26 @@ def level_label(d):
     return "International" if d["level"] == "International" else d["level"]
 
 
+SEO_MAX = 155  # Google shows ~155 characters of a description; the title's own part stays ~60 (Squarespace adds " | Krigor Studio")
+
+
+def seo_dance(d, figs, isu):
+    """Title and description for search results, from the rulebook data only (audit v5):
+    title "<Dance>: USFS <Level> Pattern Dance <season>"; description = rhythm, tempo, set/optional pattern, and what the
+    page really has (diagram/diagrams, step chart only where there is one), shortened step by step to fit SEO_MAX."""
+    title = "%s: USFS %s Pattern Dance %s" % (d["name"], d["level"], SEASON_UI)
+    n_diag = sum(1 for f in figs if f["kind"] == "diagram")
+    has_chart = any(f["kind"] == "chart" for f in figs)
+    what = "official diagram%s%s, timing and description" % ("s" if n_diag > 1 else "", ", step chart" if has_chart else "")
+    head = "%s (%s, %s BPM, %s pattern)" % (d["name"], F(d, "MUSIC RHYTHM"), bpm(d), kind_of_pattern(d).lower())
+    tries = ["%s: %s from the %s USFS rulebook.%s" % (head, what, SEASON_UI, (" Also an ISU Ice Dance %s pattern dance." % isu["cat"]) if isu else ""),
+             "%s: %s from the %s USFS rulebook." % (head, what, SEASON_UI),
+             "%s: %s, USFS %s." % (head, what, SEASON_UI),
+             "%s (%s BPM, %s pattern): %s, USFS %s." % (d["name"], bpm(d), kind_of_pattern(d).lower(), what, SEASON_UI)]
+    desc = next(t for t in tries if len(t) <= SEO_MAX)
+    return title, desc
+
+
 def kind_of_pattern(d):
     return F(d, "PATTERN").split(" (")[0]
 
@@ -316,8 +336,8 @@ def dance_page(d, i):
          "about": {"@type": "Thing", "name": "%s (ice dance pattern dance)" % d["name"]}},
         crumbs_ld(path, items)]}
     out = "".join(o) + "\n" + '<script type="application/ld+json">%s</script>' % json.dumps(g, ensure_ascii=False).replace("</", "<\\/")
-    seo_title = "%s — %s Pattern Dance: Diagram, Steps & Timing" % (d["name"], "International" if lvl == "International" else "USFS " + lvl)
-    return out, {"path": path, "title": title, "seo": (seo_title, desc)}
+    seo_title, seo_desc = seo_dance(d, figs, isu)
+    return out, {"path": path, "title": title, "seo": (seo_title, seo_desc)}
 
 
 # ---------------------------------------------------------------- hub
@@ -423,7 +443,9 @@ def hub():
         crumbs_ld(path, items),
         {"@type": "FAQPage", "@id": SITE + path + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq]}]}
     out = "".join(o) + "\n" + '<script type="application/ld+json">%s</script>' % json.dumps(g, ensure_ascii=False).replace("</", "<\\/")
-    seo = ("Pattern Dance Descriptions & Charts — All USFS Dances %s" % SEASON_UI, desc)
+    seo = ("Pattern Dance Descriptions & Charts — All USFS Dances %s" % SEASON_UI,
+           "All %d USFS pattern dances for %s, Preliminary to International: official diagrams, step charts, tempo and pattern timing in one table." % (n, SEASON_UI))
+    assert len(seo[1]) <= SEO_MAX
     return out, {"path": path, "title": title, "seo": seo}
 
 
