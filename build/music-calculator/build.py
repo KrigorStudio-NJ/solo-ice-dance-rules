@@ -75,10 +75,10 @@ CSS = """<style>
 /* The Adobe Fonts futura-pt kit has no Cyrillic: in RU use the hub font stack (as rules-hub.css does for [lang="ru"]) so Russian falls back to a sans face, not serif. */
 .ks-rules-hub.ks-mc:lang(ru),.ks-rules-hub.ks-mc:lang(ru) *{font-family:futura-pt,"Futura PT","Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .ks-mc .ks-mc-lang{display:inline-flex;border:1px solid var(--ks-rules-border,#d9e2e4);border-radius:999px;overflow:hidden;margin-left:8px;vertical-align:middle}
-.ks-mc .ks-mc-lang button{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#3B4244}
+.ks-mc .ks-mc-lang button{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#5C6366}
 .ks-mc .ks-mc-lang button[aria-pressed=true]{background:#0F6E6A;color:#fff}
 .ks-mc .ks-mc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
-.ks-mc .ks-mc-rule{font-size:14px;color:#3B4244;background:#F3FAF9;border-left:3px solid #0F6E6A;border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 14px}
+.ks-mc .ks-mc-rule{font-size:14px;color:#5C6366;background:#F3FAF9;border-left:3px solid #0F6E6A;border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 14px}
 .ks-mc .ks-calc-info{background:#EEF3F6;color:#24323A}
 .ks-mc .ks-calc-v--info{color:#24323A}
 .ks-mc .ks-mc-rules{list-style:none;margin:0;padding:0}
