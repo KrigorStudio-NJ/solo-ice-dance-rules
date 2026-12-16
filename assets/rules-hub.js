@@ -984,7 +984,7 @@
     return ru ? (+m[3]) + " " + r[m[2] - 1] + " " + m[1] : en[m[2] - 1] + " " + (+m[3]) + ", " + m[1];
   }
   function provenance(root) {
-    if (!BASE || root.querySelector(".ks-prov")) return;
+    if (!BASE || root.querySelector(".ks-prov") || root.getAttribute("data-ks-prov") === "off") return;   /* library: its own check line */
     var page = root.getAttribute("data-page") || "hub";
     var foot = root.querySelector(".ks-rules-foot"); if (!foot) return;
     var hb = root.getAttribute("data-ks-section") === "handbooks", us = root.getAttribute("data-ks-section") === "usfs-solo";

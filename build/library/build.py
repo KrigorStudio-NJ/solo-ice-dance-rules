@@ -96,7 +96,7 @@ def body():
         % (g["id"], esc(g["title"]), esc(g["intro"]), "".join(card(g, d) for d in g["docs"]))
         for g in D["groups"])
     return (CSS +
-        '<div class="ks-rules-hub" data-rules-hub data-ks-section="library" data-ks-search="off" data-page="library">'
+        '<div class="ks-rules-hub" data-rules-hub data-ks-section="library" data-ks-search="off" data-ks-prov="off" data-page="library">'
         '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/resources">Resources</a></li>'
         '<li aria-current="page">Official documents</li></ol></nav>'
         '<header class="ks-rules-head">'
