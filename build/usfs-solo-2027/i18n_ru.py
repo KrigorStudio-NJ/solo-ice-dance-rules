@@ -32,7 +32,7 @@ RU["juvenile"] = {
     "juv-new-b1-4": "Запрещённые элементы: −2.0 во всех категориях — сниженный вычет −1.0 для Juvenile–Novice зачёркнут. (pp. 41, 96)",
     "juv-new-b1-5": "Срыв в Pattern Dance может снизить уровень до Base. (p. 5)",
     "juv-new-b1-6": "Музыка и тема программы должны соответствовать возрасту — для Novice и младше. (p. 4)",
-    "juv-new-b2": "STUDIO Изменения взяты из подчёркнутого и зачёркнутого текста Handbook; исправления V2 (7 декабря 2026) напечатаны красным. Сводка Krigor Studio — приоритет у Handbook.",
+    "juv-new-b2": "STUDIO Изменения взяты из подчёркнутого и зачёркнутого текста Handbook; правила, изменённые после первой публикации (V2: 7 и 14 декабря 2026), напечатаны красным. Сводка Krigor Studio — приоритет у Handbook.",
     "juv-ded-b2": "STUDIO Колонка с половинными значениями — наш расчёт по правилу Handbook: вычеты для Pre-Juvenile–Novice составляют «половину обычных вычетов Junior/Senior», а запрещённые элементы остаются −2.0. (pp. 91, 96)",
     "juv-faq-1": "Что катают Juvenile в 2027?|||Pattern dance Tango Fiesta (2 последовательности, до Level 2) и Free Dance 1:30 ± 10 с с пятью обязательными элементами, до Level 2. (p. 11)",
     "juv-faq-2": "Какие тесты нужны для Juvenile?|||Тест Preliminary Pattern Dance или тест Bronze Free Dance; при этом не должны быть сданы тест Silver Pattern Dance или выше, Free Dance выше Bronze и Skating Skills Pre-Gold или выше. (p. 9)",

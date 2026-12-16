@@ -7,7 +7,7 @@ Markup: **bold**, "\n" = new line, "• " = bullet, [new] = marked as new for 20
 DOC = {
     "title": "2027 Solo Dance Series Handbook",
     "publisher": "U.S. Figure Skating",
-    "version": "V2", "issued": "2026-12-07", "asof": "December 7, 2026 (V2)", "pages": 101,
+    "version": "V2", "issued": "2026-12-14", "asof": "V2, last updated December 14, 2026", "pages": 101,
     "url": "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf",
     # The usfigureskating.org /documents/ URL is an HTML viewer page, so "#page=N" is ignored there.
     # The file itself (same sha256) is served as application/pdf from the USFS CDN; page links use it.
@@ -89,7 +89,7 @@ LEVEL_PAGES.append({
         "Pattern Dance interruption can lower the level to Base. (p. 5)",
         "Music and theme must be age appropriate for Novice and below. (p. 4)",
       ], 11),
-      note("Changes are taken from the underlined and struck-through text in the Handbook; corrections made in V2 (December 7, 2026) are printed in red. Krigor Studio summary — the Handbook prevails.", None)),
+      note("Changes are taken from the underlined and struck-through text in the Handbook; rules changed after the first edition (V2: December 7 and 14, 2026) are printed in red. Krigor Studio summary — the Handbook prevails.", None)),
     sec("juv-ded", "Deductions for Juvenile", 96),
   ],
 })
@@ -376,7 +376,7 @@ GUIDE_PAGES.append({
   "pages": (5, 5),
   "sections": [
     sec("new-how", "How changes are marked", 3,
-      p("In the Handbook, new rules for 2027 are **underlined** and removed rules are **struck through**. Text changed in V2 (December 7, 2026) is printed in red. On our pages, new rules carry the [new] label and the PDF page. (p. 3)", 3)),
+      p("In the Handbook, new rules for 2027 are **underlined** and removed rules are **struck through**. Rules changed after the first edition (V2: December 7 and 14, 2026) are printed in red. On our pages, new rules carry the [new] label and the PDF page. (p. 3)", 3)),
     sec("new-rdfd", "Rhythm Dance and Free Dance", 5,
       bullets([
         "Junior and Senior Rhythm Dance theme: **“Rhythm and Waltz”** — a waltz section in 3/4 or 6/8 plus at least one more rhythm and dance style. (p. 5)",
@@ -406,8 +406,9 @@ GUIDE_PAGES.append({
         "Pre-Juvenile Free Dance is offered as a pilot at Series events. (p. 4)",
         "The Series Officials’ Manual is now part of the Handbook (Appendix F). (p. 5)",
       ], 5)),
-    sec("new-v2", "Corrections in Handbook V2 (December 7, 2026)", 4,
+    sec("new-v2", "Corrections in Handbook V2 (December 7 and 14, 2026)", 4,
       bullets([
+        "IJS Micro systems may be used **provided that they run with a wired AMX data panel**; non-AMX judge panels run over WiFi must be connected to a router, not WAP. Added in the update of December 14, 2026; the December 7 text required non-AMX judge panels to be hard-wired to a switch. (p. 3)",
         "Declining an invitation to the Final: contact Skating Programs as soon as possible, so the next skater in line can be invited. (p. 4)",
         "Senior Free Dance: **Two (2)** different Choreographic Elements (V1 printed “Three (2)”). (p. 17)",
         "Twizzle levels: the first chart now applies to **Pre-Juvenile – Junior** events; Senior Rhythm Dance and Senior Free Dance keep their own charts. (p. 34)",
@@ -424,7 +425,7 @@ GUIDE_PAGES.append({
         "Viennese Waltz diagram: maximum sequence time 0:35.7; the timing chart gives 0:23.4. (pp. 59, 99)",
         "Midnight Blues: the step line says Section 1 “Steps 5-15”, but the Section 1 heading and level table give Steps 5–14 (10 steps). (p. 62)",
       ], 19),
-      note("Our verification notes for Handbook V2 (December 7, 2026). V2 corrected the Senior Free Dance “Three (2)” to “Two (2)” choreographic elements. Until USFS publishes a corrected version, check with the event Referee.", None)),
+      note("Our verification notes for Handbook V2 (last updated December 14, 2026). V2 corrected the Senior Free Dance “Three (2)” to “Two (2)” choreographic elements. Until USFS publishes a corrected version, check with the event Referee.", None)),
   ]})
 
 GUIDE_PAGES.append({

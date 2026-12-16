@@ -11,13 +11,19 @@
       "title": "2027 Solo Dance Series Handbook",
       "url": "https://usfigureskating.org/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf",
       "version": "V2",
-      "updated": "2026-12-07",
+      "updated": "2026-12-14",
       "pages": 101,
-      "sha256": "4bb6e4b331ab4caa855baa10a0f8ba345096feec638432d37a00b1d72d53f93f",
+      "sha256": "f976cb3b1f05b3875268f1a2a4584d8468c5791f922248f5cc66ef3c0c1a236a",
       "status": "have",
       "pdf_direct": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/usafs.sidearmsports.com/documents/2026/11/10/2027_Solo_Dance_Series_Handbook.pdf",
-      "note": "V2 (Last updated 12/7/2026) replaced V1 at the same URLs; pp. 1–99 keep their numbering, pp. 100–101 add Junior and Senior PDE Timing Diagrams. The /documents/ URL returns an HTML viewer page; #page=N only works on pdf_direct (application/pdf, sha256 verified 2026-12-12).",
+      "note": "V2 (Last updated 12/7/2026, re-issued as Last updated 12/14/2026 with one red change on p. 3 — IJS Micro / AMX data panel) replaced V1 at the same URLs; pp. 1–99 keep their numbering, pp. 100–101 add Junior and Senior PDE Timing Diagrams. The /documents/ URL returns an HTML viewer page; #page=N only works on pdf_direct (application/pdf, sha256 verified 2026-12-16).",
       "previous": [
+        {
+          "version": "V2",
+          "updated": "2026-12-07",
+          "sha256": "4bb6e4b331ab4caa855baa10a0f8ba345096feec638432d37a00b1d72d53f93f",
+          "note": "Last updated 12/7/2026 V2 (file of 2026-12-09, 27519755 bytes)."
+        },
         {
           "version": "V1",
           "updated": "2026-11-04",

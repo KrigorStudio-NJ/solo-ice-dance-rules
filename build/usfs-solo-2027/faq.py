@@ -9,7 +9,7 @@ FAQ = {}
 # ------------------------------------------------------------------ hub
 FAQ["hub"] = [
   ("What is the U.S. Figure Skating Solo Dance Series?",
-   "A national competition series for solo ice dancers run by U.S. Figure Skating. Skaters register for the Series, compete at Series competitions in their Section, and the top skaters of each Section are invited to the National Solo Dance Final. The 2027 rules are in the 2027 Solo Dance Series Handbook (V2, December 7, 2026). (p. 3)"),
+   "A national competition series for solo ice dancers run by U.S. Figure Skating. Skaters register for the Series, compete at Series competitions in their Section, and the top skaters of each Section are invited to the National Solo Dance Final. The 2027 rules are in the 2027 Solo Dance Series Handbook (V2, last updated December 14, 2026). (p. 3)"),
   ("When is registration for the 2027 Solo Dance Series?",
    "Series registration is open from January 4 to April 1, 2027, 11:59 p.m. Mountain Time. Late entries are accepted until May 1, 2027 with a $150 late fee on top of the registration fee. (p. 3)"),
   ("How do skaters qualify for the National Solo Dance Final?",

@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audit_site_vs_pdf import N, NUM, WORD, pdf_text  # noqa: E402  (same normalisation and OCR cache as the page audit)
 
 DOCS = {
-    "usfs": {"prefix": "usfs_solo_dance", "pdf": ["/opt/rulebook-monitor/cache/usfs-solo/hb_2026-12-09.pdf"], "paged": True},
+    "usfs": {"prefix": "usfs_solo_dance", "pdf": ["/opt/rulebook-monitor/cache/usfs-solo/hb_2026-12-14.pdf"], "paged": True},
     "isu-solo": {"prefix": "solo_ice_dance_rules", "paged": False, "pdf": [
         "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Fansite/Figure-Skating/2026-2027/Events/Solo-Ice-Dance/Documents/Final-PDF-of-Requirements-for-2026-27-International-Solo-Ice-Dance-V4-1-1787309712-9296.pdf",
         "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/CMS/Fansite/Figure-Skating/2026-2027/Events/Solo-Ice-Dance/Documents/Final-PDF-of-2026-2027-International-Solo-Ice-Dance-Levels-Version-5-1787309713-4613.pdf"]},
