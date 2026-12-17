@@ -20,6 +20,15 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+def ru(text):
+    """data-ru attribute: the Russian twin of an element's inner HTML (swapped in by the page script)."""
+    return ' data-ru="%s"' % esc(text)
+
+
+def size_ru(b):
+    return size(b).replace("MB", "МБ").replace("KB", "КБ").replace(".", ",")
+
+
 def size(b):
     """Decimal units, as the federations print them (USFS: “27.5 MB”)."""
     if b >= 1_000_000:
@@ -28,19 +37,22 @@ def size(b):
 
 
 def card(g, d):
-    facts = [("Version", d["version"]), ("Date", d["date"]), ("Pages", str(d["pages"])), ("File", "PDF · " + size(d["bytes"]))]
-    facts = [(k, v) for k, v in facts if v and v != "—"]
+    facts = [("Version", "Версия", d["version"], d["version"]), ("Date", "Дата", d["date"], d.get("date_ru", d["date"])),
+             ("Pages", "Страниц", str(d["pages"]), str(d["pages"])), ("File", "Файл", "PDF · " + size(d["bytes"]), "PDF · " + size_ru(d["bytes"]))]
+    facts = [f for f in facts if f[2] and f[2] != "—"]
     ours = "".join('<li><a href="%s">%s</a></li>' % (esc(u), esc(t)) for t, u in d["ours"])
-    note = '<p class="ks-lib-note">%s</p>' % esc(d["note"]) if d.get("note") else ""
+    note = '<p class="ks-lib-note"%s>%s</p>' % (ru(d["note_ru"]), esc(d["note"])) if d.get("note") else ""
     return (
         '<article class="ks-lib-doc" id="%s">' % esc(d["id"]) +
         '<p class="ks-lib-cover">%s</p>' % esc(d["cover"]) +
         '<h3 class="ks-lib-title">%s</h3>' % esc(d["title"]) +
-        '<dl class="ks-lib-facts">%s</dl>' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(k), esc(v)) for k, v in facts) +
-        '<p class="ks-lib-actions"><a class="ks-lib-btn" href="%s" target="_blank" rel="noopener">Open the PDF · %s ↗</a>'
-        '<a class="ks-lib-link" href="%s" target="_blank" rel="noopener">%s ↗</a></p>' % (esc(d["pdf"]), size(d["bytes"]), esc(d["official"]), esc(d["official_label"])) +
+        '<dl class="ks-lib-facts">%s</dl>' % "".join('<div><dt%s>%s</dt><dd%s>%s</dd></div>' % (ru(kr), esc(k), ru(vr), esc(v)) for k, kr, v, vr in facts) +
+        '<p class="ks-lib-actions"><a class="ks-lib-btn" href="%s" target="_blank" rel="noopener"%s>Open the PDF · %s ↗</a>'
+        '<a class="ks-lib-link" href="%s" target="_blank" rel="noopener"%s>%s ↗</a></p>'
+        % (esc(d["pdf"]), ru("Открыть PDF · %s ↗" % size_ru(d["bytes"])), size(d["bytes"]),
+           esc(d["official"]), ru(d["official_label_ru"] + " ↗"), esc(d["official_label"])) +
         note +
-        '<div class="ks-lib-ours"><p class="ks-lib-ours-h">On our site</p><ul>%s</ul></div>' % ours +
+        '<div class="ks-lib-ours"><p class="ks-lib-ours-h"%s>On our site</p><ul>%s</ul></div>' % (ru("На нашем сайте"), ours) +
         "</article>")
 
 
@@ -64,6 +76,9 @@ def jsonld():
 CSS = """<style>
 .ks-rules-hub .ks-src--lib{background:#2F3A45;color:#fff}
 .ks-rules-hub .ks-lib-group{margin:0 0 40px}
+.ks-rules-hub .ks-lib-lang{display:inline-flex;border:1px solid var(--ks-rules-border,#d9e2e2);border-radius:999px;padding:3px;gap:2px;margin:4px 0 0}
+.ks-rules-hub .ks-lib-lang button{min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ks-rules-muted,#5C6366);cursor:pointer}
+.ks-rules-hub .ks-lib-lang button[aria-pressed=true]{background:var(--ks-rules-link,#0F6E6A);color:#fff}
 .ks-rules-hub .ks-lib-group>p{margin:0 0 16px;color:var(--ks-rules-muted,#5C6366);max-width:68ch}
 .ks-rules-hub .ks-lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .ks-rules-hub .ks-lib-doc{border:1px solid var(--ks-rules-border,#d9e2e2);border-radius:12px;padding:18px 18px 16px;background:#fff;display:flex;flex-direction:column;gap:10px}
@@ -88,32 +103,51 @@ CSS = """<style>
 </style>"""
 
 
+SCRIPT = """<script>(function(){var r=document.querySelector('[data-page="library"]');if(!r)return;
+var els=[].slice.call(r.querySelectorAll('[data-ru]'));els.forEach(function(e){e.setAttribute('data-en',e.innerHTML)});
+var bs=[].slice.call(r.querySelectorAll('.ks-lib-lang button'));
+function set(l){l=l==='ru'?'ru':'en';els.forEach(function(e){e.innerHTML=e.getAttribute(l==='ru'?'data-ru':'data-en')});
+bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l))});r.setAttribute('lang',l);
+try{localStorage.setItem('ks-sc-lang',l)}catch(e){}}
+bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-lang'))})});
+var s=null;try{s=localStorage.getItem('ks-sc-lang')}catch(e){}if(s==='ru')set('ru');})();</script>"""
+
+
 def body():
     total = sum(len(g["docs"]) for g in D["groups"])
-    toc = "".join('<li><a href="#%s">%s</a></li>' % (g["id"], esc(g["title"])) for g in D["groups"])
+    toc = "".join('<li><a href="#%s"%s>%s</a></li>' % (g["id"], ru(g["title_ru"]), esc(g["title"])) for g in D["groups"])
     groups = "".join(
-        '<section class="ks-rules-block-sec ks-lib-group" id="%s"><h2>%s</h2><p>%s</p><div class="ks-lib-grid">%s</div></section>'
-        % (g["id"], esc(g["title"]), esc(g["intro"]), "".join(card(g, d) for d in g["docs"]))
+        '<section class="ks-rules-block-sec ks-lib-group" id="%s"><h2%s>%s</h2><p%s>%s</p><div class="ks-lib-grid">%s</div></section>'
+        % (g["id"], ru(g["title_ru"]), esc(g["title"]), ru(g["intro_ru"]), esc(g["intro"]), "".join(card(g, d) for d in g["docs"]))
         for g in D["groups"])
-    return (CSS +
-        '<div class="ks-rules-hub" data-rules-hub data-ks-section="library" data-ks-search="off" data-ks-prov="off" data-page="library">'
+    lead_ru = ("%d официальных PDF, на которых построены наши страницы правил. Для каждого: версия и дата, напечатанные в документе, "
+               "число страниц и размер файла, прямая ссылка на PDF и на страницу, где его публикует федерация, и наши страницы по этому документу." % total)
+    meta_ru = ("Сверено с файлами %s: версия, дата, страницы и размер взяты из самих PDF. Размер в МБ и КБ (1 МБ = 1 000 000 байт). "
+               "Если федерация заменит файл, страница будет обновлена." % D["checked_ru"])
+    foot_ru = ("Krigor Studio даёт ссылки на официальные файлы Международного союза конькобежцев (ISU) и U.S. Figure Skating; документы принадлежат их издателям. "
+               "Krigor Studio не связана с ISU и U.S. Figure Skating и не одобрена ими.")
+    return CSS + (
+        '<div class="ks-rules-hub" data-rules-hub data-ks-section="library" data-ks-search="off" data-ks-prov="off" data-page="library" lang="en">'
         '<nav class="ks-rules-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/resources">Resources</a></li>'
-        '<li aria-current="page">Official documents</li></ol></nav>'
+        '<li aria-current="page"%s>Official documents</li></ol></nav>'
         '<header class="ks-rules-head">'
         '<span class="ks-src ks-src--lib" data-short="ISU + USFS · 2026–27">ISU + U.S. Figure Skating · Official documents · 2026–27</span>'
-        '<h1>Official Rule Documents 2026–27: ISU and U.S. Figure Skating</h1>'
-        '<p class="ks-rules-lead">The %d official PDFs our rules pages are built on. For each: the version and date printed in the document, '
+        '<h1%s>Official Rule Documents 2026–27: ISU and U.S. Figure Skating</h1>'
+        '<p class="ks-rules-lead"%s>The %d official PDFs our rules pages are built on. For each: the version and date printed in the document, '
         'the number of pages and the file size, a direct link to the PDF and to the page where the federation publishes it, and our pages based on it.</p>'
-        '<p class="ks-rules-head-meta">Checked against the files on %s: version, date, pages and size are taken from the PDFs themselves. '
+        '<p class="ks-rules-head-meta"%s>Checked against the files on %s: version, date, pages and size are taken from the PDFs themselves. '
         'File sizes in MB and KB (1 MB = 1,000,000 bytes). If a federation replaces a file, this page is updated.</p>'
+        '<div class="ks-lib-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button>'
+        '<button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button></div>'
         '</header>'
         '<nav class="ks-lib-toc" aria-label="On this page"><ul class="ks-rules-list">%s</ul></nav>'
         '%s'
-        '<footer class="ks-rules-foot"><p>Krigor Studio links to the official files of the International Skating Union and U.S. Figure Skating; '
+        '<footer class="ks-rules-foot"><p%s>Krigor Studio links to the official files of the International Skating Union and U.S. Figure Skating; '
         'the documents belong to their publishers. Krigor Studio is not affiliated with or endorsed by the ISU or U.S. Figure Skating.</p></footer>'
         '</div>'
         '<script type="application/ld+json">%s</script>'
-        % (total, D["checked_ui"], toc, groups, json.dumps(jsonld(), ensure_ascii=False)))
+        ) % (ru("Официальные документы"), ru("Официальные документы правил 2026–27: ISU и U.S. Figure Skating"), ru(lead_ru), total,
+             ru(meta_ru), D["checked_ui"], toc, groups, ru(foot_ru), json.dumps(jsonld(), ensure_ascii=False)) + SCRIPT
 
 
 SEO = {"title": "Official Rule Documents 2026–27 — ISU & U.S. Figure Skating PDFs",

@@ -30,7 +30,9 @@
        "/solo-ice-dance-rules/competition-requirements"
       ]
      ],
-     "sha256": "1fd3315bcebbedc3"
+     "sha256": "1fd3315bcebbedc3",
+     "date_ru": "по состоянию на 5 августа 2026",
+     "official_label_ru": "Страница Solo Ice Dance на сайте ISU"
     },
     {
      "id": "isu-levels",
@@ -49,7 +51,9 @@
        "/solo-ice-dance-rules"
       ]
      ],
-     "sha256": "ec6dcb2a9d261cd5"
+     "sha256": "ec6dcb2a9d261cd5",
+     "date_ru": "по состоянию на 6 августа 2026",
+     "official_label_ru": "Страница Solo Ice Dance на сайте ISU"
     },
     {
      "id": "isu-sov",
@@ -68,9 +72,13 @@
        "/solo-ice-dance-rules"
       ]
      ],
-     "sha256": "2c59e211fa8b27ae"
+     "sha256": "2c59e211fa8b27ae",
+     "date_ru": "по состоянию на 7 июня 2026",
+     "official_label_ru": "Страница Solo Ice Dance на сайте ISU"
     }
-   ]
+   ],
+   "title_ru": "Solo Ice Dance — ISU (международные правила)",
+   "intro_ru": "Международные правила: соревнования ISU по Solo Ice Dance, сезон 2026/27."
   },
   {
    "id": "usfs-solo",
@@ -105,7 +113,10 @@
       ]
      ],
      "note": "New rules for 2027 are underlined; red text marks rules changed after the first edition. Pages 98–99 (Skater’s Choice timing chart) and 100–101 (Junior and Senior PDE timing diagrams) are images — the timing chart is on our site as text.",
-     "sha256": "f976cb3b1f05b387"
+     "sha256": "f976cb3b1f05b387",
+     "date_ru": "последнее обновление 14 декабря 2026",
+     "official_label_ru": "Страница правил и материалов Solo Dance на сайте USFS",
+     "note_ru": "Новые правила 2027 года подчёркнуты; красным отмечены правила, изменённые после первой публикации. Страницы 98–99 (Skater’s Choice timing chart) и 100–101 (схемы PDE для Junior и Senior) — изображения; timing chart есть на нашем сайте текстом."
     },
     {
      "id": "usfs-pde-ti",
@@ -129,9 +140,14 @@
       ]
      ],
      "note": "Marked “for reference only”. Two pages of diagrams (images); there is no text version on our site.",
-     "sha256": "bf52c3468bec84ed"
+     "sha256": "bf52c3468bec84ed",
+     "date_ru": "датирован 1 ноября 2026 · опубликован 2 декабря 2026",
+     "official_label_ru": "Страница правил и материалов Solo Dance на сайте USFS",
+     "note_ru": "С пометкой «for reference only» (только для справки). Две страницы схем (изображения); текстовой версии на нашем сайте нет."
     }
-   ]
+   ],
+   "title_ru": "Solo Ice Dance — U.S. Figure Skating (Solo Dance Series 2027)",
+   "intro_ru": "Национальные правила США: 2027 Solo Dance Series федерации U.S. Figure Skating."
   },
   {
    "id": "isu-ice",
@@ -161,7 +177,9 @@
        "/ice-dance-handbooks/goe-evaluation"
       ]
      ],
-     "sha256": "3922942dbac144db"
+     "sha256": "3922942dbac144db",
+     "date_ru": "сезон 2026–27",
+     "official_label_ru": "Страница справочников Ice Dance на сайте ISU"
     },
     {
      "id": "isu-hb-tp",
@@ -184,9 +202,13 @@
        "/ice-dance-handbooks/calling-procedures"
       ]
      ],
-     "sha256": "3210d3e8d94736a0"
+     "sha256": "3210d3e8d94736a0",
+     "date_ru": "на обложке — 26 июля 2026; в имени файла ISU — «update 10-8-26»",
+     "official_label_ru": "Страница справочников Ice Dance на сайте ISU"
     }
-   ]
+   ],
+   "title_ru": "Ice Dance (пары) — ISU",
+   "intro_ru": "Справочники ISU по танцам на льду в парах: что оценивают судьи и техническая бригада, сезон 2026/27."
   },
   {
    "id": "usfs-shared",
@@ -217,7 +239,10 @@
       ]
      ],
      "note": "Our pattern dance pages link each diagram and description to its page in this PDF.",
-     "sha256": "a3b2c435348bfcc2"
+     "sha256": "a3b2c435348bfcc2",
+     "date_ru": "файл от 15 октября 2026",
+     "official_label_ru": "Страница Rulebook & Bylaws на сайте USFS",
+     "note_ru": "Наши страницы pattern dances ведут к странице этого PDF с каждой схемой и описанием."
     },
     {
      "id": "usfs-timing-chart",
@@ -241,9 +266,15 @@
       ]
      ],
      "note": "All 34 dances are on our Timing Chart page as a searchable table, checked against this PDF.",
-     "sha256": "0070919512f02646"
+     "sha256": "0070919512f02646",
+     "date_ru": "30 октября 2026",
+     "official_label_ru": "Страница правил и материалов Solo Dance на сайте USFS",
+     "note_ru": "Все 34 танца есть на нашей странице Timing Chart — таблица с поиском, сверенная с этим PDF."
     }
-   ]
+   ],
+   "title_ru": "U.S. Figure Skating — Rulebook и Skater’s Choice timing chart",
+   "intro_ru": "Rulebook описывает тесты и pattern dances по танцам на льду в США. Skater’s Choice timing chart — одна таблица USFS для Ice Dance и Solo Dance."
   }
- ]
+ ],
+ "checked_ru": "16 декабря 2026"
 }
