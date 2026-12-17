@@ -57,6 +57,39 @@ def card(m):
 out = re.sub(r'<li class="ks-rules-card"><a href="([^"]+)">(.*?)</a></li>', card, s, flags=re.S)
 assert n == {"req": 7, "lev": 12}, n
 out = out.replace('<div class="ks-rules-hub ks-rules-hub--home"', CSS + '<div class="ks-rules-hub ks-rules-hub--home"', 1)
+
+# Change 2 (audit v5 item 3, 17 Dec 2026): file size on every link that opens a whole ISU PDF, and the SOV date as printed.
+# Sizes come from data/library.json (read from the files on 16 Dec 2026, re-checked 17 Dec: same sha256), the same data
+# as /official-documents. Decimal units, as on our other pages (1 MB = 1,000,000 bytes).
+import json
+LIB = json.load(open(os.path.join(HERE, "..", "..", "data", "library.json"), encoding="utf-8"))
+BYTES = {d["pdf"]: d["bytes"] for g in LIB["groups"] for d in g["docs"]}
+
+
+def size(b):
+    return "%.1f MB" % (b / 1_000_000) if b >= 1_000_000 else "%d KB" % round(b / 1000)
+
+
+SOV = re.search(r'href="([^"]+International-Solo-Dance-SOV-Final[^"]+\.pdf)"', out).group(1)
+SZ = {k: size(BYTES[u]) for k, u in (("lev", PDF["lev"]), ("req", PDF["req"]), ("sov", SOV))}
+
+
+def rep(old, new, count=1):
+    global out
+    assert out.count(old) == count, (old, out.count(old))
+    out = out.replace(old, new)
+
+
+A = ' target="_blank" rel="noopener">'
+rep('href="%s"%sLevels PDF (v5.0)</a>' % (PDF["lev"], A), 'href="%s"%sLevels PDF (v5.0) · %s</a>' % (PDF["lev"], A, SZ["lev"]))
+rep('href="%s"%sRequirements PDF (v4.1)</a>' % (PDF["req"], A), 'href="%s"%sRequirements PDF (v4.1) · %s</a>' % (PDF["req"], A, SZ["req"]))
+rep('href="%s"%sView Official PDF</a>' % (PDF["lev"], A), 'href="%s"%sView Levels PDF · %s</a>' % (PDF["lev"], A, SZ["lev"]))
+rep('href="%s"%sView Requirements PDF</a>' % (PDF["req"], A), 'href="%s"%sView Requirements PDF · %s</a>' % (PDF["req"], A, SZ["req"]))
+rep('href="%s"%sView SOV PDF</a>' % (SOV, A), 'href="%s"%sView SOV PDF · %s</a>' % (SOV, A, SZ["sov"]))
+rep('href="%s"%sPDF</a></td>' % (SOV, A), 'href="%s"%sPDF, %s</a></td>' % (SOV, A, SZ["sov"]))
+# the SOV says "version as of: June 7, 2026"; the ISU file is dated July 10, 2026; "July 7" matched neither
+rep('Base values of all elements · published by the ISU on July 7, 2026',
+    'Base values of all elements · Season 2026/27 · version as of June 7, 2026 · 4 pages · published by the ISU')
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, "hub.html"), "w", encoding="utf-8").write(out)
 print("hub.html", len(out), "pdf links", n)
