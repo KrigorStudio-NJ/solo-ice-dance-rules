@@ -995,3 +995,18 @@ html.ks-zoom-lock .sqs-cookie-banner-v2, html.ks-zoom-lock .sqs-cookie-banner, h
 .Mobile-overlay-folder-item:focus-visible, .Mobile-overlay-nav a:focus-visible, .Mobile-overlay a:focus-visible {
   outline: 3px solid #0F6E6A !important; outline-offset: 2px; }
 
+
+/* v2.17 booking band under the hero of busy reference pages (rules-hub.js bookCta) */
+.ks-rules-hub .ks-book { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 0 0 28px; padding: 16px 20px; border-radius: 12px; background: #E3F4F3; color: #121212; }
+.ks-rules-hub .ks-book-txt { flex: 1 1 320px; min-width: 0; }
+.ks-rules-hub .ks-book-t { margin: 0 0 4px !important; font-weight: 700 !important; font-size: 17px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+.ks-rules-hub .ks-book-d { margin: 0 !important; font-size: 15px; line-height: 1.45; color: #3B4244; max-width: 70ch; }
+.ks-rules-hub .ks-book-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ks-rules-hub .ks-book-b { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #0F6E6A; font-weight: 600; font-size: 15px; line-height: 1.2; text-decoration: none !important; }
+.ks-rules-hub .ks-book-b1 { background: #0F6E6A; color: #fff !important; }
+.ks-rules-hub .ks-book-b1:hover { background: #0B5552; border-color: #0B5552; }
+.ks-rules-hub .ks-book-b2 { background: #fff; color: #0F6E6A !important; }
+.ks-rules-hub .ks-book-b2:hover { background: #F3F7F7; }
+.ks-rules-hub .ks-book-b:focus-visible { outline: 2px solid #121212; outline-offset: 2px; }
+.ks-rules-hub .ks-book-pair { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 600px) { .ks-rules-hub .ks-book { padding: 14px 16px; } .ks-rules-hub .ks-book-row, .ks-rules-hub .ks-book-b { width: 100%; } }

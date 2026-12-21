@@ -294,8 +294,8 @@ def faq(adaptive=False):
 
 def cta():
     return ('<section class="ks-mitf-guide" id="coaching"><h2>Personal coaching for your next test</h2>'
-            '<p>Krigor Studio prepares skaters for USFS skating skills tests at every level, including the adult track — private lessons, semi-private preparation and pre-test camps, with online video review for skaters outside New Jersey. '
-            'Coached by 2-time Olympian Igor Lukanin and World Championship performer Kristina Fraser.</p>'
+            '<p>Krigor Studio prepares skaters for USFS skating skills tests at every level, including the adult track — private lessons, semi-private preparation and pre-test camps. '
+            'Coached by 2-time Olympian Igor Lukanin and World Championship performer Kristen Fraser.</p>'
             '<p><a class="ks-rules-btn" href="/contact-us">Ask about lessons</a></p>'
             '<h3>Related on Krigor Studio</h3><ul>'
             '<li><a href="https://finder.krigorstudio.com/" rel="noopener">USFS Test Session Finder</a></li>'

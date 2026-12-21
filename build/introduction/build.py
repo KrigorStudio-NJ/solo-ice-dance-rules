@@ -153,7 +153,7 @@ FAQ = [
 
 CTA = ('<section class="ks-mitf-guide" id="coaching"><h2>Lessons at Krigor Studio</h2>'
        "<p>Krigor Studio teaches ice dance, solo dance and skating skills, from first lessons to international competition — in Montclair, NJ "
-       "and online. Coached by 2-time Olympian Igor Lukanin and World Championship performer Kristina Fraser.</p>"
+       "and online. Coached by 2-time Olympian Igor Lukanin and World Championship performer Kristen Fraser.</p>"
        '<p><a class="ks-rules-btn" href="/contact-us">Ask about lessons</a></p></section>')
 
 

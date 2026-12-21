@@ -1443,6 +1443,31 @@
     for (var i = 0; !ref && i < Math.min(3, blocks.length); i++) if (blocks[i].querySelector("h1")) ref = blocks[i];
     if (ref) ref.parentNode.insertBefore(box, ref.nextSibling); else blocks[0].parentNode.insertBefore(box, blocks[0]);
   }
+  /* ---------- v2.17 booking band: "preparing for a test?" with Instagram + Book a lesson, under the hero of the busiest
+     reference pages, and an Instagram button beside "Ask about lessons" in their #coaching section. One config by path;
+     clicks are counted by the site-wide booking_click tag (cta_location = ks-book-top / coaching). */
+  var IG = "https://www.instagram.com/krigorstudio/";
+  var BOOK = {
+    "/moves-in-the-field-diagrams": { t: "Preparing for a skating skills test?", d: "Private lessons and test preparation with two-time Olympians Igor Lukanin and Kristen Fraser at Montclair State University Ice Arena, Little Falls, NJ." },
+    "/pattern-dance-descriptions-charts": { t: "Preparing for a pattern dance test?", d: "Solo or with a partner: private lessons with two-time Olympic ice dancers Igor Lukanin and Kristen Fraser at Montclair State University Ice Arena, Little Falls, NJ." }
+  };
+  function bookCta() {
+    var cfg = BOOK[pagePath()], root = document.querySelector("[data-rules-hub]");
+    if (!cfg || !root || root.querySelector("#ks-book-top")) return;
+    var hero = root.querySelector("header.ks-rules-hero");
+    if (hero) {
+      var box = document.createElement("aside"); box.className = "ks-book"; box.id = "ks-book-top"; box.setAttribute("aria-label", "Lessons at Krigor Studio");
+      box.innerHTML = '<div class="ks-book-txt"><p class="ks-book-t">' + cfg.t + '</p><p class="ks-book-d">' + cfg.d + '</p></div>' +
+        '<div class="ks-book-row"><a class="ks-book-b ks-book-b1" href="' + IG + '" target="_blank" rel="noopener">Message us on Instagram</a>' +
+        '<a class="ks-book-b ks-book-b2" href="/contact-us">Book a lesson</a></div>';
+      hero.parentNode.insertBefore(box, hero.nextSibling);
+    }
+    var ask = root.querySelector('#coaching a.ks-rules-btn[href="/contact-us"]');
+    if (ask && !ask.parentNode.querySelector('a[href*="instagram.com"]')) {
+      var ig = document.createElement("a"); ig.className = "ks-book-b ks-book-b1"; ig.href = IG; ig.target = "_blank"; ig.rel = "noopener"; ig.textContent = "Message us on Instagram";
+      ask.className = "ks-book-b ks-book-b2"; ask.parentNode.classList.add("ks-book-pair"); ask.parentNode.insertBefore(ig, ask);
+    }
+  }
   try { liteVideos(); } catch (e) { warn(e); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   /* ---------- MITF reference page (v2.12): /adaptive-skating-moves-in-the-field on the hub system.
@@ -1789,7 +1814,7 @@
       if (t) { e.preventDefault(); go(t); }
     });
   }
-  function siteWide() { try { liteVideos(); } catch (e) { warn(e); } try { bridges(); } catch (e) { warn(e); } try { mitfNav(); } catch (e) { warn(e); } }
+  function siteWide() { try { liteVideos(); } catch (e) { warn(e); } try { bridges(); } catch (e) { warn(e); } try { bookCta(); } catch (e) { warn(e); } try { mitfNav(); } catch (e) { warn(e); } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", siteWide); else siteWide();
   /* Squarespace 7.0 templates with Ajax page loading */
   window.addEventListener("mercury:load", init);
