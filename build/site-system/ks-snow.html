@@ -1,0 +1,53 @@
+<!-- ks-snow v1: лёгкий снегопад к праздникам. Сам выключается вне 15 декабря – 7 января (время Нью-Йорка),
+     не работает при «уменьшить движение», не мешает кликам, ставится на паузу в фоновой вкладке,
+     на справочных страницах (правила, схемы) не показывается. Снег идёт ~25 секунд, потом мягко заканчивается;
+     снежинка в углу запускает его снова. -->
+<script>
+(function(){
+  try{
+    var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
+    var m=d.getMonth()+1, day=d.getDate();
+    var on=(m===12&&day>=15)||(m===1&&day<=7);
+    if(!on&&!/[?&]ks-snow=1/.test(location.search))return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  }catch(e){return;}
+  function start(){
+    if(document.querySelector('[data-rules-hub]')||document.getElementById('ks-snow'))return;
+    var c=document.createElement('canvas');c.id='ks-snow';c.setAttribute('aria-hidden','true');
+    c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990';
+    document.body.appendChild(c);
+    var x=c.getContext('2d'),W,H,R=Math.min(window.devicePixelRatio||1,2),F=[],raf=0,until=0;
+    var N=window.innerWidth<700?22:48;
+    function size(){W=innerWidth;H=innerHeight;c.width=W*R;c.height=H*R;x.setTransform(R,0,0,R,0,0);}
+    function flake(top){return{x:Math.random()*W,y:top?-10-Math.random()*H*0.6:Math.random()*H,
+      r:3+Math.random()*4,s:0.35+Math.random()*0.75,w:Math.random()*6.28,ws:0.006+Math.random()*0.012,
+      a:Math.random()*6.28,star:Math.random()<0.45,o:0.45+Math.random()*0.4};}
+    function star(f){x.save();x.translate(f.x,f.y);x.rotate(f.a);x.beginPath();
+      for(var i=0;i<3;i++){x.rotate(Math.PI/3);x.moveTo(-f.r*1.6,0);x.lineTo(f.r*1.6,0);}
+      x.lineWidth=1.5;x.lineCap='round';x.strokeStyle='rgba(15,110,106,'+(f.o*0.8)+')';x.stroke();x.restore();}
+    function dot(f){x.beginPath();x.arc(f.x,f.y,f.r*0.8,0,6.28);
+      x.fillStyle='rgba(95,160,170,'+(f.o*0.75)+')';x.fill();
+      x.beginPath();x.arc(f.x,f.y,f.r*0.4,0,6.28);x.fillStyle='rgba(255,255,255,'+f.o+')';x.fill();}
+    function tick(t){
+      x.clearRect(0,0,W,H);var live=0,more=t<until;
+      for(var i=0;i<F.length;i++){var f=F[i];if(!f)continue;
+        f.w+=f.ws;f.y+=f.s;f.x+=Math.sin(f.w)*0.45;f.a+=0.004;
+        if(f.y>H+10){if(more)F[i]=flake(true);else{F[i]=null;continue;}}
+        live++;f.star?star(f):dot(f);}
+      if(live)raf=requestAnimationFrame(tick);else{raf=0;x.clearRect(0,0,W,H);}
+    }
+    function snow(){until=performance.now()+25000;var first=!F.some(Boolean);F=F.filter(Boolean);
+      while(F.length<N)F.push(flake(!first));
+      if(!raf)raf=requestAnimationFrame(tick);}
+    size();addEventListener('resize',size);
+    document.addEventListener('visibilitychange',function(){if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else if(!document.hidden&&!raf&&F.some(Boolean))raf=requestAnimationFrame(tick);});
+    var b=document.createElement('button');b.type='button';b.id='ks-snow-btn';b.setAttribute('aria-label','Let it snow');b.title='Let it snow';
+    b.textContent='\u2744';
+    b.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9991;width:44px;height:44px;border-radius:50%;border:1px solid #D5DCDC;background:#fff;color:#0F6E6A;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)';
+    b.addEventListener('click',snow);document.body.appendChild(b);
+    snow();
+  }
+  window.addEventListener('mercury:load',function(){var c=document.getElementById('ks-snow'),b=document.getElementById('ks-snow-btn');if(document.querySelector('[data-rules-hub]')){if(c)c.remove();if(b)b.remove();}else if(!c)start();});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
