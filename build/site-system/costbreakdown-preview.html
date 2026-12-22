@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Превью: Cost Breakdown + калькулятор — сверка с фактами</title>
+<style>
+  :root{--teal:#0F6E6A;--ink:#16302F;--muted:#5B6F6E;--line:#D4E6E4}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#F7FBFB}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+  .note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:20px}
+  .note h1{font-size:20px;margin:0 0 8px}
+  .note p,.note li{color:var(--muted);font-size:14.5px;margin:4px 0}
+  h2{font-size:19px;margin:28px 0 10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+  .card .k{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .why{font-size:13.5px;color:#8A6A10;background:#FFF7E0;border-radius:6px;padding:6px 10px;margin-top:8px}
+  .old{background:#FBEDED;border-left:4px solid #D9A0A0;padding:8px 12px;border-radius:6px;margin:6px 0}
+  .new{background:#E8F6EC;border-left:4px solid #9BD3AE;padding:8px 12px;border-radius:6px;margin:6px 0}
+  .old::before{content:"Было: ";font-weight:700;color:#9A5A5A}
+  .new::before{content:"Станет: ";font-weight:700;color:#2F7D4A}
+  .ask{background:#EEF3FB;border-left:4px solid #8FAEDB;padding:8px 12px;border-radius:6px;margin:6px 0}
+  a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="note">
+  <h1>Превью: Cost Breakdown и калькулятор — сверка с фактами</h1>
+  <p>Пункт 4 контент-плана. Статья <b>/blog/figure-skating-cost-breakdown-nj</b> (~2 400 слов) и страница <b>/figure-skating-cost-calculator</b>. Сверены с подтверждёнными фактами студии. На сайте ничего не менялось.</p>
+  <ul>
+    <li>Рыночные диапазоны по NJ/NY ($70–220/час у тренеров, лёд $22–38, экипировка и т.д.) — авторские оценки статьи; не трогаю, источник проверить невозможно.</li>
+    <li>Правлю только то, что противоречит фактам студии, и добавляю наши собственные цены.</li>
+  </ul>
+</div>
+
+<h2>A. Статья /blog/figure-skating-cost-breakdown-nj</h2>
+
+<div class="card"><div class="k">1 · Финальный абзац — бесплатные консультации</div>
+<div class="old">If you're at the start of this journey and want to talk through what a realistic plan would look like for your family — without any pressure to enroll with us — we offer free 30-minute consultations. We've helped hundreds of NJ families build sustainable figure skating budgets, including many families whose kids ended up training at other rinks and other coaches. Honest conversation about cost is the foundation of every good skating family's planning.</div>
+<div class="new">If you're at the start of this journey and have questions about what a realistic plan would look like for your family, message us — we answer every question, with no pressure to enroll. At Krigor Studio, private lessons start at $65 for 30 minutes and $130 per hour, set by our head coaches; ice time is paid to the arena separately. Honest conversation about cost is the foundation of every good skating family's planning.</div>
+<div class="why">Студия не проводит бесплатных консультаций (ваше подтверждение). «Hundreds of NJ families» — подтверждения нет, убираю.</div></div>
+
+<div class="card"><div class="k">2 · Первый абзац</div>
+<div class="old">When a family books a consultation with us, the question almost always comes within the first ten minutes…</div>
+<div class="new">When a family first reaches out to us, the question almost always comes within the first ten minutes…</div>
+<div class="why">Тот же факт — консультаций нет.</div></div>
+
+<div class="card"><div class="k">3 · Раздел «1. Private coaching» — добавить наши цены</div>
+<div class="new">…Private lessons in the NJ/NY metro typically run $70-$220 per hour depending on the coach's level and the skater's level. <b>At Krigor Studio, private lessons start at $65 for 30 minutes and $130 per hour (<a href="/our-skating-programs">see all program prices</a>).</b> Beginning skaters need 1-3 lessons per week…</div></div>
+
+<div class="card"><div class="k">4 · FAQ «How much does private coaching cost per hour?» (аккордеон + разметка FAQPage)</div>
+<div class="new">Private lessons in the NJ/NY metro typically run $70-$220 per hour depending on the coach's level and the skater's level. At Krigor Studio, private lessons start at $65 for 30 minutes and $130 per hour; ice time is paid to the arena separately. Beginning skaters need 1-3 lessons per week; competitive skaters at higher levels need 4-6 lessons per week or more.</div></div>
+
+<div class="card"><div class="k">5 · Related reading — ссылка на летний лагерь</div>
+<div class="old">Summer Camp 2026 → /summer-camp-2026</div>
+<div class="new">ссылка убрана (свой летний лагерь на паузе)</div></div>
+
+<div class="card"><div class="k">6 · Нужен ваш ответ</div>
+<div class="ask">В статье: «based on <b>twenty years</b> of coaching skaters in the New Jersey and New York metro area». Это верно? Если нет — какую цифру поставить (или убрать её)?</div></div>
+
+<h2>B. Страница /figure-skating-cost-calculator</h2>
+
+<div class="card"><div class="k">7 · Блок под калькулятором</div>
+<div class="old"><b>Want a Personalized Estimate?</b> Get a customized annual budget based on your specific goals — free 30-minute consultation. [Schedule a Free Consultation]</div>
+<div class="new"><b>Questions about your skater's plan?</b> Message us with your skater's level and goals — we answer every question. Private lessons at Krigor Studio start at $65 for 30 minutes. [Message us on Instagram] [Book a lesson]</div>
+<div class="why">Бесплатной консультации нет. Кнопки — как на остальных страницах (Instagram + /contact-us).</div></div>
+
+<div class="card"><div class="k">8 · Подпись под калькулятором</div>
+<div class="old">Krigor Studio · Coached by 2-time Olympian Igor Lukanin · krigorstudio.com</div>
+<div class="new">Krigor Studio · Coached by two-time Olympians Igor Lukanin and Kristen Fraser · krigorstudio.com</div></div>
+
+</div>
+</body>
+</html>
