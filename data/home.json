@@ -1,0 +1,53 @@
+{
+  "_meta": {"version": "draft-1", "checked": "2026-12-17", "note": "Single source of truth for the home page. Every fact carries source + checked. status: verified | owner | unverified"},
+  "nap": {
+    "name": "Krigor Studio",
+    "venue": "Montclair State University Ice Arena",
+    "street": "1 Arena Drive", "city": "Little Falls", "region": "NJ", "zip": "07424", "country": "US",
+    "geo": {"lat": 40.8658, "lng": -74.1981},
+    "primary_contact": {"type": "instagram", "url": "https://www.instagram.com/krigorstudio/"},
+    "form": "/contact-us",
+    "email": {"value": null, "status": "owner-pending"},
+    "phone": null,
+    "status": "owner", "checked": "2026-12-17"
+  },
+  "founders": [
+    {"name": "Igor Lukanin", "status": "owner"},
+    {"name": "Kristen Fraser-Lukanin", "status": "owner", "note": "ISU and Olympedia spell 'Kristin Fraser'"}
+  ],
+  "facts": [
+    {"big": "2026", "label": "U.S. Novice Ice Dance Champions", "note": "Rylen Lukanin & Patrick O'Brien · Junior Grand Prix debut, Riga 2026",
+     "source": "https://www.ice-dance.com/site/recap-2026-u-s-championships-novice/", "status": "verified", "checked": "2026-12-17"},
+    {"big": "15", "label": "International starts for Team Azerbaijan", "note": "Incl. World Junior Championships 2026, 3 Junior Grand Prix events, ISU Challenger Series",
+     "source": "https://results.isu.org/bios/isufs_cr_00123766.htm", "status": "verified+owner", "checked": "2026-12-17",
+     "breakdown": {"OBrien/Tong": 8, "Ritter/Brykalov (since Jul 2026)": 3, "OBrien/Wei": 1, "Anna OBrien solo": 1, "Loughlin/Iudin": 2}},
+    {"big": "1st", "label": "Solo dancer to represent Mexico internationally", "note": "Fatima Gomez Sandoval",
+     "source": "https://www.ice-dance.com/site/breaking-ground-fatima-gomez-sandoval-becomes-mexicos-first-international-solo-dancer/", "status": "verified+owner", "checked": "2026-12-17"},
+    {"big": "2×", "label": "Olympian coaches", "note": "Igor Lukanin & Kristen Fraser-Lukanin · Salt Lake City 2002, Turin 2006",
+     "source": "https://results.isu.org/bios/isufs_cr_00004927.htm", "status": "verified", "checked": "2026-12-17"}
+  ],
+  "coaches": [
+    {"name": "Igor Lukanin", "featured": true, "claims": [
+      {"text": "Olympic Winter Games 2002 and 2006 (ice dance, AZE)", "source": "https://results.isu.org/bios/isufs_cr_00004927.htm", "status": "verified"},
+      {"text": "9 World Championships (2001–2009), 8 European Championships", "source": "https://results.isu.org/bios/isufs_cr_00004927.htm", "status": "verified"}]},
+    {"name": "Kristen Fraser-Lukanin", "featured": true, "claims": [
+      {"text": "Olympic Winter Games 2002 and 2006 (ice dance, AZE)", "source": "https://results.isu.org/bios/isufs_cr_00004927.htm", "status": "verified"},
+      {"text": "ISU Technical Specialist in Ice Dance; directs figure skating at MSU Ice Arena since 2008", "source": null, "status": "unverified"}]},
+    {"name": "Brooke Tufts", "claims": [
+      {"text": "3× U.S. senior solo dance champion (National Solo Dance Final 2021, 2023, 2025)", "source": "https://www.ice-dance.com/site/brooke-tufts-reflects-on-successful-career/", "status": "verified"},
+      {"text": "Gold, 2024 Helsinki Solo Ice Dance International", "source": "https://ice-dance.com/site/brooke-tufts", "status": "verified"}]},
+    {"name": "Alexey Beletsky", "claims": [
+      {"text": "Olympian, Salt Lake City 2002 (ice dance, ISR, with Natalia Gudina, 19th)", "source": "https://www.olympedia.org/athletes/101620", "status": "verified"},
+      {"text": "Former ISU international judge", "source": null, "status": "unverified"}]},
+    {"name": "Pamela Licht", "claims": [
+      {"text": "Adjunct Professor, Montclair State University (Latin dance)", "source": "https://www.montclair.edu/~lichtp", "status": "verified"},
+      {"text": "World Mambo Finalist; USTA Examiner", "source": null, "status": "unverified"}]},
+    {"name": "Darren McArthur", "claims": [
+      {"text": "National tours: An American in Paris (2022), South Pacific (2022); regional: Newsies, Cinderella", "source": "https://phoenixtheatre.com/node/1165", "status": "verified"}]},
+    {"name": "Anna Zadorozhnyuk", "claims": [{"text": "Competitive ice dancer, national competitor", "source": null, "status": "unverified"}]},
+    {"name": "Matt Wiercinski", "claims": [{"text": "Stage performer and choreographer", "source": null, "status": "unverified"}]},
+    {"name": "Tom Richardson", "claims": [{"text": "Skating coach", "source": null, "status": "unverified"}]}
+  ],
+  "programs_url": "/our-skating-programs",
+  "event_banner": {"active": false, "title": null, "start": null, "end": null, "url": null, "note": "Adult Social Dance session 2 ended 2026-12-19; new dates pending"}
+}
