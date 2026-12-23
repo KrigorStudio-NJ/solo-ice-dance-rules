@@ -507,7 +507,12 @@ def _pd_link(r):  # link the set dances of a level to their own pages (23 Dec 20
         for n, s in _PD_LINK.items():
             if r[i].startswith(n + " ("):
                 r[i] = "[link:/usfs-solo-dance/%s|%s]%s" % (s, n, r[i][len(n):]); break
+        for n, s in _VAR_LINK.items():   # second dances from Bronze up: the Variation Dance pages
+            if r[i].startswith(n + " — Variation ("):
+                k = len(n + " — Variation")
+                r[i] = "[link:/usfs-solo-dance/%s-variation|%s]%s" % (s, r[i][:k], r[i][k:]); break
     return r
+_VAR_LINK = {"Hickory Hoedown": "hickory-hoedown", "European Waltz": "european-waltz", "Tango": "tango", "Blues": "blues", "Quickstep": "quickstep", "Midnight Blues": "midnight-blues"}
 _PD_LINK = {'Rhythm Blues': 'rhythm-blues', 'Dutch Waltz': 'dutch-waltz', 'Swing Dance': 'swing-dance', 'Cha Cha': 'cha-cha', 'Ten Fox': 'ten-fox', 'Fourteenstep': 'fourteenstep', 'Rocker Foxtrot': 'rocker-foxtrot', 'Paso Doble': 'paso-doble', 'Viennese Waltz': 'viennese-waltz', 'Silver Samba': 'silver-samba'}
 VAR_SLUGS = ("hickory-hoedown", "european-waltz", "tango", "blues", "quickstep", "midnight-blues")
 VARIATION_TURNS = [
