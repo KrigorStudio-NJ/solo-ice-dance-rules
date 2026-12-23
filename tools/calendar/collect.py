@@ -178,7 +178,8 @@ def usfs_nqs():
 
 # ------------------------------------------------------------------ U.S. Championships feature page
 def usfs_champs():
-    t = clean(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", fetch(USFS_CHAMPS), flags=re.S)))
+    raw = fetch(USFS_CHAMPS).replace("\\n", " ").replace('\\"', '"')  # the page embeds HTML in JSON strings
+    t = clean(re.sub(r"<[^>]+>", " ", raw))
     out = []
     for label, name, disc, loc in (
             ("Championship Level", "2027 U.S. Figure Skating Championships", "Nationals · Championship level", "West Valley City, Utah"),
@@ -414,7 +415,7 @@ def main(argv=None):
     out_dir = repo / "data" / "calendar"
     out_dir.mkdir(parents=True, exist_ok=True)
     today = dt.date.today().isoformat()
-    report = [f"# Competition calendar — run {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC", ""]
+    report = [f"# Competition calendar — run {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC", ""]
     try:
         feed, nqs, champs, isu = usfs_feed(), usfs_nqs(), usfs_champs(), isu_events()
     except SourceError as exc:
