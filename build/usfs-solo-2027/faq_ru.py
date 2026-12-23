@@ -128,6 +128,9 @@ for _v in _V:
     _x = _DX[_s]
     FAQ_RU[_s + "-variation"] = _vfaq_ru(_n, _l, _RV[_s][2], _RV[_s][4], "Section 2" if _s == "midnight-blues" else "Sequence 2", _pg, _x["bpm"], _x["tmin"], _x["tmax"], _x["overall"])
 
+from first_dances import FAQ_RU as _FFR
+FAQ_RU.update(_FFR)
+
 PLAIN = {
   "pre-juvenile": {
     "pj-glance": "Пилотный вид для детей младше 13 лет: один произвольный на 1:30, максимум Level 1. Регистрироваться в Series не нужно, но и в финал этот вид не ведёт.",

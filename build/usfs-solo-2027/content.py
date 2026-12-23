@@ -499,6 +499,15 @@ PD_LEVELS = [
   ("Gold", "Complete Pre-Gold or Gold Dance test", "Viennese Waltz (2 seq.: B-Steps #24–#25, then A-Steps)", "Quickstep — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "4"),
   ("International", "Complete Gold or International Dance test", "Silver Samba (2 seq., A-Steps)", "Midnight Blues — Variation (1 seq.: Section 1 A-Steps 5–14, Section 2 Variation)", "4"),
 ]
+FIRST_SLUGS = ("rhythm-blues", "dutch-waltz", "swing-dance", "cha-cha", "ten-fox", "fourteenstep", "rocker-foxtrot", "paso-doble", "viennese-waltz", "silver-samba")
+def _pd_link(r):  # link the set dances of a level to their own pages (23 Dec 2026)
+    r = list(r)
+    for i in (2, 3):
+        for n, s in _PD_LINK.items():
+            if r[i].startswith(n + " ("):
+                r[i] = "[link:/usfs-solo-dance/%s|%s]%s" % (s, n, r[i][len(n):]); break
+    return r
+_PD_LINK = {'Rhythm Blues': 'rhythm-blues', 'Dutch Waltz': 'dutch-waltz', 'Swing Dance': 'swing-dance', 'Cha Cha': 'cha-cha', 'Ten Fox': 'ten-fox', 'Fourteenstep': 'fourteenstep', 'Rocker Foxtrot': 'rocker-foxtrot', 'Paso Doble': 'paso-doble', 'Viennese Waltz': 'viennese-waltz', 'Silver Samba': 'silver-samba'}
 VAR_SLUGS = ("hickory-hoedown", "european-waltz", "tango", "blues", "quickstep", "midnight-blues")
 VARIATION_TURNS = [
   ("[link:/usfs-solo-dance/hickory-hoedown-variation|Hickory Hoedown (Bronze)]", "first forward outside 3-Turn"),
@@ -514,7 +523,7 @@ GUIDE_PAGES.append({
   "pages": (6, 23),
   "sections": [
     sec("pde-levels", "Levels and dances", 6,
-      table(["Level", "Test requirement", "1st dance", "2nd dance", "Max level"], [list(r) for r in PD_LEVELS], 6,
+      table(["Level", "Test requirement", "1st dance", "2nd dance", "Max level"], [_pd_link(r) for r in PD_LEVELS], 6,
             caption="Two pattern dances per level; the results are combined"),
       bullets(["All skaters use the same **Solo Series Dance Steps** shown on the diagrams. (p. 6)",
                "From Bronze up, the second dance is a **Variation Dance**. (p. 6)",
@@ -641,6 +650,8 @@ def _dance_sec(x):
     if x.get("note"): blocks.append(note(x["note"] + " (p. %d)" % x["page"], x["page"], kind="warn"))
     if x["slug"] in VAR_SLUGS:
         blocks.append(note("Diagram, Key Points, variation rules and required turns on one page: [link:/usfs-solo-dance/%s-variation|%s Variation Dance]." % (x["slug"], x["name"]), None))
+    if x["slug"] in FIRST_SLUGS:
+        blocks.append(note("Diagram, Key Points, level thresholds and timing on one page: [link:/usfs-solo-dance/%s|%s]." % (x["slug"], x["name"]), None))
     return sec("pd-" + x["slug"], x["name"], x["page"], *blocks, level=3)
 
 _tc = list(_csv.DictReader(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "timing-chart-v2.0.csv"))))
@@ -979,4 +990,7 @@ ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES + REF_PAGES
 from variations import PAGES as VARIATION_PAGES
 _i = [pg["slug"] for pg in REF_PAGES].index("pattern-dances") + 1
 REF_PAGES[_i:_i] = VARIATION_PAGES
+# ================================================================== FIRST (SET) PATTERN DANCES OF APPENDIX B (23 Dec 2026)
+from first_dances import PAGES as FIRST_PAGES
+REF_PAGES[_i:_i] = FIRST_PAGES
 ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES + REF_PAGES

@@ -385,7 +385,8 @@ PAGES["general-information"] = {
       ], 3)),
   ]}
 
-from content import PD_LEVELS, VARIATION_TURNS, SHADOW, VAR_SLUGS
+from content import PD_LEVELS, VARIATION_TURNS, SHADOW, VAR_SLUGS, FIRST_SLUGS
+from content import _pd_link
 PD_LEVELS_RU = [
   ("Preliminary", "Без теста или полный тест Preliminary Dance; не сдан Skating Skills Bronze", "Rhythm Blues (3 посл.)", "Dutch Waltz (3 посл.)", "2"),
   ("Pre-Bronze", "Полный тест Preliminary или Pre-Bronze Dance; не сдан Skating Skills Pre-Silver", "Swing Dance (1 посл., A-Steps, 2 секции)", "Cha Cha (3 посл.)", "2"),
@@ -409,7 +410,7 @@ PAGES["pattern-dance-events"] = {
   "lead": "Восемь уровней от Preliminary до International: требования по тестам, два танца каждого уровня, правила Variation Dance, Key Points и определение уровня.",
   "sections": [
     sec("pde-levels", "Уровни и танцы", 6,
-      table(["Уровень", "Требование по тестам", "1-й танец", "2-й танец", "Макс. уровень"], [list(r) for r in PD_LEVELS_RU], 6,
+      table(["Уровень", "Требование по тестам", "1-й танец", "2-й танец", "Макс. уровень"], [_pd_link(r) for r in PD_LEVELS_RU], 6,
             caption="Два pattern dance на каждом уровне; результаты суммируются"),
       bullets(["Все фигуристы катают одинаковые **Solo Series Dance Steps** по схемам. (p. 6)",
                "Начиная с Bronze, второй танец — **Variation Dance**. (p. 6)",
@@ -765,6 +766,8 @@ def _dance_sec(x):
     if x.get("note"): blocks.append(note(DNOTE[x["note"]] + " (p. %d)" % x["page"], x["page"], kind="warn"))
     if x["slug"] in VAR_SLUGS:
         blocks.append(note("Схема, Key Points, правила вариации и обязательные повороты на одной странице: [link:/usfs-solo-dance/%s-variation|%s Variation Dance]." % (x["slug"], x["name"]), None))
+    if x["slug"] in FIRST_SLUGS:
+        blocks.append(note("Схема, Key Points, пороги уровней и тайминг на одной странице: [link:/usfs-solo-dance/%s|%s]." % (x["slug"], x["name"]), None))
     return sec("pd-" + x["slug"], x["name"], x["page"], *blocks, level=3)
 
 PAGES["pattern-dances"] = {
@@ -896,4 +899,6 @@ def _fix(o):
     return o
 from variations import PAGES_RU as _VPR
 PAGES.update(_VPR)
+from first_dances import PAGES_RU as _FPR
+PAGES.update(_FPR)
 PAGES = _fix(PAGES)

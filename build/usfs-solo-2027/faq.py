@@ -246,3 +246,7 @@ _DX = {x["slug"]: x for x in _D}
 for _s, _n, _l, _t, _sk, _c, _s1, _k, _turns, _e, _pg in _V:
     _x = _DX[_s]
     FAQ[_s + "-variation"] = _vfaq(_n, _l, _s1.split(" (")[0] + " (" + _s1.split("(")[1], _turns, "Section 2" if _s == "midnight-blues" else "Sequence 2", _pg, _x["bpm"], _x["tmin"], _x["tmax"], _x["overall"])
+
+# ---------------------------------------------------------------- First (set) pattern dances of Appendix B (23 Dec 2026)
+from first_dances import FAQ as _FF
+FAQ.update(_FF)

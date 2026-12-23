@@ -4,7 +4,8 @@
 Run in build/diagrams-svg/usfs: python3 ../prep_usfs.py <name>"""
 import sys, json, cv2, numpy as np
 from PIL import Image, ImageDraw
-name = sys.argv[1]; S = 3
+import os
+name = sys.argv[1]; S = int(os.environ.get("S", "3"))
 im = Image.open(name + "_v2.png").convert("L"); im = im.resize((im.width * S, im.height * S), Image.LANCZOS); im.save(name + "_src.png")
 g = np.array(im); bw = (g < 150).astype(np.uint8)
 n, lab, st, _ = cv2.connectedComponentsWithStats(bw, 8)
