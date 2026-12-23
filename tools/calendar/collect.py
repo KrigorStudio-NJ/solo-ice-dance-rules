@@ -44,6 +44,8 @@ ISU_EVENTS = "https://isu-skating.com/en/figure-skating/events/"
 ISU_EVENT_URL = "https://isu-skating.com/figure-skating/events/eventdetail/{slug}/"
 ISU_JGP_2728 = "https://www.isu.org/en/news/isu-figure-skating-junior-grand-prix-calendar-202728-revealed"
 
+# obvious typos on official pages, corrected and listed here so they stay visible
+TYPOS = {"Bloomfield Township, Michiganz": "Bloomfield Township, Michigan"}
 MAX_AUTO_CHANGES = 12          # more field changes than this in one run -> human review
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
@@ -112,9 +114,10 @@ def usfs_feed():
         for day in data:
             d = day["date"][:10]
             for e in day.get("events") or []:
-                sport = clean((e.get("sport") or {}).get("title"))
-                if sport.lower().startswith("watch"):
+                sp = e.get("sport") or {}
+                if clean(sp.get("title")).lower().startswith("watch"):
                     continue  # TV schedule duplicates
+                sport = clean(sp.get("short_display"))  # "" for U.S. Figure Skating's own events
                 rec = seen.setdefault(e["id"], {"id": e["id"], "name": clean(e["opponent"]["title"]), "sport": sport,
                                                  "location": clean(e.get("location")), "days": set()})
                 rec["days"].add(d)
@@ -225,7 +228,7 @@ def isu_events():
 ISU_GROUP_RULES = [  # (regex on name, group, discipline label)
     (r"junior grand prix.*final|grand prix of figure skating final", None, None),  # handled below
     (r"junior grand prix|jgp", "isu-junior", "Junior Grand Prix"),
-    (r"world junior", "isu-junior", "Junior Worlds"),
+    (r"world junior|junior world", "isu-junior", "Junior Worlds"),
     (r"grand prix", "isu-senior", "Grand Prix"),
     (r"european", "isu-senior", "Europeans"),
     (r"four continents", "isu-senior", "Four Continents"),
@@ -277,6 +280,7 @@ def build(feed, nqs, champs, isu):
     # NQS + finals (NQS page)
     for e in nqs:
         grp = "us-finals" if re.search(r"final", e["name"], re.I) else "nqs"
+        e = dict(e, location=TYPOS.get(e["location"], e["location"]))
         add(grp, e, "usfs-nqs", USFS_NQS)
     # U.S. Championships
     for e in champs:
@@ -302,12 +306,14 @@ def build(feed, nqs, champs, isu):
         m = re.match(r"^(.*),\s*([A-Z]{3})$", loc or "")
         if m:
             loc = f"{m.group(1).strip()}, {IOC.get(m.group(2), m.group(2))}"
-        if not e["sport"]:
-            grp, disc = "us-champs", ("Synchro" if "synchron" in low else "Adult" if "adult" in low else "")
+        if not e["sport"] or re.search(r"u\.s\. (adult|synchronized)", low):
+            grp, disc = "us-champs", ("Synchro" if "synchron" in low else "Adult" if "adult" in low else "U.S.")
+        elif e["sport"].lower().startswith("synchron"):
+            grp, disc = "synchro", ("ISU Championship" if low.startswith("isu") or "isu " in low else
+                                    "Challenger Series" if re.search(r"\bCS\b", n) else "International")
         else:
             grp = "international"
-            disc = "Synchro" if e["sport"].lower().startswith("synchron") else (
-                "Challenger Series" if re.search(r"\bCS\b", n) else "International")
+            disc = "Challenger Series" if re.search(r"\bCS\b", n) else "International"
         add(grp, {"name": clean(n), "discipline": disc, "start": e["start"], "end": e["end"], "location": loc},
             "usfs-calendar", USFS_CAL_PAGE)
     return events
@@ -320,6 +326,7 @@ GROUPS = [
     ("isu-senior", "ISU Championships & Grand Prix — Senior", "ISU Senior"),
     ("isu-junior", "ISU Junior Grand Prix & Junior Worlds", "ISU Junior"),
     ("international", "International competitions on the U.S. Figure Skating calendar", "International"),
+    ("synchro", "Synchronized skating — international", "Synchro"),
 ]
 
 
