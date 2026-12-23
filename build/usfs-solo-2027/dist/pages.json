@@ -82,5 +82,54 @@
   "seo": "Senior Solo Dance 2027 (USFS): Golden Waltz, CDE, Free Dance",
   "desc": "Senior Combined event in the 2027 USFS Solo Dance Series: Golden Waltz Key Points, Creative Dance Element, three Solo Twizzles and deductions.",
   "file": "body/senior"
+ },
+ {
+  "title": "USFS · Variation Dances",
+  "slug": "usfs-solo-dance/variation-dances",
+  "seo": "Variation Dances 2027 (USFS Solo Dance): Rules & All Six Dances",
+  "desc": "Variation Dance rules of the 2027 USFS Solo Dance Series and all six dances from Bronze to International: required turns, Key Points, levels.",
+  "file": "body/variation-dances"
+ },
+ {
+  "title": "USFS · Hickory Hoedown Variation",
+  "slug": "usfs-solo-dance/hickory-hoedown-variation",
+  "seo": "Hickory Hoedown Variation Dance 2027 (USFS Bronze): Diagram, Key Points",
+  "desc": "Hickory Hoedown Variation Dance, Bronze level of the 2027 USFS Solo Dance Series: diagram, Key Points, required turns (forward outside 3-Turn), tempo and timing.",
+  "file": "body/hickory-hoedown-variation"
+ },
+ {
+  "title": "USFS · European Waltz Variation",
+  "slug": "usfs-solo-dance/european-waltz-variation",
+  "seo": "European Waltz Variation Dance 2027 (USFS Pre-Silver): Diagram, Key Points",
+  "desc": "European Waltz Variation Dance, Pre-Silver level of the 2027 USFS Solo Dance Series: diagram, Key Points, required turns (LFO and RFO 3-Turns), tempo and timing.",
+  "file": "body/european-waltz-variation"
+ },
+ {
+  "title": "USFS · Tango Variation",
+  "slug": "usfs-solo-dance/tango-variation",
+  "seo": "Tango Variation Dance 2027 (USFS Silver): Diagram, Key Points",
+  "desc": "Tango Variation Dance, Silver level of the 2027 USFS Solo Dance Series: diagram, Key Points, required turns (C-Step and Twizzle), tempo and timing.",
+  "file": "body/tango-variation"
+ },
+ {
+  "title": "USFS · Blues Variation",
+  "slug": "usfs-solo-dance/blues-variation",
+  "seo": "Blues Variation Dance 2027 (USFS Pre-Gold): Diagram, Key Points",
+  "desc": "Blues Variation Dance, Pre-Gold level of the 2027 USFS Solo Dance Series: diagram, Key Points, required turns (S-Step, Counter, 3-Turn), tempo and timing.",
+  "file": "body/blues-variation"
+ },
+ {
+  "title": "USFS · Quickstep Variation",
+  "slug": "usfs-solo-dance/quickstep-variation",
+  "seo": "Quickstep Variation Dance 2027 (USFS Gold): Diagram, Key Points",
+  "desc": "Quickstep Variation Dance, Gold level of the 2027 USFS Solo Dance Series: diagram, Key Points, required turns (S-Step, Counter, double Twizzle), tempo and timing.",
+  "file": "body/quickstep-variation"
+ },
+ {
+  "title": "USFS · Midnight Blues Variation",
+  "slug": "usfs-solo-dance/midnight-blues-variation",
+  "seo": "Midnight Blues Variation Dance 2027 (USFS International): Diagram, Key Points",
+  "desc": "Midnight Blues Variation Dance, International level of the 2027 USFS Solo Dance Series: diagram, Key Points, required turns (Bracket, Rocker, triple Twizzle), tempo and timing.",
+  "file": "body/midnight-blues-variation"
  }
 ]
