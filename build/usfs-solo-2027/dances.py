@@ -22,9 +22,9 @@ d("hickory-hoedown", "Hickory Hoedown — Variation", "Bronze · 2nd dance", 52,
 d("fourteenstep", "Fourteenstep", "Pre-Silver · 1st dance", 53, "4 sequences of A-Steps", "112 ± 2", "5 of 4 beats", "0:10.5", "0:10.9", "1:20", 3,
   ["Step 4, LBO SwR — correct edges", "Steps 12–13, LFO OpCSt, RBO — correct edges, correct turn"], [("Sequence", "1–14", 14, 7, 11, 13)])
 d("european-waltz", "European Waltz — Variation", "Pre-Silver · 2nd dance", 54, "Seq. 1 B-Steps, Seq. 2 Variation", "135 ± 3", "9 of 6 beats", "0:23.4", "0:24.6", "1:20", 3,
-  ["B-Step 1, CR-RFO3 — correct cross roll, edges, turn", "B-Step 12, LFO3 — correct cross roll, edges, turn", "Variation: first LFO 3-Turn and first RFO 3-Turn"], [("Sequence 1", "1–18", 18, 9, 14, 16)])
+  ["B-Step 1, CR-RFO3 — correct cross roll, edges, turn", "B-Step 12, LFO3 — correct edges, turn", "Variation: first LFO 3-Turn and first RFO 3-Turn"], [("Sequence 1", "1–18", 18, 9, 14, 16)])
 d("rocker-foxtrot", "Rocker Foxtrot", "Silver · 1st dance", 55, "3 sequences: A-Steps, B-Steps, A-Steps", "104 ± 2", "7 of 4 beats", "0:15.8", "0:16.5", "1:20", 3,
-  ["Seq. 1 & 3: A-Step 5, RFO SwRk — correct edges, correct turn", "Seq. 1 & 3: A-Steps 8–10, CR-RFO, LFI-Pr, RFO — correct edges, cross roll",
+  ["Seq. 1 & 3: A-Step 5, LFO SwRk — correct edges, correct turn", "Seq. 1 & 3: A-Steps 8–10, CR-RFO, LFI-Pr, RFO — correct edges, cross roll",
    "Seq. 2: B-Steps 5a–5b, LFO, RFO — correct edges", "Seq. 2: B-Steps 8–10, CR-RFO, LFI-Pr, RFO — correct edges, cross roll"], [("Sequence", "1–16", 16, 8, 12, 14)])
 d("tango", "Tango — Variation", "Silver · 2nd dance", 56, "Seq. 1 A-Steps, Seq. 2 Variation", "108 ± 2", "13 of 4 beats", "0:28.4", "0:29.4", "1:35", 3,
   ["A-Steps 13–14, LFO, CR-RFO3 — correct edges, turn", "A-Steps 20–21, RFO Sw-ClCSt, LBO-SwR — correct edges, turn", "Variation: first back outside C Step and first single Twizzle"], [("Sequence 1", "1–22", 22, 11, 17, 20)])
@@ -32,14 +32,14 @@ d("paso-doble", "Paso Doble", "Pre-Gold · 1st dance", 57, "3 sequences: A-Steps
   ["A: Steps 3–6, RBO, LBI-Ch, RBO, LBI-Ch · B: LFO, RFI-Ch, LFO, RFI-Ch — correct edges", "A: Step 11, XF-RBIO — correct edges · B: Steps 15–17, XB-LFO OpCSt, RBO, LBI — correct edges, turn",
    "Steps 25–27, LFO, CR-RFO, CR-LFO — correct edges, cross roll"], [("Sequence", "1–28", 28, 14, 21, 25)])
 d("blues", "Blues — Variation", "Pre-Gold · 2nd dance", 58, "Seq. 1 A-Steps, Seq. 2 Variation", "88 ± 2", "9 of 4 beats", "0:24.0", "0:25.2", "1:35", 4,
-  ["Steps 7–8, CR-RFO-SwR, LFO — correct edges, cross roll", "Steps 12–13, LFI-ClSSt, RBO — correct edges, turn", "Steps 15–16, RFI, LFO3 — correct edges, turn",
+  ["Steps 7–8, CR-RFO-SwR, LFO — correct edges, cross roll", "Steps 12–13, LFI-clSSt, RBO — correct edges, turn", "Steps 15–16, RFI, LFO3 — correct edges, turn",
    "Variation: first S Step, first forward Counter, first forward outside 3-Turn"], [("Sequence 1", "1–17", 17, 9, 13, 15)], note="Diagram prints the maximum sequence time as “0:025.2” (typo).")
 d("viennese-waltz", "Viennese Waltz", "Gold · 1st dance", 59, "Seq. 1 B-Steps (#24 RFO3 – #25 LBO), Seq. 2 A-Steps", "156 ± 3", "10 of 6 beats", "0:22.8", "0:23.4", "1:25", 4,
   ["B: Step 5, XB-LFIO · A: Step 5, XF-RBIO — correct cross, edges, change of edge", "B: Steps 9–10, LFI ClSSt, RBO · A: Steps 10–11, LFO OpCSt, RBO — correct edges, turn",
    "B: Steps 16–18, RBO, LBI-Pr, RBO · A: Steps 16–18, LFO, RFI-Pr, LFO — correct edges, timing"], [("Sequence", "1–24", 24, 12, 18, 22)],
   note="The diagram prints a maximum sequence time of 0:35.7; the timing chart (p. 99) gives 0:23.4, used here.")
 d("quickstep", "Quickstep — Variation", "Gold · 2nd dance", 60, "Seq. 1 A-Steps, Seq. 2 Variation", "112 ± 2", "7 of 4 beats", "0:14.7", "0:15.3", "1:10", 4,
-  ["Steps 5–6, LFO Sw-ClSSt, RBIO — correct edges, turn, change of edge", "Steps 11–12, LFI, RFI — correct edges", "Step 17, XB-LFIO — correct edges, change of edge",
+  ["Steps 5–6, LFO Sw-clSSt, RBIO — correct edges, turn, change of edge", "Steps 11–12, LFI, RFI — correct edges", "Step 17, XB-LFIO — correct edges, change of edge",
    "Variation: first forward S Step, first forward Counter, first double Twizzle"], [("Sequence 1", "1–18", 18, 9, 14, 16)])
 d("silver-samba", "Silver Samba", "International · 1st dance", 61, "2 sequences of A-Steps", "108 ± 2", "13 of 4 beats", "0:28.4", "0:29.4", "1:40", 4,
   ["Step 9, LFO-Sw3 — correct turn, edges, leg swing", "Step 29, XF-RBIO — correct edges, change of edge, timing", "Steps 43–47, RFI, RF-Lff, LF-Rff, RF-Lff, LF-Rff, RF-Lff-Qlf — correct timing"],

@@ -219,3 +219,30 @@ FAQ["glossary"] = [
   ("What is the difference between * and e on a protocol?",
    "* means the element did not meet the requirements: no value, no deduction. e marks a confirmed choreographic element with an error: GOE reduced by one grade, capped at +4. (p. 91)"),
 ]
+
+# ---------------------------------------------------------------- Variation Dances (23 Dec 2026)
+FAQ["variation-dances"] = [
+  ("What is a Variation Dance in the USFS Solo Dance Series?",
+   "The second Solo Pattern Dance of every level from Bronze up. The skater skates one sequence (or section) of the dance with the Solo Series Steps, then their own pattern-dance-like step sequence with required turns, ending where step 1 of the dance would be. (pp. 6, 23)"),
+  ("Which dances are Variation Dances in 2027?",
+   "Hickory Hoedown (Bronze), European Waltz (Pre-Silver), Tango (Silver), Blues (Pre-Gold), Quickstep (Gold) and Midnight Blues (International). (p. 6)"),
+  ("What is not allowed in the variation?",
+   "Retrogressions, spins, stops, jumps of ½ revolution and any movement that meets a basic-level Edge Element. The pattern must not loop over itself and crosses the long axis only at the ends. (p. 23)"),
+  ("How does the variation get a level?",
+   "Its required turns act as Key Points, and it must cover at least 50% of the distance from the last step of the dance back to step 1 to reach Basic Level. Turns outside the prescribed pattern do not count. (p. 23)"),
+]
+def _vfaq(name, lvl, s1, turns, seq2, pg, bpm, tmin, tmax, overall):
+    return [
+      ("What do you skate in the %s Variation Dance?" % name,
+       "%s of the %s with the Solo Series Steps, then the variation (%s): your own pattern-dance-like step sequence with the required turns, ending where step 1 of the dance would be. It is the second dance of the %s level. (pp. 6, 23, %d)" % (s1, name, seq2, lvl, pg)),
+      ("What are the required turns in the %s variation?" % name,
+       "%s. They are the Key Points of the variation. (p. %d)" % (turns[0].upper() + turns[1:], pg)),
+      ("What tempo and timing does the %s Variation Dance have?" % name,
+       "%s beats per minute; one sequence takes %s – %s; the maximum skating time is %s. (p. %d)" % (bpm, tmin, tmax, overall, pg)),
+    ]
+from variations import V as _V
+from dances import D as _D
+_DX = {x["slug"]: x for x in _D}
+for _s, _n, _l, _t, _sk, _c, _s1, _k, _turns, _e, _pg in _V:
+    _x = _DX[_s]
+    FAQ[_s + "-variation"] = _vfaq(_n, _l, _s1.split(" (")[0] + " (" + _s1.split("(")[1], _turns, "Section 2" if _s == "midnight-blues" else "Sequence 2", _pg, _x["bpm"], _x["tmin"], _x["tmax"], _x["overall"])

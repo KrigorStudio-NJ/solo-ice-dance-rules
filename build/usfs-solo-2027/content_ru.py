@@ -385,7 +385,7 @@ PAGES["general-information"] = {
       ], 3)),
   ]}
 
-from content import PD_LEVELS, VARIATION_TURNS, SHADOW
+from content import PD_LEVELS, VARIATION_TURNS, SHADOW, VAR_SLUGS
 PD_LEVELS_RU = [
   ("Preliminary", "Без теста или полный тест Preliminary Dance; не сдан Skating Skills Bronze", "Rhythm Blues (3 посл.)", "Dutch Waltz (3 посл.)", "2"),
   ("Pre-Bronze", "Полный тест Preliminary или Pre-Bronze Dance; не сдан Skating Skills Pre-Silver", "Swing Dance (1 посл., A-Steps, 2 секции)", "Cha Cha (3 посл.)", "2"),
@@ -431,7 +431,8 @@ PAGES["pattern-dance-events"] = {
         "Для Basic Level вариации нужно пройти минимум 50% расстояния от последнего шага танца обратно до шага 1. (p. 23)",
         "В вариации **обязательные повороты** работают как Key Points; повороты вне заданного рисунка не засчитываются. (p. 23)",
       ], 23),
-      table(["Variation Dance", "Обязательные повороты (Key Points)"], [[a, VT_RU[b]] for a, b in VARIATION_TURNS], 52)),
+      table(["Variation Dance", "Обязательные повороты (Key Points)"], [[a, VT_RU[b]] for a, b in VARIATION_TURNS], 52),
+      note("У каждого Variation Dance своя страница со схемой, Key Points и таймингом: [link:/usfs-solo-dance/variation-dances|Variation Dances 2027].", None)),
     sec("pde-levelchart", "Как определяется уровень", 21,
       table(["Уровень", "Требование"], [
         ["Base", "Выполнено 50% шагов"], ["Level 1", "Выполнено 75%"], ["Level 2", "75% **и** 1 правильно исполненный Key Point"],
@@ -762,6 +763,8 @@ def _dance_sec(x):
               table(["Часть", "Шаги", "Число шагов", "Base (50%)", "75%", "90%"], [[PART[a], b, str(n), str(s5), str(s7), str(s9)] for a, b, n, s5, s7, s9 in x["steps"]], x["page"],
                     caption="Сколько шагов нужно для каждого порога уровня")]
     if x.get("note"): blocks.append(note(DNOTE[x["note"]] + " (p. %d)" % x["page"], x["page"], kind="warn"))
+    if x["slug"] in VAR_SLUGS:
+        blocks.append(note("Схема, Key Points, правила вариации и обязательные повороты на одной странице: [link:/usfs-solo-dance/%s-variation|%s Variation Dance]." % (x["slug"], x["name"]), None))
     return sec("pd-" + x["slug"], x["name"], x["page"], *blocks, level=3)
 
 PAGES["pattern-dances"] = {
@@ -891,4 +894,6 @@ def _fix(o):
     if isinstance(o, tuple): return tuple(_fix(x) for x in o)
     if isinstance(o, dict): return {k: (_fix(v) if k != "data" else v) for k, v in o.items()}
     return o
+from variations import PAGES_RU as _VPR
+PAGES.update(_VPR)
 PAGES = _fix(PAGES)

@@ -499,13 +499,14 @@ PD_LEVELS = [
   ("Gold", "Complete Pre-Gold or Gold Dance test", "Viennese Waltz (2 seq.: B-Steps #24–#25, then A-Steps)", "Quickstep — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "4"),
   ("International", "Complete Gold or International Dance test", "Silver Samba (2 seq., A-Steps)", "Midnight Blues — Variation (1 seq.: Section 1 A-Steps 5–14, Section 2 Variation)", "4"),
 ]
+VAR_SLUGS = ("hickory-hoedown", "european-waltz", "tango", "blues", "quickstep", "midnight-blues")
 VARIATION_TURNS = [
-  ("Hickory Hoedown (Bronze)", "first forward outside 3-Turn"),
-  ("European Waltz (Pre-Silver)", "first left forward outside 3-Turn and first right forward outside 3-Turn"),
-  ("Tango (Silver)", "first back outside C Step and first single Twizzle (only the first Twizzle attempted counts)"),
-  ("Blues (Pre-Gold)", "first S Step, first forward Counter and first forward outside 3-Turn"),
-  ("Quickstep (Gold)", "first forward S Step, first forward Counter and first double Twizzle"),
-  ("Midnight Blues (International)", "first forward Bracket, first forward Rocker and first triple Twizzle"),
+  ("[link:/usfs-solo-dance/hickory-hoedown-variation|Hickory Hoedown (Bronze)]", "first forward outside 3-Turn"),
+  ("[link:/usfs-solo-dance/european-waltz-variation|European Waltz (Pre-Silver)]", "first left forward outside 3-Turn and first right forward outside 3-Turn"),
+  ("[link:/usfs-solo-dance/tango-variation|Tango (Silver)]", "first back outside C Step and first single Twizzle (only the first Twizzle attempted counts)"),
+  ("[link:/usfs-solo-dance/blues-variation|Blues (Pre-Gold)]", "first S Step, first forward Counter and first forward outside 3-Turn"),
+  ("[link:/usfs-solo-dance/quickstep-variation|Quickstep (Gold)]", "first forward S Step, first forward Counter and first double Twizzle"),
+  ("[link:/usfs-solo-dance/midnight-blues-variation|Midnight Blues (International)]", "first forward Bracket, first forward Rocker and first triple Twizzle"),
 ]
 GUIDE_PAGES.append({
   "slug": "pattern-dance-events", "title": "Solo Pattern Dance events", "short": "Pattern Dance events",
@@ -535,7 +536,8 @@ GUIDE_PAGES.append({
         "Basic Level for the variation needs at least 50% of the distance from the last step of the dance back to step 1. (p. 23)",
         "In the variation, **required turns** act as Key Points; turns outside the prescribed pattern do not count. (p. 23)",
       ], 23),
-      table(["Variation Dance", "Required turns (Key Points)"], [list(r) for r in VARIATION_TURNS], 52)),
+      table(["Variation Dance", "Required turns (Key Points)"], [list(r) for r in VARIATION_TURNS], 52),
+      note("Each Variation Dance has its own page with the diagram, Key Points and timing: [link:/usfs-solo-dance/variation-dances|Variation Dances 2027].", None)),
     sec("pde-levelchart", "How levels are called", 21,
       table(["Level", "Requirement"], [
         ["Base", "50% of the steps completed"], ["Level 1", "75% completed"], ["Level 2", "75% **and** 1 Key Point correctly executed"],
@@ -637,6 +639,8 @@ def _dance_sec(x):
               table(["Part", "Steps", "No. of steps", "Base (50%)", "75%", "90%"], [[a, b, str(n), str(s5), str(s7), str(s9)] for a, b, n, s5, s7, s9 in x["steps"]], x["page"],
                     caption="Steps needed for each level threshold")]
     if x.get("note"): blocks.append(note(x["note"] + " (p. %d)" % x["page"], x["page"], kind="warn"))
+    if x["slug"] in VAR_SLUGS:
+        blocks.append(note("Diagram, Key Points, variation rules and required turns on one page: [link:/usfs-solo-dance/%s-variation|%s Variation Dance]." % (x["slug"], x["name"]), None))
     return sec("pd-" + x["slug"], x["name"], x["page"], *blocks, level=3)
 
 _tc = list(_csv.DictReader(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "data", "timing-chart-v2.0.csv"))))
@@ -969,4 +973,10 @@ REF_PAGES.insert(3, {
                "All dances in one table: the [link:/usfs-solo-dance/pattern-dances#pd-timing|Skater’s Choice timing chart] (v2.0, October 30, 2026). (pp. 98–99)"], 86),
       note("A planning aid by Krigor Studio, not an official USFS tool. The Referee’s stopwatch timing at the event decides.", None)),
   ]})
+ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES + REF_PAGES
+
+# ================================================================== VARIATION DANCES (23 Dec 2026)
+from variations import PAGES as VARIATION_PAGES
+_i = [pg["slug"] for pg in REF_PAGES].index("pattern-dances") + 1
+REF_PAGES[_i:_i] = VARIATION_PAGES
 ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES + REF_PAGES

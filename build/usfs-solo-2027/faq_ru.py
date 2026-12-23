@@ -100,6 +100,34 @@ FAQ_RU["glossary"] = [
   ("Чем * отличается от e в протоколе?", "* — элемент не отвечает требованиям: без стоимости, без вычета. e — засчитанный хореографический элемент с ошибкой: GOE на одну ступень ниже, максимум +4. (p. 91)"),
 ]
 
+# ---------------------------------------------------------------- Variation Dances (23 Dec 2026)
+FAQ_RU["variation-dances"] = [
+  ("Что такое Variation Dance в USFS Solo Dance Series?",
+   "Второй Solo Pattern Dance каждого уровня начиная с Bronze. Фигурист катает одну последовательность (или секцию) танца шагами Solo Series Steps, затем свою дорожку в стиле pattern dance с обязательными поворотами и заканчивает там, где был бы шаг 1 танца. (pp. 6, 23)"),
+  ("Какие танцы — Variation Dances в 2027?",
+   "Hickory Hoedown (Bronze), European Waltz (Pre-Silver), Tango (Silver), Blues (Pre-Gold), Quickstep (Gold) и Midnight Blues (International). (p. 6)"),
+  ("Что нельзя делать в вариации?",
+   "Retrogressions, вращения, остановки, прыжки в ½ оборота и любое движение, которое тянет на Edge Element уровня Basic. Рисунок не должен пересекать сам себя и пересекает длинную ось только в торцах катка. (p. 23)"),
+  ("Как вариация получает уровень?",
+   "Обязательные повороты работают как Key Points, а для Basic Level вариация должна пройти не меньше 50% дистанции от последнего шага танца до шага 1. Повороты вне предписанного рисунка не считаются. (p. 23)"),
+]
+def _vfaq_ru(name, lvl, s1, turns, seq2, pg, bpm, tmin, tmax, overall):
+    return [
+      ("Что катают в %s Variation Dance?" % name,
+       "%s танца %s шагами Solo Series Steps, затем вариацию (%s): свою дорожку в стиле pattern dance с обязательными поворотами, с финишем там, где был бы шаг 1 танца. Это второй танец уровня %s. (pp. 6, 23, %d)" % (s1, name, seq2, lvl, pg)),
+      ("Какие обязательные повороты в вариации %s?" % name,
+       "%s. Это Key Points вариации. (p. %d)" % (turns[0].upper() + turns[1:], pg)),
+      ("Какой темп и тайминг у %s Variation Dance?" % name,
+       "%s ударов в минуту; одна последовательность — %s – %s; максимальное время катания — %s. (p. %d)" % (bpm, tmin, tmax, overall, pg)),
+    ]
+from variations import V as _V, RU_V as _RV
+from dances import D as _D
+_DX = {x["slug"]: x for x in _D}
+for _v in _V:
+    _s, _n, _l, _pg = _v[0], _v[1], _v[2], _v[10]
+    _x = _DX[_s]
+    FAQ_RU[_s + "-variation"] = _vfaq_ru(_n, _l, _RV[_s][2], _RV[_s][4], "Section 2" if _s == "midnight-blues" else "Sequence 2", _pg, _x["bpm"], _x["tmin"], _x["tmax"], _x["overall"])
+
 PLAIN = {
   "pre-juvenile": {
     "pj-glance": "Пилотный вид для детей младше 13 лет: один произвольный на 1:30, максимум Level 1. Регистрироваться в Series не нужно, но и в финал этот вид не ведёт.",

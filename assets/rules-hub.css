@@ -258,6 +258,7 @@
 .ks-rules-hub .ks-rules-figure { margin: 12px 0 18px; }
 .ks-rules-hub .ks-rules-figure img { max-width: 100%; height: auto; border: 1px solid var(--ks-rules-border); border-radius: 8px; }
 .ks-rules-hub .ks-rules-figure img.ks-zoomable { cursor: zoom-in; }
+.ks-rules-hub .ks-var-fig img { display: block; margin: 0 auto; width: auto; max-height: 760px; background: #fff; }
 .ks-rules-hub .ks-rules-figure img.ks-zoomable:focus-visible { outline: 3px solid var(--ks-rules-link); outline-offset: 2px; }
 .ks-zoom { display: none; position: fixed; inset: 0; z-index: 100000; background: rgba(20,20,20,.94); flex-direction: column; }
 .ks-zoom.is-open { display: flex; }

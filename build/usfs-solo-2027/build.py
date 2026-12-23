@@ -87,6 +87,11 @@ def first_page(page):
 def meta(page, bid):
     return '<span class="ks-rules-meta">%s<button type="button" class="ks-rules-copy" data-ks-copy="%s" hidden aria-label="Copy link to this item">Copy link</button></span>' % (pages_html(page), bid)
 
+def _svg_size(src):
+    """width/height of an SVG in the repo (for <img> layout); fails loudly if the file is missing"""
+    import re as _re, os as _os
+    s = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", src)).read(400)
+    m = _re.search(r'width="(\d+)" height="(\d+)"', s); return int(m.group(1)), int(m.group(2))
 def block(b, bid):
     k = b["k"]
     if k == "p": return '<div class="ks-rules-p" id="%s">%s%s</div>' % (bid, rich(b["text"]), meta(b["page"], bid))
@@ -123,6 +128,10 @@ def block(b, bid):
                 '<div class="ks-calc-out" aria-live="polite"></div>'
                 '<noscript><p>The calculator needs JavaScript. The same numbers are in the <a href="%s/pattern-dances#pd-timing">timing chart</a>.</p></noscript>'
                 '</div>') % (bid, DOC["pdf"], data, "".join(opts), BASE)
+    if k == "figure":
+        return ('<figure class="ks-rules-figure ks-var-fig" id="%s">'
+                '<img src="%s%s" alt="%s" loading="lazy" decoding="async" width="%d" height="%d"><figcaption>%s</figcaption></figure>'
+                % ((bid, CDN, b["src"], esc(b["alt"])) + _svg_size(b["src"]) + (inline(b["caption"]),)))
     if k == "note":
         tag = {"studio": '<span class="ks-studio-tag">Krigor Studio</span> ', "warn": '<strong>Check:</strong> '}.get(b["kind"], "")
         return '<p class="ks-note ks-note--%s" id="%s">%s%s</p>' % (b["kind"], bid, tag, inline(b["text"]))
@@ -185,6 +194,7 @@ LEVELS = [("pre-juvenile", "Pre-Juvenile", "Free Dance 1:30 · pilot event · un
           ("junior", "Junior", "Rhythm Dance (Westminster Waltz) + Free Dance 3:00"), ("senior", "Senior", "Rhythm Dance (Golden Waltz, CDE) + Free Dance 3:30")]
 MORE = [("technical-rules", "Technical rules & levels", "Spins, Edge Elements, Twizzles, Step Sequences, CDE, choreographic elements, illegal elements"),
         ("pattern-dances", "Pattern dance catalog & timing chart", "29 dance diagrams: tempo, sequence times, Key Points, steps needed per level"),
+        ("variation-dances", "Variation Dances", "Bronze → International: Hickory Hoedown, European Waltz, Tango, Blues, Quickstep, Midnight Blues — diagram, Sequence 1, Variation rules"),
         ("officials", "Officials, GOE & deductions", "Panels, referee procedure, GOE charts, program components, who deducts what"),
         ("music-calculator", "Music tempo calculator", "Check your Skater’s Choice music: BPM, tap tempo or Referee timing of one sequence"),
         ("isu-vs-usfs", "ISU vs USFS — differences", "What changes between the U.S. Series and International Solo Ice Dance"),
