@@ -87,7 +87,7 @@ def dance_page(v):
     fig = {"k": "figure", "src": "assets/diagrams/usfs/%s.svg" % slug, "page": pg,
            "alt": "%s pattern dance diagram from the 2027 USFS Solo Dance Series Handbook" % name,
            "caption": "%s — pattern diagram from p. %d of the 2027 Solo Dance Series Handbook (V2), redrawn as SVG by Krigor Studio. The PDF always prevails. (p. %d)" % (name, pg, pg)}
-    blocks = [fig, note("Solo Series Steps for this event: %s, then the variation. All skaters use the same Solo Series Dance Steps; the required part starts on the judges’ side of the rink. (pp. 6, 23, %d)" % (s1, pg), None)]
+    blocks = [fig, note("Solo Series Steps for this event: %s, then the variation; the required part starts on the judges’ side of the rink. A-Steps are the steps marked “Woman’s” or “Follow” on the diagram; B-Steps are those marked “Man’s” or “Lead”. (pp. 23, 45, %d)" % (s1, pg), None)]
     st = steps_rows(slug)
     if st: blocks.append(table(["Step", "Edge / step", "Beats"], st, pg, caption="%s, as on the diagram" % s1))
     secs.append(sec(pre + "-diagram", "Diagram and steps", pg, *blocks))
@@ -222,7 +222,7 @@ def dance_page_ru(v):
     fig = {"k": "figure", "src": "assets/diagrams/usfs/%s.svg" % slug, "page": pg,
            "alt": "Схема pattern dance %s из 2027 USFS Solo Dance Series Handbook" % name,
            "caption": "%s — схема с p. %d 2027 Solo Dance Series Handbook (V2), перерисована в SVG Krigor Studio. Приоритет всегда у PDF. (p. %d)" % (name, pg, pg)}
-    blocks = [fig, note("Solo Series Steps для этого вида: %s, затем вариация. Все фигуристы катают одни и те же Solo Series Dance Steps; обязательная часть начинается со стороны судей. (pp. 6, 23, %d)" % (s1, pg), None)]
+    blocks = [fig, note("Solo Series Steps для этого вида: %s, затем вариация; обязательная часть начинается со стороны судей. A-Steps — шаги, отмеченные на схеме как «Woman’s» или «Follow»; B-Steps — «Man’s» или «Lead». (pp. 23, 45, %d)" % (s1, pg), None)]
     st = steps_rows(slug)
     if st: blocks.append(table(["Шаг", "Ребро / шаг", "Доли"], st, pg, caption="%s — как на схеме" % s1))
     secs.append(sec(pre + "-diagram", "Схема и шаги", pg, *blocks))
