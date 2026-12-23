@@ -385,7 +385,7 @@ PAGES["general-information"] = {
       ], 3)),
   ]}
 
-from content import PD_LEVELS, VARIATION_TURNS, SHADOW, VAR_SLUGS, FIRST_SLUGS
+from content import PD_LEVELS, VARIATION_TURNS, SHADOW, VAR_SLUGS, FIRST_SLUGS, MORE_SLUGS, _SH
 from content import _pd_link
 PD_LEVELS_RU = [
   ("Preliminary", "Без теста или полный тест Preliminary Dance; не сдан Skating Skills Bronze", "Rhythm Blues (3 посл.)", "Dutch Waltz (3 посл.)", "2"),
@@ -472,7 +472,7 @@ PAGES["shadow-dance"] = {
                "Разминка: 3 минуты, 5 пар в группе. (p. 85)"], 7)),
     sec("sh-levels", "Уровни и танцы", 7,
       table(["Уровень", "Допуск", "Танец", "Последовательности", "BPM", "Cross Tracking", "Макс. уровень"],
-            [[r[0], shadow_elig(r[1]), r[2], seqs_ru(r[3]), r[4], steps_ru(r[5]), r[6]] for r in SHADOW], 7)),
+            [[r[0], shadow_elig(r[1]), "[link:/usfs-solo-dance/%s|%s]" % (_SH[r[2]], r[2]), seqs_ru(r[3]), r[4], steps_ru(r[5]), r[6]] for r in SHADOW], 7)),
     sec("sh-kp", "Key Points", 22,
       kv([("Key Point 1 — Cross Tracking", "Партнёры едут вдоль катка рядом, намеренно не касаясь друг друга, и на торцевом рисунке пересекают след друг друга, чтобы в следующей последовательности оказаться на противоположных сторонах. Один раз за последовательность или секцию. «Друг за другом» вдоль бортов не считается (на торце для смены сторон допустимо)."),
           ("Key Point 2 — дистанция", "Не дальше **двух длин руки** друг от друга, считая между ближними плечами (кончики пальцев могут касаться), минимум 50% последовательности или секции."),
@@ -501,9 +501,9 @@ PAGES["combined-events"] = {
   "sections": [
     sec("cmb-seg", "Сегменты", 8,
       table(["Уровень", "Первый сегмент", "Free Dance"], [
-        ["Pre-Juvenile (пилот)", "—", "1:30"], ["Juvenile", "Pattern Dance: Tango Fiesta", "1:30"], ["Intermediate", "Pattern Dance: Foxtrot", "1:50"],
-        ["Novice", "Pattern Dance: Paso Doble + хореографический выход", "2:20"], ["Junior", "Rhythm Dance 2:50 (PDE Westminster Waltz)", "3:00"],
-        ["Senior", "Rhythm Dance 2:50 (PDE Golden Waltz, CDE)", "3:30"]], 8, caption="Все длительности ± 10 секунд")),
+        ["Pre-Juvenile (пилот)", "—", "1:30"], ["Juvenile", "Pattern Dance: [link:/usfs-solo-dance/tango-fiesta|Tango Fiesta]", "1:30"], ["Intermediate", "Pattern Dance: [link:/usfs-solo-dance/foxtrot|Foxtrot]", "1:50"],
+        ["Novice", "Pattern Dance: [link:/usfs-solo-dance/paso-doble-novice|Paso Doble] + хореографический выход", "2:20"], ["Junior", "Rhythm Dance 2:50 (PDE [link:/usfs-solo-dance/westminster-waltz|Westminster Waltz])", "3:00"],
+        ["Senior", "Rhythm Dance 2:50 (PDE [link:/usfs-solo-dance/golden-waltz|Golden Waltz], CDE)", "3:30"]], 8, caption="Все длительности ± 10 секунд")),
     sec("cmb-tests", "Требования по тестам", 9,
       table(["Вид", "Должен быть сдан (любой из)", "НЕ должен быть сдан: Pattern Dance", "… Free Dance", "… Skating Skills"], [
         ["Pre-Juvenile", "Требований по тестам нет", "Pre-Silver или выше", "Выше Bronze", "Silver или выше"],
@@ -766,7 +766,7 @@ def _dance_sec(x):
     if x.get("note"): blocks.append(note(DNOTE[x["note"]] + " (p. %d)" % x["page"], x["page"], kind="warn"))
     if x["slug"] in VAR_SLUGS:
         blocks.append(note("Схема, Key Points, правила вариации и обязательные повороты на одной странице: [link:/usfs-solo-dance/%s-variation|%s Variation Dance]." % (x["slug"], x["name"]), None))
-    if x["slug"] in FIRST_SLUGS:
+    if x["slug"] in FIRST_SLUGS or x["slug"] in MORE_SLUGS:
         blocks.append(note("Схема, Key Points, пороги уровней и тайминг на одной странице: [link:/usfs-solo-dance/%s|%s]." % (x["slug"], x["name"]), None))
     return sec("pd-" + x["slug"], x["name"], x["page"], *blocks, level=3)
 
@@ -901,4 +901,11 @@ from variations import PAGES_RU as _VPR
 PAGES.update(_VPR)
 from first_dances import PAGES_RU as _FPR
 PAGES.update(_FPR)
+from more_dances import PAGES_RU as _MPR
+PAGES.update(_MPR)
+from content import LEVEL_DANCE as _LD
+for _p in PAGES.values():
+    for _s in _p.get("sections", []):
+        if _s["id"] in _LD:
+            _s["blocks"].append(note("Схема, Key Points, пороги уровней и тайминг на одной странице: [link:/usfs-solo-dance/%s|%s]." % _LD[_s["id"]], None))
 PAGES = _fix(PAGES)

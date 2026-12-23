@@ -131,6 +131,9 @@ for _v in _V:
 from first_dances import FAQ_RU as _FFR
 FAQ_RU.update(_FFR)
 
+from more_dances import FAQ_RU as _MFR
+FAQ_RU.update(_MFR)
+
 PLAIN = {
   "pre-juvenile": {
     "pj-glance": "Пилотный вид для детей младше 13 лет: один произвольный на 1:30, максимум Level 1. Регистрироваться в Series не нужно, но и в финал этот вид не ведёт.",

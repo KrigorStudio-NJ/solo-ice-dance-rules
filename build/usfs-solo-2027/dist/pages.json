@@ -201,5 +201,96 @@
   "seo": "Silver Samba Solo Pattern Dance 2027: Diagram & Key Points",
   "desc": "Silver Samba, the International 1st dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 108 BPM tempo and sequence timing.",
   "file": "body/silver-samba"
+ },
+ {
+  "title": "USFS · Tango Fiesta",
+  "slug": "usfs-solo-dance/tango-fiesta",
+  "seo": "Tango Fiesta Juvenile Combined Dance 2027: Diagram & Key Points",
+  "desc": "Tango Fiesta, the Juvenile Combined pattern dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, tempo and timing.",
+  "file": "body/tango-fiesta"
+ },
+ {
+  "title": "USFS · Foxtrot",
+  "slug": "usfs-solo-dance/foxtrot",
+  "seo": "Foxtrot Intermediate Combined Dance 2027: Diagram & Key Points",
+  "desc": "Foxtrot, the Intermediate Combined pattern dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, tempo and timing.",
+  "file": "body/foxtrot"
+ },
+ {
+  "title": "USFS · Paso Doble (Novice)",
+  "slug": "usfs-solo-dance/paso-doble-novice",
+  "seo": "Paso Doble Novice Combined Dance 2027: Diagram & Key Points",
+  "desc": "Paso Doble (Novice), the Novice Combined pattern dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, tempo and timing.",
+  "file": "body/paso-doble-novice"
+ },
+ {
+  "title": "USFS · Westminster Waltz",
+  "slug": "usfs-solo-dance/westminster-waltz",
+  "seo": "Westminster Waltz Junior Combined PDE 2027: Diagram & Key Points",
+  "desc": "Westminster Waltz, the Junior Combined Rhythm Dance PDE of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, tempo and timing.",
+  "file": "body/westminster-waltz"
+ },
+ {
+  "title": "USFS · Golden Waltz",
+  "slug": "usfs-solo-dance/golden-waltz",
+  "seo": "Golden Waltz Senior Combined PDE 2027: Diagram & Key Points",
+  "desc": "Golden Waltz, the Senior Combined Rhythm Dance PDE of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, tempo and timing.",
+  "file": "body/golden-waltz"
+ },
+ {
+  "title": "USFS · Tango Canasta",
+  "slug": "usfs-solo-dance/tango-canasta",
+  "seo": "Tango Canasta Preliminary Shadow Dance 2027: Diagram & Key Points",
+  "desc": "Tango Canasta, the Preliminary Shadow Dance of the 2027 USFS Solo Dance Series: pattern diagram, cross tracking and Key Points, steps needed per level, tempo and timing.",
+  "file": "body/tango-canasta"
+ },
+ {
+  "title": "USFS · Tango Fiesta (Shadow)",
+  "slug": "usfs-solo-dance/tango-fiesta-shadow",
+  "seo": "Tango Fiesta Pre-Bronze Shadow Dance 2027: Diagram & Key Points",
+  "desc": "Tango Fiesta, the Pre-Bronze Shadow Dance of the 2027 USFS Solo Dance Series: pattern diagram, cross tracking and Key Points, steps needed per level, tempo and timing.",
+  "file": "body/tango-fiesta-shadow"
+ },
+ {
+  "title": "USFS · Willow Waltz",
+  "slug": "usfs-solo-dance/willow-waltz",
+  "seo": "Willow Waltz Bronze Shadow Dance 2027: Diagram & Key Points",
+  "desc": "Willow Waltz, the Bronze Shadow Dance of the 2027 USFS Solo Dance Series: pattern diagram, cross tracking and Key Points, steps needed per level, tempo and timing.",
+  "file": "body/willow-waltz"
+ },
+ {
+  "title": "USFS · Foxtrot (Shadow)",
+  "slug": "usfs-solo-dance/foxtrot-shadow",
+  "seo": "Foxtrot Pre-Silver Shadow Dance 2027: Diagram & Key Points",
+  "desc": "Foxtrot, the Pre-Silver Shadow Dance of the 2027 USFS Solo Dance Series: pattern diagram, cross tracking and Key Points, steps needed per level, tempo and timing.",
+  "file": "body/foxtrot-shadow"
+ },
+ {
+  "title": "USFS · American Waltz",
+  "slug": "usfs-solo-dance/american-waltz",
+  "seo": "American Waltz Silver Shadow Dance 2027: Diagram & Key Points",
+  "desc": "American Waltz, the Silver Shadow Dance of the 2027 USFS Solo Dance Series: pattern diagram, cross tracking and Key Points, steps needed per level, tempo and timing.",
+  "file": "body/american-waltz"
+ },
+ {
+  "title": "USFS · Starlight Waltz",
+  "slug": "usfs-solo-dance/starlight-waltz",
+  "seo": "Starlight Waltz Pre-Gold Shadow Dance 2027: Diagram & Key Points",
+  "desc": "Starlight Waltz, the Pre-Gold Shadow Dance of the 2027 USFS Solo Dance Series: pattern diagram, cross tracking and Key Points, steps needed per level, tempo and timing.",
+  "file": "body/starlight-waltz"
+ },
+ {
+  "title": "USFS · Argentine Tango",
+  "slug": "usfs-solo-dance/argentine-tango",
+  "seo": "Argentine Tango Gold Shadow Dance 2027: Diagram & Key Points",
+  "desc": "Argentine Tango, the Gold Shadow Dance of the 2027 USFS Solo Dance Series: pattern diagram, cross tracking and Key Points, steps needed per level, tempo and timing.",
+  "file": "body/argentine-tango"
+ },
+ {
+  "title": "USFS · Tea-Time Foxtrot",
+  "slug": "usfs-solo-dance/tea-time-foxtrot",
+  "seo": "Tea-Time Foxtrot International Shadow Dance 2027: Diagram & Key Points",
+  "desc": "Tea-Time Foxtrot, the International Shadow Dance of the 2027 USFS Solo Dance Series: pattern diagram, cross tracking and Key Points, steps needed per level, tempo and timing.",
+  "file": "body/tea-time-foxtrot"
  }
 ]

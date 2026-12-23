@@ -250,3 +250,5 @@ for _s, _n, _l, _t, _sk, _c, _s1, _k, _turns, _e, _pg in _V:
 # ---------------------------------------------------------------- First (set) pattern dances of Appendix B (23 Dec 2026)
 from first_dances import FAQ as _FF
 FAQ.update(_FF)
+from more_dances import FAQ as _MF
+FAQ.update(_MF)

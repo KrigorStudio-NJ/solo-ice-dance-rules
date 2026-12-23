@@ -499,6 +499,7 @@ PD_LEVELS = [
   ("Gold", "Complete Pre-Gold or Gold Dance test", "Viennese Waltz (2 seq.: B-Steps #24–#25, then A-Steps)", "Quickstep — Variation (Seq. 1 A-Steps, Seq. 2 Variation)", "4"),
   ("International", "Complete Gold or International Dance test", "Silver Samba (2 seq., A-Steps)", "Midnight Blues — Variation (1 seq.: Section 1 A-Steps 5–14, Section 2 Variation)", "4"),
 ]
+MORE_SLUGS = ("tango-fiesta", "foxtrot", "paso-doble-novice", "westminster-waltz", "golden-waltz", "tango-canasta", "tango-fiesta-shadow", "willow-waltz", "foxtrot-shadow", "american-waltz", "starlight-waltz", "argentine-tango", "tea-time-foxtrot")
 FIRST_SLUGS = ("rhythm-blues", "dutch-waltz", "swing-dance", "cha-cha", "ten-fox", "fourteenstep", "rocker-foxtrot", "paso-doble", "viennese-waltz", "silver-samba")
 def _pd_link(r):  # link the set dances of a level to their own pages (23 Dec 2026)
     r = list(r)
@@ -560,6 +561,10 @@ GUIDE_PAGES.append({
       ], 20)),
   ]})
 
+_SH = {"Tango Canasta": "tango-canasta", "Tango Fiesta": "tango-fiesta-shadow", "Willow Waltz": "willow-waltz", "Foxtrot": "foxtrot-shadow", "American Waltz": "american-waltz",
+       "Starlight Waltz": "starlight-waltz", "Argentine Tango": "argentine-tango", "Tea-Time Foxtrot": "tea-time-foxtrot"}
+def _sh_link(r):
+    r = list(r); r[2] = "[link:/usfs-solo-dance/%s|%s]" % (_SH[r[2]], r[2]); return r
 SHADOW = [
   ("Preliminary", "One partner has passed no higher than the complete Preliminary Dance test", "Tango Canasta", "3 seq.", "104 ± 2", "Steps 10–14", "3"),
   ("Pre-Bronze", "One partner no higher than the complete Pre-Bronze Dance test", "Tango Fiesta", "3 seq.", "108 ± 2", "Steps 10–16", "3"),
@@ -582,7 +587,7 @@ GUIDE_PAGES.append({
                "Top **3 teams** per Section are invited to the Final; the team’s Section is that of the skater who registers it. (pp. 3–4)",
                "Warm-up: 3 minutes, 5 teams per group. (p. 85)"], 7)),
     sec("sh-levels", "Levels and dances", 7,
-      table(["Level", "Eligibility", "Dance", "Sequences", "BPM", "Cross Tracking", "Max level"], [list(r) for r in SHADOW], 7)),
+      table(["Level", "Eligibility", "Dance", "Sequences", "BPM", "Cross Tracking", "Max level"], [_sh_link(r) for r in SHADOW], 7)),
     sec("sh-kp", "Key Points", 22,
       kv([("Key Point 1 — Cross Tracking", "Skaters dance down the length of the rink side by side without intentionally touching, then cross each other’s track on the end pattern so they are on opposite sides for the next sequence. Once per sequence or section. “Follow the leader” down the sides does not count (allowed on the end pattern to change sides)."),
           ("Key Point 2 — Distance", "No more than **two arm lengths** apart, measured between the nearer shoulders (fingertips can touch), for at least 50% of the sequence or section."),
@@ -612,9 +617,9 @@ GUIDE_PAGES.append({
   "sections": [
     sec("cmb-seg", "Segments", 8,
       table(["Level", "First segment", "Free Dance"], [
-        ["Pre-Juvenile (pilot)", "—", "1:30"], ["Juvenile", "Pattern Dance: Tango Fiesta", "1:30"], ["Intermediate", "Pattern Dance: Foxtrot", "1:50"],
-        ["Novice", "Pattern Dance: Paso Doble + choreographic exit", "2:20"], ["Junior", "Rhythm Dance 2:50 (Westminster Waltz PDE)", "3:00"],
-        ["Senior", "Rhythm Dance 2:50 (Golden Waltz PDE, CDE)", "3:30"]], [8, (10, 17)], caption="All durations ± 10 seconds")),
+        ["Pre-Juvenile (pilot)", "—", "1:30"], ["Juvenile", "Pattern Dance: [link:/usfs-solo-dance/tango-fiesta|Tango Fiesta]", "1:30"], ["Intermediate", "Pattern Dance: [link:/usfs-solo-dance/foxtrot|Foxtrot]", "1:50"],
+        ["Novice", "Pattern Dance: [link:/usfs-solo-dance/paso-doble-novice|Paso Doble] + choreographic exit", "2:20"], ["Junior", "Rhythm Dance 2:50 ([link:/usfs-solo-dance/westminster-waltz|Westminster Waltz] PDE)", "3:00"],
+        ["Senior", "Rhythm Dance 2:50 ([link:/usfs-solo-dance/golden-waltz|Golden Waltz] PDE, CDE)", "3:30"]], [8, (10, 17)], caption="All durations ± 10 seconds")),
     sec("cmb-tests", "Test qualifications", 9,
       table(["Event", "Must have passed (either)", "Must NOT have passed: Pattern Dance", "… Free Dance", "… Skating Skills"], [
         ["Pre-Juvenile", "No test requirement", "Pre-Silver or higher", "Above Bronze", "Silver or higher"],
@@ -650,7 +655,7 @@ def _dance_sec(x):
     if x.get("note"): blocks.append(note(x["note"] + " (p. %d)" % x["page"], x["page"], kind="warn"))
     if x["slug"] in VAR_SLUGS:
         blocks.append(note("Diagram, Key Points, variation rules and required turns on one page: [link:/usfs-solo-dance/%s-variation|%s Variation Dance]." % (x["slug"], x["name"]), None))
-    if x["slug"] in FIRST_SLUGS:
+    if x["slug"] in FIRST_SLUGS or x["slug"] in MORE_SLUGS:
         blocks.append(note("Diagram, Key Points, level thresholds and timing on one page: [link:/usfs-solo-dance/%s|%s]." % (x["slug"], x["name"]), None))
     return sec("pd-" + x["slug"], x["name"], x["page"], *blocks, level=3)
 
@@ -993,4 +998,15 @@ REF_PAGES[_i:_i] = VARIATION_PAGES
 # ================================================================== FIRST (SET) PATTERN DANCES OF APPENDIX B (23 Dec 2026)
 from first_dances import PAGES as FIRST_PAGES
 REF_PAGES[_i:_i] = FIRST_PAGES
+# ================================================================== COMBINED (APPENDIX C) AND SHADOW (APPENDIX D) DANCES (23 Dec 2026)
+from more_dances import PAGES as MORE_PAGES
+REF_PAGES[_i + len(FIRST_PAGES):_i + len(FIRST_PAGES)] = MORE_PAGES
 ALL_PAGES = GUIDE_PAGES + LEVEL_PAGES + REF_PAGES
+
+# level pages → dance pages (23 Dec 2026)
+LEVEL_DANCE = {"juv-pd": ("tango-fiesta", "Tango Fiesta"), "int-pd": ("foxtrot", "Foxtrot"), "nov-pd": ("paso-doble-novice", "Paso Doble (Novice)"),
+               "jr-pde": ("westminster-waltz", "Westminster Waltz"), "sr-pde": ("golden-waltz", "Golden Waltz")}
+for _pg in ALL_PAGES:
+    for _s in _pg["sections"]:
+        if _s["id"] in LEVEL_DANCE:
+            _s["blocks"].append(note("Diagram, Key Points, level thresholds and timing on one page: [link:/usfs-solo-dance/%s|%s]." % LEVEL_DANCE[_s["id"]], None))

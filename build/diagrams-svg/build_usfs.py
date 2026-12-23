@@ -24,7 +24,17 @@ def trace(mask, fill, tag, alpha="1.0"):
     subprocess.run(["potrace", "/tmp/%s_%s.pbm" % (name, tag), "-s", "-o", "/tmp/%s_%s.svg" % (name, tag), "--turdsize", "4", "--alphamax", alpha, "--opttolerance", "0.25"], check=True)
     s = open("/tmp/%s_%s.svg" % (name, tag)).read()
     return re.sub(r'fill="#000000"', 'fill="%s"' % fill, s[s.index("<g "):s.rindex("</g>") + 4])
-body = trace(rink, "#DEDEDE", "rink", "1.2") + trace(white, "#FFFFFF", "white", "0.8") + trace(ink, "#231F20", "ink", "1.0") + (trace(red, "#E3262F", "red", "1.0") if red.sum() > 50 else "")
+if grey.mean() < 0.05:   # white-background diagram (no grey rink): one ink layer + thin grey axis/dash lines
+    S_ = int(__import__("os").environ.get("S", "3"))
+    m = ((g < 185) & (red == 0)).astype(np.uint8)      # low-res small labels are light: use a lighter threshold
+    n2, lab2, st2, _ = cv2.connectedComponentsWithStats(m, 8)
+    sums = np.bincount(lab2.ravel(), weights=g.ravel().astype(float), minlength=n2); mean = sums / np.maximum(st2[:, 4], 1)
+    axis_ids = [k for k in range(1, n2) if max(st2[k][2], st2[k][3]) >= 8 * S_ and min(st2[k][2], st2[k][3]) <= 3 * S_ and mean[k] > 115]
+    axes = np.isin(lab2, axis_ids).astype(np.uint8)
+    ink = (m & (1 - axes)).astype(np.uint8)
+    body = trace(axes, "#8C8C8C", "axes", "1.0") + trace(ink, "#231F20", "ink", "1.0") + (trace(red, "#E3262F", "red", "1.0") if red.sum() > 50 else "")
+else:
+  body = trace(rink, "#DEDEDE", "rink", "1.2") + trace(white, "#FFFFFF", "white", "0.8") + trace(ink, "#231F20", "ink", "1.0") + (trace(red, "#E3262F", "red", "1.0") if red.sum() > 50 else "")
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-labelledby="t d">'
        '<title id="t">%s</title><desc id="d">%s</desc><rect width="100%%" height="100%%" fill="#fff"/>%s</svg>'
        % (W, H, W // int(__import__("os").environ.get("S", "3")), H // int(__import__("os").environ.get("S", "3")), html.escape(title), html.escape(desc), body))
