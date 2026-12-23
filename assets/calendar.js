@@ -10,6 +10,7 @@
   var root = document.getElementById("ks-cal");
   if (!root || root.getAttribute("data-ks-ready")) return;
   root.setAttribute("data-ks-ready", "1");
+  root.classList.add("ks-cal");
   var SRC = (root.getAttribute("data-src") || "").split("|").filter(Boolean);
   var ICS = root.getAttribute("data-ics") || "";
   var US_STATES = "Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming,District of Columbia".split(",");
@@ -21,8 +22,8 @@
     ".ks-cal-head{background:#0b2b2a;color:#fff;padding:22px 24px 18px;border-bottom:4px solid #0F6E6A}",
     ".ks-cal-head h2{margin:0 0 4px;font-size:22px;line-height:1.2;color:#fff!important}",
     ".ks-cal-head p{margin:0 0 12px;font-size:14px;color:#cfe7e5}",
-    ".ks-cal-btns{display:flex;flex-wrap:wrap;gap:8px}",
-    ".ks-cal-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none!important;border:1.5px solid #fff;color:#fff!important;background:transparent}",
+    ".ks-cal-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}",
+    ".ks-cal-btn{display:inline-flex;flex:0 0 auto;height:auto;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none!important;border:1.5px solid #fff;color:#fff!important;background:transparent}",
     ".ks-cal-btn.is-primary{background:#fff;color:#0b2b2a!important}",
     ".ks-cal-btn:focus-visible,.ks-cal a:focus-visible,.ks-cal button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}",
     ".ks-cal-upd{margin:12px 0 0!important;font-size:12.5px!important;color:#a9cfcc!important}",
@@ -39,7 +40,7 @@
     ".ks-cal-meta{font-size:13.5px;color:#55605f}",
     ".ks-cal-tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 7px;border-radius:4px;margin-right:6px;background:#e7f4f3;color:#0F6E6A}",
     ".ks-cal-now{background:#fff4d6;color:#7a5200}",
-    ".ks-cal-add{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 13px;border-radius:8px;border:1.5px solid #d5dddd;background:#f6f8f8;color:#14191b!important;text-decoration:none!important;font-size:13px;font-weight:600;white-space:nowrap}",
+    ".ks-cal-add{display:inline-flex;align-self:center;flex:0 0 auto;height:auto;align-items:center;gap:6px;min-height:40px;padding:8px 13px;border-radius:8px;border:1.5px solid #d5dddd;background:#f6f8f8;color:#14191b!important;text-decoration:none!important;font-size:13px;font-weight:600;white-space:nowrap}",
     ".ks-cal-add:hover{border-color:#0F6E6A;background:#e7f4f3}",
     ".ks-cal details{border-top:1px solid #edf1f1}",
     ".ks-cal summary{cursor:pointer;list-style:none;padding:14px 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#55605f;display:flex;justify-content:space-between;gap:10px}",
