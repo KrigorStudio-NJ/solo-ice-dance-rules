@@ -306,7 +306,7 @@ def build(feed, nqs, champs, isu):
         m = re.match(r"^(.*),\s*([A-Z]{3})$", loc or "")
         if m:
             loc = f"{m.group(1).strip()}, {IOC.get(m.group(2), m.group(2))}"
-        if not e["sport"] or re.search(r"u\.s\. (adult|synchronized)", low):
+        if not e["sport"] or re.search(r"u\.s\. (adult figure skating|synchronized skating) championships", low):
             grp, disc = "us-champs", ("Synchro" if "synchron" in low else "Adult" if "adult" in low else "U.S.")
         elif e["sport"].lower().startswith("synchron"):
             grp, disc = "synchro", ("ISU Championship" if low.startswith("isu") or "isu " in low else
