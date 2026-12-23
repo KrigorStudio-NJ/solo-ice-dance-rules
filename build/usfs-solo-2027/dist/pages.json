@@ -131,5 +131,75 @@
   "seo": "Midnight Blues Variation Dance 2027 (USFS International): Diagram, Key Points",
   "desc": "Midnight Blues Variation Dance, International level of the 2027 USFS Solo Dance Series: diagram, Key Points, required turns (Bracket, Rocker, triple Twizzle), tempo and timing.",
   "file": "body/midnight-blues-variation"
+ },
+ {
+  "title": "USFS · Rhythm Blues",
+  "slug": "usfs-solo-dance/rhythm-blues",
+  "seo": "Rhythm Blues Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Rhythm Blues, the Preliminary 1st dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 88 BPM tempo and sequence timing.",
+  "file": "body/rhythm-blues"
+ },
+ {
+  "title": "USFS · Dutch Waltz",
+  "slug": "usfs-solo-dance/dutch-waltz",
+  "seo": "Dutch Waltz Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Dutch Waltz, the Preliminary 2nd dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 138 BPM tempo and sequence timing.",
+  "file": "body/dutch-waltz"
+ },
+ {
+  "title": "USFS · Swing Dance",
+  "slug": "usfs-solo-dance/swing-dance",
+  "seo": "Swing Dance Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Swing Dance, the Pre-Bronze 1st dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 96 BPM tempo and sequence timing.",
+  "file": "body/swing-dance"
+ },
+ {
+  "title": "USFS · Cha Cha",
+  "slug": "usfs-solo-dance/cha-cha",
+  "seo": "Cha Cha Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Cha Cha, the Pre-Bronze 2nd dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 100 BPM tempo and sequence timing.",
+  "file": "body/cha-cha"
+ },
+ {
+  "title": "USFS · Ten Fox",
+  "slug": "usfs-solo-dance/ten-fox",
+  "seo": "Ten Fox Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Ten Fox, the Bronze 1st dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 100 BPM tempo and sequence timing.",
+  "file": "body/ten-fox"
+ },
+ {
+  "title": "USFS · Fourteenstep",
+  "slug": "usfs-solo-dance/fourteenstep",
+  "seo": "Fourteenstep Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Fourteenstep, the Pre-Silver 1st dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 112 BPM tempo and sequence timing.",
+  "file": "body/fourteenstep"
+ },
+ {
+  "title": "USFS · Rocker Foxtrot",
+  "slug": "usfs-solo-dance/rocker-foxtrot",
+  "seo": "Rocker Foxtrot Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Rocker Foxtrot, the Silver 1st dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 104 BPM tempo and sequence timing.",
+  "file": "body/rocker-foxtrot"
+ },
+ {
+  "title": "USFS · Paso Doble",
+  "slug": "usfs-solo-dance/paso-doble",
+  "seo": "Paso Doble Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Paso Doble, the Pre-Gold 1st dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 112 BPM tempo and sequence timing.",
+  "file": "body/paso-doble"
+ },
+ {
+  "title": "USFS · Viennese Waltz",
+  "slug": "usfs-solo-dance/viennese-waltz",
+  "seo": "Viennese Waltz Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Viennese Waltz, the Gold 1st dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 156 BPM tempo and sequence timing.",
+  "file": "body/viennese-waltz"
+ },
+ {
+  "title": "USFS · Silver Samba",
+  "slug": "usfs-solo-dance/silver-samba",
+  "seo": "Silver Samba Solo Pattern Dance 2027: Diagram & Key Points",
+  "desc": "Silver Samba, the International 1st dance of the 2027 USFS Solo Dance Series: pattern diagram, Key Points, steps needed per level, 108 BPM tempo and sequence timing.",
+  "file": "body/silver-samba"
  }
 ]
