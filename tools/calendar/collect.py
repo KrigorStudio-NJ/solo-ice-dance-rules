@@ -326,9 +326,8 @@ GROUPS = [
 def to_calendar(events, today):
     groups = []
     for gid, title, pill in GROUPS:
-        evs = sorted((e for e in events.values() if e["group"] == gid), key=lambda e: (e["start"], e["name"]))
-        for e in evs:
-            e.pop("group", None)
+        evs = sorted(({k: v for k, v in e.items() if k != "group"} for e in events.values() if e["group"] == gid),
+                     key=lambda e: (e["start"], e["name"]))
         groups.append({"id": gid, "title": title, "pill": pill, "status": "confirmed", "events": evs})
     return {
         "version": 4,
