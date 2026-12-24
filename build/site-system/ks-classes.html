@@ -14,7 +14,7 @@
 .ks-cls .ks-meta{font-size:14px;line-height:1.45;color:#5B6F6E;margin:0}
 .ks-cls .ks-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
 .ks-cls .ks-price{font-weight:700;color:#0F6E6A;font-size:16px}
-.ks-cls .ks-price.ks-pl{font-size:13.5px;line-height:1.35;font-weight:600}
+.ks-cls .ks-price.ks-plabel{font-size:13.5px;line-height:1.35;font-weight:600}
 .ks-cls .ks-left{font-size:13px;color:#B4572E;font-weight:600}
 .ks-cls a.ks-book{display:inline-block;padding:9px 18px;border-radius:999px;background:#0F6E6A;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:15px;white-space:nowrap}
 .ks-cls a.ks-book:focus-visible,.ks-next a:focus-visible{outline:3px solid #23B3AC;outline-offset:2px}
@@ -58,7 +58,7 @@
     var meta=[c.coach,c.duration?c.duration+' min':'',c.place].filter(Boolean).map(esc).join(' \u00b7 ');
     return '<article class="ks-card"><span class="ks-when">'+esc(when(c))+'</span><h4 class="ks-name">'+esc(c.name)+'</h4>'+
       (meta?'<p class="ks-meta">'+meta+'</p>':'')+
-      '<div class="ks-row"><span>'+(c.priceLabel?'<span class="ks-price ks-pl">'+esc(c.priceLabel)+'</span>':(c.price?'<span class="ks-price">$'+esc(c.price)+'</span>':''))+
+      '<div class="ks-row"><span>'+(c.priceLabel?'<span class="ks-price ks-plabel">'+esc(c.priceLabel)+'</span>':(c.price?'<span class="ks-price">$'+esc(c.price)+'</span>':''))+
       (c.spotsLeft>0&&c.spotsLeft<=3?' <span class="ks-left">'+c.spotsLeft+' spot'+(c.spotsLeft>1?'s':'')+' left</span>':'')+'</span>'+
       '<a class="ks-book" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_book">Book</a></div></article>';
   }
