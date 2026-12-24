@@ -12,20 +12,26 @@
 .ks-cls .ks-when{font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#0F6E6A}
 .ks-cls .ks-name{font-size:18px;line-height:1.3;font-weight:700;color:#16302F;margin:0}
 .ks-cls .ks-meta{font-size:14px;line-height:1.45;color:#5B6F6E;margin:0}
-.ks-cls .ks-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
-.ks-cls .ks-cprice{font-weight:700;color:#0F6E6A;font-size:16px}
-.ks-cls .ks-cprice.ks-plabel{font-size:13.5px;line-height:1.35;font-weight:600}
+.ks-cls .ks-row{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:auto;padding-top:8px;border-top:1px solid #E3F4F3}
+.ks-cls .ks-cprice{margin:0;font-size:15px;line-height:1.4;color:#16302F}
+.ks-cls .ks-cprice b{font-weight:700;color:#0F6E6A;font-size:17px}
+.ks-cls .ks-cprice .ks-dot{color:#A9BDBB;margin:0 4px}
+.ks-cls .ks-pnote{margin:2px 0 0;font-size:13px;line-height:1.4;color:#5B6F6E}
 .ks-cls .ks-left{font-size:13px;color:#B4572E;font-weight:600}
-.ks-cls a.ks-book{display:inline-block;padding:9px 18px;border-radius:999px;background:#0F6E6A;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:15px;white-space:nowrap}
+.ks-cls a.ks-book{display:block;text-align:center;padding:10px 18px;border-radius:999px;background:#0F6E6A;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:15px;white-space:nowrap}
 .ks-cls a.ks-book:focus-visible,.ks-next a:focus-visible{outline:3px solid #23B3AC;outline-offset:2px}
 .ks-cls .ks-more{margin:12px 0 0;font-size:14px}
 .ks-cls .ks-more button{background:none;border:0;padding:0;color:#0F6E6A;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .ks-cls .ks-fine{font-size:13.5px;color:#5B6F6E;margin:14px 0 0;line-height:1.5}
-.ks-next{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#E3F4F3;border-radius:999px;padding:8px 8px 8px 18px;margin:16px 0;color:#16302F;font-size:15px;line-height:1.4}
-.ks-next b{color:#0F6E6A}
-.ks-next a{margin-left:auto;padding:8px 16px;border-radius:999px;background:#0F6E6A;color:#fff!important;text-decoration:none!important;font-weight:600;white-space:nowrap}
-@media (max-width:560px){.ks-cls{padding:18px 14px}.ks-cls .ks-row{flex-wrap:wrap}.ks-cls a.ks-book{flex:1;text-align:center}
-  .ks-next{border-radius:14px;padding:12px 14px}.ks-next a{margin-left:0;width:100%;text-align:center}}
+.ks-next{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;background:#E3F4F3;border-radius:14px;padding:12px 14px 12px 20px;margin:16px 0;color:#16302F;font-size:15px;line-height:1.4}
+.ks-next .ks-ntxt{flex:1 1 320px;min-width:0}
+.ks-next .ks-ntxt b{color:#0F6E6A}
+.ks-next .ks-nhint{display:block;font-size:13px;color:#5B6F6E;margin-top:2px}
+.ks-next .ks-nact{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ks-next a.ks-nbook{padding:9px 18px;border-radius:999px;background:#0F6E6A;color:#fff!important;text-decoration:none!important;font-weight:600;white-space:nowrap}
+.ks-next a.ks-nall{color:#0F6E6A!important;font-weight:600;font-size:14px;white-space:nowrap}
+@media (max-width:560px){.ks-cls{padding:18px 14px}
+  .ks-next{padding:12px 14px}.ks-next .ks-nact{width:100%}.ks-next a.ks-nbook{flex:1;text-align:center}}
 </style>
 <script>
 (function(){
@@ -58,9 +64,23 @@
     var meta=[c.coach,c.duration?c.duration+' min':'',c.place].filter(Boolean).map(esc).join(' \u00b7 ');
     return '<article class="ks-card"><span class="ks-when">'+esc(when(c))+'</span><h4 class="ks-name">'+esc(c.name)+'</h4>'+
       (meta?'<p class="ks-meta">'+meta+'</p>':'')+
-      '<div class="ks-row"><span>'+(c.priceLabel?'<span class="ks-cprice ks-plabel">'+esc(c.priceLabel)+'</span>':(c.price?'<span class="ks-cprice">$'+esc(c.price)+'</span>':''))+
-      (c.spotsLeft>0&&c.spotsLeft<=3?' <span class="ks-left">'+c.spotsLeft+' spot'+(c.spotsLeft>1?'s':'')+' left</span>':'')+'</span>'+
-      '<a class="ks-book" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_book">Book</a></div></article>';
+      '<div class="ks-row"><div>'+priceHtml(c)+
+      (c.spotsLeft>0&&c.spotsLeft<=3?'<p class="ks-pnote"><span class="ks-left">'+c.spotsLeft+' spot'+(c.spotsLeft>1?'s':'')+' left</span></p>':'')+'</div>'+
+      '<a class="ks-book" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_book" aria-label="'+
+      esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book a spot \u2197</a></div></article>';
+  }
+  /* "$20 online · $15 at the studio · ice fee not included" → main line with the prices, a quiet note for the rest */
+  function priceParts(c){
+    if(!c.priceLabel)return {main:c.price?['$'+c.price]:[],note:[]};
+    var seg=String(c.priceLabel).split(/\s*\u00b7\s*/), m=[], n=[];
+    seg.forEach(function(x){if(x)(/\$\s?\d/.test(x)?m:n).push(x);});
+    return {main:m,note:n};
+  }
+  function priceHtml(c){
+    var p=priceParts(c); if(!p.main.length&&!p.note.length)return '';
+    var main=p.main.map(function(x){return esc(x).replace(/\$\s?\d+(?:\.\d{2})?/,function(a){return '<b>'+a+'</b>';});}).join('<span class="ks-dot">\u00b7</span>');
+    var note=p.note.map(esc).join(' \u00b7 '); if(note)note=note.charAt(0).toUpperCase()+note.slice(1);
+    return (main?'<p class="ks-cprice">'+main+'</p>':'')+(note?'<p class="ks-pnote">'+note+'</p>':'');
   }
   function renderFull(list){
     var a=anchor(); if(!a)return;
@@ -69,7 +89,7 @@
     s.innerHTML='<h3 id="ks-cls-h">Upcoming classes</h3><p class="ks-sub">Book a spot online. Times are Eastern (New Jersey).</p>'+
       '<div class="ks-list">'+list.slice(0,SHOW).map(card).join('')+'</div>'+
       (list.length>SHOW?'<p class="ks-more"><button type="button">Show all '+list.length+' classes</button></p>':'')+
-      '<p class="ks-fine">Booking opens our scheduling page (Acuity). Ice time is paid to the arena separately.</p>';
+      '<p class="ks-fine">\u201cBook a spot\u201d opens our booking page (Acuity) in a new tab: pick the date and fill in the skater\u2019s details. Ice time is paid to the arena separately.</p>';
     a.el.insertAdjacentElement(a.pos,s);
     var m=s.querySelector('.ks-more button');
     if(m)m.addEventListener('click',function(){s.querySelector('.ks-list').innerHTML=list.map(card).join('');m.parentNode.remove();});
@@ -78,10 +98,14 @@
   function renderStrip(list){
     var h=document.querySelector('.ksh-hero, main h1'); if(!h)return;
     var c=list[0], d=document.createElement('div'); d.className='ks-next'; d.setAttribute('data-ks-classes','v1');
-    d.innerHTML='<span>Next class: <b>'+esc(c.name)+'</b> \u2014 '+esc(when(c))+'</span>'+
-      '<a href="/group-skating-classes#ks-cls-h" data-ks-cta="classes_home">See classes</a>';
+    var pp=priceParts(c), price=pp.main.length?' \u00b7 '+esc(pp.main[0]):'';
+    d.innerHTML='<span class="ks-ntxt">Next class: <b>'+esc(c.name)+'</b> \u2014 '+esc(when(c))+price+
+      '<span class="ks-nhint">\u201cBook a spot\u201d opens our booking page (Acuity) in a new tab \u2014 pick the date and reserve your place.</span></span>'+
+      '<span class="ks-nact"><a class="ks-nbook" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_home" aria-label="'+
+      esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book a spot \u2197</a>'+
+      '<a class="ks-nall" href="/group-skating-classes#ks-cls-h">All dates</a></span>';
     (h.closest('section')||h).insertAdjacentElement('afterend',d);
-    d.querySelector('a').addEventListener('click',function(){track('classes_home');});
+    d.querySelector('a.ks-nbook').addEventListener('click',function(){track('classes_home');});
   }
   function load(i){
     if(i>=SRC.length)return;                                            /* all sources failed → show nothing */

@@ -13,7 +13,7 @@ API = "https://acuityscheduling.com/api/v1/"
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "classes", "classes.json")
 BOOK = "https://krigorstudio.as.me/schedule.php?appointmentType={id}"
 MONTHS_AHEAD = 3            # current month + 2 next
-GENERIC_CAL = re.compile(r"^krigor\s*studio\d*$", re.I)   # service calendars, not coach names
+GENERIC_CAL = re.compile(r"^krigor\s*studio(\s*coaches)?\s*\d*$", re.I)   # service calendars, not coach names
 REFRESH_HOURS = 12          # rewrite an unchanged list at most every 12 h (widget hides data older than 48 h)
 
 
