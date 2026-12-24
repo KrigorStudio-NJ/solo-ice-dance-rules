@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Главная, этап 2 — версия 2 (с блоками из внешнего предложения)</title>
+<meta name="claude:search" content="Превью второй версии главной страницы студии фигурного катания: наш светлый стиль и шрифт плюс лучшие блоки из внешнего предложения — три входа, тёмная полоса результатов, ресурсы с вкладками и калькулятором, анонс события, блог. Компьютер и телефон, список изменений и что осталось решить.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#101415);--ink:light-dark(#14191b,#e8eeee);--mut:light-dark(#4f5759,#a7b0b2);--line:light-dark(#dfe5e6,#2a3234);--card:light-dark(#fff,#171d1f);--teal:light-dark(#0F6E6A,#5cc2bb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}
+h2{font-size:24px;margin:48px 0 8px}
+p{max-width:75ch}
+.lead{color:var(--mut);font-size:17px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:32px;align-items:start}
+.desk{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.desk img{display:block;width:100%;height:auto}
+aside{position:sticky;top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:17px}
+ol,ul{padding-left:20px;margin:0}li{margin:5px 0}
+.phones{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 16px;scroll-snap-type:x mandatory}
+.phones figure{margin:0;flex:0 0 250px;scroll-snap-align:start}
+.phones img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:light-dark(#eef3f3,#1d2426)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:light-dark(#e4f1f0,#1d3a38);color:var(--teal)}
+.warn{color:light-dark(#8a4b00,#f0b45c);font-weight:600}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static}}
+</style>
+</head>
+<body>
+<main>
+<h1>Главная, версия 2: наш стиль + лучшие блоки предложения</h1>
+<p class="lead">Собрано на живой главной krigorstudio.com в браузере, на сайт ничего не сохранено. Шрифт futura-pt, бирюзовый #0F6E6A, текст #14191b, серый #5C6366, ледяной #f3f7f7 — как на всём сайте. Факты — только проверенные или подтверждённые вами.</p>
+
+<div class="layout">
+<div class="desk"><img src="desktop.jpg" alt="Новая главная версии 2 на компьютере целиком"></div>
+<aside>
+<div class="card"><h3>Порядок секций</h3>
+<ol>
+<li>Первый экран (наш, светлый)</li>
+<li><span class="tag">новое</span> Три входа: родители / взрослые / спортсмены</li>
+<li>9 программ + <span class="tag">новое</span> метки: Ages 4–12, 18+, From 30 min, Invitation &amp; tryout</li>
+<li><span class="tag">новое</span> Тёмная полоса результатов с источником под каждой цифрой + карточки учеников</li>
+<li>Команда: дополнены подтверждённые вами факты</li>
+<li><span class="tag">новое</span> Ресурсы с вкладками Ice dance / Solo / General, калькулятор темпа, поиск тест-сессий</li>
+<li><span class="tag">новое</span> Карточка Adult Social Dance: время, место, цены</li>
+<li>3 шага (пробный урок) + FAQ с карточкой «Still deciding?»</li>
+<li><span class="tag">новое</span> Блог (3 статьи) и магазин</li>
+<li>Призыв + адрес, часы, парковка, лагерь</li>
+<li><span class="tag">новое</span> Строка: не связаны с ISU и USFS</li>
+</ol></div>
+<div class="card"><h3>Не взяли из предложения</h3>
+<ul>
+<li>Шрифты Manrope / Instrument Serif и их цвета</li>
+<li>Собственную шапку и подвал (конфликт с Squarespace)</li>
+<li>«Krigor method» — нет подтверждённой цитаты, «Broadway» не точен</li>
+<li>«Fifteen minutes from Manhattan»</li>
+<li>Телефон и email Розалии — ждут вашего решения</li>
+</ul></div>
+</aside>
+</div>
+
+<h2>Телефон</h2>
+<p class="lead">Ширина 390 px. Листайте вбок.</p>
+<div class="phones">
+<figure><img src="m01.jpg" alt="Телефон: первый экран"><figcaption>1. Первый экран</figcaption></figure>
+<figure><img src="m02.jpg" alt="Телефон: три входа"><figcaption>2. Три входа</figcaption></figure>
+<figure><img src="m03.jpg" alt="Телефон: программы"><figcaption>3. Программы</figcaption></figure>
+<figure><img src="m04.jpg" alt="Телефон: тёмная полоса результатов"><figcaption>4. Результаты</figcaption></figure>
+<figure><img src="m05.jpg" alt="Телефон: основатели"><figcaption>5. Команда</figcaption></figure>
+<figure><img src="m06.jpg" alt="Телефон: ресурсы с вкладками"><figcaption>6. Ресурсы</figcaption></figure>
+<figure><img src="m07.jpg" alt="Телефон: Adult Social Dance"><figcaption>7. Adult Social Dance</figcaption></figure>
+<figure><img src="m08.jpg" alt="Телефон: FAQ"><figcaption>8. FAQ</figcaption></figure>
+<figure><img src="m09.jpg" alt="Телефон: блог"><figcaption>9. Блог</figcaption></figure>
+<figure><img src="m10.jpg" alt="Телефон: призыв и адрес"><figcaption>10. Контакты</figcaption></figure>
+</div>
+
+<h2>Тексты по вашим ответам</h2>
+<table>
+<tr><th>Было в предложении</th><th>Стало</th></tr>
+<tr><td>«usually replies the same day»</td><td>«we aim to reply the same day»</td></tr>
+<tr><td>«no hidden session fees»</td><td>«We don’t add fees on top of our coaching rate. Ice time and rink registration are paid by the skater directly to the arena, which is not run by Krigor Studio.»</td></tr>
+<tr><td>«beginners at 40 and returning skaters at 60»</td><td>«adults in their 40s and older skate with us too, for the joy of it and better technique»</td></tr>
+<tr><td>«Thirty minutes… trial lesson» (выглядело как бесплатный)</td><td>«30 minutes on the ice with a coach. Priced as a regular lesson; the time is arranged with Igor.»</td></tr>
+<tr><td>«Our coaches 14»</td><td>число не указываем — сколько на /trainers, столько и есть</td></tr>
+<tr><td>«20+ guides»</td><td>«All 25 articles»</td></tr>
+<tr><td>«35 dances»</td><td>«34 dances» — по странице pattern dances</td></tr>
+<tr><td>Brooke Tufts «adult» champion</td><td>«senior» — как у U.S. Figure Skating</td></tr>
+<tr><td>«our founder Alexey Beletsky»</td><td>убрано; Алексей — тренер</td></tr>
+</table>
+
+<h2>Нужно ваше решение</h2>
+<div class="card">
+<ol>
+<li><span class="warn">Контакты Розалии</span> — (718) 908-0905 и Rosalia@KrigorDance.com. Публикуем на главной и в разметке студии? Сейчас в v2 их нет.</li>
+<li><b>Ссылка на запись в Adult Social Dance</b> (msu.finnlyconnect.com) — будет ли она действовать для новой сессии? Пока кнопка ведёт в Instagram.</li>
+<li><b>«Krigor method» и цитата</b> «We are not just teaching jumps and spins…» — это ваши слова? Если да, добавлю блок, исправив «Broadway» на «national tours».</li>
+<li><b>Ответ FAQ про олимпийцев</b> — по-прежнему без «Olympic medalists / champions», как в первой версии.</li>
+</ol>
+</div>
+
+<h2>Что дальше</h2>
+<p>После вашего одобрения v2 — этап 3: страница собирается одним блоком кода вместо текущих секций главной, с разметкой FAQPage. Старые секции архивирую, не удаляю. Публикация — только после вашего «да».</p>
+</main>
+</body>
+</html>

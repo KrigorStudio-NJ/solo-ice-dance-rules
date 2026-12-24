@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Главная, этап 2 — два направления первого экрана</title>
+<meta name="claude:search" content="Превью двух вариантов первого экрана главной страницы студии фигурного катания: кинематографичный тёмный вариант с фото на всю высоту и светлый журнальный вариант с колонкой текста и фото. Скриншоты для компьютера и телефона, сравнение и вопросы для выбора.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#101415);--ink:light-dark(#14191b,#e8eeee);--mut:light-dark(#4f5759,#a7b0b2);--line:light-dark(#dfe5e6,#2a3234);--card:light-dark(#fff,#171d1f);--teal:#0F6E6A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}
+h2{font-size:24px;margin:0 0 6px}
+p{max-width:72ch}
+.lead{color:var(--mut);font-size:17px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:28px 0}
+.shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+ul{padding-left:20px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:light-dark(#eef3f3,#1d2426)}
+.pick{color:var(--teal);font-weight:600}
+@media(max-width:760px){.shots{grid-template-columns:1fr}.shots figure:last-child{max-width:320px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Главная, этап 2: два направления первого экрана</h1>
+<p class="lead">Оба варианта собраны на живой главной krigorstudio.com (подмена в браузере, на сайте ничего не сохранено), со шрифтом сайта futura-pt, бирюзовым акцентом #0F6E6A и фото из медиабиблиотеки. Тексты, кнопки и полоса фактов одинаковые — отличаются композиция, фон и то, кто в кадре первым.</p>
+
+<section class="opt">
+<h2>A. Кинематографичный, тёмный</h2>
+<p>Тёмный фон на всю высоту экрана, слева крупный заголовок, справа фото учеников — Rylen и Patrick в форме Team USA. Полоса фактов — белая лента сразу под первым экраном. На телефоне сначала фото, под ним заголовок и две кнопки.</p>
+<div class="shots">
+<figure><img src="a-desktop.jpg" alt="Вариант A на компьютере: тёмный экран, слева заголовок и кнопки, справа фото Rylen Lukanin и Patrick O'Brien"><figcaption>Компьютер, ширина окна 1488 px</figcaption></figure>
+<figure><img src="a-mobile.jpg" alt="Вариант A на телефоне: фото сверху, заголовок и две кнопки на тёмном фоне"><figcaption>Телефон, 390 px</figcaption></figure>
+</div>
+<ul>
+<li>Сильнее «вау»: первое впечатление — серьёзная спортивная команда, как у сборных и академий.</li>
+<li>Риск: держится на одном фото. Лучше всего — короткое видео с тренировки или новое фото на льду в горизонтальном кадре.</li>
+<li>Шапка сайта остаётся как сейчас (белый логотип поверх тёмного).</li>
+</ul>
+</section>
+
+<section class="opt">
+<h2>B. Журнальный, светлый</h2>
+<p>Светлый ледяной фон в цвет раздела правил. Слева заголовок, кнопки и строка «Igor Lukanin &amp; Kristen Fraser-Lukanin — Founders · Olympic Winter Games 2002 and 2006» с двумя портретами. Справа фото учеников и наложенная карточка «Kristen &amp; Igor, Turin 2006». На телефоне сначала текст и кнопки, фото ниже.</p>
+<div class="shots">
+<figure><img src="b-desktop.jpg" alt="Вариант B на компьютере: светлый фон, слева заголовок, кнопки и портреты основателей, справа фото учеников и карточка Турин 2006"><figcaption>Компьютер, ширина окна 1488 px</figcaption></figure>
+<figure><img src="b-mobile.jpg" alt="Вариант B на телефоне: заголовок, две кнопки и строка об основателях на светлом фоне"><figcaption>Телефон, 390 px</figcaption></figure>
+</div>
+<ul>
+<li>Сразу видны и ученики, и олимпийское прошлое тренеров; единый стиль с разделом правил.</li>
+<li>Спокойнее по эмоции, чем A; больше доверия «через факты».</li>
+<li>Нужна тёмная шапка на главной (на компьютере логотип и меню становятся тёмными) — делается стилем страницы.</li>
+</ul>
+</section>
+
+<h2>Сравнение</h2>
+<table>
+<tr><th></th><th>A. Кинематографичный</th><th>B. Журнальный</th></tr>
+<tr><td>Первое впечатление</td><td>Эмоция, масштаб</td><td>Доверие, порядок</td></tr>
+<tr><td>Кто в кадре первым</td><td>Ученики</td><td>Тренеры и ученики вместе</td></tr>
+<tr><td>Связь с разделом правил</td><td>Через акцент и шрифт</td><td>Полная: тот же светлый фон</td></tr>
+<tr><td>Зависимость от фото</td><td>Высокая — нужно сильное фото или видео</td><td>Средняя — работают и текущие фото</td></tr>
+<tr><td>Телефон</td><td>Фото → заголовок → кнопки</td><td>Заголовок → кнопки → фото</td></tr>
+</table>
+<p class="pick">Моя рекомендация — A, если в ближайшее время будет короткое видео или горизонтальное фото на льду; иначе B.</p>
+
+<h2>Общее для обоих</h2>
+<ul>
+<li>Один H1: «Figure skating and ice dance, coached by two-time Olympians».</li>
+<li>Кнопки: «Message us on Instagram» (главная) и «Book a lesson» (форма /contact-us).</li>
+<li>Полоса фактов из четырёх проверенных карточек со ссылками на первоисточники.</li>
+<li>Дальше по плану: программы (bento-сетка), команда, результаты учеников, баннер-анонс, инструменты, «как начать» + FAQ, адрес. Их соберу в выбранном направлении.</li>
+</ul>
+</main>
+</body>
+</html>

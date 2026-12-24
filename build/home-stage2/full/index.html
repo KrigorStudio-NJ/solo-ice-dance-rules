@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Главная, этап 2 — полная страница, светлый вариант</title>
+<meta name="claude:search" content="Превью новой главной страницы студии фигурного катания в светлом журнальном стиле: девять секций на компьютере и телефоне, источники фактов и вопросы на утверждение.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f8,#101415);--ink:light-dark(#14191b,#e8eeee);--mut:light-dark(#4f5759,#a7b0b2);--line:light-dark(#dfe5e6,#2a3234);--card:light-dark(#fff,#171d1f);--teal:light-dark(#0F6E6A,#5cc2bb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}
+h2{font-size:24px;margin:48px 0 8px}
+p{max-width:75ch}
+.lead{color:var(--mut);font-size:17px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px;align-items:start}
+.desk{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.desk img{display:block;width:100%;height:auto}
+aside{position:sticky;top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:17px}
+ol,ul{padding-left:20px;margin:0}li{margin:5px 0}
+.phones{display:flex;gap:16px;overflow-x:auto;padding:8px 2px 16px;scroll-snap-type:x mandatory}
+.phones figure{margin:0;flex:0 0 260px;scroll-snap-align:start}
+.phones img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:light-dark(#eef3f3,#1d2426)}
+.warn{color:light-dark(#8a4b00,#f0b45c);font-weight:600}
+a{color:var(--teal)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Главная, этап 2: полная страница в светлом варианте</h1>
+<p class="lead">Все девять секций собраны на живой главной krigorstudio.com прямо в браузере, без сохранения на сайт. Шрифт сайта, бирюзовый #0F6E6A, фото из медиабиблиотеки. Каждый факт о спортсменах и тренерах — со ссылкой на первоисточник.</p>
+
+<div class="layout">
+<div>
+<div class="desk"><img src="full-desktop.jpg" alt="Новая главная на компьютере целиком: первый экран, полоса фактов, программы, команда, результаты, анонс, ресурсы, шаги и FAQ, контакты"></div>
+<p class="lead" style="font-size:14px">Компьютер, ширина 1440 px. Внизу — текущий подвал сайта (партнёр NOVA), он не меняется.</p>
+</div>
+<aside>
+<div class="card"><h3>Порядок секций</h3>
+<ol>
+<li>Первый экран: H1, две кнопки, основатели, фото учеников и Турин 2006</li>
+<li>Полоса фактов (4 карточки, как сейчас на сайте)</li>
+<li>9 программ — bento-сетка, каждая плитка ведёт на страницу программы</li>
+<li>Команда: Игорь и Кристина крупно, 4 тренера с проверенными фактами</li>
+<li>Результаты учеников с ссылками на ISU, ice-dance.com, olympic.az</li>
+<li>Сменный анонс (сейчас — Adult Social Dance)</li>
+<li>Правила и инструменты: Solo Ice Dance и Ice Dance помечены разными метками</li>
+<li>3 шага + 7 вопросов FAQ</li>
+<li>Призыв + адрес арены и маршрут</li>
+</ol></div>
+<div class="card"><h3>Только проверенное</h3>
+<p style="margin:0">На главную попали только тренеры с подтверждёнными фактами. Anna Zadorozhnyuk, Matt Wiercinski и Tom Richardson остаются на странице Our Coaches по ссылке «Meet all coaches».</p></div>
+</aside>
+</div>
+
+<h2>Телефон</h2>
+<p class="lead">Ширина около 480 px. Листайте вбок.</p>
+<div class="phones">
+<figure><img src="m01.jpg" alt="Телефон: первый экран с заголовком и кнопками"><figcaption>1. Первый экран</figcaption></figure>
+<figure><img src="m02.jpg" alt="Телефон: фото учеников и полоса фактов"><figcaption>1–2. Фото и факты</figcaption></figure>
+<figure><img src="m03.jpg" alt="Телефон: плитки программ"><figcaption>3. Программы</figcaption></figure>
+<figure><img src="m04.jpg" alt="Телефон: карточки основателей"><figcaption>4. Основатели</figcaption></figure>
+<figure><img src="m05.jpg" alt="Телефон: четыре тренера"><figcaption>4. Тренеры</figcaption></figure>
+<figure><img src="m06.jpg" alt="Телефон: результаты учеников"><figcaption>5. Результаты</figcaption></figure>
+<figure><img src="m07.jpg" alt="Телефон: анонс Adult Social Dance"><figcaption>6. Анонс</figcaption></figure>
+<figure><img src="m08.jpg" alt="Телефон: карточки правил и инструментов"><figcaption>7. Ресурсы</figcaption></figure>
+<figure><img src="m09.jpg" alt="Телефон: вопросы и ответы"><figcaption>8. FAQ</figcaption></figure>
+<figure><img src="m10.jpg" alt="Телефон: призыв и адрес"><figcaption>9. Контакты</figcaption></figure>
+</div>
+
+<h2>Факты на странице и их источники</h2>
+<table>
+<tr><th>Утверждение</th><th>Источник</th></tr>
+<tr><td>Igor &amp; Kristen: Олимпиады 2002 и 2006, 9 чемпионатов мира, 8 Европы</td><td><a href="https://results.isu.org/bios/isufs_cr_00004927.htm">ISU биография</a></td></tr>
+<tr><td>Brooke Tufts: трёхкратная чемпионка США среди взрослых в соло (2021, 2023, 2025)</td><td><a href="https://www.usfigureskating.org/news/article/brooke-tufts-wins-third-senior-title-2025-national-solo-dance-final">U.S. Figure Skating</a></td></tr>
+<tr><td>Alexey Beletsky: Олимпиада 2002, танцы на льду</td><td><a href="https://www.olympedia.org/athletes/101620">Olympedia</a></td></tr>
+<tr><td>Pamela Licht: преподаёт латиноамериканские танцы в Montclair State University</td><td><a href="https://www.montclair.edu/~lichtp">Montclair State University</a></td></tr>
+<tr><td>Darren McArthur: национальные туры An American in Paris, South Pacific</td><td><a href="https://phoenixtheatre.com/node/1165">Phoenix Theatre</a></td></tr>
+<tr><td>Lukanin / O’Brien: золото U.S. Championships 2026 Novice; дебют на Junior Grand Prix, Riga 2026</td><td><a href="https://www.ice-dance.com/site/recap-2026-u-s-championships-novice/">ice-dance.com</a>, <a href="https://results.isu.org/bios/isufs_cr_00122924.htm">ISU биография</a></td></tr>
+<tr><td>Anna O’Brien: World Junior Championships 2026 с Drake Tong (AZE)</td><td><a href="https://results.isu.org/bios/isufs_cr_00123766.htm">ISU биография</a></td></tr>
+<tr><td>Anna O’Brien: бронза Egna Dance Trophy 2025, соло</td><td><a href="https://olympic.az/news/azerbaijans-figure-skater-grabs-bronze-in-italian-tournament">olympic.az</a></td></tr>
+<tr><td>Fatima Gomez Sandoval: первая солистка Мексики на международном уровне</td><td><a href="https://www.ice-dance.com/site/breaking-ground-fatima-gomez-sandoval-becomes-mexicos-first-international-solo-dancer/">ice-dance.com</a></td></tr>
+</table>
+
+<h2>Нужно ваше решение</h2>
+<div class="card">
+<ol>
+<li><span class="warn">Ответ FAQ «Do Olympians really coach…»</span> на сайте сейчас говорит про «Olympic medalists, World and European champions, Dancing with the Stars» — это не подтверждено. В новой версии ответ только о проверенном: Игорь и Кристина (2002, 2006) и Alexey Beletsky (2002).</li>
+<li><b>Анонс Adult Social Dance</b> — пока без дат («returns soon», кнопка ведёт в Instagram). Когда будут даты и страница, анонс переключится на неё.</li>
+<li><b>Летний лагерь в Ice Vault Arena, Wayne</b> — строка взята из текущего FAQ. Актуально для 2027?</li>
+<li><b>Подписи «Founder · Head coach»</b> у Игоря и Кристины — так верно?</li>
+</ol>
+</div>
+
+<h2>Что дальше</h2>
+<p>После вашего одобрения — этап 3: страница собирается из одного файла данных, ставится в Squarespace одним блоком кода вместо текущих секций главной, с разметкой FAQPage и Course. Старые секции главной архивирую, не удаляю. Публикация — только после вашего «да».</p>
+</main>
+</body>
+</html>
