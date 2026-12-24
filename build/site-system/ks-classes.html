@@ -1,0 +1,93 @@
+<!-- ks-classes v1 — "Upcoming classes" on /group-skating-classes (+ "Next class" strip on the home page).
+     Owner rule 24.12.2026: the block appears ONLY when there are classes people can book.
+     No classes, data missing, data older than 48 h, or fetch error → nothing is rendered (no empty space).
+     Data: data/classes/classes.json in KrigorStudio-NJ/solo-ice-dance-rules, written by the Acuity collector
+     (tools/acuity/collect.py, scheduled). Booking opens Acuity on the selected class. -->
+<style>
+.ks-cls{background:#E3F4F3;border-radius:14px;padding:22px 22px 18px;margin:28px 0 10px;color:#16302F;font-family:inherit}
+.ks-cls h3{margin:0 0 4px;font-size:22px;line-height:1.3;color:#16302F}
+.ks-cls .ks-sub{margin:0 0 16px;color:#5B6F6E;font-size:15px;line-height:1.5}
+.ks-cls .ks-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ks-cls .ks-card{background:#fff;border-radius:10px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.ks-cls .ks-when{font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#0F6E6A}
+.ks-cls .ks-name{font-size:18px;line-height:1.3;font-weight:700;color:#16302F;margin:0}
+.ks-cls .ks-meta{font-size:14px;line-height:1.45;color:#5B6F6E;margin:0}
+.ks-cls .ks-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.ks-cls .ks-price{font-weight:700;color:#0F6E6A;font-size:16px}
+.ks-cls .ks-left{font-size:13px;color:#B4572E;font-weight:600}
+.ks-cls a.ks-book{display:inline-block;padding:9px 18px;border-radius:999px;background:#0F6E6A;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:15px;white-space:nowrap}
+.ks-cls a.ks-book:focus-visible,.ks-next a:focus-visible{outline:3px solid #23B3AC;outline-offset:2px}
+.ks-cls .ks-more{margin:12px 0 0;font-size:14px}
+.ks-cls .ks-more button{background:none;border:0;padding:0;color:#0F6E6A;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.ks-cls .ks-fine{font-size:13.5px;color:#5B6F6E;margin:14px 0 0;line-height:1.5}
+.ks-next{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#E3F4F3;border-radius:999px;padding:8px 8px 8px 18px;margin:16px 0;color:#16302F;font-size:15px;line-height:1.4}
+.ks-next b{color:#0F6E6A}
+.ks-next a{margin-left:auto;padding:8px 16px;border-radius:999px;background:#0F6E6A;color:#fff!important;text-decoration:none!important;font-weight:600;white-space:nowrap}
+@media (max-width:560px){.ks-cls{padding:18px 14px}.ks-cls .ks-row{flex-wrap:wrap}.ks-cls a.ks-book{flex:1;text-align:center}
+  .ks-next{border-radius:14px;padding:12px 14px}.ks-next a{margin-left:0;width:100%;text-align:center}}
+</style>
+<script>
+(function(){
+  var SRC=['https://raw.githubusercontent.com/KrigorStudio-NJ/solo-ice-dance-rules/main/data/classes/classes.json',
+           'https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@main/data/classes/classes.json'];
+  var MAX_AGE=48*3600*1000, SHOW=6, TZ='America/New_York';
+  var path=location.pathname.replace(/\/+$/,'')||'/';
+  var PLACES={'/group-skating-classes':'full','/':'strip'};
+  var mode=PLACES[path]; if(!mode||document.querySelector('[data-ks-classes]'))return;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fmt(iso,o){try{return new Intl.DateTimeFormat('en-US',Object.assign({timeZone:TZ},o)).format(new Date(iso));}catch(e){return '';}}
+  function when(c){return fmt(c.start,{weekday:'short',month:'short',day:'numeric'})+' \u00b7 '+fmt(c.start,{hour:'numeric',minute:'2-digit'});}
+  function track(loc){try{if(window.gtag)gtag('event','booking_click',{booking_method:'acuity',cta_location:loc});}catch(e){}}
+  function valid(d){
+    if(!d||!d.updated||!Array.isArray(d.classes))return [];
+    if(Date.now()-Date.parse(d.updated)>MAX_AGE)return [];          /* stale data → show nothing */
+    var now=Date.now()+30*60*1000;                                      /* not starting within 30 min */
+    return d.classes.filter(function(c){return c&&c.start&&c.url&&/^https:\/\/krigorstudio\.as\.me\//.test(c.url)
+      &&Date.parse(c.start)>now&&!(c.spotsLeft===0);})
+      .sort(function(a,b){return Date.parse(a.start)-Date.parse(b.start);});
+  }
+  function anchor(){                                                    /* after the "How to join" paragraph */
+    var hs=document.querySelectorAll('h2');
+    for(var i=0;i<hs.length;i++){if(/how to join/i.test(hs[i].textContent)){
+      var b=hs[i].closest('.sqs-block'); var n=b&&b.querySelector('p:last-of-type');
+      return {el:(n||hs[i]),pos:'afterend'};}}
+    var p=document.querySelector('[data-ks-prices]'); return p?{el:p,pos:'beforebegin'}:null;
+  }
+  function card(c){
+    var meta=[c.coach,c.duration?c.duration+' min':'',c.place].filter(Boolean).map(esc).join(' \u00b7 ');
+    return '<article class="ks-card"><span class="ks-when">'+esc(when(c))+'</span><h4 class="ks-name">'+esc(c.name)+'</h4>'+
+      (meta?'<p class="ks-meta">'+meta+'</p>':'')+
+      '<div class="ks-row"><span>'+(c.price?'<span class="ks-price">$'+esc(c.price)+'</span>':'')+
+      (c.spotsLeft>0&&c.spotsLeft<=3?' <span class="ks-left">'+c.spotsLeft+' spot'+(c.spotsLeft>1?'s':'')+' left</span>':'')+'</span>'+
+      '<a class="ks-book" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_book">Book</a></div></article>';
+  }
+  function renderFull(list){
+    var a=anchor(); if(!a)return;
+    var s=document.createElement('section'); s.className='ks-cls'; s.setAttribute('data-ks-classes','v1');
+    s.setAttribute('aria-labelledby','ks-cls-h');
+    s.innerHTML='<h3 id="ks-cls-h">Upcoming classes</h3><p class="ks-sub">Book a spot online. Times are Eastern (New Jersey).</p>'+
+      '<div class="ks-list">'+list.slice(0,SHOW).map(card).join('')+'</div>'+
+      (list.length>SHOW?'<p class="ks-more"><button type="button">Show all '+list.length+' classes</button></p>':'')+
+      '<p class="ks-fine">Booking opens our scheduling page (Acuity). Ice time is paid to the arena separately.</p>';
+    a.el.insertAdjacentElement(a.pos,s);
+    var m=s.querySelector('.ks-more button');
+    if(m)m.addEventListener('click',function(){s.querySelector('.ks-list').innerHTML=list.map(card).join('');m.parentNode.remove();});
+    s.addEventListener('click',function(e){if(e.target.closest('a.ks-book'))track('classes_group');});
+  }
+  function renderStrip(list){
+    var h=document.querySelector('.ksh-hero, main h1'); if(!h)return;
+    var c=list[0], d=document.createElement('div'); d.className='ks-next'; d.setAttribute('data-ks-classes','v1');
+    d.innerHTML='<span>Next class: <b>'+esc(c.name)+'</b> \u2014 '+esc(when(c))+'</span>'+
+      '<a href="/group-skating-classes#ks-cls-h" data-ks-cta="classes_home">See classes</a>';
+    (h.closest('section')||h).insertAdjacentElement('afterend',d);
+    d.querySelector('a').addEventListener('click',function(){track('classes_home');});
+  }
+  function load(i){
+    if(i>=SRC.length)return;                                            /* all sources failed → show nothing */
+    fetch(SRC[i]+'?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(d){var l=valid(d); if(!l.length)return; mode==='full'?renderFull(l):renderStrip(l);})
+      .catch(function(){load(i+1);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){load(0);});else load(0);
+})();
+</script>
