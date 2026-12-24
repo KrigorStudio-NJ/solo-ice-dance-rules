@@ -20,6 +20,12 @@
 .ks-cls .ks-left{font-size:13px;color:#B4572E;font-weight:600}
 .ks-cls a.ks-book{display:block;text-align:center;padding:10px 18px;border-radius:999px;background:#0F6E6A;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:15px;white-space:nowrap}
 .ks-cls a.ks-book:focus-visible,.ks-next a:focus-visible{outline:3px solid #23B3AC;outline-offset:2px}
+.ks-cls.ks-compact{padding:16px 16px 14px;margin:8px 0}
+.ks-cls.ks-compact .ks-list{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ks-cls .ks-card.ks-cc{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px}
+.ks-cls .ks-ccwhen{font-size:15px;line-height:1.35;color:#16302F;white-space:nowrap}
+.ks-cls .ks-ccwhen b{color:#0F6E6A}
+.ks-cls .ks-card.ks-cc a.ks-book{padding:8px 14px;font-size:14px}
 .ks-cls .ks-more{margin:12px 0 0;font-size:14px}
 .ks-cls .ks-more button{background:none;border:0;padding:0;color:#0F6E6A;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .ks-cls .ks-fine{font-size:13.5px;color:#5B6F6E;margin:14px 0 0;line-height:1.5}
@@ -40,7 +46,9 @@
   var MAX_AGE=48*3600*1000, SHOW=6, TZ='America/New_York';
   var path=location.pathname.replace(/\/+$/,'')||'/';
   var PLACES={'/group-skating-classes':'full','/':'strip'};
-  var mode=PLACES[path]; if(!mode||document.querySelector('[data-ks-classes]'))return;
+  var HOST=document.querySelector('[data-ks-classes-here]');            /* a page can place the block itself */
+  var mode=HOST?'full':PLACES[path]; if(!mode||document.querySelector('[data-ks-classes]'))return;
+  var MATCH=HOST&&HOST.getAttribute('data-match');                     /* optional: only classes whose name contains this */
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function fmt(iso,o){try{return new Intl.DateTimeFormat('en-US',Object.assign({timeZone:TZ},o)).format(new Date(iso));}catch(e){return '';}}
   function when(c){return fmt(c.start,{weekday:'short',month:'short',day:'numeric'})+' \u00b7 '+fmt(c.start,{hour:'numeric',minute:'2-digit'});}
@@ -54,13 +62,22 @@
       .sort(function(a,b){return Date.parse(a.start)-Date.parse(b.start);});
   }
   function anchor(){                                                    /* after the "How to join" paragraph */
+    if(HOST)return {el:HOST,pos:'beforeend'};
     var hs=document.querySelectorAll('h2');
     for(var i=0;i<hs.length;i++){if(/how to join/i.test(hs[i].textContent)){
       var b=hs[i].closest('.sqs-block'); var n=b&&b.querySelector('p:last-of-type');
       return {el:(n||hs[i]),pos:'afterend'};}}
     var p=document.querySelector('[data-ks-prices]'); return p?{el:p,pos:'beforebegin'}:null;
   }
+  function cardCompact(c){                                              /* on a page about one class: date + book only */
+    return '<article class="ks-card ks-cc"><span class="ks-ccwhen"><b>'+esc(fmt(c.start,{weekday:'short',month:'short',day:'numeric'}))+'</b> '+
+      esc(fmt(c.start,{hour:'numeric',minute:'2-digit'}))+
+      (c.spotsLeft>0&&c.spotsLeft<=3?' <span class="ks-left">'+c.spotsLeft+' spot'+(c.spotsLeft>1?'s':'')+' left</span>':'')+'</span>'+
+      '<a class="ks-book" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_book" aria-label="'+
+      esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book \u2197</a></article>';
+  }
   function card(c){
+    if(HOST)return cardCompact(c);
     var meta=[c.coach,c.duration?c.duration+' min':'',c.place].filter(Boolean).map(esc).join(' \u00b7 ');
     return '<article class="ks-card"><span class="ks-when">'+esc(when(c))+'</span><h4 class="ks-name">'+esc(c.name)+'</h4>'+
       (meta?'<p class="ks-meta">'+meta+'</p>':'')+
@@ -86,10 +103,12 @@
     var a=anchor(); if(!a)return;
     var s=document.createElement('section'); s.className='ks-cls'; s.setAttribute('data-ks-classes','v1');
     s.setAttribute('aria-labelledby','ks-cls-h');
-    s.innerHTML='<h3 id="ks-cls-h">Upcoming classes</h3><p class="ks-sub">Book a spot online. Times are Eastern (New Jersey).</p>'+
-      '<div class="ks-list">'+list.slice(0,SHOW).map(card).join('')+'</div>'+
-      (list.length>SHOW?'<p class="ks-more"><button type="button">Show all '+list.length+' classes</button></p>':'')+
-      '<p class="ks-fine">\u201cBook a spot\u201d opens our booking page (Acuity) in a new tab: pick the date and fill in the skater\u2019s details. Ice time is paid to the arena separately.</p>';
+    var show=HOST?9:SHOW; if(HOST)s.className+=' ks-compact';
+    s.innerHTML=(HOST?'<p class="ks-sub">Times are Eastern (New Jersey).</p>':'<h3 id="ks-cls-h">Upcoming classes</h3><p class="ks-sub">Book a spot online. Times are Eastern (New Jersey).</p>')+
+      '<div class="ks-list">'+list.slice(0,show).map(card).join('')+'</div>'+
+      (list.length>show?'<p class="ks-more"><button type="button">Show all '+list.length+(HOST?' dates':' classes')+'</button></p>':'')+
+      (HOST?'':'<p class="ks-fine">\u201cBook a spot\u201d opens our booking page (Acuity) in a new tab: pick the date and fill in the skater\u2019s details. Ice time is paid to the arena separately.</p>');
+    if(HOST)s.removeAttribute('aria-labelledby');
     a.el.insertAdjacentElement(a.pos,s);
     var m=s.querySelector('.ks-more button');
     if(m)m.addEventListener('click',function(){s.querySelector('.ks-list').innerHTML=list.map(card).join('');m.parentNode.remove();});
@@ -110,7 +129,7 @@
   function load(i){
     if(i>=SRC.length)return;                                            /* all sources failed → show nothing */
     fetch(SRC[i]+'?t='+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(d){var l=valid(d); if(!l.length)return; mode==='full'?renderFull(l):renderStrip(l);})
+      .then(function(d){var l=valid(d); if(MATCH)l=l.filter(function(c){return String(c.name).toLowerCase().indexOf(MATCH.toLowerCase())>=0;}); if(!l.length)return; mode==='full'?renderFull(l):renderStrip(l);})
       .catch(function(){load(i+1);});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){load(0);});else load(0);
