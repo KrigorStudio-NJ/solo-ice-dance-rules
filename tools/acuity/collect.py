@@ -7,13 +7,25 @@ environment (GitHub secrets ACUITY_USER_ID / ACUITY_API_KEY) and are never print
 
 Exit codes: 0 ok (file written or unchanged), 2 API/auth error (file untouched).
 """
-import base64, datetime as dt, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, datetime as dt, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 API = "https://acuityscheduling.com/api/v1/"
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "classes", "classes.json")
 BOOK = "https://krigorstudio.as.me/schedule.php?appointmentType={id}"
 MONTHS_AHEAD = 3            # current month + 2 next
+GENERIC_CAL = re.compile(r"^krigor\s*studio\d*$", re.I)   # service calendars, not coach names
 REFRESH_HOURS = 12          # rewrite an unchanged list at most every 12 h (widget hides data older than 48 h)
+
+
+def clean(v):
+    """Acuity stores some text HTML-escaped (e.g. '&amp;'); return plain text."""
+    return html.unescape(str(v or "")).strip()
+
+
+def desc_field(desc, label):
+    """Value of a 'Label: ...' line in the appointment type description (owner-written), else None."""
+    m = re.search(r"(?im)^\s*" + label + r"\s*:\s*(.+?)\s*$", clean(desc))
+    return m.group(1) if m else None
 
 
 def log(*a):
@@ -78,12 +90,14 @@ def main():
             except (TypeError, ValueError):
                 price = None
             out.append({
-                "name": (c.get("name") or t.get("name") or "").strip(),
-                "coach": (c.get("calendar") or cal.get("name") or "").strip(),
+                "name": clean(c.get("name") or t.get("name")),
+                "coach": desc_field(t.get("description"), "Coaches?") or
+                         (lambda n: None if GENERIC_CAL.match(n) else (n or None))(clean(c.get("calendar") or cal.get("name"))),
                 "start": start.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
                 "duration": c.get("duration") or t.get("duration"),
                 "place": (cal.get("location") or "").strip() or None,
                 "price": price or None,
+                "priceLabel": desc_field(t.get("description"), "Price"),
                 "spotsLeft": left if isinstance(left, int) else None,
                 "category": t.get("category") or None,
                 "url": BOOK.format(id=c.get("appointmentTypeID")),
