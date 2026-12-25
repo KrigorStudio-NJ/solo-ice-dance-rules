@@ -10,8 +10,9 @@ DESC = 'The three basic spin positions (upright, sit, camel), the layback, how s
 ALT = 'Illustration: four skaters show the basic spin positions, Upright, Sit, Camel and Layback, above circular tracings on the ice while a coach watches at an indoor rink'
 nav, body, end = [(B / f).read_text() for f in ('nav.html', 'body.html', 'end.html')]
 # mark the coach-practice paragraph for review
-body = body.replace('<p>Skaters usually learn spins in this order', '<p style="background:#fff8e1;outline:2px dashed #f0d48a;outline-offset:3px">Skaters usually learn spins in this order', 1)
+
 facts = [
+ ('Order of learning spins (coach practice, wording approved by the owner 25.12.2026)', 'Krigor Studio coaching practice'),
  ('A spin = at least 3 revolutions; a position counts after 2 uninterrupted revolutions', 'ISU TPH Singles 2026–27, p. 14; USFS Rulebook rule 6103, p. 163'),
  ('Definitions of upright, sit, camel; non-basic positions', 'ISU TPH p. 14; USFS rule 6103 (A), p. 164'),
  ('Layback, sideways leaning, Biellmann = upright; free leg optional; women\'s SP: 8 revolutions before Biellmann counts', 'ISU TPH pp. 14–15'),
@@ -36,7 +37,6 @@ page = f"""<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name
 <div class="meta"><div><b>URL</b> /blog/figure-skating-spins-explained</div><div><b>Заголовок (H1 / SEO)</b> {H1}</div><div><b>Description / excerpt</b> {DESC}</div><div><b>Рубрика</b> Skating Fundamentals · <b>Автор</b> Igor Lukanin · <b>Публикация</b> по расписанию — сб 02.01.2027, 09:00</div><div><b>Запросы</b> figure skating spins, types of spins in figure skating, camel spin, sit spin, layback spin</div><div><b>Alt обложки</b> {ALT}</div></div>
 <article><h1>{H1}</h1>{nav}<img src="{img}" alt="{ALT}">{body}{end}</article>
 <div class="meta" style="margin-top:16px"><b>Сверка фактов</b><table class="s"><tr><th>Утверждение</th><th>Первоисточник</th></tr>{rows}</table></div>
-<div class="ask"><b>Нужно от вас:</b> подтвердить формулировку из практики тренера (выделена жёлтым в разделе «Where to start»; в правилах её нет): порядок освоения — two-foot spin → one-foot upright → sit и camel → layback → комбинации и вращения с прыжка. Все остальные утверждения статьи — из правил ISU и USFS 2026–27 (таблица выше).</div>
 </div></body></html>"""
 (R / 'build/site-system/spins-preview.html').write_text(page)
 print(len(page))
