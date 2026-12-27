@@ -1,4 +1,4 @@
-<!-- ks-classes v1.1 (27.12.2026: no auto block on /group-skating-classes; home strip «All dates» → Acuity) — "Upcoming classes" on pages that place [data-ks-classes-here] (+ "Next class" strip on the home page).
+<!-- ks-classes v1.2 (27.12.2026: arrows as text on iOS; v1.1: no auto block on /group-skating-classes; home strip «All dates» → Acuity) — "Upcoming classes" on pages that place [data-ks-classes-here] (+ "Next class" strip on the home page).
      Owner rule 24.12.2026: the block appears ONLY when there are classes people can book.
      No classes, data missing, data older than 48 h, or fetch error → nothing is rendered (no empty space).
      Data: data/classes/classes.json in KrigorStudio-NJ/solo-ice-dance-rules, written by the Acuity collector
@@ -74,7 +74,7 @@
       esc(fmt(c.start,{hour:'numeric',minute:'2-digit'}))+
       (c.spotsLeft>0&&c.spotsLeft<=3?' <span class="ks-left">'+c.spotsLeft+' spot'+(c.spotsLeft>1?'s':'')+' left</span>':'')+'</span>'+
       '<a class="ks-book" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_book" aria-label="'+
-      esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book \u2197</a></article>';
+      esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book \u2197\uFE0E</a></article>';
   }
   function card(c){
     if(HOST)return cardCompact(c);
@@ -84,7 +84,7 @@
       '<div class="ks-row"><div>'+priceHtml(c)+
       (c.spotsLeft>0&&c.spotsLeft<=3?'<p class="ks-pnote"><span class="ks-left">'+c.spotsLeft+' spot'+(c.spotsLeft>1?'s':'')+' left</span></p>':'')+'</div>'+
       '<a class="ks-book" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_book" aria-label="'+
-      esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book a spot \u2197</a></div></article>';
+      esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book a spot \u2197\uFE0E</a></div></article>';
   }
   /* "$20 online · $15 at the studio · ice fee not included" → main line with the prices, a quiet note for the rest */
   function priceParts(c){
@@ -121,8 +121,8 @@
     d.innerHTML='<span class="ks-ntxt">Next class: <b>'+esc(c.name)+'</b> \u2014 '+esc(when(c))+price+
       '<span class="ks-nhint">\u201cBook a spot\u201d opens our booking page (Acuity) in a new tab \u2014 pick the date and reserve your place.</span></span>'+
       '<span class="ks-nact"><a class="ks-nbook" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_home" aria-label="'+
-      esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book a spot \u2197</a>'+
-      '<a class="ks-nall" href="https://krigorstudio.as.me/" target="_blank" rel="noopener">All dates \u2197</a></span>';
+      esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book a spot \u2197\uFE0E</a>'+
+      '<a class="ks-nall" href="https://krigorstudio.as.me/" target="_blank" rel="noopener">All dates \u2197\uFE0E</a></span>';
     (h.closest('section')||h).insertAdjacentElement('afterend',d);
     d.querySelector('a.ks-nbook').addEventListener('click',function(){track('classes_home');});
   }
