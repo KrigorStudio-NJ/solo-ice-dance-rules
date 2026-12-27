@@ -1,0 +1,39 @@
+<!-- ks-motion-site v1 — one motion language for cards and buttons across the site (same as the home page ks-motion v1).
+     Hover only on devices with a real pointer (no sticky hover on phones); press feedback on tap; respects prefers-reduced-motion.
+     Covers: contact cards, programs hub cards, Edge/Group link cards, rules hub cards, pattern dance cards, PDF buttons, booking buttons. -->
+<style>
+:root{--ks-ease-out:cubic-bezier(0.23,1,0.32,1);--ks-teal:#0F6E6A;--ks-lift-shadow:0 10px 28px rgba(15,110,106,.12)}
+/* 1. Cards that lift on hover */
+.sqs-block-website-component .grid>.card,
+.ks-ec .ks-ec-coaches a,
+.ks-rules-card>a,
+.ks-pd-card{transition:transform 200ms var(--ks-ease-out),box-shadow 200ms ease,border-color 200ms ease}
+@media (hover:hover) and (pointer:fine){
+  .sqs-block-website-component .grid>.card:hover,
+  .ks-ec .ks-ec-coaches a:hover,
+  .ks-rules-card>a:hover,
+  .ks-pd-card:hover{transform:translateY(-2px);box-shadow:var(--ks-lift-shadow);border-color:var(--ks-teal)}
+}
+/* 2. Press feedback on clickable cards */
+.ks-ec .ks-ec-coaches a:active,.ks-rules-card>a:active,.ks-pd-card>a:active{transform:scale(.98)}
+/* 3. Buttons: colour transition + press */
+.ks-ec a.ks-ec-book,.ks-cls a.ks-book,.ks-next a.ks-nbook,.ks-lib-btn,.ks-price .ks-btns a,
+.sqs-block-website-component .grid>.card a[class*=btn],.ks-pd-chips a{transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms var(--ks-ease-out)}
+.ks-ec a.ks-ec-book:active,.ks-cls a.ks-book:active,.ks-next a.ks-nbook:active,.ks-lib-btn:active,.ks-price .ks-btns a:active,
+.sqs-block-website-component .grid>.card a[class*=btn]:active,.ks-pd-chips a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .ks-ec a.ks-ec-book:hover,.ks-cls a.ks-book:hover,.ks-next a.ks-nbook:hover,.ks-price .ks-btns a:not(.ks-alt):hover{background-color:#0B5753}
+}
+/* 4. Programs hub cards already animate; stop their hover from sticking on touch screens */
+@media (hover:none){.kr-card:hover{transform:none;box-shadow:none}.kr-card:hover .kr-more svg{transform:none}}
+/* 5. Keyboard focus is always visible */
+.ks-ec .ks-ec-coaches a:focus-visible,.ks-rules-card>a:focus-visible,.ks-pd-card a:focus-visible{outline:3px solid #23B3AC;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  .sqs-block-website-component .grid>.card,.ks-ec .ks-ec-coaches a,.ks-rules-card>a,.ks-pd-card,
+  .ks-ec a.ks-ec-book,.ks-cls a.ks-book,.ks-next a.ks-nbook,.ks-lib-btn,.ks-price .ks-btns a,.ks-pd-chips a{transition:none!important}
+  .sqs-block-website-component .grid>.card:hover,.ks-ec .ks-ec-coaches a:hover,.ks-rules-card>a:hover,.ks-pd-card:hover,
+  .ks-ec .ks-ec-coaches a:active,.ks-rules-card>a:active,.ks-pd-card>a:active,
+  .ks-ec a.ks-ec-book:active,.ks-cls a.ks-book:active,.ks-next a.ks-nbook:active,.ks-lib-btn:active,.ks-price .ks-btns a:active,.ks-pd-chips a:active{transform:none}
+}
+</style>
+<!-- /ks-motion-site v1 -->
