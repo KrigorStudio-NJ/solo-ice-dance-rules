@@ -10,7 +10,10 @@ method=cut('method'); blog=cut('blog')
 # method inner -> sub-block inside team
 m_in=re.search(r'<div class="wrap method">([\s\S]*)</div>\s*</section>$',method).group(1)
 m_in=m_in.replace('<h2 id="h-method">','<h3 id="h-method" class="sub-h">').replace('</h2>','</h3>',1)
-mblock=f'<div class="method method-in" id="method" aria-labelledby="h-method">{m_in}</div>\n'
+ol=re.search(r'<ol class="pillars">[\s\S]*?</ol>',m_in).group(0)
+m_in=m_in.replace(ol,'')
+ol_row=ol.replace('class="pillars"','class="pillars pillars--row"')
+mblock='<div class="method-in" id="method" aria-labelledby="h-method"><div class="method">'+m_in+'</div>'+ol_row+'</div>\n'
 i=s.find('id="team"'); end=s.find('</section>',i)
 # insert before the closing </div> of .wrap (last </div> before </section>)
 k=s.rfind('</div>',i,end)
@@ -25,6 +28,11 @@ css='''
 /* ks-home v4: merged sections */
 .ksh .method-in,.ksh .blog-in{margin-top:clamp(48px,6vw,80px);padding-top:clamp(40px,5vw,64px);border-top:1px solid rgba(20,25,27,.12)}
 .ksh .sub-h{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:6px 0 12px}
+.ksh .method-in .method{align-items:center}
+.ksh .pillars--row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin-top:32px}
+.ksh .pillars--row li{border-top:1px solid rgba(20,25,27,.12);padding-top:16px;margin:0}
+@media(max-width:820px){.ksh .pillars--row{grid-template-columns:1fr}}
+@media(min-width:901px){.ksh .sec{padding-top:72px;padding-bottom:72px}}
 /* /ks-home v4 */
 '''
 s=s.replace('</style>',css+'</style>',1)
