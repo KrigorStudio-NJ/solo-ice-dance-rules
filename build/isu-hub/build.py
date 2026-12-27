@@ -49,7 +49,7 @@ def card(m):
     first = int(pg.group(1))
     title = html.unescape(re.search(r'card-title">([^<]*)<', inner).group(1))
     n[doc] += 1
-    link = ('<a class="ks-card-pdf" href="%s#page=%d" target="_blank" rel="noopener" aria-label="%s — %s, PDF page %d">ISU PDF, p. %d ↗</a>'
+    link = ('<a class="ks-card-pdf" href="%s#page=%d" target="_blank" rel="noopener" aria-label="%s — %s, PDF page %d">ISU PDF, p. %d ↗︎</a>'
             % (PDF[doc], first, html.escape(title), DOC[doc], first, first))
     return '<li class="ks-rules-card ks-rules-card--pdf"><a href="%s">%s</a>%s</li>' % (href, inner, link)
 

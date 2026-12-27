@@ -169,7 +169,7 @@ def build():
             "Одна таблица U.S. Figure Skating для Ice Dance и Solo Dance." % n, ' class="sc-lead"') +
         '<div class="sc-meta"><span class="sc-ver">USFS chart %s · Oct 30, 2026</span>' % e(SRC["version"]) +
         T("span", "Checked against the PDF on Dec 12, 2026", "Сверено с PDF 12 дек 2026") +
-        '<a href="%s" target="_blank" rel="noopener">%s</a>' % (pdf, T("span", "Official PDF ↗", "Официальный PDF ↗")) +
+        '<a href="%s" target="_blank" rel="noopener">%s</a>' % (pdf, T("span", "Official PDF ↗︎", "Официальный PDF ↗︎")) +
         '<span class="sc-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button>'
         '<button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button></span></div></header>'
         '<p class="sc-callout"><span class="sc-i" aria-hidden="true">i</span>'

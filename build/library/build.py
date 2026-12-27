@@ -47,10 +47,10 @@ def card(g, d):
         '<p class="ks-lib-cover">%s</p>' % esc(d["cover"]) +
         '<h3 class="ks-lib-title">%s</h3>' % esc(d["title"]) +
         '<dl class="ks-lib-facts">%s</dl>' % "".join('<div><dt%s>%s</dt><dd%s>%s</dd></div>' % (ru(kr), esc(k), ru(vr), esc(v)) for k, kr, v, vr in facts) +
-        '<p class="ks-lib-actions"><a class="ks-lib-btn" href="%s" target="_blank" rel="noopener"%s>Open the PDF · %s ↗</a>'
-        '<a class="ks-lib-link" href="%s" target="_blank" rel="noopener"%s>%s ↗</a></p>'
-        % (esc(d["pdf"]), ru("Открыть PDF · %s ↗" % size_ru(d["bytes"])), size(d["bytes"]),
-           esc(d["official"]), ru(d["official_label_ru"] + " ↗"), esc(d["official_label"])) +
+        '<p class="ks-lib-actions"><a class="ks-lib-btn" href="%s" target="_blank" rel="noopener"%s>Open the PDF · %s ↗︎</a>'
+        '<a class="ks-lib-link" href="%s" target="_blank" rel="noopener"%s>%s ↗︎</a></p>'
+        % (esc(d["pdf"]), ru("Открыть PDF · %s ↗︎" % size_ru(d["bytes"])), size(d["bytes"]),
+           esc(d["official"]), ru(d["official_label_ru"] + " ↗︎"), esc(d["official_label"])) +
         note +
         '<div class="ks-lib-ours"><p class="ks-lib-ours-h"%s>On our site</p><ul>%s</ul></div>' % (ru("На нашем сайте"), ours) +
         "</article>")
