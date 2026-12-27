@@ -1,4 +1,4 @@
-<!-- ks-prices v1 — lesson prices on program pages (single source of truth for site prices).
+<!-- ks-prices v1.1 (27.12.2026: group classes = MSU arena program; /group-skating-classes removed; hub row = arena price, check by 21.02.2027) — lesson prices on program pages (single source of truth for site prices).
      Source: Google Business Profile + owner confirmation 2026-12-22. Change prices ONLY here,
      and keep the Course/FAQPage JSON-LD in each page's Header Code Injection in sync. -->
 <style>
@@ -28,6 +28,8 @@
   var IG='https://www.instagram.com/krigorstudio/', BOOK='/contact-us';
   var WHO='The exact rate depends on the coach and the program and is set by our head coaches, Igor Lukanin and Kristen Fraser.';
   var ICE='Ice time is paid to the arena separately.';
+  var MSA='https://montclairstatearena.com/skate/learn-to-skate/';
+  var MSA_NOTE='Group class prices are set by the Montclair State University Ice Arena (winter session December 1, 2026 \u2013 February 21, 2027; walk-on rates do not include public skate admission).';
   var TRIAL='A 30-minute trial lesson is charged at the regular lesson rate.';
   function rows(a){return '<div class="ks-rows">'+a.map(function(r){return '<div class="ks-row"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('')+'</div>';}
   var PRIVATE={title:'Lesson prices',sub:'Starting rates for private lessons. '+WHO,
@@ -41,18 +43,15 @@
     '/solo-ice-dance':{p:PRIVATE,cta:'solo_ice_dance',faq:pq('How much do solo ice dance lessons cost?')},
     '/off-ice-conditioning':{p:PRIVATE,cta:'off_ice',faq:pq('How much does off-ice conditioning cost?')},
     '/elite-figure-skating-program':{p:PRIVATE,cta:'elite',faq:pq('How much does elite training cost?')},
-    '/group-skating-classes':{cta:'group',p:{title:'Class prices',sub:'Starting rate for group classes.',
-      body:rows([['from $30','per class'],['from $65','private 30-minute lesson']]),fine:ICE},
-      faq:{q:'How much do group skating classes cost?',a:'Group classes start at $30 per class. If you\u2019d like one-on-one attention, private lessons start at $65 for 30 minutes. '+ICE}},
     '/hockey-skating-lessons':{cta:'hockey',p:{title:'Lesson prices',sub:'Starting rate for hockey skating lessons, set by our head coaches.',
       body:rows([['from $150','per hour']]),fine:ICE},
       faq:{q:'How much do hockey skating lessons cost?',a:'Hockey skating lessons start at $150 per hour. The exact rate depends on the format and is set by our head coaches, Igor Lukanin and Kristen Fraser. '+ICE}},
     '/our-skating-programs':{cta:'programs',hub:true,p:{title:'Lesson prices',sub:'Starting rates. '+WHO,
       body:'<table><thead><tr><th>Program</th><th>From</th></tr></thead><tbody>'+
         '<tr><td>Private lessons \u2014 figure skating, ice dance, Solo Ice Dance, kids, adults, off-ice</td><td class="ks-p">$65 / 30 min \u00b7 $130 / hour</td></tr>'+
-        '<tr><td>Group ice skating classes</td><td class="ks-p">$30 / class</td></tr>'+
-        '<tr><td>Hockey skating lessons</td><td class="ks-p">$150 / hour</td></tr></tbody></table>',fine:TRIAL+' '+ICE},
-      faq:{q:'How much do skating lessons cost at Krigor Studio?',a:'Private lessons start at $65 for 30 minutes and $130 per hour. Group classes start at $30 per class, and hockey skating lessons start at $150 per hour. '+WHO+' '+ICE}}
+        '<tr><td>Group classes at the Montclair State University Ice Arena (Learn to Skate) \u2014 the arena\u2019s own program, <a href="'+MSA+'" target="_blank" rel="noopener">arena prices \u2197</a></td><td class="ks-p">$349 / winter session \u00b7 $37 walk-on</td></tr>'+
+        '<tr><td>Hockey skating lessons</td><td class="ks-p">$150 / hour</td></tr></tbody></table>',fine:TRIAL+' '+ICE+' '+MSA_NOTE},
+      faq:{q:'How much do skating lessons cost at Krigor Studio?',a:'Private lessons start at $65 for 30 minutes and $130 per hour, and hockey skating lessons start at $150 per hour. '+WHO+' Group classes are run by the Montclair State University Ice Arena at the arena\u2019s prices (Learn to Skate, winter session December 1, 2026 \u2013 February 21, 2027: $349, or $37 per walk-on class). '+ICE}}
   };
   function build(cfg){
     var w=document.createElement('div'); w.className='ks-price-wrap'; w.setAttribute('data-ks-prices','v1');

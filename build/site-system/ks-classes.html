@@ -1,4 +1,4 @@
-<!-- ks-classes v1 — "Upcoming classes" on /group-skating-classes (+ "Next class" strip on the home page).
+<!-- ks-classes v1.1 (27.12.2026: no auto block on /group-skating-classes; home strip «All dates» → Acuity) — "Upcoming classes" on pages that place [data-ks-classes-here] (+ "Next class" strip on the home page).
      Owner rule 24.12.2026: the block appears ONLY when there are classes people can book.
      No classes, data missing, data older than 48 h, or fetch error → nothing is rendered (no empty space).
      Data: data/classes/classes.json in KrigorStudio-NJ/solo-ice-dance-rules, written by the Acuity collector
@@ -45,7 +45,7 @@
            'https://cdn.jsdelivr.net/gh/KrigorStudio-NJ/solo-ice-dance-rules@main/data/classes/classes.json'];
   var MAX_AGE=48*3600*1000, SHOW=6, TZ='America/New_York';
   var path=location.pathname.replace(/\/+$/,'')||'/';
-  var PLACES={'/group-skating-classes':'full','/':'strip'};
+  var PLACES={'/':'strip'};   /* 27.12.2026: /group-skating-classes is the MSU arena programs page — no Acuity block there */
   var HOST=document.querySelector('[data-ks-classes-here]');            /* a page can place the block itself */
   var mode=HOST?'full':PLACES[path]; if(!mode||document.querySelector('[data-ks-classes]'))return;
   var MATCH=HOST&&HOST.getAttribute('data-match');                     /* optional: only classes whose name contains this */
@@ -122,7 +122,7 @@
       '<span class="ks-nhint">\u201cBook a spot\u201d opens our booking page (Acuity) in a new tab \u2014 pick the date and reserve your place.</span></span>'+
       '<span class="ks-nact"><a class="ks-nbook" href="'+esc(c.url)+'" target="_blank" rel="noopener" data-ks-cta="classes_home" aria-label="'+
       esc('Book '+c.name+', '+when(c)+' (opens our Acuity booking page in a new tab)')+'">Book a spot \u2197</a>'+
-      '<a class="ks-nall" href="/group-skating-classes#ks-cls-h">All dates</a></span>';
+      '<a class="ks-nall" href="https://krigorstudio.as.me/" target="_blank" rel="noopener">All dates \u2197</a></span>';
     (h.closest('section')||h).insertAdjacentElement('afterend',d);
     d.querySelector('a.ks-nbook').addEventListener('click',function(){track('classes_home');});
   }
