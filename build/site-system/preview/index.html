@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Быстрые победы — превью единого стиля krigorstudio.com</title>
+<style>
+:root{--a:#0F6E6A;--t:#14191b;--g:#5C6366;--ice:#F3F7F7;--line:#dfe7e7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--t);background:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:22px;margin:48px 0 6px;padding-top:24px;border-top:1px solid var(--line)}
+.sub{color:var(--g);margin:0 0 24px;max-width:70ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;background:var(--ice);color:var(--g)}
+figure.after figcaption{color:var(--a)}
+ul{padding-left:20px;margin:8px 0}
+li{margin:4px 0}
+.box{background:var(--ice);border-radius:12px;padding:16px 20px;margin:14px 0}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.diff div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.diff b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g);margin-bottom:6px}
+.diff .new b{color:var(--a)}
+del{color:#9a3b3b}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--g);text-transform:uppercase;letter-spacing:.05em}
+code{background:var(--ice);padding:1px 5px;border-radius:4px;font-size:14px}
+@media(max-width:760px){.pair,.diff{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Быстрые победы: превью</h1>
+<p class="sub">Снимки сделаны на живом сайте: стиль и тексты подставлены только в моём браузере, на сайте ничего не изменено. Слева — как сейчас, справа — после изменений.</p>
+
+<h2>1. Единый стиль для всего сайта (Custom CSS)</h2>
+<p>Один блок стилей добавляется в конец текущего Custom CSS (ваши стили таблиц <code>blueTable</code> остаются). Он меняет все стандартные страницы сразу; наши блоки кода (главная, правила, ресурсы) не затрагивает.</p>
+<ul>
+<li>Акцент <b>#0F6E6A</b> вместо #23B3AC: контраст белого текста на кнопке 2,59 → 6,07 (норма 4,5).</li>
+<li>Основной текст: насыщенность 300 → 400, цвет #14191b, 16 px, меньше разрядка.</li>
+<li>Кнопки: скруглённые, высота 48 px, без капса — как на главной.</li>
+<li>Логотип и активный пункт меню — фирменный зелёный (на компьютере; мобильная шапка не меняется).</li>
+<li>Поля форм 16 px (iPhone не увеличивает страницу при вводе), видимая рамка фокуса, ссылки подвала и блога не меньше 44 px.</li>
+<li>Если в системе включено «уменьшить движение» — анимации отключаются.</li>
+</ul>
+<div class="pair"><figure><figcaption>Сейчас · шапка</figcaption><img src="img/header-before.jpg" alt="Шапка сейчас: бирюзовый логотип"></figure><figure class="after"><figcaption>После · шапка</figcaption><img src="img/header-after.jpg" alt="Шапка после: логотип и активный пункт тёмно-зелёные"></figure></div>
+<div class="pair"><figure><figcaption>Сейчас · текст /solo-ice-dance</figcaption><img src="img/text-before.jpg" alt="Тонкий светлый текст"></figure><figure class="after"><figcaption>После · текст</figcaption><img src="img/text-after.jpg" alt="Текст плотнее и темнее"></figure></div>
+<div class="pair"><figure><figcaption>Сейчас · кнопка</figcaption><img src="img/btn-before.jpg" alt="Бирюзовая прямоугольная кнопка капсом"></figure><figure class="after"><figcaption>После · кнопка</figcaption><img src="img/btn-after.jpg" alt="Тёмно-зелёная скруглённая кнопка"></figure></div>
+<div class="pair"><figure><figcaption>Сейчас · статья блога</figcaption><img src="img/blog-before.jpg" alt="Заголовок статьи тонким шрифтом"></figure><figure class="after"><figcaption>После · статья блога</figcaption><img src="img/blog-after.jpg" alt="Заголовок статьи жирным, мета серым"></figure></div>
+
+<h2>2. /trainers — только проверенные факты</h2>
+<p>В видимом вступлении и в разметке для Google есть утверждения, которые не относятся к текущей команде (9 тренеров на странице):</p>
+<div class="diff">
+<div><b>Сейчас</b>«…you train with the best in the world. Our faculty brings together Olympians, <del>World and European medalists</del>, U.S. national competitors, and <del>Broadway, "So You Think You Can Dance" and "Dancing with the Stars" performers</del>…»<br><br>«…Alongside them you'll find <del>Olympic medalists, champion ice dancers</del>…»<br><br><del>Olympians &amp; Olympic medalists:</del> …</div>
+<div class="new"><b>Предлагаю</b>«Krigor Studio is led by two-time Olympians Kristen Fraser and Igor Lukanin. Our team brings together ice dancers, figure skating coaches and off-ice specialists in ballet, ballroom, conditioning and performance — all at the Montclair State University Ice Arena in Little Falls, NJ.»<br><br>«Every coach below has a profile with their background and what they teach. Not sure who fits your skater? Message us on Instagram and we’ll help you choose.»<br><br>Olympians: … · Dance, stage &amp; specialists: …</div>
+</div>
+<div class="box"><b>Разметка для Google на этой странице</b> сейчас перечисляет 14 человек как сотрудников студии, включая гостей лагеря: Viktor Petrenko (1992 Olympic Champion), Timothy Goebel, Surya Bonaly, Sarah France, Anna Demidova и др. А FAQ в разметке отвечает: «our faculty includes Olympic medalists such as Viktor Petrenko and Timothy Goebel». На странице их нет. Предлагаю: список в разметке = 9 тренеров со страницы; ответ FAQ — «Yes. Founders Kristen Fraser and Igor Lukanin are two-time Olympians and coach at the studio.»</div>
+<div class="pair"><figure><figcaption>Сейчас</figcaption><img src="img/trainers-before.jpg" alt="Вступление /trainers сейчас"></figure><figure class="after"><figcaption>После</figcaption><img src="img/trainers-after.jpg" alt="Вступление /trainers после"></figure></div>
+
+<h2>3. /contact-us — три способа связаться, затем форма</h2>
+<p>Убираем старый круглый логотип «virtual studio» (блок отключается/удаляется, файл в медиатеке остаётся), подпись «Please complete the form below» заменяется блоком: Instagram первым (решение №1), Rosalia, адрес арены. Форма остаётся как есть. На эту страницу ведёт кнопка «Book a lesson» с главной.</p>
+<div class="pair"><figure><figcaption>Сейчас</figcaption><img src="img/contact-before.jpg" alt="Контакты сейчас: логотип и форма"></figure><figure class="after"><figcaption>После</figcaption><img src="img/contact-after.jpg" alt="Контакты после: три карточки и форма"></figure></div>
+
+<h2>4. Лагерь на паузе</h2>
+<table>
+<tr><th>Что</th><th>Действие</th></tr>
+<tr><td>Пункт меню Camp (папка с Summer Camp 2026)</td><td>Убрать из меню (страница переезжает в Not Linked)</td></tr>
+<tr><td>/summer-camp-2026, /summer-camp-2024, /summer-camp-2021</td><td>Отключить (Enable Page off), не удалять</td></tr>
+<tr><td>Ссылки на /summer-camp-2026</td><td>Есть в 5 статьях блога и на /kids-figure-skating-lessons → редирект 301 на /our-skating-programs (или на страницу лагеря катка, если дадите ссылку)</td></tr>
+<tr><td>/album-example (демо), /group-private-classes-1 (дубль)</td><td>Отключить + 301 на /our-skating-programs</td></tr>
+</table>
+
+<h2>5. Блог: «Free Consultation» → «Ask us a question»</h2>
+<p>Ссылка «Schedule a Free Consultation →» есть в 3 статьях: solo-ice-dance-explained, adult-figure-skating-starting-after-25, is-8-too-late-to-start-figure-skating. Меняю на «Ask us a question on Instagram →» (instagram.com/krigorstudio). В статье «Is 8 too late…» также фраза «We offer free consultations to families…» → «We’re happy to answer questions from families…».</p>
+
+<h2>Не вошло в эту партию</h2>
+<ul>
+<li>/join — страница вне меню, но на неё ведут ссылки с ~20 страниц тренеров и учеников («Book with…»). Трогаем вместе с блоком записи Acuity, после чистки каталога услуг.</li>
+<li>Мобильная нижняя панель записи и новый подвал — в «Средний приоритет».</li>
+</ul>
+</div>
+</body>
+</html>

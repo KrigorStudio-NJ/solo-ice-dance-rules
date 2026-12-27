@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Главная, этап 0 — превью исправлений</title>
+<style>
+:root{--teal:#0F6E6A;--grey:#5C6366;--ink:#1d2224;--line:#e3e6e7;--bg:#fafbfb;--old:#9b2c2c;--oldbg:#fbeeee;--newbg:#e9f4f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+main{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:30px;margin:0 0 8px}
+h2{font-size:22px;margin:40px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:20px 0 6px}
+.lead{font-size:17px;color:var(--grey);max-width:70ch}
+.where{display:inline-block;font-size:13px;color:var(--teal);background:var(--newbg);border-radius:6px;padding:2px 8px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f3f3;font-weight:600}
+.old{background:var(--oldbg);color:var(--old)}
+.new{background:var(--newbg)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+pre{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;white-space:pre-wrap}
+.q{background:#fff8e6;border:1px solid #f0d99a;border-radius:8px;padding:12px 16px;margin:12px 0}
+figure{margin:12px 0}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:13px;color:var(--grey)}
+ol li,ul li{margin:4px 0}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+<h1>Главная, этап 0: превью исправлений</h1>
+<p class="lead">Восемь точечных правок текущей главной без смены дизайна. Цель — убрать неверные данные и неподтверждённые цифры. Блоки страницы, кроме полосы фактов, остаются на месте. Проверено на живой странице через подмену в браузере 17 декабря 2026; на сайте ничего не сохранено.</p>
+
+<h2>1. Адрес и телефон в настройках сайта</h2>
+<span class="where">Settings → Business Information · влияет на подвал всех страниц и разметку Organization, LocalBusiness</span>
+<p>Squarespace сам строит разметку Organization и LocalBusiness и подвал сайта из этих полей. Поэтому адрес исправляем здесь, а не в коде — иначе ошибка вернётся.</p>
+<table>
+<tr><th>Поле</th><th>Сейчас</th><th>Станет</th></tr>
+<tr><td>Address line 1</td><td class="old">28 Clove Road</td><td class="new">1 Arena Drive</td></tr>
+<tr><td>Address line 2</td><td class="old">Montclair, NJ, 07424</td><td class="new">Little Falls, NJ, 07424</td></tr>
+<tr><td>Phone</td><td class="old">+1 201 290 9399 (личный)</td><td class="new">пусто</td></tr>
+<tr><td>Email</td><td>krigorstudio@yahoo.com</td><td>без изменений, пока вы не решите</td></tr>
+<tr><td>Метка на карте</td><td class="old">40.7208, −74.0008 (это Манхэттен)</td><td class="new">40.8659, −74.1981 (арена)</td></tr>
+</table>
+
+<h2>2. Разметка SportsActivityLocation</h2>
+<span class="where">Settings → Code Injection → Header · на всех страницах</span>
+<table>
+<tr><th>Поле</th><th>Сейчас</th><th>Станет</th></tr>
+<tr><td>description</td><td class="old">…led by two-time Olympians Kristen Fraser and Igor Lukanin…</td><td class="new">…led by two-time Olympians Igor Lukanin and Kristen Fraser-Lukanin…</td></tr>
+<tr><td>telephone</td><td class="old">+1-201-290-9399</td><td class="new">строка удаляется</td></tr>
+<tr><td>streetAddress</td><td class="old">28 Clove Road</td><td class="new">1 Arena Drive</td></tr>
+<tr><td>founder</td><td class="old">1. Kristen Fraser<br>2. Igor Lukanin</td><td class="new">1. Igor Lukanin<br>2. Kristen Fraser-Lukanin</td></tr>
+<tr><td>sameAs</td><td class="old">…, https://www.tiktok.com/@igorlukaninyahoo.com</td><td class="new">строка TikTok удаляется</td></tr>
+</table>
+<p>Город Little Falls, индекс 07424 и координаты уже верные. Остальной код в Code Injection (верификация, Google Analytics, общие CSS и JS) не трогаем.</p>
+
+<h2>3. Ответ FAQ «где вы тренируете»</h2>
+<span class="where">Главная: блок FAQ (аккордеон) + разметка FAQPage в Page Settings → Advanced → Header</span>
+<table>
+<tr><th>Сейчас</th><th>Станет</th></tr>
+<tr><td class="old">We coach at the Montclair State University Ice Arena (Floyd Hall Arena), 28 Clove Road, Little Falls, NJ 07424, with summer camp at the Ice Vault Arena in Wayne, NJ.</td>
+<td class="new">We coach at the Montclair State University Ice Arena, 1 Arena Drive, Little Falls, NJ 07424, with summer camp at the Ice Vault Arena in Wayne, NJ.</td></tr>
+</table>
+<p>Текст в аккордеоне и в разметке меняется одинаково, слово в слово.</p>
+
+<h2>4. Полоса фактов вместо счётчиков</h2>
+<span class="where">Главная: Markdown-блок со счётчиками (под разделом About)</span>
+<p>Уходят «30+ Years of Expertise», «92% Client Retention Rate», «100000+ Sessions Delivered» и анимация. Вместо них четыре факта: три о наших учениках и один о тренерах. Старты Ritter / Brykalov до июля 2026 (чемпионаты мира и Европы, Sofia Trophy 2026) не считаем — тогда пара тренировалась не в студии. Цифры стоят прямо в HTML, поэтому их видят поисковики и AI-системы. Каждая карточка — ссылка на источник.</p>
+<table>
+<tr><th>Крупно</th><th>Подпись</th><th>Источник и что в нём</th></tr>
+<tr><td>2026</td><td>U.S. Novice Ice Dance Champions · Rylen Lukanin &amp; Patrick O’Brien · Junior Grand Prix debut, Riga 2026</td><td><a href="https://www.ice-dance.com/site/recap-2026-u-s-championships-novice/">Ice-Dance.com: итоги чемпионата США 2026, Novice</a> — золото Lukanin / O’Brien; подтверждается новостью <a href="https://usfigureskating.org/news/2026/1/6/national-team-figure-skating-juniors-novice-set-the-tone-at-2026-us-championships.aspx">U.S. Figure Skating от 6 января 2026</a> (лидеры после паттернов)</td></tr>
+<tr><td>15</td><td>International starts for Team Azerbaijan · incl. World Junior Championships 2026, 3 Junior Grand Prix events, ISU Challenger Series</td><td>Только старты под руководством студии, по протоколам ISU:<br>
+• <a href="https://results.isu.org/bios/isufs_cr_00123766.htm">O’Brien / Tong</a> — 8: Lake Placid 2025, JGP Baku 2025, Santa Claus Cup 2025, World Junior Championships 2026, Lake Placid 2026, JGP Ankara 2026, JGP Batumi 2026, Albena Denkova Cup 2026<br>
+• <a href="https://results.isu.org/bios/isufs_cr_00112710.htm">Ritter / Brykalov</a> — 3 (в студии с июля 2026): Lake Placid 2026, ISU CS Trialeti Trophy 2026, Albena Denkova Cup 2026<br>
+• <a href="https://results.isu.org/bios/isufs_cr_00116292.htm">O’Brien / Wei</a> — 1: Bavarian Open 2023<br>
+• Anna O’Brien, соло — 1: Egna Dance Trophy 2025, бронза (<a href="https://olympic.az/news/azerbaijans-figure-skater-grabs-bronze-in-italian-tournament">olympic.az</a>)<br>
+• <a href="https://results.isu.org/bios/isufs00109919.htm">Loughlin / Iudin</a> — 2: Mentor Torun Cup 2020, Bavarian Open 2020 (страна AZE подтверждена владельцем)<br>
+Карточка ведёт на протокол O’Brien / Tong</td></tr>
+<tr><td>1st</td><td>Solo dancer to represent Mexico internationally · Fatima Gomez Sandoval</td><td><a href="https://www.ice-dance.com/site/breaking-ground-fatima-gomez-sandoval-becomes-mexicos-first-international-solo-dancer/">Ice-Dance.com, октябрь 2025</a> — первая солистка, представляющая Мексику; тренируется у Kristen и Igor</td></tr>
+<tr><td>2×</td><td>Olympian coaches · Igor Lukanin &amp; Kristen Fraser-Lukanin · Salt Lake City 2002, Turin 2006</td><td><a href="https://results.isu.org/bios/isufs_cr_00004927.htm">ISU: результаты пары Fraser / Lukanin</a> — 17 место в 2002, 19 место в 2006</td></tr>
+</table>
+<p>Что не взял, хотя это есть на странице Our Skaters: «2022 U.S. Ice Dance Final Juvenile silver», «2023 Intermediate pewter», «2025 Egna Dance Trophy silver». В найденных протоколах этого не видно: на Egna 2025 пара выиграла оба паттерна, но в произвольном была 4-й, итог не найден. Сама страница Our Skaters содержит противоречия (например, 2022 год — то «silver», то «gold») — её стоит сверить отдельно на этапе 1.</p>
+<figure><img src="facts-live.png" alt="Полоса фактов на живой главной: 2026 U.S. Novice Ice Dance Champions, 15 international starts for Team Azerbaijan, 1st solo dancer for Mexico, 2× Olympian coaches"><figcaption>Так полоса выглядит на живой странице (подмена в браузере, ширина окна 1488 px): сетка 2×2. На телефоне карточки встают в столбик.</figcaption></figure>
+<details><summary>Код блока</summary><pre id="code"></pre></details>
+
+<h2>5. Заголовки: один H1</h2>
+<span class="where">Главная: текстовые блоки + стиль страницы в Page Settings → Advanced → Header</span>
+<table>
+<tr><th>Блок</th><th>Сейчас</th><th>Станет</th></tr>
+<tr><td>Hero, надзаголовок</td><td class="old">H2 «Professional figure skating studio» (стоит перед H1)</td><td class="new">обычный абзац, тот же размер 28 px</td></tr>
+<tr><td>Hero</td><td>H1 «Where Skaters Become Champions.»</td><td>без изменений — единственный H1</td></tr>
+<tr><td>About</td><td class="old">H1 «About KrigorStudio»</td><td class="new">H2, внешне тот же размер 72 px</td></tr>
+<tr><td>FAQ</td><td class="old">H1 «Your Skating Journey: FAQ»</td><td class="new">H2, внешне тот же размер 72 px</td></tr>
+<tr><td>Флаер Adult Social Dance</td><td class="old">H1</td><td class="new">уходит вместе с флаером 20 декабря (п. 7)</td></tr>
+</table>
+<p>Чтобы вид не изменился, добавляется небольшой стиль только для этой страницы:</p>
+<pre>&lt;style&gt;
+#block-yui_3_17_2_1_1769880886278_5847 p{font-size:28px;line-height:1.4;text-align:center;margin:0 0 8px}
+#block-yui_3_17_2_1_1762787552838_9496 h2,#block-697e6f2d7961f938f95b6cca h2{font-size:72px;font-weight:700;line-height:1.1}
+@media (max-width:767px){#block-yui_3_17_2_1_1762787552838_9496 h2,#block-697e6f2d7961f938f95b6cca h2{font-size:40px}}
+&lt;/style&gt;</pre>
+
+<h2>6. Подписи к картинкам (alt) по-английски</h2>
+<span class="where">Главная: картинки в блоках</span>
+<table>
+<tr><th>Картинка</th><th>Сейчас</th><th>Станет</th></tr>
+<tr><td>Фото с Олимпиады 2006</td><td class="old">пусто</td><td class="new">Kristen Fraser-Lukanin and Igor Lukanin at the 2006 Olympic Winter Games</td></tr>
+<tr><td>Логотип NOVA Law Group</td><td class="old">пусто</td><td class="new">NOVA Law Group</td></tr>
+<tr><td>Иконки счётчиков</td><td class="old">«Чемпионы», «Возраст», «Стаж»</td><td class="new">уходят вместе со счётчиками</td></tr>
+<tr><td>Kristen &amp; Igor (флаер)</td><td>Kristen Fraser &amp; Igor Lukanin</td><td>уходит вместе с флаером</td></tr>
+</table>
+<p>Фоновые фото секций (лёд, Rylen и Patrick) оставляем с пустым alt: это фон, а не содержимое. Фото Rylen и Patrick получит подпись на этапе 2, когда станет карточкой в блоке результатов учеников.</p>
+
+<h2>7. Флаер Adult Social Dance</h2>
+<span class="where">Главная: блок флаера</span>
+<p>Последняя дата сессии — 19 декабря 2026. 20 декабря флаер снимается с главной; сам блок копируем на скрытую страницу, чтобы использовать для будущей страницы /adult-social-dance. Баннер-анонс появится на этапе 2 вместе с новым дизайном.</p>
+
+<h2>8. Описание сайта и TikTok</h2>
+<span class="where">Settings → SEO (описание сайта, из него строится разметка WebSite) · Settings → Connected Accounts</span>
+<table>
+<tr><th>Что</th><th>Сейчас</th><th>Станет</th></tr>
+<tr><td>Описание сайта</td><td class="old">…9 World Figure Skating Championships and 9 European Figure Skating Championships…</td><td class="new">…9 World Figure Skating Championships and 8 European Figure Skating Championships…</td></tr>
+<tr><td>TikTok</td><td class="old">иконка в шапке и подвале, ссылка tiktok.com/@igorlukaninyahoo.com</td><td class="new">аккаунт отключается; вернём, когда появится контент</td></tr>
+</table>
+<p>По <a href="https://results.isu.org/bios/isufs_cr_00004927.htm">результатам ISU</a> чемпионатов Европы 8: 2001, 2002, 2003, 2005, 2006, 2007, 2008, 2009. Чемпионатов мира 9: 2001–2009.</p>
+
+<h2>9. Что не меняем на этом этапе</h2>
+<ul>
+<li>Кнопка «Contact us on Instagram» в hero остаётся — Instagram главный канал. Вторая кнопка «Book a lesson» появится вместе с доработанной формой.</li>
+<li>Текст и порядок остальных секций, фото, меню.</li>
+<li>Остальной текст описания сайта («based in Montclair, New Jersey» и др.) — проверим на этапе 1.</li>
+</ul>
+
+<h2>Решения владельца (17 декабря)</h2>
+<ul>
+<li>Часы работы в разметке верные — оставляем.</li>
+<li>Имя пишем Kristen Fraser-Lukanin, хотя в ISU и на Olympedia — Kristin.</li>
+<li>Чемпионатов Европы — 8.</li>
+<li>TikTok убираем; контент — отдельная задача.</li>
+<li>В разметке основателей первым идёт Igor Lukanin.</li>
+</ul>
+<h2>Порядок публикации (после одобрения)</h2>
+<ol>
+<li>Business Information: адрес, телефон, метка на карте → сохранить, проверить подвал.</li>
+<li>Code Injection Header: 5 правок в SportsActivityLocation → сохранить.</li>
+<li>SEO: описание сайта (8 чемпионатов Европы); Connected Accounts: отключить TikTok → сохранить.</li>
+<li>Главная, Page Settings → Advanced: ответ в FAQPage + стиль заголовков → сохранить.</li>
+<li>Главная, редактор: полоса фактов, ответ в FAQ, теги заголовков, alt → сохранить.</li>
+<li>Проверка живой страницы: один H1, нет «28 Clove», нет «290-9399», нет «92%», все ссылки работают.</li>
+<li>20 декабря: снять флаер Adult Social Dance.</li>
+</ol>
+</main>
+<script>
+fetch('facts-strip.html').then(r=>r.text()).then(t=>{document.getElementById('code').textContent=t}).catch(()=>{document.getElementById('code').textContent='(код в репозитории: build/home-stage0/facts-strip.html)'});
+</script>
+</body>
+</html>

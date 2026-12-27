@@ -1,0 +1,55 @@
+<style>
+#ks-contact{--a:#0F6E6A;--ah:#0B5552;--t:#14191b;--g:#5C6366;--ice:#F3F7F7;font-family:futura-pt,sans-serif;color:var(--t);margin:8px 0 28px}
+#ks-contact *{box-sizing:border-box}
+#ks-contact .lead{font-size:18px;line-height:1.55;font-weight:400;margin:0 0 22px;max-width:62ch;color:var(--t)}
+#ks-contact .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#ks-contact .card{background:#fff;border:1px solid #dfe7e7;border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px}
+#ks-contact .card--main{background:var(--ice);border-color:transparent}
+#ks-contact small{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--a);font-weight:600}
+#ks-contact h3{font-size:22px;line-height:1.2;margin:0;font-weight:700;color:var(--t)}
+#ks-contact p{font-size:16px;line-height:1.55;margin:0;font-weight:400;color:var(--t)}
+#ks-contact .muted{color:var(--g);font-size:15px}
+#ks-contact a{color:var(--a);text-underline-offset:3px}
+#ks-contact a:hover{color:var(--ah)}
+#ks-contact .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--a);color:#fff;text-decoration:none;font-weight:600;font-size:16px;margin-top:6px;align-self:flex-start;transition:background-color .2s ease}
+#ks-contact .btn:hover{background:var(--ah);color:#fff}
+#ks-contact .lines{list-style:none;margin:4px 0 0;padding:0}
+#ks-contact .lines li{padding:6px 0;border-top:1px solid #e6eded;font-size:15px;line-height:1.45}
+#ks-contact .lines li:first-child{border-top:0}
+#ks-contact .lines a{display:inline-flex;align-items:center;min-height:32px}
+#ks-contact .form-h{font-size:22px;font-weight:700;margin:34px 0 4px}
+#ks-contact .form-p{margin:0}
+@media (max-width:900px){#ks-contact .grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#ks-contact .btn{transition:none}}
+</style>
+<section id="ks-contact" aria-label="Ways to contact Krigor Studio">
+<p class="lead">The fastest way to reach us is Instagram. Tell us the skater’s age, level and goals — we’ll suggest the coach, the format and the next step.</p>
+<div class="grid">
+<div class="card card--main">
+<small>Fastest</small>
+<h3>Message us on Instagram</h3>
+<p>@krigorstudio · we aim to reply the same day.</p>
+<a class="btn" href="https://www.instagram.com/krigorstudio/" target="_blank" rel="noopener">Open Instagram</a>
+</div>
+<div class="card">
+<small>Talk to a human</small>
+<h3>Call Rosalia</h3>
+<p>Program coordinator. Questions about lessons, schedules and Adult Social Dance.</p>
+<ul class="lines">
+<li><a href="tel:+17189080905">(718) 908-0905</a></li>
+<li><a href="mailto:Rosalia@KrigorDance.com">Rosalia@KrigorDance.com</a></li>
+</ul>
+</div>
+<div class="card">
+<small>Visit</small>
+<h3>Montclair State University Ice Arena</h3>
+<p>1 Arena Drive, Little Falls, NJ 07424</p>
+<ul class="lines">
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Montclair+State+University+Ice+Arena+1+Arena+Drive+Little+Falls+NJ+07424" target="_blank" rel="noopener">Get directions</a></li>
+<li>Weekday evenings · Saturday mornings</li>
+<li>Free parking at the arena</li>
+</ul>
+</div>
+</div>
+<h2 class="form-h">Or send us a message</h2>
+</section>

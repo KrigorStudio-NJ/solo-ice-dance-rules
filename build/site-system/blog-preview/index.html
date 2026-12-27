@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блог krigorstudio.com — превью единого дизайна</title>
+<style>
+:root{--a:#0F6E6A;--t:#14191b;--g:#5C6366;--ice:#F3F7F7;--line:#dfe7e7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--t)}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:22px;margin:44px 0 6px;padding-top:24px;border-top:1px solid var(--line)}
+.sub{color:var(--g);margin:0 0 20px;max-width:72ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;background:var(--ice);color:var(--g)}
+figure.after figcaption{color:var(--a)}
+ul{padding-left:20px}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--g);text-transform:uppercase;letter-spacing:.05em}
+del{color:#9a3b3b}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ice);color:var(--a);white-space:nowrap}
+.tag.q{background:#fff4e0;color:#8a5a00}
+.box{background:var(--ice);border-radius:12px;padding:14px 18px;margin:12px 0}
+code{background:var(--ice);padding:1px 5px;border-radius:4px;font-size:13.5px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}table{font-size:13.5px}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Блог: превью единого дизайна</h1>
+<p class="sub">Снимки — живой сайт, изменения подставлены только в моём браузере. На сайте ничего не изменено. Статьи блога сверстаны блоками кода, поэтому основной текст статей уже в своём стиле; меняем ленту, низ статьи и общие для всех статей вещи.</p>
+
+<h2>1. Лента /blog</h2>
+<ul>
+<li>Заголовки карточек жирные, 22 px; анонс — обычный текст 16 px, ровно 4 строки (сейчас от 6 до 12 строк, один анонс жирным курсивом).</li>
+<li>Скруглённые картинки, ссылка «Read More» на отдельной строке — карточки в ряду выравниваются.</li>
+</ul>
+<div class="pair"><figure><figcaption>Сейчас</figcaption><img src="img/list-before.jpg" alt="Лента блога сейчас: анонсы разной длины"></figure><figure class="after"><figcaption>После</figcaption><img src="img/list-after.jpg" alt="Лента блога после: ровные карточки"></figure></div>
+
+<h2>2. Низ каждой статьи</h2>
+<ul>
+<li><b>Полоса записи</b> после текста статьи, одна на все 25 статей (Blog → Settings → Advanced → Post Blog Item Code Injection): «Questions about your skater?» → <b>Message us on Instagram</b> + Book a lesson. Сейчас в конце статьи нет ни одной кнопки записи.</li>
+<li><b>Кнопки «поделиться»</b>: пилюли; убираем «0 Likes», Twitter, Tumblr, Reddit — остаются Facebook, LinkedIn, Pinterest.</li>
+</ul>
+<div class="pair"><figure><figcaption>Сейчас</figcaption><img src="img/post-before.jpg" alt="Конец статьи сейчас"></figure><figure class="after"><figcaption>После</figcaption><img src="img/post-after.jpg" alt="Конец статьи после: полоса записи и новые кнопки"></figure></div>
+
+<h2>3. Подпись автора в 15 статьях — ошибки и непроверенные факты</h2>
+<p>В конце статей курсивом стоит подпись вида «<del>Kristen Fraser &amp; Igor Lukanin is a 2-time Olympian and co-founder … He coaches…</del>» — грамматика «is / He» на двоих, «Montclair, NJ» вместо арены в Little Falls, и в части статей — утверждения, которых нет в проверенных данных.</p>
+<div class="box"><b>Предлагаю единую подпись</b> (для статей, подписанных обоими):<br>
+<i>Kristen Fraser and Igor Lukanin are two-time Olympians in ice dance and the founders of Krigor Studio at the Montclair State University Ice Arena in Little Falls, NJ.</i><br><br>
+Для статей, где автор только Игорь:<br>
+<i>Igor Lukanin is a two-time Olympian in ice dance and co-founder, with Kristen Fraser, of Krigor Studio at the Montclair State University Ice Arena in Little Falls, NJ.</i></div>
+<table>
+<tr><th>Статья</th><th>Что убираем кроме грамматики</th></tr>
+<tr><td>figure-skating-summer-camp-prep-guide</td><td>«Krigor Summer Camp 2026 runs four themed weeks this July at Ice Vault Arena» — лагерь на паузе</td></tr>
+<tr><td>singles-vs-ice-dance-guide-for-parents</td><td>«online training and an annual summer camp»</td></tr>
+<tr><td>is-8-too-late-to-start-figure-skating</td><td>«Adult-track national medalists» <span class="tag q">подтвердить?</span></td></tr>
+<tr><td>mistakes-parents-make-after-basic-8</td><td>«national medalists in both Singles and Ice Dance» <span class="tag q">подтвердить?</span></td></tr>
+<tr><td>adult-figure-skating-starting-after-25</td><td>Подпись «Kristen Fraser-Lukanin»; в тексте выше — «World Championship performer Kristen Fraser» <span class="tag q">подтвердить?</span></td></tr>
+<tr><td>Ещё 10 статей</td><td>только грамматика и адрес арены; хвосты про Kids' Skating Foundations, Test Session Finder и Moves in the Field Practice Workbook остаются — они есть на сайте</td></tr>
+</table>
+<p>Если «national medalists» и «Adult-track national medalists» верны — назовите учеников, я сверю результаты по протоколам и оставлю фразу.</p>
+
+<h2>4. Старые статьи 2020–2024 — нужно ваше решение</h2>
+<table>
+<tr><th>Статья</th><th>Что это</th><th>Предлагаю</th></tr>
+<tr><td>/blog/solo-dance</td><td>Solo Dance 2023–24, уже с плашкой «archived»</td><td><span class="tag">отключить</span> → 301 на solo-ice-dance-explained (переадресация уже есть, но статья её перекрывает)</td></tr>
+<tr><td>/blog/isu-congress-2024</td><td>Новость о Конгрессе ISU 2024</td><td><span class="tag">отключить</span> → 301 /blog</td></tr>
+<tr><td>/blog/hiit</td><td>HIIT-тренировки, 2023, медицинские противопоказания</td><td><span class="tag">отключить</span> → 301 /off-ice-conditioning</td></tr>
+<tr><td>/blog/7-rules-for-safe-sports</td><td>Домашние тренировки (времён пандемии)</td><td><span class="tag">отключить</span> — переадресация на /blog уже стоит</td></tr>
+<tr><td>/blog/krigorstudios-ballet-teacher</td><td>Новость 2020: Nina Yoshida в «Щелкунчике»</td><td><span class="tag">отключить</span> → 301 /nina-yoshida</td></tr>
+<tr><td>/blog/zabato-bebe-what-was</td><td>2020, «что он делал до пандемии»</td><td><span class="tag">отключить</span> → 301 /zabato-bebe</td></tr>
+<tr><td>/blog/dancing-for-children</td><td>«6 Reasons Why Dancing Is Good For Your Child»</td><td><span class="tag">оставить</span>: исправить два H1, укоротить описание</td></tr>
+<tr><td>/blog/world-ice-skating-day</td><td>Всемирный день катания</td><td><span class="tag">оставить</span>: укоротить описание (380 → 155 знаков)</td></tr>
+<tr><td>/blog/mmigration-guidance…</td><td>Иммиграция для танцоров и тренеров (2026), адрес без «i»</td><td><span class="tag">оставить</span>; адрес исправить на /immigration-guidance… с 301 со старого</td></tr>
+</table>
+
+<h2>5. Техническая гигиена (без изменения текстов)</h2>
+<ul>
+<li>alt у обложек и картинок статей: ~45 без alt → alt = заголовок статьи (точно и безопасно).</li>
+<li>meta description: у старых статей 290–384 знака (Google обрезает на ~155) — сократить; у 3 страниц категорий описания нет — добавить.</li>
+<li>Два H1 в 4 старых статьях (isu-congress-2024, solo-dance, hiit, dancing-for-children) — второй сделать H2 (если статьи остаются).</li>
+<li>Имя автора в ленте: «KRIGORSTUDIO» и «IGOR LUKANIN» вперемешку → отображаемое имя «Krigor Studio» (настройка профиля автора).</li>
+</ul>
+</div></body></html>
