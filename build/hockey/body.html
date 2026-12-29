@@ -1,0 +1,114 @@
+<!-- ks-hockey v1 PREVIEW (29.12.2026) · page /hockey-skating-lessons · text = current page text with marked fixes; price $150/hour per ks-prices / GBP -->
+<style>
+.ks-ec{color:#16302F;font-family:inherit;line-height:1.6;max-width:880px;margin:0 auto}
+.ks-ec h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:0 0 10px;color:#16302F}
+.ks-ec .ks-ec-kicker{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#0F6E6A;margin:0 0 10px}
+.ks-ec .ks-ec-lead{font-size:18px;color:#3C5251;margin:0 0 22px}
+.ks-ec .ks-ec-photo{margin:14px 0 22px}.ks-ec .ks-ec-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#EEF8F7}
+.ks-ec h2{font-size:26px;line-height:1.25;margin:40px 0 12px;color:#16302F}
+.ks-ec .ks-ec-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 20px;padding:0;list-style:none}
+.ks-ec .ks-ec-facts li{background:#E3F4F3;border-radius:12px;padding:14px 16px}
+.ks-ec .ks-ec-facts b{display:block;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#0F6E6A;margin-bottom:4px}
+.ks-ec .ks-ec-facts span{font-size:16px;line-height:1.4}
+.ks-ec .ks-ec-facts small{display:block;font-size:13px;color:#5B6F6E;margin-top:2px}
+.ks-ec .ks-ec-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:6px 0 4px}
+.ks-ec a.ks-ec-book{display:inline-block;padding:12px 24px;border-radius:999px;background:#0F6E6A;color:#fff!important;text-decoration:none!important;font-weight:600;font-size:16px}
+.ks-ec a.ks-ec-dates{color:#0F6E6A!important;font-weight:600}
+.ks-ec a.ks-ec-book:focus-visible,.ks-ec a:focus-visible{outline:3px solid #23B3AC;outline-offset:2px}
+.ks-ec .ks-ec-hint{font-size:14px;color:#5B6F6E;margin:6px 0 0}
+.ks-ec ul.ks-ec-focus{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.ks-ec ul.ks-ec-focus li{border:1px solid #D4E6E4;border-radius:12px;padding:14px 16px;background:#fff}
+.ks-ec ul.ks-ec-focus b{display:block;color:#16302F;margin-bottom:2px}
+.ks-ec .ks-ec-coaches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ks-ec .ks-ec-coaches a{display:block;border:1px solid #D4E6E4;border-radius:12px;padding:14px 16px;text-decoration:none!important;color:#16302F!important;background:#fff}
+.ks-ec .ks-ec-coaches a b{display:block;font-size:17px}
+.ks-ec .ks-ec-coaches a span{font-size:14px;color:#5B6F6E}
+.ks-ec .ks-ec-coaches a:hover{border-color:#0F6E6A}
+.ks-ec details{border-bottom:1px solid #D4E6E4;padding:12px 0}
+.ks-ec summary{cursor:pointer;font-weight:600;font-size:17px}
+.ks-ec details p{margin:8px 0 0}
+.ks-ec .ks-ec-note{font-size:14px;color:#5B6F6E}
+.ks-ec .ks-ec-note a,.ks-ec details a{color:#0F6E6A!important}
+.ks-ec ul.ks-ec-focus a{color:#0F6E6A!important;font-weight:600}
+.ks-ec ul.ks-ec-focus small{display:block;font-size:13px;color:#5B6F6E;margin-top:6px}
+.ks-ec p a{color:#0F6E6A!important;text-decoration:underline}
+.ks-ec .ks-ec-names{margin:10px 0 0;padding-left:20px}
+.ks-ec h1,.ks-ec h2,.ks-ec h3{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:normal}
+.ks-ec .ks-nw{white-space:nowrap}
+.ks-ec .ks-ec-photo figcaption{font-size:13px;color:#5B6F6E;margin-top:6px}
+.ks-ec .ks-ec-links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.ks-ec .ks-ec-links a{display:block;border:1px solid #D4E6E4;border-radius:12px;padding:14px 16px;text-decoration:none!important;color:#16302F!important;background:#fff}
+.ks-ec .ks-ec-links a b{display:block;font-size:16px}.ks-ec .ks-ec-links a span{font-size:14px;color:#5B6F6E}.ks-ec .ks-ec-links a:hover{border-color:#0F6E6A}
+.ks-ec .ks-ec-src{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.ks-ec .ks-src-isu{background:#E3F4F3;color:#0F6E6A}.ks-ec .ks-src-usfs{background:#E8EDF6;color:#1F3A6B}
+.ks-ec .ks-ec-coaches .ks-ec-card{display:block;border:1px solid #D4E6E4;border-radius:12px;padding:14px 16px;color:#16302F;background:#fff;height:100%;box-sizing:border-box}
+.ks-ec .ks-ec-coaches .ks-ec-card b{display:block;font-size:17px}.ks-ec .ks-ec-coaches .ks-ec-card span{font-size:14px;color:#5B6F6E}
+</style>
+
+<article class="ks-ec">
+  <p class="ks-ec-kicker">Hockey skating · Montclair State University Ice Arena, Little Falls, NJ</p>
+  <h1>Hockey Skating Skills Lessons in NJ</h1>
+  <figure class="ks-ec-photo"><img src="https://images.squarespace-cdn.com/content/v1/5682b3d42399a3aa8df0833d/7d8e8e17-9478-4107-bfaa-05acd8b62ba4/Hockey.jpeg?format=1500w" srcset="https://images.squarespace-cdn.com/content/v1/5682b3d42399a3aa8df0833d/7d8e8e17-9478-4107-bfaa-05acd8b62ba4/Hockey.jpeg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/5682b3d42399a3aa8df0833d/7d8e8e17-9478-4107-bfaa-05acd8b62ba4/Hockey.jpeg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/5682b3d42399a3aa8df0833d/7d8e8e17-9478-4107-bfaa-05acd8b62ba4/Hockey.jpeg?format=1500w 1500w" sizes="(min-width:960px) 860px, 100vw" alt="Hockey player working on skating skills with Krigor Studio" decoding="async" fetchpriority="high"></figure>
+  <p class="ks-ec-lead">Goals, passes and checks all start with one thing: your skating. Our Hockey Skating Skills program isn't another practice — it's built to forge a player's most powerful weapon: their edges, balance and explosive power. We break skating down to pure mechanics, then rebuild it faster, sharper and stronger.</p>
+
+  <ul class="ks-ec-facts" aria-label="Lesson details">
+    <li><b>Who</b><span>Hockey players of all ages</span><small>Youth players to competitive athletes</small></li>
+    <li><b>Skates</b><span>Your own hockey skates</span><small>Lessons are done in hockey skates</small></li>
+    <li><b>Price</b><span>From $150 / hour</span><small>Ice time is paid to the arena separately</small></li>
+    <li><b>Where &amp; when</b><span>Montclair State University Ice Arena</span><small>Weekday evenings · Saturday mornings · free parking</small></li>
+  </ul>
+
+  <div class="ks-ec-cta">
+    <a class="ks-ec-book" href="https://www.instagram.com/krigorstudio/" target="_blank" rel="noopener" data-ks-cta="hockey_ig" aria-label="Message Krigor Studio on Instagram (opens in a new tab)">Message us on Instagram ↗︎</a>
+    <a class="ks-ec-dates" href="/contact-us" data-ks-cta="hockey_contact">Other ways to reach us</a>
+  </div>
+  <p class="ks-ec-hint">The button opens our Instagram in a new tab. Tell us the player's age and level — we'll build a skating plan for their game.</p>
+
+  <h2 id="build">What we build</h2>
+  <ul class="ks-ec-focus">
+    <li><b>Edge work</b>Feel the ice with every part of the blade: deep arcs, tight turns and explosive starts.</li>
+    <li><b>Balance and body control</b>Absorb contact without losing speed or puck control.</li>
+    <li><b>Efficient movement</b>Conserve energy with every stride so you're faster and fresher in the third period.</li>
+    <li><b>Agility and power</b>Accelerate in two strides, change direction in a flash and stop on a dime to create space.</li>
+  </ul>
+
+  <h2 id="transfer">Built for game transfer</h2>
+  <p>Through dynamic, age-specific drills, we turn theory into muscle memory. Powerful starts and hard stops, smooth forward-to-backward transitions, confident turns and sharp directional changes all become instinctive — and every drill is designed to carry over to the game, from first-step quickness to stability along the boards.</p>
+
+  <h2 id="who">Who it's for</h2>
+  <p>Our hockey skating program suits players of all ages and levels who want a real edge in their game — from youth players building a foundation to competitive athletes refining their stride. Many players combine it with <a href="/off-ice-conditioning">off-ice conditioning</a> for more power and durability.</p>
+
+  <h2 id="coaches">Coaches</h2>
+  <ul class="ks-ec-coaches">
+    <li><a href="/igor-lukanin"><b>Igor Lukanin</b><span>Two-time Olympian in ice dance (2002, 2006)</span></a></li>
+    <li><a href="/kristen-fraser"><b>Kristen Fraser-Lukanin</b><span>Two-time Olympian in ice dance (2002, 2006)</span></a></li>
+  </ul>
+  <p class="ks-ec-note">Hockey skating is taught by Igor and Kristen with other Krigor Studio coaches. <a href="/trainers">Meet all our coaches</a></p>
+
+  <h2 id="start">How to start</h2>
+  <p>Tell us the player's age and level, and we'll build a skating plan that targets the biggest gains for their game.</p>
+
+  <h2 id="faq">Questions</h2>
+  <details><summary>Is this for figure skaters or hockey players?</summary><p>This program is power skating for hockey players, taught by coaches with elite skating mastery.</p></details>
+  <details><summary>What ages do you work with?</summary><p>Players of all ages, using age-specific drills. Tell us the player&#x27;s age and level and we&#x27;ll tailor the sessions.</p></details>
+  <details><summary>Will this help my speed and agility?</summary><p>Yes — we focus on explosive starts, efficient stride mechanics, tight turns and quick stops that carry over to the game.</p></details>
+  <details><summary>Can players use their hockey skates?</summary><p>Yes, hockey skating lessons are done in hockey skates.</p></details>
+  <details><summary>Should I add off-ice training too?</summary><p>Many players do — off-ice conditioning builds the power and durability that amplify on-ice skating gains.</p></details>
+  <details><summary>How much do hockey skating lessons cost?</summary><p>Hockey skating lessons start at $150 per hour. The exact rate depends on the format and is set by our head coaches, Igor Lukanin and Kristen Fraser-Lukanin. Ice time is paid to the arena separately.</p></details>
+  <details><summary>Do players need a helmet?</summary><p>Yes. We teach at the Montclair State University Ice Arena, so the arena&#x27;s rules apply to all our lessons — including helmets for skaters 12 and under.</p></details>
+
+  <h2 id="more">Other programs</h2>
+  <ul class="ks-ec-coaches">
+    <li><a href="/off-ice-conditioning"><b>Off-Ice Conditioning</b><span>Strength, power and durability</span></a></li>
+    <li><a href="/private-figure-skating-lessons"><b>Private Lessons</b><span>Focused, individual coaching</span></a></li>
+    <li><a href="/group-skating-classes"><b>Group Classes</b><span>At the Montclair State University Ice Arena</span></a></li>
+    <li><a href="/our-skating-programs"><b>All Programs</b><span>Everything we teach</span></a></li>
+  </ul>
+</article>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Course", "name": "Hockey Skating Skills Lessons", "description": "Power skating for hockey players at the Montclair State University Ice Arena, Little Falls, NJ: edges, balance, efficient stride, agility and explosive starts, with age-specific drills for players of all ages.", "url": "https://krigorstudio.com/hockey-skating-lessons", "image": "https://images.squarespace-cdn.com/content/v1/5682b3d42399a3aa8df0833d/7d8e8e17-9478-4107-bfaa-05acd8b62ba4/Hockey.jpeg", "provider": {"@id": "https://krigorstudio.com/#organization"}, "offers": [{"@type": "Offer", "category": "Paid", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": 150, "priceCurrency": "USD", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "HUR"}}}], "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "onsite", "location": {"@id": "https://krigorstudio.com/#studio"}}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this for figure skaters or hockey players?", "acceptedAnswer": {"@type": "Answer", "text": "This program is power skating for hockey players, taught by coaches with elite skating mastery."}}, {"@type": "Question", "name": "What ages do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "Players of all ages, using age-specific drills. Tell us the player's age and level and we'll tailor the sessions."}}, {"@type": "Question", "name": "Will this help my speed and agility?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — we focus on explosive starts, efficient stride mechanics, tight turns and quick stops that carry over to the game."}}, {"@type": "Question", "name": "Can players use their hockey skates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, hockey skating lessons are done in hockey skates."}}, {"@type": "Question", "name": "Should I add off-ice training too?", "acceptedAnswer": {"@type": "Answer", "text": "Many players do — off-ice conditioning builds the power and durability that amplify on-ice skating gains."}}, {"@type": "Question", "name": "How much do hockey skating lessons cost?", "acceptedAnswer": {"@type": "Answer", "text": "Hockey skating lessons start at $150 per hour. The exact rate depends on the format and is set by our head coaches, Igor Lukanin and Kristen Fraser-Lukanin. Ice time is paid to the arena separately."}}, {"@type": "Question", "name": "Do players need a helmet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We teach at the Montclair State University Ice Arena, so the arena's rules apply to all our lessons — including helmets for skaters 12 and under."}}]}
+</script>
