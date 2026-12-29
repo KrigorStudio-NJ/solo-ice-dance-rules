@@ -2,7 +2,7 @@
  "version": 4,
  "meta": {
   "title": "Competition Calendar",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-29",
   "description": "Generated daily from official U.S. Figure Skating and ISU sources by tools/calendar/collect.py.",
   "sources": [
    {
@@ -514,6 +514,19 @@
        "location": "TBD",
        "id": "2027-u-s-adult-figure-skating-championships-2027",
        "endExclusive": "2027-04-11",
+       "locationStatus": "tbc",
+       "source": "usfs-calendar",
+       "sourceUrl": "https://usfigureskating.org/calendar",
+       "url": null
+      },
+      {
+       "name": "U.S. Figure Skating Impact Summit",
+       "discipline": "U.S.",
+       "start": "2027-04-28",
+       "end": "2027-05-01",
+       "location": "TBD",
+       "id": "u-s-figure-skating-impact-summit-2027",
+       "endExclusive": "2027-05-02",
        "locationStatus": "tbc",
        "source": "usfs-calendar",
        "sourceUrl": "https://usfigureskating.org/calendar",

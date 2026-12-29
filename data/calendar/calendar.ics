@@ -10,7 +10,7 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:dallas-classic-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260709
 DTEND;VALUE=DATE:20260713
 SUMMARY:Dallas Classic
@@ -22,7 +22,7 @@ URL:https://www.dallasfsc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:cactus-classic-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260723
 DTEND;VALUE=DATE:20260727
 SUMMARY:Cactus Classic
@@ -34,7 +34,7 @@ URL:https://www.coyotesscofaz.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:lake-placid-ice-dance-championships-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260727
 DTEND;VALUE=DATE:20260731
 SUMMARY:Lake Placid Ice Dance Championships
@@ -46,7 +46,7 @@ URL:https://www.lakeplacidolympiccenter.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:glacier-falls-summer-classic-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260730
 DTEND;VALUE=DATE:20260803
 SUMMARY:Glacier Falls Summer Classic
@@ -58,7 +58,7 @@ URL:https://glacierfalls.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:scott-hamilton-invitational-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260730
 DTEND;VALUE=DATE:20260802
 SUMMARY:Scott Hamilton Invitational
@@ -70,7 +70,7 @@ URL:https://scotthamiltonskatingclub.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:cranberry-open-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260804
 DTEND;VALUE=DATE:20260809
 SUMMARY:Cranberry Open
@@ -82,7 +82,7 @@ URL:https://scboston.org/cranberry-open/
 END:VEVENT
 BEGIN:VEVENT
 UID:first-coast-classic-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260806
 DTEND;VALUE=DATE:20260810
 SUMMARY:First Coast Classic
@@ -94,7 +94,7 @@ URL:https://jaxskateclub.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:philadelphia-summer-championships-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260812
 DTEND;VALUE=DATE:20260816
 SUMMARY:Philadelphia Summer Championships
@@ -106,7 +106,7 @@ URL:https://www.iceworkssc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:skate-the-lake-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260812
 DTEND;VALUE=DATE:20260817
 SUMMARY:Skate the Lake
@@ -118,7 +118,7 @@ URL:https://cuttingedgefsc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:pnic-championship-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260813
 DTEND;VALUE=DATE:20260817
 SUMMARY:PNIC Championship
@@ -130,7 +130,7 @@ URL:https://towntoyotacenter.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:skate-detroit-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260819
 DTEND;VALUE=DATE:20260823
 SUMMARY:Skate Detroit
@@ -142,7 +142,7 @@ URL:https://dscclub.com/events/skate-detroit
 END:VEVENT
 BEGIN:VEVENT
 UID:potomac-memorial-open-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260821
 DTEND;VALUE=DATE:20260824
 SUMMARY:Potomac Memorial Open
@@ -154,7 +154,7 @@ URL:https://www.washingtonfsc.org/competitions/
 END:VEVENT
 BEGIN:VEVENT
 UID:peach-open-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260904
 DTEND;VALUE=DATE:20260907
 SUMMARY:Peach Open
@@ -167,7 +167,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:100th-annual-middle-atlantic-figure-skating-championships-2026@krigors
  tudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260908
 DTEND;VALUE=DATE:20260912
 SUMMARY:100th Annual Middle Atlantic Figure Skating Championships
@@ -179,7 +179,7 @@ URL:https://www.thescny.org
 END:VEVENT
 BEGIN:VEVENT
 UID:greater-chicagoland-fall-invitational-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260910
 DTEND;VALUE=DATE:20260914
 SUMMARY:Greater Chicagoland Fall Invitational
@@ -191,7 +191,7 @@ URL:https://www.wwfsc.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:skate-st-moritz-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260911
 DTEND;VALUE=DATE:20260914
 SUMMARY:Skate St. Moritz
@@ -203,7 +203,7 @@ URL:https://www.stmoritzisc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:maplewood-fall-classic-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260917
 DTEND;VALUE=DATE:20260921
 SUMMARY:Maplewood Fall Classic
@@ -215,7 +215,7 @@ URL:https://sites.google.com/view/maplewoodfallclassic
 END:VEVENT
 BEGIN:VEVENT
 UID:oktoberfest-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260917
 DTEND;VALUE=DATE:20260921
 SUMMARY:Oktoberfest
@@ -227,7 +227,7 @@ URL:https://www.chfsc.com
 END:VEVENT
 BEGIN:VEVENT
 UID:austin-autumn-classic-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260924
 DTEND;VALUE=DATE:20260928
 SUMMARY:Austin Autumn Classic
@@ -239,7 +239,7 @@ URL:https://www.afsctx.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:challenge-cup-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260924
 DTEND;VALUE=DATE:20260928
 SUMMARY:Challenge Cup
@@ -251,7 +251,7 @@ URL:https://www.pschs.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:boston-open-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260930
 DTEND;VALUE=DATE:20261005
 SUMMARY:Boston Open
@@ -263,7 +263,7 @@ URL:https://scboston.org/boston-open/
 END:VEVENT
 BEGIN:VEVENT
 UID:broadmoor-fall-classic-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261001
 DTEND;VALUE=DATE:20261005
 SUMMARY:Broadmoor Fall Classic
@@ -275,7 +275,7 @@ URL:https://www.broadmoorskatingclub.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:la-autumn-classic-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261002
 DTEND;VALUE=DATE:20261005
 SUMMARY:LA Autumn Classic
@@ -287,7 +287,7 @@ URL:http://www.lafsc.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:eastern-sectional-singles-and-u-s-pairs-final-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261103
 DTEND;VALUE=DATE:20261108
 SUMMARY:Eastern Sectional Singles and U.S. Pairs Final
@@ -300,7 +300,7 @@ URL:https://usfigureskating.org/sports/2026/8/13/2027-eastern-sectional-si
 END:VEVENT
 BEGIN:VEVENT
 UID:midwestern-sectional-singles-and-u-s-dance-final-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261116
 SUMMARY:Midwestern Sectional Singles and U.S. Dance Final
@@ -313,7 +313,7 @@ URL:https://usfigureskating.org/sports/2026/8/13/2027-midwestern-sectional
 END:VEVENT
 BEGIN:VEVENT
 UID:pacific-coast-sectional-singles-final-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261122
 SUMMARY:Pacific Coast Sectional Singles Final
@@ -326,7 +326,7 @@ URL:https://usfigureskating.org/sports/2026/8/4/2027-pacific-coast-section
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-u-s-figure-skating-championships-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270111
 SUMMARY:2027 U.S. Figure Skating Championships
@@ -337,7 +337,7 @@ URL:https://usfigureskating.org/feature/2027USChamps
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-u-s-championships-juvenile-to-junior-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270115
 SUMMARY:2027 U.S. Championships — Juvenile to Junior
@@ -348,7 +348,7 @@ URL:https://usfigureskating.org/feature/2027USChamps
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-eastern-synchronized-sectional-championships-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270124
 SUMMARY:2027 Eastern Synchronized Sectional Championships
@@ -360,7 +360,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-midwestern-synchronized-sectional-championships-2027@krigorstudio
  .com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270124
 SUMMARY:2027 Midwestern Synchronized Sectional Championships
@@ -372,7 +372,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-pacific-coast-synchronized-sectional-championships-2027@krigorstu
  dio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270131
 SUMMARY:2027 Pacific Coast Synchronized Sectional Championships
@@ -383,7 +383,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-u-s-synchronized-skating-championships-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270224
 DTEND;VALUE=DATE:20270228
 SUMMARY:2026 U.S. Synchronized Skating Championships
@@ -394,7 +394,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:eastern-adult-sectional-championships-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270308
 SUMMARY:Eastern Adult Sectional Championships
@@ -405,7 +405,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:midwestern-adult-sectional-championships-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270315
 SUMMARY:Midwestern Adult Sectional Championships
@@ -416,7 +416,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:pacific-coast-adult-sectional-championships-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270315
 SUMMARY:Pacific Coast Adult Sectional Championships
@@ -427,7 +427,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-u-s-adult-figure-skating-championships-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270407
 DTEND;VALUE=DATE:20270411
 SUMMARY:2027 U.S. Adult Figure Skating Championships
@@ -437,8 +437,19 @@ DESCRIPTION:U.S. Championships\, synchro & adult. Official source: https:/
 URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:u-s-figure-skating-impact-summit-2027@krigorstudio.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270502
+SUMMARY:U.S. Figure Skating Impact Summit
+LOCATION:TBD
+DESCRIPTION:U.S. Championships\, synchro & adult. Official source: https:/
+ /usfigureskating.org/calendar. Via krigorstudio.com
+URL:https://usfigureskating.org/calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:isu-grand-prix-de-france-2026-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261023
 DTEND;VALUE=DATE:20261026
 SUMMARY:ISU Grand Prix de France 2026
@@ -450,7 +461,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-gp-grand
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-grand-prix-skate-canada-international-2026-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261102
 SUMMARY:ISU Grand Prix Skate Canada International 2026
@@ -462,7 +473,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-gp-skate
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-grand-prix-cup-of-china-2026-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261109
 SUMMARY:ISU Grand Prix Cup of China 2026
@@ -474,7 +485,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-gp-cup-o
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-grand-prix-skate-america-2026-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261116
 SUMMARY:ISU Grand Prix Skate America 2026
@@ -486,7 +497,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-gp-skate
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-grand-prix-finlandia-trophy-2026-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261122
 SUMMARY:ISU Grand Prix Finlandia Trophy 2026
@@ -498,7 +509,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-gp-finla
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-grand-prix-nhk-trophy-2026-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261130
 SUMMARY:ISU Grand Prix NHK Trophy 2026
@@ -510,7 +521,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-gp-nhk-t
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-grand-prix-and-junior-grand-prix-final-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261213
 SUMMARY:ISU Grand Prix & Junior Grand Prix Final
@@ -522,7 +533,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-grand-pr
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-european-championships-2027-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270201
 SUMMARY:ISU European Championships 2027
@@ -534,7 +545,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-european
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-four-continents-championships-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270215
 SUMMARY:ISU Four Continents Championships
@@ -546,7 +557,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-figure-s
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-world-championships-2027-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270322
 SUMMARY:ISU World Championships 2027
@@ -558,7 +569,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-world-ch
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-world-team-trophy-2027-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270413
 SUMMARY:ISU World Team Trophy 2027
@@ -570,7 +581,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-world-fi
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-junior-grand-prix-xian-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260820
 DTEND;VALUE=DATE:20260823
 SUMMARY:ISU Junior Grand Prix — Xi'an
@@ -582,7 +593,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-figure-s
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-junior-grand-prix-riga-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260827
 DTEND;VALUE=DATE:20260830
 SUMMARY:ISU Junior Grand Prix — Riga
@@ -594,7 +605,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-jgp-riga
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-junior-grand-prix-bangkok-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260903
 DTEND;VALUE=DATE:20260906
 SUMMARY:ISU Junior Grand Prix — Bangkok
@@ -606,7 +617,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-jgp-bang
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-junior-grand-prix-ankara-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260917
 DTEND;VALUE=DATE:20260920
 SUMMARY:ISU Junior Grand Prix — Ankara
@@ -618,7 +629,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-jgp-anka
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-junior-grand-prix-batumi-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260924
 DTEND;VALUE=DATE:20260927
 SUMMARY:ISU Junior Grand Prix — Batumi
@@ -630,7 +641,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-jgp-batu
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-junior-grand-prix-ljubljana-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261001
 DTEND;VALUE=DATE:20261004
 SUMMARY:ISU Junior Grand Prix — Ljubljana
@@ -642,7 +653,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-jgp-ljub
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-junior-grand-prix-gdansk-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261008
 DTEND;VALUE=DATE:20261011
 SUMMARY:ISU Junior Grand Prix — Gdansk
@@ -654,7 +665,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-jgp-gdan
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-junior-world-championships-2027-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270224
 DTEND;VALUE=DATE:20270301
 SUMMARY:ISU Junior World Championships 2027
@@ -666,7 +677,7 @@ URL:https://isu-skating.com/figure-skating/events/eventdetail/isu-world-ju
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-lake-placid-ice-dance-international-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260727
 DTEND;VALUE=DATE:20260731
 SUMMARY:2026 Lake Placid Ice Dance International
@@ -678,7 +689,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-cranberry-cup-international-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260806
 DTEND;VALUE=DATE:20260810
 SUMMARY:2026 CS Cranberry Cup International
@@ -690,7 +701,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cranberry-cup-international-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260806
 DTEND;VALUE=DATE:20260810
 SUMMARY:2026 Cranberry Cup International
@@ -702,7 +713,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-bolero-cup-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260903
 DTEND;VALUE=DATE:20260905
 SUMMARY:2026 Bolero Cup
@@ -714,7 +725,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-kinoshita-group-cup-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260904
 DTEND;VALUE=DATE:20260907
 SUMMARY:2026 CS Kinoshita Group Cup
@@ -726,7 +737,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-john-nicks-international-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260910
 DTEND;VALUE=DATE:20260913
 SUMMARY:2026 John Nicks International
@@ -738,7 +749,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-john-nicks-pairs-challenge-international-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260911
 DTEND;VALUE=DATE:20260913
 SUMMARY:2026 CS John Nicks Pairs Challenge International
@@ -750,7 +761,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-lombardia-trophy-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260917
 DTEND;VALUE=DATE:20260921
 SUMMARY:2026 CS Lombardia Trophy
@@ -762,7 +773,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-nebelhorn-trophy-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260924
 DTEND;VALUE=DATE:20260927
 SUMMARY:2026 CS Nebelhorn Trophy
@@ -774,7 +785,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-nepela-memorial-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260924
 DTEND;VALUE=DATE:20260928
 SUMMARY:2026 CS Nepela Memorial
@@ -786,7 +797,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-trialeti-trophy-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261001
 DTEND;VALUE=DATE:20261005
 SUMMARY:2026 CS Trialeti Trophy
@@ -798,7 +809,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-denis-ten-memorial-challenge-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261008
 DTEND;VALUE=DATE:20261012
 SUMMARY:2026 CS Denis Ten Memorial Challenge
@@ -810,7 +821,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-tayside-trophy-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261010
 DTEND;VALUE=DATE:20261012
 SUMMARY:2026 Tayside Trophy
@@ -822,7 +833,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-budapest-trophy-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261015
 DTEND;VALUE=DATE:20261019
 SUMMARY:2026 CS Budapest Trophy
@@ -834,7 +845,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-mezzaluna-cup-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261023
 DTEND;VALUE=DATE:20261026
 SUMMARY:2026 Mezzaluna Cup
@@ -846,7 +857,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-icechallenge-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261103
 DTEND;VALUE=DATE:20261109
 SUMMARY:2026 IceChallenge
@@ -858,7 +869,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-tallinn-trophy-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261123
 SUMMARY:2026 CS Tallinn Trophy
@@ -870,7 +881,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-pge-warsaw-cup-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261130
 SUMMARY:2026 CS PGE Warsaw Cup
@@ -882,7 +893,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-cs-golden-spin-of-zagreb-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261206
 SUMMARY:2026 CS Golden Spin of Zagreb
@@ -894,7 +905,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-bavarian-open-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270125
 SUMMARY:2027 Bavarian Open
@@ -906,7 +917,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-denver-cup-international-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270314
 SUMMARY:2027 Denver Cup International
@@ -918,7 +929,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-coupe-du-printemps-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270315
 SUMMARY:2027 Coupe du Printemps
@@ -930,7 +941,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-synchro9-international-competition-usa-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261109
 SUMMARY:2026 Synchro9 International Competition USA
@@ -941,7 +952,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-synchro9-international-competition-finland-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:2026 Synchro9 International Competition Finland
@@ -952,7 +963,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-santa-claus-cup-2026@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261214
 SUMMARY:2026 Santa Claus Cup
@@ -963,7 +974,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-cs-britannia-cup-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270110
 SUMMARY:2027 CS Britannia Cup
@@ -974,7 +985,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-cs-mozart-cup-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270117
 SUMMARY:2027 CS Mozart Cup
@@ -985,7 +996,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-cs-riga-amber-cup-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270125
 SUMMARY:2027 CS Riga Amber Cup
@@ -996,7 +1007,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-synchro9-international-competition-france-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270130
 SUMMARY:2027 Synchro9 International Competition France
@@ -1007,7 +1018,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-cs-leon-lurje-trophy-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270201
 SUMMARY:2027 CS Leon Lurje Trophy
@@ -1019,7 +1030,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2027-cs-u-s-synchronized-skating-international-classic-2027@krigorstud
  io.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270207
 SUMMARY:2027 CS U.S. Synchronized Skating International Classic
@@ -1030,7 +1041,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-synchro9-international-competition-hungary-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270222
 SUMMARY:2027 Synchro9 International Competition Hungary
@@ -1041,7 +1052,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-isu-synchro9-world-championships-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270329
 SUMMARY:2027 ISU Synchro9 World Championships
@@ -1053,7 +1064,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:isu-world-junior-synchronized-skating-championships-2027-2027@krigorst
  udio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270402
 SUMMARY:ISU World Junior Synchronized Skating Championships 2027
@@ -1064,7 +1075,7 @@ URL:https://usfigureskating.org/calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:isu-world-synchronized-skating-championships-2027-2027@krigorstudio.com
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270405
 SUMMARY:ISU World Synchronized Skating Championships 2027
