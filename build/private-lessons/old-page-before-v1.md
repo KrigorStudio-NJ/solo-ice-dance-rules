@@ -9,3 +9,7 @@ H2 Where and how to start — Lessons take place at the Montclair State Universi
 FAQ: How long is a private lesson? / How much do private lessons cost? (… Igor Lukanin and Kristen Fraser …) / I'm a complete beginner… (… arena's Learn-to-Skate group program) / Do I need my own skates? — To start you can use rental skates at the arena. As you progress, we'll help you choose properly fitted boots and blades. / How often should I train? / Can adults take private lessons too?
 Links: Adult Lessons · Kids' Foundations · Elite Development Track · ← All Programs; social: pinterest, facebook CoachIgorLukanin, youtube, instagram.
 Header Code Injection had Course (minPrice 65/30 MIN, 130/…) + FAQPage — copied below when removed.
+
+## Page Header Code Injection — removed 29.12.2026 (moved into the code block)
+1. Course «Private Figure Skating Lessons», offers minPrice 65 USD / 30 MIN and 130 USD / 1 HUR, description «One-on-one figure skating lessons in Montclair, NJ tailored to each skater's goals and biomechanics, from foundational edges to jumps and spins.», provider Krigor Studio.
+2. FAQPage (6): How long is a private figure skating lesson? · How much do private figure skating lessons cost? ($65/30 min, $130/hour, set by Igor Lukanin and Kristen Fraser, ice paid separately) · Are private lessons right for a complete beginner? · Do I need my own skates for private lessons? («To start you can use rental skates at the arena…») · How often should I train? · Can adults take private figure skating lessons?
