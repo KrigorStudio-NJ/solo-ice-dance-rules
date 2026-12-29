@@ -16,4 +16,21 @@ Button «Enroll your child» → /contact-us. Links: Group Classes · Private Le
 ## Page Header Code Injection JSON-LD (as served 29.12.2026)
 Course: name «Kids' Figure Skating Lessons», offers 65/30 MIN and 130/HUR, description «Figure skating lessons for kids in Montclair, NJ building balance, core stability and confidence through safe, fun, game-based sessions.», provider Organization Krigor Studio.
 FAQPage (7): price («…Igor Lukanin and Kristen Fraser…») · best age 3–5 · beginners → Learn-to-Skate at our partner MSU Ice Arena · skates («rental skates at the arena are fine») · safe · singles vs ice dance · compete («first US Figure Skating competitions»).
-(Exact header code to be copied from Page Settings before it is cleared.)
+
+## Page Header Code Injection before v1 (removed 29.12.2026, 2876 chars)
+
+```html
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","offers":[{"@type":"Offer","category":"Paid","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":65,"priceCurrency":"USD","referenceQuantity":{"@type":"QuantitativeValue","value":30,"unitCode":"MIN"}}},{"@type":"Offer","category":"Paid","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":130,"priceCurrency":"USD","referenceQuantity":{"@type":"QuantitativeValue","value":1,"unitCode":"HUR"}}}],"name":"Kids' Figure Skating Lessons","description":"Figure skating lessons for kids in Montclair, NJ building balance, core stability and confidence through safe, fun, game-based sessions.","provider":{"@type":"Organization","name":"Krigor Studio","url":"https://krigorstudio.com"},"url":"https://krigorstudio.com/kids-figure-skating-lessons"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much do kids’ figure skating lessons cost?","acceptedAnswer":{"@type":"Answer","text":"Private lessons start at $65 for 30 minutes and $130 per hour. The exact rate depends on the coach and the program and is set by our head coaches, Igor Lukanin and Kristen Fraser. Ice time is paid to the arena separately."}},
+{"@type":"Question","name":"What is the best age for a child to start figure skating?","acceptedAnswer":{"@type":"Answer","text":"The ideal age is between 3 and 5, when children are flexible and develop coordination quickly, but it is never too late to begin."}},
+{"@type":"Question","name":"Where do beginner children start?","acceptedAnswer":{"@type":"Answer","text":"We recommend the Learn-to-Skate program at our partner, the Montclair State University Ice Arena, then progress into focused lessons with us."}},
+{"@type":"Question","name":"Does my child need their own skates?","acceptedAnswer":{"@type":"Answer","text":"Not at first — rental skates at the arena are fine. As your child advances, we guide you on the right boots and blades."}},
+{"@type":"Question","name":"Is figure skating safe for young children?","acceptedAnswer":{"@type":"Answer","text":"Yes. Safety is our first priority; we teach safe falling and balance in a secure, supervised environment."}},
+{"@type":"Question","name":"How do you decide between singles and ice dance for a child?","acceptedAnswer":{"@type":"Answer","text":"We assess your child's strengths and temperament — explosive, jump-loving children suit singles, while musical, edge-loving children suit ice dance."}},
+{"@type":"Question","name":"My child wants to compete — how do we start?","acceptedAnswer":{"@type":"Answer","text":"Once they have built fundamentals, we create a personalized plan and prepare them for their first US Figure Skating competitions."}}
+]}
+</script>
+```
