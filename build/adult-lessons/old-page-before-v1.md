@@ -5,3 +5,21 @@ Lead and sections «Skating built for adult life», «What you'll work on», «A
 «How to start»: «Lessons are for adults 18+ and run from 30 minutes, private for flexibility or in a small adult group. Ice sessions are on weekday evenings and Saturday mornings, and parking at the arena is free. …» + guide link /blog/adult-figure-skating-starting-after-25.
 FAQ (7): too old to start («Most of our adult skaters begin as complete beginners…») · safe · own skates («You can use rentals at the arena to begin…») · private or only group («…small-group options are also available») · returning · what to wear · USFS tests.
 Button «Start adult lessons» → /contact-us. Links: Private Lessons · Group Classes · Solo Ice Dance (text) · ← All Programs; social links block.
+
+## Page Header Code Injection before v1 (removed 29.12.2026, 3220 chars)
+
+```html
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","offers":[{"@type":"Offer","category":"Paid","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":65,"priceCurrency":"USD","referenceQuantity":{"@type":"QuantitativeValue","value":30,"unitCode":"MIN"}}},{"@type":"Offer","category":"Paid","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":130,"priceCurrency":"USD","referenceQuantity":{"@type":"QuantitativeValue","value":1,"unitCode":"HUR"}}}],"name":"Adult Figure Skating Lessons","description":"Adult figure skating lessons in Montclair, NJ for beginners and returning skaters, blending low-impact fitness, balance and the grace of edges and flow.","provider":{"@type":"Organization","name":"Krigor Studio","url":"https://krigorstudio.com"},"url":"https://krigorstudio.com/adult-figure-skating-lessons"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can adults take U.S. Figure Skating tests?","acceptedAnswer":{"@type":"Answer","text":"Yes. U.S. Figure Skating has a separate adult test track — skating skills and singles from adult pre-bronze up to adult senior, plus adult pattern dance and free dance tests — for adults 21+ and 50+. You can also test on the standard track. We’ll help you pick the right path and prepare for test day."}},{"@type":"Question","name":"How much do adult figure skating lessons cost?","acceptedAnswer":{"@type":"Answer","text":"Private lessons start at $65 for 30 minutes and $130 per hour. The exact rate depends on the coach and the program and is set by our head coaches, Igor Lukanin and Kristen Fraser. Ice time is paid to the arena separately."}},
+{"@type":"Question","name":"Am I too old to start figure skating as an adult?","acceptedAnswer":{"@type":"Answer","text":"Not at all. Most of our adult skaters begin as complete beginners, and we tailor each session to your pace and comfort."}},
+{"@type":"Question","name":"Is figure skating safe for adults?","acceptedAnswer":{"@type":"Answer","text":"Yes, when taught properly. We emphasize safe falling, balance and injury-preventive technique from the very first lesson."}},
+{"@type":"Question","name":"Do I need my own skates for adult lessons?","acceptedAnswer":{"@type":"Answer","text":"You can use rentals at the arena to begin. Once you're committed, we help you choose boots and blades with proper ankle support."}},
+{"@type":"Question","name":"Can adults take private lessons or only group classes?","acceptedAnswer":{"@type":"Answer","text":"Both. Many adults prefer private lessons for flexible scheduling, and small-group options are also available."}},
+{"@type":"Question","name":"I skated as a child and want to return — where do I fit?","acceptedAnswer":{"@type":"Answer","text":"Returning skaters usually progress quickly. We assess your current level and pick up from there."}},
+{"@type":"Question","name":"What should I wear to an adult skating lesson?","acceptedAnswer":{"@type":"Answer","text":"Comfortable, flexible layers you can move in, plus gloves. We advise on the rest once you start."}}
+]}
+</script>
+```
