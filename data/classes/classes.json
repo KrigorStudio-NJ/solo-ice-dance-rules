@@ -1,19 +1,7 @@
 {
- "updated": "2026-12-30T12:20:36Z",
+ "updated": "2026-12-30T14:33:51Z",
  "source": "Acuity Scheduling (krigorstudio.as.me)",
  "classes": [
-  {
-   "name": "Ballet with Pamela Licht",
-   "coach": null,
-   "start": "2026-12-30T14:40:00Z",
-   "duration": 60,
-   "place": null,
-   "price": 27,
-   "priceLabel": null,
-   "spotsLeft": 100,
-   "category": "Dance",
-   "url": "https://krigorstudio.as.me/schedule.php?appointmentType=84316508"
-  },
   {
    "name": "Edge and Skating Skills Class",
    "coach": "Igor Lukanin, Kristen Fraser-Lukanin, Brooke Tufts (rotating)",
