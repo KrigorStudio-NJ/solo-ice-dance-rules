@@ -1,0 +1,4 @@
+# /brooke-tufts — old page before v1 (30.12.2026)
+Blocks (10): html H1, image «Brooke-Tufts - Ice Dancer.png», 2 spacers, html (subtitle), code, html (bio + highlights + table), spacer, social links, spacer. No meta description.
+Old text claimed: 2024 national silver (correct), 2022 «ISU International Solo Dance (Helsinki) — competed (U.S. debut internationally)» (wrong — first ISU solo event was Helsinki April 2024), 2025 Edge Cup Katowice senior title and «events in Italy» (not verified), «rivalry with Lucas Appel». Missing 2025 national title and Épinal 2025, retirement Dec 2025.
+Owner-supplied facts kept: start at 3, switch to solo dance at 14 after a spinal/back injury, MSU Figure Skating Club founder & President, psychology studies, Gold Skating Skills, partnered dance tests through gold, LTS USA coach.
