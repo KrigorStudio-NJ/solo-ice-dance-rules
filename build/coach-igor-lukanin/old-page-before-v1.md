@@ -1,0 +1,13 @@
+# /igor-lukanin — old page before v1 (29.12.2026)
+Blocks (13): html H1 «Igor Lukanin», image «2. IGOR Company T Headshot.jpg» (960×640), spacer, html (intro teaser), spacer, gallery (2: ACE Professional Profile badge → acefitness.org profile; USREPS badge, no link), spacer, html (bio), video (YouTube 3fXHEaHZ220 «How to Refine Your Ice Dance - Pattern Dance: Blues»), button «Register for Classes» → /join, spacer, social links (Pinterest, Facebook CoachIgorLukanin, YouTube, Instagram), spacer.
+Title «Igor Lukanin | Krigor Studio»; meta description = coaches paragraph.
+
+Bio text (verbatim):
+Igor has been the Sport Coordinator for the Azerbaijan Figure Federation since 2012 and has recently completed his ACE in Group Fitness.…
+ACE® Professional Profile
+United States Registry of Exercise Professionals®
+As a 9 World Figure Skating Championships competitor, and 9 European Figure Skating Championships competitor, 10-time National Champions of Azerbaijan, Igor Lukanin began skating with Kristen Fraser (now Fraser-Lukanin) together in 2000. Together they competed in the 2002 and 2006 Winter Olympic Games, 9 World Figure Skating Championships and 9 European Figure Skating Championships. He is a 10-time National Champions of Azerbaijan and competed on the ISU Grand Prix circuit for 9 consecutive years. During his competitive career he had the pleasure of performing on tours such as the Italian Champions On Ice 2007 and 2008 Northers, Italy, Ingolstadt 2007 and Munich Phylharmonic 2007, Munich, Germany, and Ice Symphony 2008, Baku, Azerbaijan.
+In addition to his illustrious competitive and performance career, Igor has been the Sport Coordinator for the Azerbaijan Figure Federation since 2012 and has recently completed his ACE in Group Fitness. These positions have put him on the front lines of business of the sport, affording him expertise not found in just any coach. He heads programs form the very most basic recreational skater to International competitors, train and monitor young and experienced ice skating coaches in the field as well as off ice training professionals.
+Trained under such coaches as Genrikh Sretenski (1992 and 1999 World Professional Champion), Alexander Zhulin (1994 Olympic Silver Medalist), and Nikolai Morozov (coach to 2002 Olympic Gold Medalist Alexei Yagudin, 2006 Olympic Gold Medalist Shizuka Arakawa) Igor Lukanin have a wealth of knowledge to offer your skating family in many capacities.
+How to Refine Your Ice Dance - Pattern Dance: Blues — In this video, you will learn valuable information on how to improve your Blues pattern dance.
+Register for Classes
