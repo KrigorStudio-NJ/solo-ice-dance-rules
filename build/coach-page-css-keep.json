@@ -1,0 +1,19 @@
+{
+ "tom-richardson": [],
+ "kristen-fraser": [
+  ".ks-ec .ks-ec-hero.ks-kf img{object-position:55% 30%;background:#EEF8F7}@media(max-width:640px){.ks-ec .ks-ec-hero.ks-kf img{object-position:60% 25%}}"
+ ],
+ "igor-lukanin": [
+  ".ks-ec .ks-ec-hero.ks-il img{object-position:55% 30%;background:#EEF8F7}@media(max-width:640px){.ks-ec .ks-ec-hero.ks-il img{object-position:60% 25%}}"
+ ],
+ "brooke-tufts": [
+  ".ks-ec .ks-ec-hero.ks-bt img{object-position:35% 30%;background:#EEF8F7}@media(max-width:640px){.ks-ec .ks-ec-hero.ks-bt img{object-position:38% 25%}}"
+ ],
+ "alexei-beletski": [
+  ".ks-ec .ks-ec-hero.ks-ab img{object-position:50% 25%;background:#0B1730}@media(max-width:640px){.ks-ec .ks-ec-hero.ks-ab img{object-position:50% 20%}}",
+  ".ks-ec .ks-ec-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:8px 0 4px;padding:0;list-style:none}"
+ ],
+ "anna-zadorozhnyuk": [
+  ".ks-ec .ks-ec-hero.ks-az img{object-position:50% 40%;background:#EEF8F7}@media(max-width:640px){.ks-ec .ks-ec-hero.ks-az img{object-position:55% 35%}}.ks-ec .ks-ec-credit{font-size:12px;color:#5B6F6E;margin-top:6px;text-align:right}"
+ ]
+}
