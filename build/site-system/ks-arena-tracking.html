@@ -1,16 +1,17 @@
 
-<!-- ks-arena-tracking v1 (1.1.2027): GA4 event arena_click — clicks that send visitors to montclairstatearena.com (monthly report for the arena). Inserted right after ks-booking-tracking v1. -->
+<!-- ks-arena-tracking v1.1 (1.1.2027: + msu.finnlyconnect.com — the arena's registration system; arena_page starts with /finnly for those clicks; v1 1.1.2027): GA4 event arena_click — clicks that send visitors to montclairstatearena.com or msu.finnlyconnect.com (monthly report for the arena). Inserted right after ks-booking-tracking v1. -->
 <script>
 (function(){
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
     if(!a||typeof window.gtag!=='function')return;
     var u;try{u=new URL(a.href,location.href);}catch(x){return;}
-    if(!/(^|\.)montclairstatearena\.com$/i.test(u.hostname))return;
+    var fin=/^msu\.finnlyconnect\.com$/i.test(u.hostname);
+    if(!fin&&!/(^|\.)montclairstatearena\.com$/i.test(u.hostname))return;
     var sec=a.closest('[id]');
     window.gtag('event','arena_click',{
       link_url:u.href.slice(0,300),
-      arena_page:(u.pathname||'/').slice(0,100),
+      arena_page:((fin?'/finnly':'')+(u.pathname||'/')).slice(0,100),
       link_text:(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80),
       cta_location:sec?sec.id.slice(0,60):'',
       source_page:location.pathname.slice(0,100),
