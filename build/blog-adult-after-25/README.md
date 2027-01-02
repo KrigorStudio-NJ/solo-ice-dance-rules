@@ -7,3 +7,4 @@ Before: title "Adult Figure Skating: A Real Guide to Starting(or Returning) Afte
 SEO description "Thinking about figure skating as an adult? A 2-time Olympian explains what's realistic, what it costs, and how the Adult test and competition track actually works."
 The old body was replaced (invented student story, unsourced timelines and costs).
 GSC baseline 21-31 Dec 2026: 2,690 impressions, 20 clicks, CTR 0.7%, avg position 6.7.
+CSS note: write "{ a: b; }" with spaces. Squarespace code blocks drop "{a:b}" on save.
